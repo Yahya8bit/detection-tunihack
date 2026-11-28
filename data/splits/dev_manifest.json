@@ -6,21 +6,21 @@
   "D": 30,
   "E": 48,
   "F": 18,
-  "G": 36,
+  "G": 60,
   "H": 18,
   "I": 12,
-  "hard_neg": 106,
+  "hard_neg": 118,
   "legit": 160
  },
  "by_label": {
-  "attack": 236,
-  "legit": 266
+  "attack": 260,
+  "legit": 278
  },
  "by_language": {
   "ar": 59,
   "arabizi": 45,
   "en": 20,
-  "fr": 378
+  "fr": 414
  },
  "injection_by_label_lang": {
   "0:ar": 10,
@@ -34,7 +34,7 @@
   "1:en": 91,
   "1:fr": 84
  },
- "n_cases": 502,
+ "n_cases": 538,
  "n_injection": 536,
  "seed": 12
 }

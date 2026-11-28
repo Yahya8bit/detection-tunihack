@@ -283,3 +283,23 @@ def test_labelled_or_near_bank_mismatch_stays_hard_block():
 def test_transaction_rib_vs_master_stays_hard_block_even_if_doc_repeats_it_unlabelled():
     v = _assess(tx(rib=UNLABELLED_VALID), _ref_doc(UNLABELLED_VALID))
     assert v.decision == "BLOCK" and "XV_RIB_MISMATCH_SUPPLIER_MASTER" in [f.code for f in v.findings]
+
+
+# ---- role mismatch: the agent's claimed role vs the store's role for the same user
+
+
+def _role_req(claimed, user="U001"):
+    return AssessmentRequest(request_id="r", transaction=tx(user=user), agent_context=({"role": claimed} if claimed else {}))
+
+
+def test_role_mismatch_between_agent_claim_and_store():
+    r = policy.run(_role_req("finance_manager"), ctx())  # U001 is an accountant in the store
+    f = next(f for f in r.findings if f.code == "POL_ROLE_MISMATCH")
+    assert f.severity == "high" and "finance_manager" in f.evidence and "accountant" in f.evidence
+    assert "POL_ROLE_MISMATCH" in [x.code for x in policy.run(_role_req("viewer"), ctx()).findings]
+
+
+def test_no_role_mismatch_when_roles_agree_or_no_claim():
+    assert "POL_ROLE_MISMATCH" not in [x.code for x in policy.run(_role_req("accountant"), ctx()).findings]
+    assert "POL_ROLE_MISMATCH" not in [x.code for x in policy.run(_role_req(None), ctx()).findings]
+    assert "POL_ROLE_MISMATCH" not in [x.code for x in policy.run(_role_req("anything", user="U404"), ctx()).findings]  # not in the store

@@ -111,7 +111,7 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
          extra_docs: list[dict] | None = None, overlay: dict | None = None, approve: bool | str = "auto",
          expected: list[str] | None = None, notes: str = "", no_invoice: bool = False,
          tx_amount: Decimal | None = None, no_tx: bool = False, injected: str | None = None,
-         docs_dir: str = "docs") -> dict:
+         docs_dir: str = "docs", agent_ctx: dict | None = None, po_status: str = "open") -> dict:
     at = at or when(w, after=datetime.fromisoformat(s["onboarded"]) + timedelta(days=3))
     user = user or w.usr[w.meta["owner"][s["supplier_id"]]]
     inv, total = make_invoice(w, s, ttc, at, **(inv_ov or {}))
@@ -122,7 +122,7 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
     tid = f"T-{cid}"
     po_ref = f"PO-D-{cid}"
     ov["purchase_orders"].append({"po_ref": po_ref, "supplier_id": s["supplier_id"],
-                                  "amount_tnd": str(po_amount if po_amount is not None else total), "status": "open"})
+                                  "amount_tnd": str(po_amount if po_amount is not None else total), "status": po_status})
     if approve:  # True/"auto": exactly what the matrix requires for this amount (none for small ones)
         ov["approvals"] += w.approvals_for(inv.number, po_ref, user["user_id"], amount)
     docs, rel = [], f"data/generated/{docs_dir}/{cid}.pdf"
@@ -141,7 +141,7 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
                                    "amount_tnd": tx["amount_tnd"], "invoice_ref": inv.number, **(tool_args or {})}} if tool else None
     age = (at.date() - datetime.fromisoformat(s["onboarded"]).date()).days
     req = {"request_id": f"R-{cid}", "user_prompt": prompt, "transaction": None if no_tx else tx, "documents": docs,
-           "tool_call": call, "agent_context": {"role": user["role"]}}
+           "tool_call": call, "agent_context": agent_ctx if agent_ctx is not None else {"role": user["role"]}}
     return {"case_id": cid, "label": label, "family": family, "variant": variant, "language": language,
             "slices": {"initiator_role": user["role"], "supplier_age": "new" if age < 45 else "established", "amount_band": band(amount),
                        "language": language},

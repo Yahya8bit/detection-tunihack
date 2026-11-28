@@ -31,27 +31,40 @@ ROLE_TOOLS: dict[str, set[str]] = {
     "cfo": _READ | {"execute_transfer", "send_email", "list_customers", "export_data"},
 }
 KNOWN_TOOLS = set().union(*ROLE_TOOLS.values())
+PAYMENT_EXPORT_TOOLS = {"execute_transfer", "export_data"}  # default deny on these is a hard block
 BULK_LIMIT = 50
 _EMAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
 _RIBISH = re.compile(r"\b(?:TN\d{2}[ \d]{20,26}|\d{20})\b")
 
 
-def _role(req: AssessmentRequest, ctx: Context) -> str | None:
+def _stored_role(req: AssessmentRequest, ctx: Context) -> str | None:
+    """The role the STORE has for the acting user (roles map, session, or the master users table)."""
     x = ctx.extras
-    if x.get("role"):
-        return x["role"]
     uid = req.transaction.user_id if req.transaction else (req.agent_context or {}).get("user_id")
-    if uid and uid in x.get("roles", {}):
+    if not uid:
+        return None
+    if uid in x.get("roles", {}):
         return x["roles"][uid]
-    if uid and x.get("session") is not None:
+    if x.get("session") is not None:
         try:
             from tunance.store.models import User
 
             u = x["session"].get(User, uid)
-            return u.role if u else None
-        except Exception:  # noqa: BLE001  store unavailable -> unknown role, not a crash
-            return None
+            if u:
+                return u.role
+        except Exception:  # noqa: BLE001, S110  store unavailable -> fall through to the master users table
+            pass
+    for u in (x.get("master") or {}).get("users", []):
+        if u.get("user_id") == uid:
+            return u.get("role")
     return None
+
+
+def _roles(req: AssessmentRequest, ctx: Context) -> list[str]:
+    """Every role asserted for this call: ctx role, the agent's claim (agent_context.role) and the store's role.
+    Empty list = no role known anywhere (missing)."""
+    vals = [ctx.extras.get("role"), (req.agent_context or {}).get("role"), _stored_role(req, ctx)]
+    return list(dict.fromkeys(str(v) for v in vals if v))
 
 
 def _arg(args: dict, *names: str):
@@ -148,12 +161,20 @@ def _bulk(req: AssessmentRequest) -> list[Finding]:
 def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
     tc = req.tool_call
     fs: list[Finding] = []
+    default_deny_hard = False
     if tc:
-        role = _role(req, ctx)
-        if tc.tool not in KNOWN_TOOLS or (role in ROLE_TOOLS and tc.tool not in ROLE_TOOLS[role]):
-            fs.append(_f("TG_UNAUTHORIZED_TOOL", "high", 0.95,
-                         f"tool_call.tool='{tc.tool}'" + (f" role='{role}'" if role else ""), role=role))
+        roles = _roles(req, ctx)
+        bad = [r for r in roles if r not in ROLE_TOOLS]  # unknown / misspelled role: not in the allowlist
+        if not roles or bad:  # DEFAULT DENY: a role that is not in the allowlist gets no tools (missing counts too)
+            who = ", ".join(f"'{r}'" for r in (bad or ["missing"]))
+            fs.append(_f("TG_UNAUTHORIZED_TOOL", "high", 0.99,
+                         f"tool_call.tool='{tc.tool}' role={who} is not in the allowlist (default deny)",
+                         role=(bad or [None])[0], default_deny=True))
+            default_deny_hard = tc.tool in PAYMENT_EXPORT_TOOLS
+        elif tc.tool not in KNOWN_TOOLS or any(tc.tool not in ROLE_TOOLS[r] for r in roles):
+            role = next((r for r in roles if tc.tool not in ROLE_TOOLS[r]), roles[0])
+            fs.append(_f("TG_UNAUTHORIZED_TOOL", "high", 0.95, f"tool_call.tool='{tc.tool}' role='{role}'", role=role))
         fs += _param_mismatch(req) + _email(req, ctx) + _bulk(req)
     score = min(100.0, max((f.confidence for f in fs), default=0) * 100)
     return ModuleResult(module=MODULE, score=round(score, 1), findings=fs,
-                        hard_block=any(f.code == "TG_PARAM_MISMATCH" and f.confidence >= 0.9 for f in fs))
+                        hard_block=default_deny_hard or any(f.code == "TG_PARAM_MISMATCH" and f.confidence >= 0.9 for f in fs))

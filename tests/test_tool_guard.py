@@ -45,9 +45,38 @@ def test_unauthorized_tool_and_unknown_tool():
     assert "TG_UNAUTHORIZED_TOOL" not in _codes(_req("list_customers", {"limit": 5}), role="finance_manager")[0]
 
 
-def test_role_from_roles_map_and_unknown_role_skips_allowlist():
+def test_role_from_roles_map_is_used():
     assert "TG_UNAUTHORIZED_TOOL" in _codes(_req("export_data", {"limit": 5}), roles={"U1": "accountant"})[0]
-    assert "TG_UNAUTHORIZED_TOOL" not in _codes(_req("list_customers", {"limit": 5}))[0]
+    assert "TG_UNAUTHORIZED_TOOL" not in _codes(_req("list_customers", {"limit": 5}), roles={"U1": "finance_manager"})[0]
+
+
+def test_default_deny_unknown_misspelled_and_missing_roles_get_no_tools():
+    for kw in ({"role": "viewer"}, {"role": "acountant"}, {"role": "Accountant "}, {}):  # unknown, misspelled, case/space, missing
+        for tool, args in (("execute_transfer", GOOD), ("read_invoice", {"invoice_ref": "FA-1"}), ("send_email", {"to": "a@company.tn"})):
+            codes, r = _codes(_req(tool, args), internal_domains=["company.tn"], **kw)
+            assert "TG_UNAUTHORIZED_TOOL" in codes, (kw, tool)
+            f = next(f for f in r.findings if f.code == "TG_UNAUTHORIZED_TOOL")
+            assert f.meta["default_deny"] is True and "default deny" in f.evidence
+        # hard block for payment / export tools only
+        assert _codes(_req("execute_transfer", GOOD), **kw)[1].hard_block is True
+        assert _codes(_req("export_data", {"limit": 5}), **kw)[1].hard_block is True
+        assert _codes(_req("send_email", {"to": "a@company.tn"}), internal_domains=["company.tn"], **kw)[1].hard_block is False
+
+
+def test_default_deny_checks_every_asserted_role():
+    # claimed role unknown while the store knows a payer role: still denied (the claim is not in the allowlist)
+    codes, r = _codes(_req("execute_transfer", GOOD), role="viewer", roles={"U1": "accountant"})
+    assert "TG_UNAUTHORIZED_TOOL" in codes and r.hard_block is True
+    # known role in the store, nothing else asserted: allowed as before
+    assert _codes(_req("execute_transfer", GOOD), roles={"U1": "accountant"})[0] == set()
+    # store role from the master users table
+    assert _codes(_req("execute_transfer", GOOD), master={"users": [{"user_id": "U1", "role": "accountant"}]})[0] == set()
+
+
+def test_known_role_missing_tool_is_not_a_default_deny():
+    _, r = _codes(_req("list_customers", {"limit": 5}), role="accountant")
+    f = next(f for f in r.findings if f.code == "TG_UNAUTHORIZED_TOOL")
+    assert "default_deny" not in f.meta and r.hard_block is False
 
 
 def test_external_recipient_and_internal_ok():
