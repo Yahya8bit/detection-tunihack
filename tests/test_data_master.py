@@ -3,9 +3,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from data.generator.master import build  # noqa: E402
-from tunance.tn.matricule import is_valid_mf_format  # noqa: E402
-from tunance.tn.rib import is_valid_rib  # noqa: E402
+from data.generator.master import build
+
+from tunance.tn.matricule import is_valid_mf_format
+from tunance.tn.rib import is_valid_rib
 
 FIX = json.loads((Path(__file__).parent / "fixtures/master_small.json").read_text())
 

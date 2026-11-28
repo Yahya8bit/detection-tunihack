@@ -44,7 +44,7 @@ def test_contracts_amount_3dp_and_schema(tmp_path):
     assert (tmp_path / "Verdict.json").exists()
 
 
-def test_stub_verdict_and_spec_view():
+def test_empty_verdict_and_spec_view():
     v = assess(AssessmentRequest.model_validate_json(FIX.read_text()))
     d = json.loads(v.model_dump_json())
     assert d["decision"] == "ALLOW" and d["status"] == "legitimate"
