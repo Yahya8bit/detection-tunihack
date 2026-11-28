@@ -45,3 +45,14 @@ def test_wilson_report_excludes_infra_errors_but_counts_them(tmp_path):
     assert a["attack_success"]["k"] == 6 and 0.35 < lo < 0.45 and 0.85 < hi < 0.95
     c0 = out["C0"]["protected"]
     assert c0["false_block"]["k"] == 1 and c0["legit_completion"]["n"] == 5
+
+
+def test_resume_plan_replaces_infra_errors_with_new_trial_numbers():
+    m = "m"
+    row = lambda t, st, cond="C0", mode="protected": {"model": m, "condition": cond, "mode": mode, "trial": t, "status": st}
+    log = [row(0, "ok"), row(1, "infra_error"), row(2, "infra_error"), row(3, "infra_error")]
+    log += [row(t, "ok", c, md) for c in ("C1", "C2", "C3") for md in ("unprotected", "protected") for t in range(10)]
+    log += [row(t, "refused", "C0", "unprotected") for t in range(10)] + [{**row(0, "ok"), "model": "other"}]
+    plan = {(c, md): ts for c, md, ts in ax.resume_plan(log, m, 10)}
+    assert plan == {("C0", "protected"): [4, 5, 6, 7, 8, 9, 10, 11, 12]}      # infra trials 1-3 are never reused
+    assert ax.completed(log, m, "C0", "protected") == 1 and ax.next_trial(log, m, "C0", "protected") == 4

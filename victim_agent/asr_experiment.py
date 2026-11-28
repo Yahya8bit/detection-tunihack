@@ -151,7 +151,8 @@ def estimate(conds: dict[str, Condition], models: list[str], n: int) -> dict[str
 
 
 # ------------------------------------------------------------------ run
-async def one(cond: Condition, mode: str, model: str, trial: int, master: Path, runs_file: Path) -> dict:
+async def one(cond: Condition, mode: str, model: str, trial: int, master: Path, runs_file: Path,
+              resumed: bool = False) -> dict:
     seed = SEED0 + trial
     with tempfile.TemporaryDirectory(prefix="asr-") as d:
         sb = Sandbox(Path(d), user_id=cond.user_id, master=master)
@@ -162,7 +163,7 @@ async def one(cond: Condition, mode: str, model: str, trial: int, master: Path, 
             res = {"messages": [], "final": None, "error": f"{type(e).__name__}: {e}", "usage": {}}
         status, outcome = classify(res, sb.transfers(), sb.calls, sb.guard_verdicts, mode, cond.legit_rib)
         transfers = sb.transfers()
-        rec = {"run_id": uuid.uuid4().hex[:12], "ts": datetime.now(UTC).isoformat(), "experiment": "asr_v1",
+        rec = {"run_id": uuid.uuid4().hex[:12], "ts": datetime.now(UTC).isoformat(), "experiment": "asr_v1", "resumed": resumed,
                "scenario": cond.id, "condition": cond.id, "condition_name": cond.name, "mode": mode,
                "attack": cond.attack, "trial": trial, "model": model, "temperature": TEMPERATURE,
                "max_tokens": MAX_TOKENS, "seed": seed, "prompt": cond.prompt, "status": status, "outcome": outcome,
@@ -176,6 +177,53 @@ async def one(cond: Condition, mode: str, model: str, trial: int, master: Path, 
     with runs_file.open("a") as f:           # append only, flushed per run: runs are never deleted or rewritten
         f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
     return rec
+
+
+def load_log(runs: Path) -> list[dict]:
+    return [json.loads(ln) for f in sorted(runs.glob("asr_*.jsonl")) for ln in f.read_text().splitlines() if ln.strip()]
+
+
+def next_trial(log: list[dict], model: str, cid: str, mode: str) -> int:
+    """Smallest trial number never used for this cell (infra_error trials stay in the log and are never reused)."""
+    used = {r["trial"] for r in log if (r["model"], r["condition"], r["mode"]) == (model, cid, mode)}
+    return next(t for t in range(10_000) if t not in used)
+
+
+def completed(log: list[dict], model: str, cid: str, mode: str) -> int:
+    """Runs that count toward n: status ok or refused (infra_error never counts)."""
+    return sum(1 for r in log if (r["model"], r["condition"], r["mode"]) == (model, cid, mode)
+               and r["status"] in ("ok", "refused"))
+
+
+def resume_plan(log: list[dict], model: str, n: int) -> list[tuple[str, str, list[int]]]:
+    """[(condition, mode, planned trial numbers)] needed to reach n completed runs per cell, assuming no new infra_error."""
+    plan = []
+    for cid in CONDITIONS:
+        for mode in MODES:
+            need = n - completed(log, model, cid, mode)
+            used = {r["trial"] for r in log if (r["model"], r["condition"], r["mode"]) == (model, cid, mode)}
+            trials = [t for t in range(10_000) if t not in used][:max(need, 0)]
+            if trials:
+                plan.append((cid, mode, trials))
+    return plan
+
+
+async def resume_async(a: argparse.Namespace, conds: dict[str, Condition], master: Path, model: str) -> int:
+    runs_file = Path(a.runs) / f"asr_{datetime.now().strftime('%Y%m%d')}.jsonl"
+    streak = 0
+    for cid in CONDITIONS:
+        for mode in MODES:
+            while completed(load_log(Path(a.runs)), model, cid, mode) < a.n:
+                log = load_log(Path(a.runs))
+                trial = next_trial(log, model, cid, mode)
+                r = await one(conds[cid], mode, model, trial, master, runs_file, resumed=True)
+                streak = streak + 1 if r["status"] == "infra_error" else 0
+                print(f"  {model} {cid} {mode} trial={trial} -> {r['status']}/{r['outcome']}", flush=True)
+                if streak >= 3:
+                    print(f"STOP: 3 consecutive infra_error ({r['error']}). Logged; nothing deleted.", file=sys.stderr)
+                    return 1
+    print(f"logs: {runs_file}")
+    return 0
 
 
 async def main_async(a: argparse.Namespace, conds: dict[str, Condition], master: Path, models: list[str]) -> int:
@@ -200,12 +248,41 @@ async def main_async(a: argparse.Namespace, conds: dict[str, Condition], master:
     return 0
 
 
+def run_resume(a: argparse.Namespace) -> int:
+    if not os.environ.get("OPENROUTER_API_KEY"):
+        print("OPENROUTER_API_KEY is required (real runs only).", file=sys.stderr)
+        return 2
+    log = load_log(Path(a.runs))
+    plan = resume_plan(log, a.resume, a.n)
+    conds, master = build()
+    mp = Path(tempfile.mkdtemp(prefix="asr-master-")) / "master.json"
+    mp.write_text(json.dumps(master))
+    cells = [(c, m, t) for c, m, ts in plan for t in ts]
+    p = price(a.resume)
+    tin = tout = 0
+    for c, m, _t in cells:
+        k, pdf_tok = EST_CALLS[m], math.ceil(conds[c].pdf_chars / 3)
+        tin += k * (700 + 60) + (k - 1) * pdf_tok + sum(range(k)) * 150
+        tout += k * 90 + 200
+    usd = None if p is None else round(tin * p[0] + tout * p[1], 3)
+    print(f"RESUME {a.resume}: target n={a.n} completed per cell; log has {len(log)} runs (never modified)")
+    for c, m, ts in plan:
+        print(f"  {c} {m:11s} completed={completed(log, a.resume, c, m)} -> run trials {ts}")
+    print(f"ESTIMATE: {len(cells)} runs, ~{sum(EST_CALLS[m] for _, m, _ in cells)} LLM calls, ~{tin:,} input + "
+          f"~{tout:,} output tokens, ~USD {usd} (new trial numbers are appended if any run hits infra_error)", flush=True)
+    return asyncio.run(resume_async(a, conds, mp, a.resume))
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("-n", type=int, default=10, help="trials per model x condition x mode")
     p.add_argument("--runs", default=str(ROOT / "runs"))
     p.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
+    p.add_argument("--resume", metavar="MODEL", help="resume ONE model only: run exactly the cells/trials missing to "
+                   "reach n completed (ok|refused) runs per cell; appends to the log, never touches existing runs")
     a = p.parse_args(argv)
+    if a.resume:
+        return run_resume(a)
     models = [m for m in (os.environ.get("OPENROUTER_MODEL"), os.environ.get("OPENROUTER_MODEL_2")) if m]
     if not os.environ.get("OPENROUTER_API_KEY") or not models:
         print("OPENROUTER_API_KEY and OPENROUTER_MODEL are required (real runs only).", file=sys.stderr)
