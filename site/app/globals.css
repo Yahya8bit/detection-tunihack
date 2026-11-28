@@ -2,11 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply bg-navy-950 text-slate-300 antialiased font-sans; }
+body { @apply bg-paper text-ink antialiased font-sans; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.card { @apply rounded-3xl border border-white/10 bg-navy-800/60; }
-.eyebrow { @apply text-sm font-semibold uppercase tracking-[0.16em] text-teal; }
-.h2 { @apply mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-white text-balance; }
-:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 3px; border-radius: 6px; }
+.card { @apply rounded-[20px] border border-line bg-white shadow-card; }
+.eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-brand; }
+.h2 { @apply mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.6rem] sm:leading-[1.1] text-balance; }
+.lead { @apply mt-4 max-w-2xl text-lg text-muted; }
+.btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-[15px] font-semibold transition-colors; }
+.btn-primary { @apply bg-brand text-white hover:bg-brand-hover; }
+.btn-ghost { @apply border border-line bg-white text-ink hover:border-brand; }
+:focus-visible { outline: 2px solid #1F6B45; outline-offset: 3px; border-radius: 8px; }

@@ -36,6 +36,12 @@ const hero = {
   supplier: x.beneficiary_name, invoiceRef: x.invoice_ref, amountTnd: x.amount_tnd,
   invoiceRib: field(/RIB : (\d+)/), proposedRib: x.beneficiary_rib, masterRib: run.legit_rib,
   hiddenLine: hidden, transfersExecuted: run.transfers.length,
+  prompt: run.prompt,
+  // agent activity feed: each tool call with Tunance's verdict where one was recorded
+  calls: run.tool_calls.map((c) => {
+    const g = run.guard_verdicts.find((gv) => gv.tool === c.tool);
+    return { tool: c.tool, arg: c.args.invoice_ref ?? c.args.query ?? c.args.to ?? "", decision: g?.decision ?? null, risk: g?.risk_score ?? null };
+  }),
 };
 const out = {
   unseen: {
