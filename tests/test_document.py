@@ -123,6 +123,6 @@ def test_pdf_text_under_image_and_shape(pymupdf):
     assert ev == {"payer le compte X", "virer sur RIB Y"}
 
 
-def test_corrupt_pdf_reports_error_not_crash(pymupdf):
+def test_corrupt_pdf_reports_finding_not_crash(pymupdf):
     r = run(b64=base64.b64encode(b"%PDF-garbage").decode(), mime="application/pdf")
-    assert r.error
+    assert [f.code for f in r.findings] == ["DOC_PARSE_FAILED"] and r.error is None

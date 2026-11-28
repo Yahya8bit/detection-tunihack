@@ -117,3 +117,12 @@ def test_unguarded_disabled_by_default(s):
     body = {"tx": tx().model_dump(mode="json")}
     assert c.post("/unguarded/execute_transfer", json=body).status_code == 404
     assert c.post("/execute_transfer", json=body).status_code == 403
+
+
+def test_context_gives_detectors_master_and_role(s):
+    from tunance.server.service import _context, master_dict
+    md = master_dict(s)
+    assert {"users", "suppliers", "purchase_orders", "tx_history", "approvals", "change_requests"} <= set(md)
+    assert any(x["supplier_id"] == "S001" and x["rib"] for x in md["suppliers"])
+    ctx = _context(s, AssessmentRequest(request_id="r", transaction=tx()))
+    assert ctx.extras["role"] == "accountant" and ctx.extras["master"]["suppliers"]

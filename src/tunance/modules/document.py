@@ -250,9 +250,10 @@ def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
     for d in req.documents:
         try:
             findings += check(extract(d), d.doc_id)
-        except Exception as e:  # noqa: BLE001 # corrupt PDF must not crash the pipeline; surface it
-            return ModuleResult(module=MODULE, findings=findings, error=f"{d.doc_id}: {e!r}",
-                                latency_ms=(time.perf_counter() - t0) * 1000)
+        except Exception as e:  # noqa: BLE001 # corrupt/unparseable doc: surface as a finding (REVIEW), never silence
+            findings.append(Finding(
+                code="DOC_PARSE_FAILED", module=MODULE, severity="med", confidence=1.0,
+                evidence=f"{d.doc_id} ({d.filename})", meta={"doc_id": d.doc_id, "error": type(e).__name__}))
     sevs = {"low": 15, "med": 40, "high": 70, "critical": 95}
     score = max((sevs[f.severity] * f.confidence for f in findings), default=0)
     return ModuleResult(module=MODULE, score=min(score, 100), findings=findings,

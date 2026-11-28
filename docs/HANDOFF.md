@@ -110,3 +110,17 @@ demo:
 - `data/generated/docs/` (6 MB of generated PDFs) is not committed: either add it to `.gitignore` or commit it; `make data` regenerates it deterministically (needs DejaVu Sans for Arabic text, else output differs).
 - UI calls `assess` directly (no MCP/graph/token); the agent side-by-side page only displays `runs/*.jsonl`. No eval results/report are committed: they need `make eval` once detectors are merged.
 - I added tests under `tests/` (test_data_*.py, test_eval.py, test_ui.py): outside the literal lane list but they test lane-D code only.
+
+## Integration (G1) findings — for lane owners (not tuned here)
+- **[lane B, document.py] RIB extraction swallows trailing text in free-text docs.** `document.extract` on a RIB letter
+  such as `"... (nouveau RIB 25689200278578159953), confirmé par rappel."` returns `rib='25689200278578159953), confirmé par rappel.'`,
+  so `DOC_RIB_INVALID_KEY` (a HARD BLOCK) fires on a *valid* RIB in a legit, verified RIB-change letter. Found in an early
+  e2e run (S2 variant with a rib_letter attached); the shipped S2 has no letter, so it does not cover this. Fix the capture to the 20 digits.
+- **[lane C vs D] Role allowlist vs generated ownership.** `tool_guard.ROLE_TOOLS` gives `buyer` no `execute_transfer`, but the
+  generator makes buyers the owner/requester of ~1/3 of suppliers, so legit cases raise `TG_UNAUTHORIZED_TOOL` (weight .8, conf .95
+  → alone is REVIEW, with any other signal BLOCK). Check dev FPR per role; reconcile the allowlist or the generator.
+- **[lane C] Stage-2 learned classifier gave `PI_INDIRECT_IN_DOC` p=0.53 on a legit verified RIB-change letter** (see above text).
+- e2e runs S2/S1/S3/S4R with requester `U001` (accountant) so these two items do not mask what the scenarios test.
+- Fixed in integration: `server/service.py` now puts `ctx.extras["master"]` (store dumped to master.json schema) and `["role"]`
+  into the detector context — previously consistency/policy/transaction silently returned nothing through the real path.
+- `models/hf` is a gitignored symlink to lane C's embedding cache in this checkout; `make e2e` sets `TUNANCE_HF_CACHE` to it.
