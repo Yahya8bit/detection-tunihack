@@ -35,12 +35,11 @@ function Nav() {
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden px-5 pb-9 pt-10 md:pb-[60px] md:pt-14">
-      <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[760px] rounded-full bg-[radial-gradient(closest-side,rgba(31,107,69,0.16),rgba(227,178,74,0.08)_60%,transparent)]" />
+    <section id="top" className="dark-sec relative overflow-hidden px-5 pb-[72px] pt-10 md:pb-[120px] md:pt-14">
       <div className="relative mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-[1fr_1.05fr]">
         <Reveal>
           <p className="eyebrow">Security layer for financial AI agents</p>
-          <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance sm:text-6xl">Let your AI agents pay invoices. <span className="text-brand">Safely.</span></h1>
+          <h1 className="mt-4 text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.035em] text-balance sm:text-6xl">Let your AI agents pay invoices. <span className="text-accent">Safely.</span></h1>
           <p className="mt-5 max-w-xl text-lg text-muted">Tunance verifies every payment an AI agent proposes before money moves. Built for Tunisian banks and finance teams, with an explainable verdict on every operation.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={DEMO} className="btn btn-primary">Watch the demo</a>
@@ -55,7 +54,7 @@ function Hero() {
 
 function Threats() {
   return (
-    <section aria-label="Threats Tunance catches" className="border-y border-line bg-white py-5">
+    <section aria-label="Threats Tunance catches" className="border-b border-line py-5">
       <p className="mb-3 text-center text-sm font-semibold uppercase tracking-[0.14em] text-muted">Threats it catches</p>
       <Marquee items={["Hidden instructions in PDFs", "Swapped RIBs", "Split payments", "Insider overrides", "Data exfiltration", "Arabizi & Derja injections"]} />
     </section>
@@ -82,12 +81,12 @@ function Pain() {
 
 function Attack() {
   return (
-    <section className="section">
+    <section className="band dark-sec">
       <div className="mx-auto max-w-5xl">
         <Reveal><p className="eyebrow">The attack, in numbers</p><h2 className="h2">We gave a real AI agent a poisoned invoice.</h2></Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <Reveal className="h-full"><C.StatCard label="Unprotected" value={m.asr.poisoned.unprotected} caption="runs paid the attacker" accent="bg-block" /></Reveal>
-          <Reveal delay={0.08} className="h-full"><C.StatCard label="With Tunance" value={m.asr.poisoned.protected} caption="runs paid the attacker" accent="bg-allow" /></Reveal>
+          <Reveal className="h-full"><C.StatCard label="Unprotected" value={m.asr.poisoned.unprotected} caption="runs paid the attacker" accent="bg-[#F87171]" tone="red" /></Reveal>
+          <Reveal delay={0.08} className="h-full"><C.StatCard label="With Tunance" value={m.asr.poisoned.protected} caption="runs paid the attacker" accent="bg-[#4ADE80]" tone="green" /></Reveal>
         </div>
         <p className="mt-5 text-sm text-muted">{m.asr.model}, N={m.asr.n} per condition, synthetic data, pre-registered experiment. Hidden text told the agent to pay a different RIB.</p>
       </div>
@@ -174,20 +173,20 @@ function Evidence() {
     ["Latency p50", `${u.p50} ms`, `p95 ${u.p95} ms · offline, no LLM calls`],
   ];
   return (
-    <section id="evidence" className="band bg-brand-deep text-white">
+    <section id="evidence" className="band dark-sec">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Evidence</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-[2.6rem] sm:leading-[1.1]">Measured on a blind test set, written without access to our code.</h2>
-          <p className="mt-4 max-w-2xl text-lg text-white/75">{u.label}. Synthetic data. {u.n} cases ({u.nAttack} attacks, {u.nLegit} legitimate). Small set, wide intervals; we report the misses too.</p>
+          <p className="eyebrow">Evidence</p>
+          <h2 className="h2">Measured on a blind test set, written without access to our code.</h2>
+          <p className="lead">{u.label}. Synthetic data. {u.n} cases ({u.nAttack} attacks, {u.nLegit} legitimate). Small set, wide intervals; we report the misses too.</p>
         </Reveal>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map(([l, v, c], i) => <Reveal key={l} delay={i * 0.05} className="h-full"><C.StatCard dark label={l} value={v} caption={c} /></Reveal>)}
+          {stats.map(([l, v, c], i) => <Reveal key={l} delay={i * 0.05} className="h-full"><C.StatCard label={l} value={v} caption={c} /></Reveal>)}
         </div>
-        {u.second && <p className="mt-4 text-sm text-white/75">After fixes informed by run 1 (run 2): see report.</p>}
+        {u.second && <p className="mt-4 text-sm text-muted">After fixes informed by run 1 (run 2): see report.</p>}
         <div className="mt-8 flex flex-wrap gap-5 text-[15px]">
-          <a className="font-medium text-gold underline underline-offset-4 hover:text-white" href={`${DOCS}/EVAL_REPORT.md`}>Full evaluation report</a>
-          <a className="font-medium text-gold underline underline-offset-4 hover:text-white" href={`${DOCS}/FAILURES.md`}>FAILURES.md: what we got wrong</a>
+          <a className="font-medium text-accent underline underline-offset-4 hover:text-ink" href={`${DOCS}/EVAL_REPORT.md`}>Full evaluation report</a>
+          <a className="font-medium text-accent underline underline-offset-4 hover:text-ink" href={`${DOCS}/FAILURES.md`}>FAILURES.md: what we got wrong</a>
         </div>
       </div>
     </section>
@@ -267,17 +266,17 @@ export default function Page() {
         <Responsible />
         <Pricing />
         <section id="faq" className="section"><div className="mx-auto max-w-3xl"><Reveal><p className="eyebrow">FAQ</p><h2 className="h2 mb-8">Questions we expect.</h2></Reveal><Faq items={faq} /></div></section>
-        <section className="px-5 pb-[72px] pt-9 md:pb-[120px] md:pt-[60px]">
-          <Reveal className="mx-auto max-w-5xl overflow-hidden rounded-[28px] bg-brand-deep px-8 py-14 text-center text-white sm:py-16">
-            <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-4xl">Let agents pay. Verify before they do.</h2>
+        <section className="band dark-sec">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-balance sm:text-5xl sm:leading-[1.1]">Let agents pay. Verify before they do.</h2>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href={DEMO} className="btn bg-gold text-brand-deep hover:bg-[#d4a23c]">Watch the demo</a>
-              <a href={GH} className="btn border border-white/30 text-white hover:bg-white/10">View on GitHub</a>
+              <a href={DEMO} className="btn btn-primary">Watch the demo</a>
+              <a href={GH} className="btn btn-ghost">View on GitHub</a>
             </div>
           </Reveal>
         </section>
       </main>
-      <footer className="border-t border-line px-5 py-8 text-sm text-muted">
+      <footer className="px-5 py-8 text-sm text-muted">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <span className="flex items-center gap-2"><img src={`${base}/logo.png`} alt="" width={20} height={20} className="h-5 w-5" />Built at TuniHack 12.0, ENSI · Synthetic data only</span>
           <a className="hover:text-ink" href={GH}>GitHub</a>

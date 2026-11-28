@@ -1,7 +1,7 @@
 import { ArrowRight, Check, Landmark, Lock, User } from "lucide-react";
 import h from "../data/hero_run.json"; // real run; RIB values below come from it
 
-const TINT = { green: "bg-[#EEF6F1]", gold: "bg-[#FBF5E6]" };
+const TINT = { green: "bg-[#DCEBE2]", gold: "bg-[#F5E7C4]" };
 
 // "Feature card": soft tinted visual area on top, title + muted text below.
 export function FeatureCard({ visual, tint = "green", title, body, horizontal = false }: {
@@ -18,14 +18,15 @@ export function FeatureCard({ visual, tint = "green", title, body, horizontal = 
   );
 }
 
-// "Stat card": label above, large number, caption below. No widgets.
-export function StatCard({ label, value, caption, accent, dark = false }: { label: string; value: string; caption: string; accent?: string; dark?: boolean }) {
+// "Stat card": label above, large number, caption below. No widgets. Adapts to cream or green sections.
+export function StatCard({ label, value, caption, accent, tone }: { label: string; value: string; caption: string; accent?: string; tone?: "red" | "green" }) {
+  const num = tone === "red" ? "text-[#F87171]" : tone === "green" ? "text-[#4ADE80]" : "text-ink";
   return (
-    <div className={`relative h-full overflow-hidden rounded-[24px] p-7 ${dark ? "bg-white/[0.07] ring-1 ring-white/15" : "card"}`}>
+    <div className="card relative h-full overflow-hidden p-7">
       {accent && <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${accent}`} />}
-      <p className={`text-[15px] font-medium ${dark ? "text-white/75" : "text-muted"}`}>{label}</p>
-      <p className={`mt-2 text-[56px] font-semibold leading-none tracking-tight tabular-nums ${dark ? "text-white" : ""}`}>{value}</p>
-      <p className={`mt-3 text-[15px] ${dark ? "text-white/70" : "text-muted"}`}>{caption}</p>
+      <p className="text-[15px] font-medium text-muted">{label}</p>
+      <p className={`mt-2 text-[56px] font-semibold leading-none tracking-tight tabular-nums ${num}`}>{value}</p>
+      <p className="mt-3 text-[15px] text-muted">{caption}</p>
     </div>
   );
 }

@@ -4,9 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: { DEFAULT: "#1F6B45", hover: "#185737", deep: "#0F3D27", soft: "#E8F2EC" },
+        brand: { DEFAULT: "#1F6B45", hover: "#185737", deep: "#0F3D27", soft: "#DCEBE2" },
         gold: "#E3B24A",
-        paper: "#FAFAF7", line: "#E7E5DF", ink: "#111827", muted: "#6B7280",
+        white: "#FBF8F1", // cream, so "white" surfaces are never pure #FFF
+        paper: "#F3EFE4",
+        // section-aware tokens (see globals.css: :root = cream sections, .dark-sec = green sections)
+        ink: "rgb(var(--ink) / <alpha-value>)", muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)", accent: "rgb(var(--accent) / <alpha-value>)",
         allow: { DEFAULT: "#16A34A", text: "#15803D", soft: "#DCFCE7" },
         review: { DEFAULT: "#D97706", text: "#B45309", soft: "#FEF3C7" },
         block: { DEFAULT: "#DC2626", text: "#B91C1C", soft: "#FEE2E2" },

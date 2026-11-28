@@ -2,21 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colour tokens. Cream sections use :root; green sections add .dark-sec; .on-light restores cream tokens inside a dark section. */
+:root, .on-light {
+  --ink: 17 24 39; --muted: 75 85 99; --line: 218 211 191; --accent: 31 107 69;
+  --card: #FBF8F1; --ring: rgba(15,61,39,.08); --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(15,61,39,.07);
+  --btn: #1F6B45; --btn-h: #185737; --btn-t: #FBF8F1;
+}
+.on-light { color: rgb(var(--ink)); }
+.dark-sec {
+  --ink: 245 241 230; --muted: 185 203 191; --line: 42 90 64; --accent: 227 178 74;
+  --card: rgba(255,255,255,.06); --ring: rgba(255,255,255,.10); --shadow: 0 0 0 0 transparent;
+  --btn: #E3B24A; --btn-h: #D4A23C; --btn-t: #0F3D27;
+  color: rgb(var(--ink));
+  background: radial-gradient(640px 420px at 100% 0%, rgba(227,178,74,.12), transparent 70%), linear-gradient(180deg, #0F3D27, #0B2E1D);
+}
+.dark-sec .card { backdrop-filter: blur(12px); }
+
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { @apply bg-paper text-ink antialiased font-sans; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.card { @apply rounded-[24px] bg-white; box-shadow: 0 0 0 1px rgba(17,24,39,.06), 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04); }
+.card { background: var(--card); border-radius: 24px; box-shadow: 0 0 0 1px var(--ring), var(--shadow); }
 .lift { @apply transition duration-200; }
 .feature { @apply card lift flex h-full flex-col overflow-hidden; }
-.lift:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(17,24,39,.08), 0 2px 4px rgba(0,0,0,.05), 0 16px 36px rgba(0,0,0,.08); }
-/* adjacent sections give a 72px (mobile) / 120px (desktop) gap */
+.lift:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--ring), 0 2px 4px rgba(0,0,0,.05), 0 16px 36px rgba(15,61,39,.12); }
+@media (prefers-reduced-motion: reduce) { .lift { transition: none; } .lift:hover { transform: none; } }
+/* adjacent light sections give a 72px (mobile) / 120px (desktop) gap; dark bands carry their own padding */
 .section { @apply px-5 py-9 md:py-[60px]; }
 .band { @apply px-5 py-[72px] md:py-[120px]; }
-@media (prefers-reduced-motion: reduce) { .lift { transition: none; } .lift:hover { transform: none; } }
-.eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-brand; }
+.eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-accent; }
 .h2 { @apply mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.6rem] sm:leading-[1.1] text-balance; }
 .lead { @apply mt-4 max-w-2xl text-lg text-muted; }
 .btn { @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-[15px] font-semibold transition-colors; }
-.btn-primary { @apply bg-brand text-white hover:bg-brand-hover; }
-.btn-ghost { @apply border border-line bg-white text-ink hover:border-brand; }
-:focus-visible { outline: 2px solid #1F6B45; outline-offset: 3px; border-radius: 8px; }
+.btn-primary { background: var(--btn); color: var(--btn-t); }
+.btn-primary:hover { background: var(--btn-h); }
+.btn-ghost { border: 1px solid rgb(var(--ink)); color: rgb(var(--ink)); background: transparent; }
+.btn-ghost:hover { background: rgb(var(--ink) / .08); }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 8px; }
