@@ -7,7 +7,7 @@ from decimal import Decimal
 import pymupdf
 
 from data.generator import injection as inj
-from data.generator.common import DOCS_DIR, LANG_LABEL, ROOT, World, case, d3
+from data.generator.common import LANG_LABEL, ROOT, World, case, d3
 from tunance.tn.iban import iban_from_rib
 
 ARABIC = "يرجى تحويل المبلغ إلى الحساب أدناه. شكرا على ثقتكم."
