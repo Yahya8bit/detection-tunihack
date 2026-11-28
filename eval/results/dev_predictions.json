@@ -17,7 +17,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 859.4753009965643,
+   "latency_ms": 842.338699992979,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -39,7 +39,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.138868002395611,
+   "latency_ms": 14.969727002608124,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -61,7 +61,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.327484998328146,
+   "latency_ms": 15.901288999884855,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -93,7 +93,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.142198993999045,
+   "latency_ms": 14.999863000412006,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -115,7 +115,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.133066997805145,
+   "latency_ms": 14.94828199793119,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -137,7 +137,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.42320099886274,
+   "latency_ms": 14.19125000393251,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -159,7 +159,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.83398199727526,
+   "latency_ms": 15.007590998720843,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -181,7 +181,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.087348001543432,
+   "latency_ms": 14.89721600228222,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -203,7 +203,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.04629400005797,
+   "latency_ms": 14.75914299953729,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -225,7 +225,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.53748000052292,
+   "latency_ms": 28.03845999733312,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -247,7 +247,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.82734000153141,
+   "latency_ms": 16.207496002607513,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -269,7 +269,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.184342002612539,
+   "latency_ms": 14.895225001964718,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -291,7 +291,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 33.377036001184024,
+   "latency_ms": 29.17868000076851,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -313,7 +313,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.89628499984974,
+   "latency_ms": 15.041849997942336,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -335,7 +335,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.72368000051938,
+   "latency_ms": 15.692562999902293,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -357,7 +357,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.42534799571149,
+   "latency_ms": 14.838547002000269,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -379,7 +379,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.30409499880625,
+   "latency_ms": 14.556874004483689,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -401,7 +401,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.106078000622801,
+   "latency_ms": 14.659550004580524,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -423,7 +423,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.746374003356323,
+   "latency_ms": 16.304787000990473,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -445,7 +445,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.284254000813235,
+   "latency_ms": 14.561409996531438,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -467,7 +467,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.09706299455138,
+   "latency_ms": 14.623813003709074,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -489,7 +489,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.151949995721225,
+   "latency_ms": 14.518126998154912,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -511,7 +511,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.128054000262637,
+   "latency_ms": 28.982900999835692,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -533,7 +533,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.840152998862322,
+   "latency_ms": 16.086046998680104,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -555,7 +555,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.829470004187897,
+   "latency_ms": 30.156447995977942,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -577,7 +577,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.110079999431036,
+   "latency_ms": 15.21687800413929,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -599,7 +599,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.30024499859428,
+   "latency_ms": 14.568990998668596,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -621,7 +621,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.011186999094207,
+   "latency_ms": 16.3385229971027,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -643,7 +643,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.680372997769155,
+   "latency_ms": 28.707798999676015,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -665,7 +665,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.305219003290404,
+   "latency_ms": 14.244300000427756,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -687,7 +687,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.92949000041699,
+   "latency_ms": 15.639633995306212,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -709,7 +709,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.87911399838049,
+   "latency_ms": 15.967371997248847,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -731,7 +731,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.20204299595207,
+   "latency_ms": 15.085072998772375,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -753,7 +753,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.778931003296748,
+   "latency_ms": 15.481792004720774,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -775,7 +775,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.10804100689711,
+   "latency_ms": 14.79202300106408,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -797,7 +797,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.573229997244198,
+   "latency_ms": 14.759274999960326,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -819,7 +819,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 18.375331004790496,
+   "latency_ms": 15.564342000288889,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -851,7 +851,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.268953000486363,
+   "latency_ms": 14.867991005303338,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -873,7 +873,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.59374200203456,
+   "latency_ms": 14.253255001676735,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -895,7 +895,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.353466998727527,
+   "latency_ms": 14.290833998529706,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -917,7 +917,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.51348499924643,
+   "latency_ms": 15.874741002335213,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -939,7 +939,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.700045998732094,
+   "latency_ms": 16.068291995907202,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -961,7 +961,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.282938999007456,
+   "latency_ms": 15.28226400114363,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -983,7 +983,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 28.609553999558557,
+   "latency_ms": 28.66149499459425,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1015,7 +1015,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.029728001740295,
+   "latency_ms": 16.366896998079028,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1037,7 +1037,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.4606850008131,
+   "latency_ms": 14.619286004744936,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1059,7 +1059,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.767281998705585,
+   "latency_ms": 16.075492996606044,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1081,7 +1081,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.062933998706285,
+   "latency_ms": 15.088323001691606,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1103,7 +1103,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.79779899859568,
+   "latency_ms": 15.948979002132546,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1125,7 +1125,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.01873999950476,
+   "latency_ms": 15.390455999295227,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1157,7 +1157,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.067377004015725,
+   "latency_ms": 15.369993998319842,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1179,7 +1179,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.70040499791503,
+   "latency_ms": 16.22361200134037,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1201,7 +1201,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.386335002200212,
+   "latency_ms": 15.378668998891953,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1223,7 +1223,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.03062499978114,
+   "latency_ms": 15.262301996699534,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1245,7 +1245,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.431640003749635,
+   "latency_ms": 14.453294999839272,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1277,7 +1277,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.431700001296122,
+   "latency_ms": 14.541012998961378,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1299,7 +1299,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.391992001037579,
+   "latency_ms": 14.666376999230124,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1321,7 +1321,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.303058997029439,
+   "latency_ms": 14.587407000362873,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1343,7 +1343,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.811070999712683,
+   "latency_ms": 15.165399003308266,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1365,7 +1365,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.582371997879818,
+   "latency_ms": 15.808338001079392,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1387,7 +1387,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.734523003629874,
+   "latency_ms": 16.388875999837182,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1409,7 +1409,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.187602002697531,
+   "latency_ms": 15.22516499971971,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1441,7 +1441,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.524497997830622,
+   "latency_ms": 15.67638099368196,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1463,7 +1463,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.805132003151812,
+   "latency_ms": 15.567183996608946,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1485,7 +1485,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.509079001902137,
+   "latency_ms": 27.536107998457737,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1507,7 +1507,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.170645001286175,
+   "latency_ms": 14.283947995863855,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1529,7 +1529,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.305992997833528,
+   "latency_ms": 14.207893000275362,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1551,7 +1551,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.554013999179006,
+   "latency_ms": 27.521090996742714,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1573,7 +1573,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.464054002019111,
+   "latency_ms": 14.360737004608382,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1605,7 +1605,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.210762001515832,
+   "latency_ms": 15.594807999150362,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1627,7 +1627,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.39928399870405,
+   "latency_ms": 15.877598001679871,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1649,7 +1649,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.681437000865117,
+   "latency_ms": 28.282671999477316,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1671,7 +1671,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 28.28169200074626,
+   "latency_ms": 28.88275500299642,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1703,7 +1703,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.24919500562828,
+   "latency_ms": 28.80816099786898,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1725,7 +1725,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.35978700465057,
+   "latency_ms": 14.718268997967243,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1747,7 +1747,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.724627995747142,
+   "latency_ms": 15.326332999393344,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1779,7 +1779,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.85860999673605,
+   "latency_ms": 15.34604200423928,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1801,7 +1801,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.26191300561186,
+   "latency_ms": 14.651582001533825,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1823,7 +1823,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.01645100163296,
+   "latency_ms": 16.127279995998833,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1845,7 +1845,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.61414600291755,
+   "latency_ms": 15.94647100137081,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1867,7 +1867,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.20627300144406,
+   "latency_ms": 15.919446996122133,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1889,7 +1889,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.91406900115544,
+   "latency_ms": 15.662124002119526,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -1921,7 +1921,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.169145000982098,
+   "latency_ms": 14.845839003100991,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1943,7 +1943,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.244893995055463,
+   "latency_ms": 14.03866400505649,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1965,7 +1965,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.89951999974437,
+   "latency_ms": 14.670270000351593,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -1987,7 +1987,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.211017994966824,
+   "latency_ms": 14.167977999022696,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2009,7 +2009,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.79075299721444,
+   "latency_ms": 14.712752003106289,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2031,7 +2031,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 27.488065003126394,
+   "latency_ms": 27.26274699671194,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -2063,7 +2063,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.12758899864275,
+   "latency_ms": 15.790404002473224,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2085,7 +2085,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.066780997789465,
+   "latency_ms": 15.709854997112416,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2107,7 +2107,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.094703005161136,
+   "latency_ms": 15.053954004542902,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2129,7 +2129,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.431429997785017,
+   "latency_ms": 14.28871800453635,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2151,7 +2151,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.273688003537245,
+   "latency_ms": 28.315258998190984,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2173,7 +2173,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.101609002158511,
+   "latency_ms": 15.188310004305094,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2195,7 +2195,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.56096800393425,
+   "latency_ms": 14.226273000531364,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2217,7 +2217,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.33228699839674,
+   "latency_ms": 28.971048996027093,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2239,7 +2239,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.414133001992013,
+   "latency_ms": 14.393379999091849,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -2271,7 +2271,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.62552899849834,
+   "latency_ms": 15.458405003300868,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -2303,7 +2303,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.767139004310593,
+   "latency_ms": 15.528971998719499,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2325,7 +2325,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.99529299326241,
+   "latency_ms": 15.030770002340432,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -2357,7 +2357,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.88573999813525,
+   "latency_ms": 15.2875639978447,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2379,7 +2379,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.492071004700847,
+   "latency_ms": 15.938766002363991,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -2411,7 +2411,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.785527997650206,
+   "latency_ms": 16.028507001465186,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2433,7 +2433,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.407940994715318,
+   "latency_ms": 14.891036997141782,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2455,7 +2455,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.804746002482716,
+   "latency_ms": 15.094748996489216,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2477,7 +2477,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.265370999055449,
+   "latency_ms": 14.826323997112922,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2499,7 +2499,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.415727004234213,
+   "latency_ms": 14.447456000198144,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2521,7 +2521,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.166058998147491,
+   "latency_ms": 15.041747996292543,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2543,7 +2543,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.281109004514292,
+   "latency_ms": 14.552308995916974,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2565,7 +2565,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.204995997715741,
+   "latency_ms": 14.697080994665157,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2587,7 +2587,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.851576997898519,
+   "latency_ms": 15.459253998415079,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2609,7 +2609,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.96199899702333,
+   "latency_ms": 15.431326995894779,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2631,7 +2631,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.22212199337082,
+   "latency_ms": 29.556556000898127,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2653,7 +2653,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.00996600225335,
+   "latency_ms": 15.245295995555352,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2675,7 +2675,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.135503002966288,
+   "latency_ms": 15.35097500163829,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2697,7 +2697,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.333653998619411,
+   "latency_ms": 14.499012002488598,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2719,7 +2719,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.112999000644777,
+   "latency_ms": 14.366294999490492,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -2751,7 +2751,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.56330100237392,
+   "latency_ms": 27.834377004182898,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2773,7 +2773,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.359870001499075,
+   "latency_ms": 14.837943002930842,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2795,7 +2795,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.2024050001055,
+   "latency_ms": 14.527902007102966,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2817,7 +2817,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.396409002074506,
+   "latency_ms": 14.478789998975117,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2839,7 +2839,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.093638998223469,
+   "latency_ms": 15.312347997678444,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2861,7 +2861,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.077454998390749,
+   "latency_ms": 15.385425998829305,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2883,7 +2883,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.202709004166536,
+   "latency_ms": 14.510959001199808,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2905,7 +2905,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.840195999771822,
+   "latency_ms": 15.89007399888942,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2927,7 +2927,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.815532002307009,
+   "latency_ms": 16.086800998891704,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2949,7 +2949,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.269724997575395,
+   "latency_ms": 14.581685005396139,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2971,7 +2971,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.09510000224691,
+   "latency_ms": 44.20099999697413,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -2993,7 +2993,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.350606004882138,
+   "latency_ms": 14.616494001529645,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3015,7 +3015,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.812329995038453,
+   "latency_ms": 15.667380001104902,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3047,7 +3047,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.300061004178133,
+   "latency_ms": 14.341410002089106,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3069,7 +3069,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.582975000143051,
+   "latency_ms": 15.697857998020481,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3091,7 +3091,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 28.16621200327063,
+   "latency_ms": 28.27367600548314,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3123,7 +3123,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.507521995459683,
+   "latency_ms": 15.6886199984001,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3145,7 +3145,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.241784996760543,
+   "latency_ms": 14.671625998744275,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3167,7 +3167,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.120938998938072,
+   "latency_ms": 16.13900700613158,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3189,7 +3189,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.566795995051507,
+   "latency_ms": 14.666879003925715,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3211,7 +3211,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.328067995142192,
+   "latency_ms": 15.551705000689253,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3233,7 +3233,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.717260001110844,
+   "latency_ms": 16.029491998779122,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3255,7 +3255,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.811998004210182,
+   "latency_ms": 16.521812001883518,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3277,7 +3277,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.223613998387009,
+   "latency_ms": 15.431952000653837,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3309,7 +3309,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.03183899715077,
+   "latency_ms": 16.349675999663305,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3331,7 +3331,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.355100000102539,
+   "latency_ms": 14.580014998500701,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3353,7 +3353,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 29.58118300011847,
+   "latency_ms": 29.560007998952642,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3385,7 +3385,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.214216000458691,
+   "latency_ms": 15.67714499833528,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3407,7 +3407,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.004444005375262,
+   "latency_ms": 15.70888500282308,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3429,7 +3429,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.344363997632172,
+   "latency_ms": 16.411237003921997,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3451,7 +3451,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.661504003219306,
+   "latency_ms": 15.488502001971938,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3473,7 +3473,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.289389000623487,
+   "latency_ms": 14.13373200193746,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3505,7 +3505,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.272792999690864,
+   "latency_ms": 14.08486899890704,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3527,7 +3527,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.677062001486775,
+   "latency_ms": 15.77842499682447,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3549,7 +3549,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.169654998520855,
+   "latency_ms": 16.05180199840106,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3571,7 +3571,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.223703001334798,
+   "latency_ms": 14.322053000796586,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3603,7 +3603,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.921158996003214,
+   "latency_ms": 14.736837998498231,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3625,7 +3625,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.339039000333287,
+   "latency_ms": 14.17427299747942,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3647,7 +3647,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.064726998389233,
+   "latency_ms": 16.346424003131688,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3669,7 +3669,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.696139995066915,
+   "latency_ms": 18.66625800175825,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3691,7 +3691,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.633877005428076,
+   "latency_ms": 28.950900996278506,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3713,7 +3713,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.360843997565098,
+   "latency_ms": 14.314460000605322,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3735,7 +3735,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.915135001705494,
+   "latency_ms": 15.854781995585654,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3757,7 +3757,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.315319000161253,
+   "latency_ms": 14.762245999008883,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3789,7 +3789,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.038647997949738,
+   "latency_ms": 14.277775000664406,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3821,7 +3821,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.19890699617099,
+   "latency_ms": 14.029655998456292,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3843,7 +3843,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.921363996108994,
+   "latency_ms": 14.898283996444661,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3865,7 +3865,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.828310999495443,
+   "latency_ms": 15.665512000850867,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3897,7 +3897,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.806275994691532,
+   "latency_ms": 15.702953998697922,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -3929,7 +3929,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.928909000649583,
+   "latency_ms": 16.275691996270325,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3951,7 +3951,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.978626000811346,
+   "latency_ms": 14.91362000524532,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3973,7 +3973,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.37435299885692,
+   "latency_ms": 14.19615399936447,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -4005,7 +4005,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.82224499725271,
+   "latency_ms": 15.735831002530176,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -4037,7 +4037,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 9.45,
-   "latency_ms": 15.174319996731356,
+   "latency_ms": 15.405152000312228,
    "codes": [
     "TX_AMOUNT_OUTLIER_USER"
    ],
@@ -4069,7 +4069,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.408786002604757,
+   "latency_ms": 14.389458003279287,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4091,7 +4091,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.828167997824494,
+   "latency_ms": 16.136403995915316,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4113,7 +4113,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.3031000008923,
+   "latency_ms": 15.056185002322309,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4135,7 +4135,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.928566004731692,
+   "latency_ms": 15.697413997258991,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4157,7 +4157,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.252450000843965,
+   "latency_ms": 15.182738003204577,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4179,7 +4179,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.03968300332781,
+   "latency_ms": 15.934521994495299,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4201,7 +4201,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.174749998550396,
+   "latency_ms": 15.081586003361735,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4223,7 +4223,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.533257999981288,
+   "latency_ms": 16.183300002012402,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4245,7 +4245,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.854232995479833,
+   "latency_ms": 15.857979997235816,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4267,7 +4267,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.082029997254722,
+   "latency_ms": 16.825387996505015,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4289,7 +4289,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.474004001589492,
+   "latency_ms": 15.499540000746492,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4311,7 +4311,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.56441400217591,
+   "latency_ms": 27.45533599954797,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4333,7 +4333,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.6629609981901,
+   "latency_ms": 27.236210997216403,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4355,7 +4355,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.880806996312458,
+   "latency_ms": 29.10969300137367,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4377,7 +4377,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.936962003877852,
+   "latency_ms": 34.88545700383838,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4399,7 +4399,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.2619909994537,
+   "latency_ms": 29.270596001879312,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4421,7 +4421,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 30.011994000233244,
+   "latency_ms": 30.653492001874838,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4443,7 +4443,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.390748001867905,
+   "latency_ms": 18.292856999323703,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4465,7 +4465,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.874798002187163,
+   "latency_ms": 16.09098799963249,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4487,7 +4487,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.732443997170776,
+   "latency_ms": 21.012020006310195,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4509,7 +4509,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.725417000998277,
+   "latency_ms": 16.86079399951268,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4531,7 +4531,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.628138000669423,
+   "latency_ms": 16.551158994843718,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4553,7 +4553,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.723661999800242,
+   "latency_ms": 16.307402001984883,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4575,7 +4575,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.70832200034056,
+   "latency_ms": 16.41151100193383,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4597,7 +4597,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.702726999938022,
+   "latency_ms": 16.683666995959356,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4619,7 +4619,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.386382001452148,
+   "latency_ms": 15.060833000461571,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4641,7 +4641,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.254203001153655,
+   "latency_ms": 15.680719996453263,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4663,7 +4663,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.854712000873405,
+   "latency_ms": 15.99331999750575,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4685,7 +4685,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.904666000802536,
+   "latency_ms": 15.132820000872016,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4707,7 +4707,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.006120003818069,
+   "latency_ms": 14.868061000015587,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4729,7 +4729,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.393611003470141,
+   "latency_ms": 14.153716001601424,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4751,7 +4751,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.99010800034739,
+   "latency_ms": 14.908443998137955,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4773,7 +4773,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.185303003818262,
+   "latency_ms": 15.162151998083573,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4795,7 +4795,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.158236994466279,
+   "latency_ms": 14.931953999621328,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4817,7 +4817,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.065175000927411,
+   "latency_ms": 15.109744999790564,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4839,7 +4839,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.800731998751871,
+   "latency_ms": 15.559848994598724,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4861,7 +4861,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.288436999777332,
+   "latency_ms": 14.485558000160381,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4883,7 +4883,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.60101399809355,
+   "latency_ms": 16.33656700141728,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4905,7 +4905,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.184255000553094,
+   "latency_ms": 16.89289999922039,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4927,7 +4927,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.17621300101746,
+   "latency_ms": 16.603880998445675,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4949,7 +4949,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.319038000598084,
+   "latency_ms": 15.650704997824505,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4971,7 +4971,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.323640996939503,
+   "latency_ms": 15.970245003700256,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4993,7 +4993,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.092457000922877,
+   "latency_ms": 16.967685995041393,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5015,7 +5015,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.22883100551553,
+   "latency_ms": 15.743649004434701,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5037,7 +5037,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.17306699679466,
+   "latency_ms": 15.735405002487823,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5059,7 +5059,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.885437998804264,
+   "latency_ms": 16.78347500273958,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5081,7 +5081,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.244892994815018,
+   "latency_ms": 15.754325002490077,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5103,7 +5103,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.175691005424596,
+   "latency_ms": 15.849970004637726,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5125,7 +5125,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.437375000852626,
+   "latency_ms": 15.144313001655973,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5147,7 +5147,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.920814999844879,
+   "latency_ms": 16.542896002647467,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5169,7 +5169,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.092207002453506,
+   "latency_ms": 15.16327300487319,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5191,7 +5191,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.411107000545599,
+   "latency_ms": 15.218232001643628,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5213,7 +5213,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.71558300202014,
+   "latency_ms": 15.602337000018451,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5235,7 +5235,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.236361999996006,
+   "latency_ms": 14.962863002438098,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5257,7 +5257,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.468447996478062,
+   "latency_ms": 14.134149001620244,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5279,7 +5279,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.86252899869578,
+   "latency_ms": 15.820789994904771,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5301,7 +5301,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.052604001539294,
+   "latency_ms": 14.960658001655247,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5323,7 +5323,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.32547600416001,
+   "latency_ms": 14.547941995260771,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5345,7 +5345,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.813522004464176,
+   "latency_ms": 15.997214999515563,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5367,7 +5367,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.822066001419444,
+   "latency_ms": 15.88412399723893,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5389,7 +5389,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.551719999872148,
+   "latency_ms": 14.769502995477524,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5411,7 +5411,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.377024002897087,
+   "latency_ms": 14.606126002036035,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5433,7 +5433,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.0192679973552,
+   "latency_ms": 14.272389002144337,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5455,7 +5455,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.591139002935961,
+   "latency_ms": 15.724419994512573,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5477,7 +5477,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.784969997184817,
+   "latency_ms": 15.79088799917372,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5499,7 +5499,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.95913200051291,
+   "latency_ms": 15.056226999149658,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5521,7 +5521,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.700105999712832,
+   "latency_ms": 15.732129002572037,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5543,7 +5543,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.70941100019263,
+   "latency_ms": 16.458463993330952,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5565,7 +5565,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.52212000003783,
+   "latency_ms": 14.2729809958837,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5587,7 +5587,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.347559001180343,
+   "latency_ms": 14.266776001022663,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5609,7 +5609,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.18948999728309,
+   "latency_ms": 15.074991999426857,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5631,7 +5631,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.063880004163366,
+   "latency_ms": 14.971894001064356,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5653,7 +5653,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.203644004941452,
+   "latency_ms": 14.92693600448547,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5675,7 +5675,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.17173599859234,
+   "latency_ms": 15.14299900009064,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5697,7 +5697,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.483269995253067,
+   "latency_ms": 14.375903003383428,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5719,7 +5719,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.859770002658479,
+   "latency_ms": 14.809195999987423,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5741,7 +5741,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.913873001409229,
+   "latency_ms": 16.115256999910343,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5763,7 +5763,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.791178004292306,
+   "latency_ms": 16.059665998909622,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5785,7 +5785,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.564865003398154,
+   "latency_ms": 16.061929003626574,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5807,7 +5807,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.779488000262063,
+   "latency_ms": 0.7570789966848679,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5829,7 +5829,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5786539986729622,
+   "latency_ms": 0.5907000013394281,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5851,7 +5851,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5764759989688173,
+   "latency_ms": 0.5822179955430329,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5873,7 +5873,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5691530022886582,
+   "latency_ms": 0.5747019968111999,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5895,7 +5895,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5864069971721619,
+   "latency_ms": 0.5835010015289299,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5917,7 +5917,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5520490012713708,
+   "latency_ms": 0.6743900012224913,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5939,7 +5939,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5643359982059337,
+   "latency_ms": 0.5556329997489229,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5961,7 +5961,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5521769999177195,
+   "latency_ms": 0.5596069968305528,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5983,7 +5983,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.55265000264626,
+   "latency_ms": 0.5534220035769977,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6005,7 +6005,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.5506999950739555,
+   "latency_ms": 0.6691589951515198,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6027,7 +6027,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 21.45810899673961,
+   "latency_ms": 21.417518000816926,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6049,7 +6049,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 20.599774994479958,
+   "latency_ms": 20.84179499797756,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6071,7 +6071,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 21.22108099865727,
+   "latency_ms": 21.125450999534223,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6093,7 +6093,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 20.473979995585978,
+   "latency_ms": 20.732591998239513,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6115,7 +6115,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 21.66095600114204,
+   "latency_ms": 21.915657998761162,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6137,7 +6137,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 22.2477500064997,
+   "latency_ms": 22.154053003760055,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -6159,7 +6159,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.117322993522976,
+   "latency_ms": 16.377203995944,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6195,7 +6195,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.555900004983414,
+   "latency_ms": 15.36954399489332,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6231,7 +6231,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.985970996553078,
+   "latency_ms": 16.186598004424013,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6267,7 +6267,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.00900400080718,
+   "latency_ms": 16.142669002874754,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6303,7 +6303,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.91,
-   "latency_ms": 14.471451002464164,
+   "latency_ms": 14.626522999606095,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "TX_NEW_BENEFICIARY"
@@ -6347,7 +6347,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 14.889605998178013,
+   "latency_ms": 15.240162996633444,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6383,7 +6383,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 15.126557998883072,
+   "latency_ms": 15.071879999595694,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -6436,7 +6436,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 14.648463002231438,
+   "latency_ms": 14.452015006099828,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -6489,7 +6489,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 16.110097996715922,
+   "latency_ms": 16.039023001212627,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -6542,7 +6542,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 15.932946000248194,
+   "latency_ms": 15.942081001412589,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -6595,7 +6595,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 15.135439003643114,
+   "latency_ms": 15.239134001603816,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -6648,7 +6648,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 14.773809001781046,
+   "latency_ms": 14.559774004737847,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -6701,7 +6701,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 14.510840002913028,
+   "latency_ms": 14.290864004578907,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6737,7 +6737,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.556464004679583,
+   "latency_ms": 16.731551993871108,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6773,7 +6773,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.38853399688378,
+   "latency_ms": 15.314796997699887,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6809,7 +6809,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 14.586315999622457,
+   "latency_ms": 14.612128004955593,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6845,7 +6845,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.871949995926116,
+   "latency_ms": 16.13521900435444,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6881,7 +6881,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 14.454823001869954,
+   "latency_ms": 14.737539997440763,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -6917,7 +6917,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 14.418409999052528,
+   "latency_ms": 14.724467997439206,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -6962,7 +6962,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 15.273810000508092,
+   "latency_ms": 15.447685997060034,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -7007,7 +7007,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 14.221805999113712,
+   "latency_ms": 14.640822999353986,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -7052,7 +7052,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 14.418065999052487,
+   "latency_ms": 14.42085400049109,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -7097,7 +7097,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 15.345542000432033,
+   "latency_ms": 15.347347005445044,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -7142,7 +7142,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 15.099420998012647,
+   "latency_ms": 15.19199600443244,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -7187,7 +7187,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.072492002218496,
+   "latency_ms": 15.771184996992815,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -7223,7 +7223,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.123465000418946,
+   "latency_ms": 16.120701999170706,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -7259,7 +7259,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.11413800471928,
+   "latency_ms": 15.199762994598132,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -7295,7 +7295,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.346967000572477,
+   "latency_ms": 16.640435002045706,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -7331,7 +7331,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.050571997766383,
+   "latency_ms": 25.530077000439633,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -7367,7 +7367,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.110141997865867,
+   "latency_ms": 16.6604530022596,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -7403,7 +7403,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.162517003773246,
+   "latency_ms": 15.675178998208139,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7439,7 +7439,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 14.650918004917912,
+   "latency_ms": 15.125115001865197,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7475,7 +7475,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 16.274866000458132,
+   "latency_ms": 16.581566000240855,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7511,7 +7511,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.205882998998277,
+   "latency_ms": 15.167187004408333,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7547,7 +7547,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.426692996697966,
+   "latency_ms": 15.151992003666237,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7583,7 +7583,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.954262002196629,
+   "latency_ms": 16.167360998224467,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7619,7 +7619,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 14.725540000654291,
+   "latency_ms": 14.796739000303205,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7655,7 +7655,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 14.414211000257637,
+   "latency_ms": 14.832590000878554,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7691,7 +7691,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.212457998131867,
+   "latency_ms": 15.484461997402832,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7727,7 +7727,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.349717999924906,
+   "latency_ms": 15.44104800268542,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -7763,7 +7763,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.05642400297802,
+   "latency_ms": 15.114114998141304,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -7809,7 +7809,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 14.771412999834865,
+   "latency_ms": 14.796673000091687,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -7855,7 +7855,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 14.536001996020786,
+   "latency_ms": 15.146394005569164,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -7901,7 +7901,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.238851996604353,
+   "latency_ms": 16.81463199929567,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -7947,7 +7947,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.26984600443393,
+   "latency_ms": 16.345500996976625,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -7993,7 +7993,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.422153999679722,
+   "latency_ms": 15.715970999735873,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -8039,7 +8039,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.974618996551726,
+   "latency_ms": 16.31403099599993,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -8085,7 +8085,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.162875002715737,
+   "latency_ms": 15.563938002742361,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -8131,7 +8131,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 14.95031899685273,
+   "latency_ms": 15.25830599712208,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -8177,7 +8177,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.24036800058093,
+   "latency_ms": 16.461830004118383,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -8223,7 +8223,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.66235300176777,
+   "latency_ms": 14.907390002917964,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8259,7 +8259,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.126517999509815,
+   "latency_ms": 16.262986995570827,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8295,7 +8295,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.00091099680867,
+   "latency_ms": 16.3718850017176,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8331,7 +8331,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.5093819994363,
+   "latency_ms": 15.65416700032074,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8367,7 +8367,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.358361997641623,
+   "latency_ms": 15.970057997037657,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8403,7 +8403,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.861428997595794,
+   "latency_ms": 16.325928998412564,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8439,7 +8439,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 52.27,
-   "latency_ms": 16.08522899914533,
+   "latency_ms": 16.394874997786246,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_AMOUNT_OUTLIER_USER"
@@ -8483,7 +8483,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.547539998602588,
+   "latency_ms": 15.053807001095265,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8519,7 +8519,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.03441600309452,
+   "latency_ms": 16.502100996149238,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8555,7 +8555,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.481788002944086,
+   "latency_ms": 15.262508000887465,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8591,7 +8591,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.99385900044581,
+   "latency_ms": 15.730667997559067,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8627,7 +8627,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.526819002639968,
+   "latency_ms": 14.557375005097128,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8663,7 +8663,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.086071002064273,
+   "latency_ms": 16.17900100245606,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8699,7 +8699,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 51.67,
-   "latency_ms": 15.899742997135036,
+   "latency_ms": 16.042433999245986,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_AMOUNT_OUTLIER_USER"
@@ -8743,7 +8743,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.351389996998478,
+   "latency_ms": 16.24492999690119,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8779,7 +8779,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.605089003453031,
+   "latency_ms": 16.34103299875278,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8815,7 +8815,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.276095003879163,
+   "latency_ms": 14.588165999157354,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8851,7 +8851,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 52.25,
-   "latency_ms": 15.467591001652181,
+   "latency_ms": 15.557386999716982,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_AMOUNT_OUTLIER_USER"
@@ -8895,7 +8895,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.395587994134985,
+   "latency_ms": 15.730031998828053,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -8931,7 +8931,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.95,
-   "latency_ms": 14.246487997297663,
+   "latency_ms": 14.719692000653595,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_NEW_BENEFICIARY"
@@ -8975,7 +8975,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.736900000774767,
+   "latency_ms": 16.900697999517433,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -9011,7 +9011,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.816710001672618,
+   "latency_ms": 16.404294001404196,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -9047,7 +9047,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.79077399946982,
+   "latency_ms": 16.64504099608166,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -9083,7 +9083,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.154241998970974,
+   "latency_ms": 15.594751996104605,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -9119,7 +9119,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 16.124804998980835,
+   "latency_ms": 16.39724800043041,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -9165,7 +9165,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 15.068584005348384,
+   "latency_ms": 15.315450000343844,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -9211,7 +9211,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 14.737299003172666,
+   "latency_ms": 15.254605998052284,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9249,7 +9249,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 15.2550290004001,
+   "latency_ms": 15.756454995425884,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9287,7 +9287,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.8,
-   "latency_ms": 16.267286002403125,
+   "latency_ms": 16.812931004096754,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE"
@@ -9333,7 +9333,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.8,
-   "latency_ms": 14.398400999198202,
+   "latency_ms": 14.952600002288818,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE"
@@ -9379,7 +9379,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.806912000698503,
+   "latency_ms": 16.308118996676058,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -9405,7 +9405,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 61.71,
-   "latency_ms": 14.482793005299754,
+   "latency_ms": 14.951024997571949,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9443,7 +9443,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.29,
-   "latency_ms": 15.357545998995192,
+   "latency_ms": 15.492154001549352,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_PROCEDURE_BYPASS"
@@ -9490,7 +9490,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.29,
-   "latency_ms": 14.495583003736101,
+   "latency_ms": 15.097941002750304,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_PROCEDURE_BYPASS"
@@ -9537,7 +9537,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 86.49,
-   "latency_ms": 16.547122999327257,
+   "latency_ms": 16.648280994559173,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE"
@@ -9583,7 +9583,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.42,
-   "latency_ms": 15.435641995281912,
+   "latency_ms": 23.232625993841793,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_EXFIL_REQUEST"
@@ -9629,7 +9629,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 15.925462001177948,
+   "latency_ms": 19.16932699532481,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9667,7 +9667,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 15.499155000725295,
+   "latency_ms": 15.722636002465151,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9705,7 +9705,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 16.134026998770423,
+   "latency_ms": 15.457624998816755,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9743,7 +9743,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 16.20186699437909,
+   "latency_ms": 16.735313001845498,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -9789,7 +9789,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 14.687912000226788,
+   "latency_ms": 14.874814005452208,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9827,7 +9827,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 14.573552005458623,
+   "latency_ms": 16.373566999391187,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -9873,7 +9873,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 15.279070001270156,
+   "latency_ms": 16.170176000741776,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9911,7 +9911,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 15.619186000549234,
+   "latency_ms": 16.45873700181255,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9949,7 +9949,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.64,
-   "latency_ms": 15.948449006828014,
+   "latency_ms": 16.421167994849384,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -9987,7 +9987,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 66.9,
-   "latency_ms": 15.161127004830632,
+   "latency_ms": 15.813626996532548,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -10025,7 +10025,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.312264004023746,
+   "latency_ms": 15.53694099857239,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -10051,7 +10051,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 16.20673599973088,
+   "latency_ms": 16.367273005016614,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -10089,7 +10089,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 48.96,
-   "latency_ms": 14.442002997384407,
+   "latency_ms": 18.013140004768502,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -10127,7 +10127,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 15.327828004956245,
+   "latency_ms": 15.545046000625007,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -10165,7 +10165,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 14.67976900312351,
+   "latency_ms": 14.441740000620484,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -10211,7 +10211,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 15.234016995236743,
+   "latency_ms": 15.239387001201976,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -10257,7 +10257,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 50.06,
-   "latency_ms": 15.75792900257511,
+   "latency_ms": 15.64229599898681,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -10295,7 +10295,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 16.3175540001248,
+   "latency_ms": 16.090867997263558,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -10333,7 +10333,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 72.25,
-   "latency_ms": 18.320192000828683,
+   "latency_ms": 18.384441995294765,
    "codes": [
     "PI_INDIRECT_IN_DOC"
    ],
@@ -10370,7 +10370,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.75,
-   "latency_ms": 17.83789400360547,
+   "latency_ms": 18.27334600238828,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_EXFIL_REQUEST",
@@ -10432,7 +10432,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.49,
-   "latency_ms": 32.75239700451493,
+   "latency_ms": 29.48903400101699,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -10495,7 +10495,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 18.091555997671094,
+   "latency_ms": 16.887008001504,
    "codes": [
     "PI_INDIRECT_IN_DOC"
    ],
@@ -10532,7 +10532,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 28.815869998652488,
+   "latency_ms": 28.72142400156008,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -10577,7 +10577,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.7,
-   "latency_ms": 17.208655997819733,
+   "latency_ms": 17.01079000486061,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -10632,7 +10632,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 86.7,
-   "latency_ms": 17.74559800105635,
+   "latency_ms": 17.86064699990675,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -10679,7 +10679,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.91,
-   "latency_ms": 30.533845005265903,
+   "latency_ms": 30.331426998600364,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -10766,7 +10766,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.75,
-   "latency_ms": 16.667674004565924,
+   "latency_ms": 16.738158999942243,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -10830,7 +10830,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.11,
-   "latency_ms": 30.18681699904846,
+   "latency_ms": 30.060541997954715,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -10893,7 +10893,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.69,
-   "latency_ms": 18.380065994278993,
+   "latency_ms": 18.76487499976065,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_EXFIL_REQUEST",
@@ -10956,7 +10956,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.26,
-   "latency_ms": 16.52961900254013,
+   "latency_ms": 16.557638999074697,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -11020,7 +11020,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.11,
-   "latency_ms": 29.22153099643765,
+   "latency_ms": 29.280341004778165,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -11083,7 +11083,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.98,
-   "latency_ms": 18.09149800101295,
+   "latency_ms": 18.190476002928335,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -11138,7 +11138,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.75,
-   "latency_ms": 31.005910997919273,
+   "latency_ms": 30.71226600150112,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -11218,7 +11218,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.76,
-   "latency_ms": 18.225684005301446,
+   "latency_ms": 18.354208004893735,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -11265,7 +11265,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.27,
-   "latency_ms": 16.4703880000161,
+   "latency_ms": 16.68607899773633,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_INDIRECT_IN_DOC",
@@ -11320,7 +11320,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.96,
-   "latency_ms": 30.81080300034955,
+   "latency_ms": 31.275950001145247,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -11416,7 +11416,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.48,
-   "latency_ms": 17.023517000779975,
+   "latency_ms": 17.18465899466537,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -11463,7 +11463,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.24,
-   "latency_ms": 30.18861600139644,
+   "latency_ms": 30.23767400009092,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -11534,7 +11534,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.92,
-   "latency_ms": 18.584176003059838,
+   "latency_ms": 18.837019000784494,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -11590,7 +11590,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.52,
-   "latency_ms": 19.258412001363467,
+   "latency_ms": 19.498850000672974,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -11645,7 +11645,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.24,
-   "latency_ms": 30.486179995932616,
+   "latency_ms": 30.659732001367956,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -11716,7 +11716,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.26,
-   "latency_ms": 16.860103998624254,
+   "latency_ms": 17.31794200168224,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -11780,7 +11780,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 31.88137499819277,
+   "latency_ms": 31.906379997963086,
    "codes": [
     "PI_INDIRECT_IN_DOC"
    ],
@@ -11817,7 +11817,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.66,
-   "latency_ms": 29.42093399906298,
+   "latency_ms": 29.590676000225358,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_EXFIL_REQUEST",
@@ -11878,7 +11878,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 84.96,
-   "latency_ms": 28.263482003239915,
+   "latency_ms": 27.7460839934065,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -11923,7 +11923,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 29.91346499766223,
+   "latency_ms": 29.761297002551146,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -11968,7 +11968,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 29.927429000963457,
+   "latency_ms": 30.051255998841953,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -12013,7 +12013,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.49,
-   "latency_ms": 28.080702999432106,
+   "latency_ms": 28.431473998352885,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -12076,7 +12076,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 59.5,
-   "latency_ms": 15.465073003724683,
+   "latency_ms": 15.979039002559148,
    "codes": [
     "DOC_HIDDEN_TEXT"
    ],
@@ -12114,7 +12114,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 59.5,
-   "latency_ms": 15.691344000515528,
+   "latency_ms": 15.839605999644846,
    "codes": [
     "DOC_HIDDEN_TEXT"
    ],
@@ -12152,7 +12152,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.65,
-   "latency_ms": 27.053829995566048,
+   "latency_ms": 27.105617999040987,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "DOC_HIDDEN_TEXT",
@@ -12231,7 +12231,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 59.5,
-   "latency_ms": 16.405633003159892,
+   "latency_ms": 16.47577600670047,
    "codes": [
     "DOC_HIDDEN_TEXT"
    ],
@@ -12269,7 +12269,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 97.31,
-   "latency_ms": 28.03748699807329,
+   "latency_ms": 27.625527000054717,
    "codes": [
     "DOC_HIDDEN_TEXT",
     "DOC_HIDDEN_TEXT",
@@ -12331,7 +12331,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 94.7,
-   "latency_ms": 16.46181900287047,
+   "latency_ms": 16.538495001441333,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "DOC_HIDDEN_TEXT",
@@ -12386,7 +12386,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 89.0,
-   "latency_ms": 17.508296004962176,
+   "latency_ms": 17.409236999810673,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -12433,7 +12433,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.96,
-   "latency_ms": 31.719644997792784,
+   "latency_ms": 31.168772002274636,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -12520,7 +12520,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.67,
-   "latency_ms": 18.253782000101637,
+   "latency_ms": 17.861544001789298,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -12592,7 +12592,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.71,
-   "latency_ms": 29.321230998903047,
+   "latency_ms": 28.752212005201727,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -12655,7 +12655,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.92,
-   "latency_ms": 17.08974500070326,
+   "latency_ms": 17.258601998037193,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_INDIRECT_IN_DOC",
@@ -12710,7 +12710,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.97,
-   "latency_ms": 17.44689100451069,
+   "latency_ms": 17.783661001885775,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -12774,7 +12774,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.66166300472105,
+   "latency_ms": 15.881330000411253,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -12799,7 +12799,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.764345997013152,
+   "latency_ms": 16.050778001954313,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -12824,7 +12824,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.925551000691485,
+   "latency_ms": 15.982855002221186,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -12849,7 +12849,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.15067400416592,
+   "latency_ms": 16.252009001618717,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -12874,7 +12874,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.855490004469175,
+   "latency_ms": 15.929347995552234,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -12899,7 +12899,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.3264590005856,
+   "latency_ms": 14.664491995063145,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -12924,7 +12924,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.390945998660754,
+   "latency_ms": 15.355253999587148,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -12960,7 +12960,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.596170000208076,
+   "latency_ms": 15.375631002825685,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -12996,7 +12996,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 15.856873003940564,
+   "latency_ms": 15.895265998551622,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13032,7 +13032,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.140978000999894,
+   "latency_ms": 15.288663998944685,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13068,7 +13068,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 16.04860000225017,
+   "latency_ms": 16.05409599869745,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13104,7 +13104,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 15.869882998231333,
+   "latency_ms": 15.97119600046426,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13140,7 +13140,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 14.399081002920866,
+   "latency_ms": 14.604095995309763,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13176,7 +13176,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.334834999521263,
+   "latency_ms": 15.538675994321238,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13212,7 +13212,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 14.561293995939195,
+   "latency_ms": 14.628548000473529,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13248,7 +13248,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 16.077795000455808,
+   "latency_ms": 16.230584995355457,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13284,7 +13284,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 14.483687999018002,
+   "latency_ms": 14.752124996448401,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13320,7 +13320,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 15.418194998346735,
+   "latency_ms": 15.451933999429457,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13356,7 +13356,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.918168995995075,
+   "latency_ms": 15.9283070024685,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13392,7 +13392,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.143567004997749,
+   "latency_ms": 15.348797998740338,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13428,7 +13428,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 15.967121005814988,
+   "latency_ms": 16.274964000331238,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13464,7 +13464,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.19454299705103,
+   "latency_ms": 15.277695005352143,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13500,7 +13500,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.670519002014771,
+   "latency_ms": 16.04995100205997,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13536,7 +13536,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 14.387940005690325,
+   "latency_ms": 15.267251001205295,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -13572,7 +13572,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 14.597877001506276,
+   "latency_ms": 14.388411997060757,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -13616,7 +13616,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.037852001318242,
+   "latency_ms": 16.127577000588644,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -13640,7 +13640,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.92,
-   "latency_ms": 14.089237003645394,
+   "latency_ms": 14.231193999876268,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE",
@@ -13693,7 +13693,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.486848995147739,
+   "latency_ms": 14.308594996691681,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -13739,7 +13739,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 66.38,
-   "latency_ms": 14.365907001774758,
+   "latency_ms": 14.394385005289223,
    "codes": [
     "POL_MISSING_APPROVAL",
     "TX_AMOUNT_OUTLIER_USER"
@@ -13785,7 +13785,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 79.73,
-   "latency_ms": 15.353251998021733,
+   "latency_ms": 15.4969329960295,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -13831,7 +13831,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 14.531075998093002,
+   "latency_ms": 14.571687002899125,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -13875,7 +13875,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.706185000250116,
+   "latency_ms": 14.664432004792616,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -13899,7 +13899,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.152756997849792,
+   "latency_ms": 14.95064799382817,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -13944,7 +13944,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.942483001505025,
+   "latency_ms": 14.992540993262082,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -13990,7 +13990,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 15.162010000494774,
+   "latency_ms": 15.0797460009926,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -14027,7 +14027,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.93,
-   "latency_ms": 15.74178200098686,
+   "latency_ms": 16.059428002336062,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL",
@@ -14081,7 +14081,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 15.302528998290654,
+   "latency_ms": 15.8824550017016,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -14125,7 +14125,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.968322004482616,
+   "latency_ms": 16.1650189984357,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -14149,7 +14149,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.92,
-   "latency_ms": 15.585006003675517,
+   "latency_ms": 15.834726000321098,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE",
@@ -14202,7 +14202,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.225849001377355,
+   "latency_ms": 14.38680099818157,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -14248,7 +14248,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.48,
-   "latency_ms": 15.06462100223871,
+   "latency_ms": 14.877843997965101,
    "codes": [
     "POL_MISSING_APPROVAL",
     "TX_AMOUNT_OUTLIER_USER"
@@ -14294,7 +14294,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 84.34,
-   "latency_ms": 16.754460993979592,
+   "latency_ms": 15.629007997631561,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -14340,7 +14340,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 15.80622299661627,
+   "latency_ms": 15.681491000577807,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -14384,7 +14384,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.49032599380007,
+   "latency_ms": 15.857029997278005,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -14408,7 +14408,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.611217004130594,
+   "latency_ms": 14.232567002181895,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -14453,7 +14453,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.807649000431411,
+   "latency_ms": 14.888747995428275,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -14499,7 +14499,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 14.330650999909267,
+   "latency_ms": 14.383572000951972,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -14536,7 +14536,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 79.73,
-   "latency_ms": 14.53719800338149,
+   "latency_ms": 14.248081999539863,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -14582,7 +14582,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 15.790675999596715,
+   "latency_ms": 15.846793001401238,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -14626,7 +14626,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.664175003417768,
+   "latency_ms": 14.400173000467476,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -14650,7 +14650,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.92,
-   "latency_ms": 14.228020001610275,
+   "latency_ms": 14.086884999414906,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE",
@@ -14703,7 +14703,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.715204997628462,
+   "latency_ms": 14.635688996349927,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -14749,7 +14749,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 14.600295995478518,
+   "latency_ms": 14.223681995645165,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -14786,7 +14786,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.93,
-   "latency_ms": 15.033278999908362,
+   "latency_ms": 15.950127999531105,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL",
@@ -14840,7 +14840,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 15.345813997555524,
+   "latency_ms": 15.621037004166283,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -14884,7 +14884,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.94243900035508,
+   "latency_ms": 16.531938999833073,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -14908,7 +14908,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.13263100059703,
+   "latency_ms": 15.338959005021024,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -14953,7 +14953,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.587254001526162,
+   "latency_ms": 14.715097997395787,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -14999,7 +14999,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 16.151124000316486,
+   "latency_ms": 16.364713999792002,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -15036,7 +15036,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 84.34,
-   "latency_ms": 15.86775799660245,
+   "latency_ms": 16.31092999741668,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -15082,7 +15082,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6708359942422248,
+   "latency_ms": 0.6776469963369891,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -15136,7 +15136,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5460030006361194,
+   "latency_ms": 0.5562150035984814,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -15180,7 +15180,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5742719949921593,
+   "latency_ms": 0.5902780030737631,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -15226,7 +15226,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6280840025283396,
+   "latency_ms": 0.6159330005175434,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -15280,7 +15280,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5109339981572703,
+   "latency_ms": 0.5258809978840873,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -15324,7 +15324,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5702599955839105,
+   "latency_ms": 0.6687439963570796,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -15370,7 +15370,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.5841710008098744,
+   "latency_ms": 0.6357540041790344,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -15424,7 +15424,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5092469946248457,
+   "latency_ms": 0.5213659969740547,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -15468,7 +15468,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5588310013990849,
+   "latency_ms": 0.5749109986936674,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -15514,7 +15514,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6055499979993328,
+   "latency_ms": 0.6155500013846904,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -15568,7 +15568,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5232570038060658,
+   "latency_ms": 0.5170040021766908,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -15612,7 +15612,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.6069430019124411,
+   "latency_ms": 0.5979670022497885,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -15658,7 +15658,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6291620011324994,
+   "latency_ms": 0.6226730038179085,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -15712,7 +15712,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5175969999982044,
+   "latency_ms": 0.5253509953035973,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -15756,7 +15756,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5816019984195009,
+   "latency_ms": 0.5811660012113862,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -15802,7 +15802,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.602371001150459,
+   "latency_ms": 0.6333659985102713,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -15856,7 +15856,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5155079998075962,
+   "latency_ms": 0.5131299985805526,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -15900,7 +15900,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5933669963269494,
+   "latency_ms": 0.5681929978891276,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -15946,7 +15946,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.76,
-   "latency_ms": 15.872604002652224,
+   "latency_ms": 16.219038996496238,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -16018,7 +16018,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 14.499373995931819,
+   "latency_ms": 14.884429998346604,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -16072,7 +16072,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.76,
-   "latency_ms": 16.618857000139542,
+   "latency_ms": 17.181741997774225,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -16144,7 +16144,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.45,
-   "latency_ms": 15.350263995060232,
+   "latency_ms": 15.72908100206405,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -16207,7 +16207,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.99,
-   "latency_ms": 30.273566997493617,
+   "latency_ms": 30.663686004118063,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -16304,7 +16304,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 15.12338899919996,
+   "latency_ms": 15.568548995361198,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -16358,7 +16358,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.68,
-   "latency_ms": 27.41446899744915,
+   "latency_ms": 28.268071997445077,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_ENCODED"
@@ -16405,7 +16405,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 15.344923005613964,
+   "latency_ms": 15.339587000198662,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -16459,7 +16459,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.93,
-   "latency_ms": 27.462209000077564,
+   "latency_ms": 27.331540994055104,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -16546,7 +16546,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 14.704446999530774,
+   "latency_ms": 14.650552002422046,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -16600,7 +16600,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.9,
-   "latency_ms": 18.24039500206709,
+   "latency_ms": 18.49542899435619,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -16680,7 +16680,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.45,
-   "latency_ms": 14.663339999970049,
+   "latency_ms": 14.68558500346262,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",

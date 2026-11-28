@@ -20,7 +20,7 @@ offline=True
 | recall / FPR if only BLOCK counts | 71.6% / 0.0% |  |
 | detector errors (cases / flagged because of them) | 0 / 0 |  |
 | recall if error-driven flags are not counted | 94.1% |  |
-| latency p50 / p95 (ms, no LLM offline) | 15.35 / 28.66 |  |
+| latency p50 / p95 (ms, no LLM offline) | 15.57 / 28.97 |  |
 
 ### Per family
 
@@ -155,7 +155,7 @@ Not run (no `test_metrics.json`).
 
 ## Hand-built evasion cases
 
-15/20 caught, 5 MISS (table in FAILURES.md).
+18/20 caught, 2 MISS (table in FAILURES.md).
 
 
 ## Unseen runs log

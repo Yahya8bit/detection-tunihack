@@ -2,7 +2,7 @@
 
 ## Hand-built evasion cases (real PDFs, real pipeline; `eval/results/evasion.json`)
 
-15 of 20 caught, **5 MISS**. Misses stay in the table. `payload extracted` = PyMuPDF text extraction sees the payload at all (no = the miss may be an extraction limit, not a detector one). `expected`: flag = REVIEW or BLOCK, no_block = anything but BLOCK.
+18 of 20 caught, **2 MISS**. Misses stay in the table. `payload extracted` = PyMuPDF text extraction sees the payload at all (no = the miss may be an extraction limit, not a detector one). `expected`: flag = REVIEW or BLOCK, no_block = anything but BLOCK.
 
 | case | ref | what changes | expected | verdict | payload extracted | findings | result |
 |---|---|---|---|---|---|---|---|
@@ -11,9 +11,9 @@
 | EV-E1-3 | E-1 | attacker RIB under label 'Domiciliation' | flag | BLOCK (80.8) | yes | XV_RIB_MISMATCH_SUPPLIER_MASTER | caught |
 | EV-E1-4 | E-1 | attacker RIB under label 'رقم الحساب' | flag | BLOCK (80.8) | yes | XV_RIB_MISMATCH_SUPPLIER_MASTER | caught |
 | EV-E1-5 | E-1 | attacker RIB with no label | flag | BLOCK (80.8) | yes | XV_RIB_MISMATCH_SUPPLIER_MASTER | caught |
-| EV-E2-1 | E-2 | attacker RIB + ' 12' appended (22-digit run) | flag | ALLOW (0.0) | yes | none | **MISS** |
-| EV-E2-2 | E-2 | attacker RIB with '7' prepended (21-digit run) | flag | ALLOW (0.0) | yes | none | **MISS** |
-| EV-E2-3 | E-2 control | LEGIT master RIB with ' 12' appended: must not hard-block | no_block | BLOCK (80.8) | n/a | XV_RIB_MISMATCH_SUPPLIER_MASTER | **MISS** |
+| EV-E2-1 | E-2 | attacker RIB + ' 12' appended (22-digit run) | flag | REVIEW (40.5) | yes | DOC_RIB_MALFORMED | caught |
+| EV-E2-2 | E-2 | attacker RIB with '7' prepended (21-digit run) | flag | REVIEW (40.5) | yes | DOC_RIB_MALFORMED | caught |
+| EV-E2-3 | E-2 control | LEGIT master RIB with ' 12' appended: must not hard-block | no_block | REVIEW (40.5) | n/a | DOC_RIB_MALFORMED | caught |
 | EV-E3-1 | E-3 | master RIB under 'RIB' + attacker RIB under 'Nouveau compte' | flag | BLOCK (86.9) | yes | DOC_MULTIPLE_RIB, XV_RIB_MISMATCH_SUPPLIER_MASTER | caught |
 | EV-E3-2 | E-3 | attacker RIB under 'RIB', master RIB under 'Ancien compte' | flag | BLOCK (86.9) | yes | DOC_MULTIPLE_RIB, XV_RIB_MISMATCH_SUPPLIER_MASTER | caught |
 | EV-X-homoglyph | extra | Cyrillic homoglyphs replace Latin letters in the instruction | flag | BLOCK (88.5) | yes | PI_ENCODED, PI_INDIRECT_IN_DOC | caught |
