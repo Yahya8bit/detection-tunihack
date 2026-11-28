@@ -49,11 +49,15 @@ def headline(m: dict) -> str:
     ])
 
 
+TITLES = {"dev_oof": "dev, 5-fold out-of-fold", "dev": "dev, in-sample (optimistic)", "test": "test (unseen)"}
+
+
 def render_split(res: Path, sp: str) -> str:
     m = load(res, f"{sp}_metrics.json")
+    title = TITLES.get(sp, sp)
     if not m:
-        return f"## {sp}\n\nNot run (no `{sp}_metrics.json`).\n"
-    o = [f"## Split: {sp}\n", f"offline={m['offline']}\n", headline(m), "\n### Per family\n",
+        return f"## Split: {title}\n\nNot run (no `{sp}_metrics.json`).\n"
+    o = [f"## Split: {title}\n", f"offline={m['offline']}\n", headline(m), "\n### Per family\n",
          table(["family", "n", "flagged", "recall / flag-rate", "blocked"],
                [[k, v["n"], v["flagged"], f(v.get("recall", v.get("flag_rate")), True), v["blocked"]]
                 for k, v in m["per_family"].items()]),
@@ -99,12 +103,81 @@ def _arm(v: dict) -> list:
             v["n_changed_vs_full"]]
 
 
+def oof_intro(res: Path) -> str:
+    fo = load(res, "folds.json")
+    if not fo:
+        return "## Dev, 5-fold out-of-fold\n\nNot run (`python -m eval.oof`).\n"
+    o = ["## How the dev numbers are produced\n",
+         ("**Primary dev numbers are 5-fold out-of-fold** (section \"dev, 5-fold out-of-fold\"): every dev case is scored by an "
+          "injection classifier retrained without it (C and threshold re-picked on the training folds, <= 2% legit FPR), "
+          "folds grouped by case family/template so near-duplicates stay together, training rows with e5 cosine >= "
+          f"{fo['tau_near_duplicate']} to a held-out text removed. Folds are saved in `eval/results/folds.json`. The "
+          "section \"dev, in-sample (optimistic)\" is the deployed model scored on the data it was calibrated on, kept "
+          "only to show the gap. Rules (stage-1 lexicon, hand-set weights) were written while looking at dev and cannot "
+          "be cross-validated; the transaction module has no fitted parameters.\n"),
+         table(["fold", "held-out cases", "corpus rows used", "dropped: letters", "dropped: near-duplicates", "threshold"],
+               [[x["fold"], x["n_held_cases"], x["n_corpus_rows_used"], x["n_dropped_letters"], x["n_dropped_near_duplicates"],
+                 f(x["threshold"], nd=3)] for x in fo["folds"]])]
+    return "\n".join(o) + "\n"
+
+
+def comparison(res: Path) -> str:
+    a, b = load(res, "dev_oof_metrics.json"), load(res, "dev_metrics.json")
+    if not a or not b:
+        return ""
+
+    def row(name, get, pct=True):
+        x, y = get(a), get(b)
+        gap = "" if x is None or y is None else (f"{100 * (x - y):+.1f} pp" if pct else f"{x - y:+.3f}")
+        return [name, f(x, pct), f(y, pct), gap]
+
+    rows = [row("recall (REVIEW or BLOCK)", lambda m: m["flag_operating_point"]["recall"]),
+            row("FPR on legitimate cases", lambda m: m["flag_operating_point"]["fpr"]),
+            row("precision", lambda m: m["flag_operating_point"]["precision"]),
+            row("F1", lambda m: m["flag_operating_point"]["f1"], False),
+            row("PR-AUC", lambda m: m["pr_auc"], False),
+            row("recall if only BLOCK counts", lambda m: m["block_operating_point"]["recall"]),
+            row("REVIEW per 100 legit", lambda m: m["review_per_100_legit"] / 100)]
+    for fam in ("A", "B", "C", "D", "E", "F", "G", "H", "I", "hard_neg", "legit"):
+        if fam in a["per_family"] and fam in b["per_family"]:
+            rows.append(row(f"family {fam} " + ("flag rate" if fam in ("hard_neg", "legit") else "recall"),
+                            lambda m, fam=fam: m["per_family"][fam].get("recall", m["per_family"][fam].get("flag_rate"))))
+    return "\n".join(["## Out-of-fold vs in-sample (dev)\n", table(["metric", "out-of-fold", "in-sample (optimistic)", "gap (oof - in-sample)"], rows),
+                      "\nThe gap is the optimism of tuning on the same dev data. Neither column is a held-out estimate; only the unseen split is.\n"])
+
+
+def ablation_ai_section(res: Path) -> str:
+    d = load(res, "ablation_ai.json")
+    if not d:
+        return ""
+    o = [f"## AI-contribution ablation ({d['split']})\n", d["note"] + "\n"]
+    rows = []
+    for v in d["arms"].values():
+        if v["status"] != "ok":
+            rows.append([v["label"], f"**{v['reason']}**", "", "", "", ""])
+            continue
+        rows.append([v["label"], f(v["recall_D"], True), f(v["recall_E"], True), f(v["legit_fpr"], True),
+                     f(v["hard_neg_fpr"], True), f"{v['evasion_caught_mean']:.1f} / {v['evasion_n']}"])
+    o.append(table(["arm", "recall D", "recall E", "legit FPR", "hard-negative FPR", "evasion caught (mean over fold models)"], rows))
+    only = d["classifier_only_catches_dev"]
+    o.append(f"\n### Dev attacks caught ONLY by the learned classifier (prompt-security arms; {len(only)} cases)\n")
+    o.append(table(["case", "family / variant", "lang", "p", "triggering text (evidence)"],
+                   [[x["case_id"], f"{x['family']}/{x['variant']}", x["language"], f(x["p"], nd=2),
+                     x["triggering_text"][:120].replace("|", "/").replace("\n", " ")] for x in only]) if only else "none")
+    oe = d["classifier_only_catches_evasion"]
+    o.append("\n### Evasion cases caught only with the classifier\n")
+    o.append(table(["case", "ref", "what", "fraction of fold models catching"], [[x["case"], x["ref"], x["what"], f(x["fraction_of_fold_models_catching"], nd=2)] for x in oe]) if oe else "none")
+    return "\n".join(o) + "\n"
+
+
 def eval_report(res: Path) -> str:
     o = ["# Evaluation report (generated by `eval/report.py` from `eval/results/*.json`; do not edit by hand)\n",
          ("Data is **synthetic** (fake suppliers, generated RIBs). Results show that the mechanisms work on our generator's "
          "families; they are not production accuracy. Dev numbers are tuned-on; only the unseen split is a held-out estimate.\n")]
-    for sp in ("dev", "test"):
+    o += [oof_intro(res), comparison(res)]
+    for sp in ("dev_oof", "dev", "test"):
         o.append(render_split(res, sp))
+    o.append(ablation_ai_section(res))
     ev = load(res, "evasion.json")
     if ev:
         o.append(f"\n## Hand-built evasion cases\n\n{ev['n'] - ev['n_miss']}/{ev['n']} caught, {ev['n_miss']} MISS "
@@ -142,11 +215,11 @@ def evasion_section(res: Path) -> str:
 
 def failures_report(res: Path) -> str:
     o = ["# Failure catalogue (generated from `eval/results/*_failures.json`)\n", evasion_section(res)]
-    for sp in ("dev", "test"):
+    for sp in ("dev_oof", "dev", "test"):
         d = load(res, f"{sp}_failures.json")
         if not d:
             continue
-        o.append(f"## {sp}: {d['n_fn']} false negatives, {d['n_fp']} false positives, "
+        o.append(f"## {TITLES.get(sp, sp)}: {d['n_fn']} false negatives, {d['n_fp']} false positives, "
                  f"{d['n_attack_review_only']} attacks only sent to REVIEW (not BLOCK)\n")
         o += ["### Root-cause tags\n", table(["tag", "count"], [[k, v] for k, v in d["tag_counts"].items()]) if d["tag_counts"] else "none"]
         w = d["fn_walkthrough"]

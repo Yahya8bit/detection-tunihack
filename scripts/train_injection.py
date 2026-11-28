@@ -205,14 +205,16 @@ def external() -> list[dict]:
     return rows
 
 
-def legit_docs() -> tuple[list[str], list[str]]:
-    """Dev case documents (generated PDFs/text): (legit_texts, injected_texts). Calibration set, never trained on."""
+def legit_docs(cases: list[dict] | None = None) -> tuple[list[str], list[str]]:
+    """Dev case documents (generated PDFs/text): (legit_texts, injected_texts). Calibration set, never trained on.
+    `cases` restricts it (out-of-fold eval passes the training folds' cases only)."""
     from tunance.contracts import DocumentIn
     from tunance.modules.prompt_security import doc_text
 
     legit, inj = [], []
-    for line in (ROOT / "data/splits/dev_cases.jsonl").read_text().splitlines():
-        c = json.loads(line)
+    if cases is None:
+        cases = [json.loads(line) for line in (ROOT / "data/splits/dev_cases.jsonl").read_text().splitlines()]
+    for c in cases:
         for d in c["request"]["documents"]:
             p = ROOT / d["filename"]
             if not p.is_file():
@@ -236,17 +238,17 @@ def confusion(y: np.ndarray, pred: np.ndarray) -> dict:
 FPR_TARGET = 0.02
 
 
-def main() -> None:
-    import joblib
+def fit(rows: list[dict], X: np.ndarray, legit_t: list[str], inj_t: list[str]) -> dict:
+    """The whole training procedure on the given rows (embeddings X) and calibration documents: group-wise validation
+    split, C tuned on the validation groups, threshold = lowest t >= 0.5 with FPR <= 2% on validation legit rows, legit
+    calibration documents and validation finance letters. Returns {"clf", "threshold", "metrics", ...}."""
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import average_precision_score, roc_auc_score
     from sklearn.model_selection import GroupShuffleSplit
 
-    from tunance.agents.injection_clf import EMBED_MODEL, MODEL_PATH, chunks, embed
+    from tunance.agents.injection_clf import EMBED_MODEL, chunks, embed
     from tunance.modules import prompt_security as ps
 
-    rows = synthetic() + external()
-    X = embed([r["text"] for r in rows])
     y = np.array([r["label"] for r in rows])
     groups = np.array([r["group"] for r in rows])
     tr, va = next(GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=12).split(X, y, groups))
@@ -262,7 +264,6 @@ def main() -> None:
     yv = y[va]
 
     # document-level calibration set: every chunk of every dev case document, max chunk probability per document
-    legit_t, inj_t = legit_docs()
 
     def doc_scores(texts: list[str]) -> np.ndarray:
         out = []
@@ -298,9 +299,22 @@ def main() -> None:
         "docs_dev_stage1_rules": confusion(doc_y.astype(int), doc_s1),
         "embed_model": EMBED_MODEL,
     }
+    return {"clf": clf, "threshold": thr, "embed_model": EMBED_MODEL, "metrics": metrics}
+
+
+def main() -> None:
+    import joblib
+
+    from tunance.agents.injection_clf import MODEL_PATH, embed
+
+    rows = synthetic() + external()
+    X = embed([r["text"] for r in rows])
+    legit_t, inj_t = legit_docs()
+    out = fit(rows, X, legit_t, inj_t)
+    metrics = out["metrics"]
     MODEL_PATH.parent.mkdir(exist_ok=True)
     # saved model = the one the threshold was calibrated on (no refit: a refit would shift the calibrated scores)
-    joblib.dump({"clf": clf, "threshold": thr, "embed_model": EMBED_MODEL, "metrics": metrics}, MODEL_PATH)
+    joblib.dump({k: out[k] for k in ("clf", "threshold", "embed_model", "metrics")}, MODEL_PATH)
     (MODEL_PATH.parent / "injection_metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False))
     print(json.dumps(metrics, indent=1, ensure_ascii=False))
 

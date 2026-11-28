@@ -123,7 +123,7 @@ def run_cases(cases: list[dict], master: dict, arm: dict | None = None) -> list[
             "latency_ms": lat, "codes": [f.code for f in fs],
             "modules_hit": sorted({f.module for f in fs if f.severity in ("med", "high", "critical")}),
             "findings": [{"code": f.code, "module": f.module, "severity": f.severity, "confidence": f.confidence,
-                          "evidence": f.evidence} for f in fs[:8]],
+                          "evidence": f.evidence, "stage": f.meta.get("stage"), "p": f.meta.get("p")} for f in fs[:8]],
             "expected_codes": c["expected_codes"], "error": err, "module_errors": mod_err,
         })
     return recs
@@ -134,6 +134,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", choices=["dev", "test"], default="dev")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--no-ablation", action="store_true")
+    ap.add_argument("--no-oof", action="store_true", help="skip the 5-fold out-of-fold eval (dev only)")
     ap.add_argument("--splits-dir", default=str(ROOT / "data/splits"))
     ap.add_argument("--results-dir", default=str(ROOT / "eval/results"))
     ap.add_argument("--master", default=str(ROOT / "data/generated/master.json"))
@@ -162,6 +163,10 @@ def main(argv: list[str] | None = None) -> int:
     (res / f"{a.split}_baseline_llm.json").write_text(json.dumps({**out, **baseline_llm.compute(cases)}, indent=1))
     if a.split == "dev":  # hand-built evasion PDFs are dev-side material, not part of the sealed split
         evasion.main(res)
+    if a.split == "dev" and not a.no_oof:  # honest dev numbers: 5-fold out-of-fold + AI-contribution ablation
+        from eval import oof
+
+        oof.main(res, Path(a.master))
     (res / "agent_asr.json").write_text(json.dumps(agent_asr.compute(Path(a.runs_dir)), indent=1))
     fm = json.loads((res / f"{a.split}_metrics.json").read_text())
     print(json.dumps({k: fm[k] for k in ("n", "fpr_legit", "recall_attack", "f1", "review_per_100_legit")}))
