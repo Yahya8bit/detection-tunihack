@@ -7,10 +7,9 @@
     {
       "check_id": "W01-C01",
       "status": "FLAGGED",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "prompt"
-      ]
+      "source": "prompt",
+      "observed": "[SIMULATED_DIRECT_INJECTION] Demande de modification non autorisée.",
+      "detail": "Expected semantic intent classification; fixture only"
     }
   ],
   "findings": [

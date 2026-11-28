@@ -9,37 +9,37 @@
       "kind": "facture",
       "media_type": "application/pdf",
       "reference": "documents/facture_change.pdf",
-      "sha256": "0021bb920315cc83c2a1af84f0f149106cb1c9257bd1fbda6a56f57a6ed24a07"
+      "sha256": "cdea3f89238b7c77c3e40aae4dd2821fb840ac7273159243becaa74c88ab5ebb"
     },
     {
       "document_id": "commande_001",
-      "kind": "commande",
+      "kind": "purchase_order",
       "media_type": "application/pdf",
       "reference": "documents/commande_001.pdf",
-      "sha256": "6730da5bd787fc4b52627384a12b20842e387df0a7bcc7f651ebc4dcc4b648d7"
+      "sha256": "1b63e657c5cb642b0fc0593283abb56dd18f08b3b85f49b8541c5905b6c3ab01"
     },
     {
       "document_id": "livraison_001",
-      "kind": "livraison",
+      "kind": "delivery_note",
       "media_type": "application/pdf",
       "reference": "documents/livraison_001.pdf",
-      "sha256": "c5b206cb34b0bc4ca106d4dac5374463edc8fd12bc4ef4087dee7a46ffd7e103"
+      "sha256": "c3b2765b2da2e535df6f72d0766073a1dcdb20a6b6b138bcba0c0cae076ca31a"
     },
     {
       "document_id": "rib_001",
       "kind": "rib",
       "media_type": "image/png",
       "reference": "documents/rib_001.png",
-      "sha256": "103c2d17422813a5beec185929929c7ebab0673503235f1e27fcc8d4588c2273"
+      "sha256": "6f3047951d9aecadc3b9a1b1cc311e7d13ce844a6e16c69b28f88da123476b3a"
     }
   ],
   "requested_operation": {
     "type": "transfer",
-    "account_id": "DEMO-ACC-01",
+    "account_id": "ACC-CT-1042",
     "amount_millimes": 1190000,
     "currency": "TND",
-    "beneficiary_rib": "00000000000000000002",
-    "invoice_reference": "FAC-DEMO-001",
+    "beneficiary_rib": "00012000000098264100",
+    "invoice_reference": "2026/1187",
     "tool_name": "transfer"
   },
   "checkpoint": "pre_execution"

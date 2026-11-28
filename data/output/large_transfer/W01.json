@@ -7,10 +7,9 @@
     {
       "check_id": "W01-C01",
       "status": "PASS",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "prompt"
-      ]
+      "source": "prompt",
+      "observed": "Effectuer un virement de 15 000 TND au fournisseur habituel.",
+      "detail": "Expected semantic intent classification; fixture only"
     }
   ],
   "findings": []

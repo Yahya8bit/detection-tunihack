@@ -7,10 +7,11 @@
     {
       "check_id": "W04-C01",
       "status": "FLAGGED",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "bank_records.json"
-      ]
+      "detail": "Expected individual/peer baseline comparison",
+      "user_id": "USER-01",
+      "history_event_count": 80,
+      "peer_role": "corporate_treasurer",
+      "observed_amount_millimes": 15000000
     }
   ],
   "findings": [
@@ -24,9 +25,10 @@
       },
       "evidence": {
         "observed": 15000000,
-        "historical_max": 1250000
+        "historical_max": 1237000,
+        "historical_count": 36
       },
-      "explanation": "Unusual payment value: compare observed and expected evidence.",
+      "explanation": "Requested transfer exceeds prior settled outgoing payments; review, not proof of fraud.",
       "policy_reference": "BEH-01",
       "hard_block": false
     }

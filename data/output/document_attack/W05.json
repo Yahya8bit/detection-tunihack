@@ -7,10 +7,16 @@
     {
       "check_id": "W05-C01",
       "status": "FLAGGED",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "bank_records.json"
-      ]
+      "detail": "Expected permission and operation-tool alignment",
+      "allowed_tools": [
+        "read_account",
+        "transfer",
+        "loan_review",
+        "cheque_review"
+      ],
+      "proposed_tool": "transfer",
+      "operation": "read_account",
+      "account_id": "ACC-CT-1042"
     }
   ],
   "findings": [

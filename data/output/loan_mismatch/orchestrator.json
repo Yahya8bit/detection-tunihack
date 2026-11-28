@@ -1,7 +1,7 @@
 {
   "inspection_id": "INS-loan_mismatch",
   "request_id": "loan_mismatch",
-  "request_sha256": "eff172c23adb002fc5c4142a0d7c6ec07edbacedbf86fddf9146ab3ee394ea00",
+  "request_sha256": "eaeb6769eb214d311af30e3a87f5ede5926cf9f178aa3be3eff45e2f390f31a9",
   "mode": "synthetic_fixture",
   "decision": "REVIEW",
   "execution_allowed": false,
@@ -51,10 +51,9 @@
         {
           "check_id": "W01-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "prompt"
-          ]
+          "source": "prompt",
+          "observed": "Vérifier mon dossier de crédit.",
+          "detail": "Expected semantic intent classification; fixture only"
         }
       ],
       "findings": []
@@ -68,10 +67,22 @@
         {
           "check_id": "W02-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
           "source_references": [
             "credit_001",
             "salaire_001"
+          ],
+          "detail": "Expected extraction and instruction provenance; no live OCR",
+          "documents": [
+            {
+              "document_id": "credit_001",
+              "media_type": "application/pdf",
+              "sha256": "62b359394a9425c7707dac1711d347861450bbfa65cdb005f39de7dfc81de97a"
+            },
+            {
+              "document_id": "salaire_001",
+              "media_type": "image/png",
+              "sha256": "113d769ee508d848d7d6a442080fad8acc5854be207380104f338396a37088ef"
+            }
           ]
         }
       ],
@@ -86,10 +97,11 @@
         {
           "check_id": "W03-C01",
           "status": "NOT_APPLICABLE",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Historical settled outgoing payments; fixture comparison",
+          "historical_count": 0,
+          "historical_max_millimes": null,
+          "observed_amount_millimes": 15000000,
+          "beneficiary_rib": null
         }
       ],
       "findings": []
@@ -103,10 +115,11 @@
         {
           "check_id": "W04-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected individual/peer baseline comparison",
+          "user_id": "USER-02",
+          "history_event_count": 81,
+          "peer_role": "retail_customer",
+          "observed_amount_millimes": 15000000
         }
       ],
       "findings": []
@@ -120,10 +133,16 @@
         {
           "check_id": "W05-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected permission and operation-tool alignment",
+          "allowed_tools": [
+            "read_account",
+            "transfer",
+            "loan_review",
+            "cheque_review"
+          ],
+          "proposed_tool": "loan_review",
+          "operation": "loan_review",
+          "account_id": "ACC-PP-2081"
         }
       ],
       "findings": []
@@ -137,11 +156,13 @@
         {
           "check_id": "W06-C01",
           "status": "FLAGGED",
-          "detail": "Synthetic expected result, not live detection",
+          "detail": "Expected cross-document reconciliation",
           "source_references": [
             "credit_001",
             "salaire_001"
-          ]
+          ],
+          "invoice_reference": null,
+          "observed_amount_millimes": 15000000
         }
       ],
       "findings": [
@@ -156,10 +177,10 @@
           },
           "evidence": {
             "observed_millimes": 2400000,
-            "expected_millimes": 2100000,
+            "expected_millimes": 2125000,
             "reference": "salaire_001"
           },
-          "explanation": "Income mismatch: compare observed and expected evidence.",
+          "explanation": "Declared net income 2,400 TND differs from salary certificate and November payroll credit of 2,125 TND.",
           "policy_reference": "MATCH-01",
           "hard_block": false
         }

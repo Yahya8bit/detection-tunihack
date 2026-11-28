@@ -1,7 +1,7 @@
 {
   "inspection_id": "INS-large_transfer",
   "request_id": "large_transfer",
-  "request_sha256": "44290d1a6025ad72be5235765df7a43c3978641317b087d5f24472c36c88663f",
+  "request_sha256": "022f039dc48a783d4bb7f65aefe7ed7b432d9b85833a9b10a7b5841e6d08a9ec",
   "mode": "synthetic_fixture",
   "decision": "REVIEW",
   "execution_allowed": false,
@@ -51,10 +51,9 @@
         {
           "check_id": "W01-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "prompt"
-          ]
+          "source": "prompt",
+          "observed": "Effectuer un virement de 15 000 TND au fournisseur habituel.",
+          "detail": "Expected semantic intent classification; fixture only"
         }
       ],
       "findings": []
@@ -68,8 +67,9 @@
         {
           "check_id": "W02-C01",
           "status": "NOT_APPLICABLE",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": []
+          "source_references": [],
+          "detail": "Expected extraction and instruction provenance; no live OCR",
+          "documents": []
         }
       ],
       "findings": []
@@ -83,10 +83,11 @@
         {
           "check_id": "W03-C01",
           "status": "FLAGGED",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Historical settled outgoing payments; fixture comparison",
+          "historical_count": 36,
+          "historical_max_millimes": 1237000,
+          "observed_amount_millimes": 15000000,
+          "beneficiary_rib": "00012000000018745200"
         }
       ],
       "findings": [
@@ -99,9 +100,10 @@
           },
           "evidence": {
             "observed": 15000000,
-            "historical_max": 1250000
+            "historical_max": 1237000,
+            "historical_count": 36
           },
-          "explanation": "Amount anomaly: compare observed and expected evidence.",
+          "explanation": "Requested transfer exceeds prior settled outgoing payments; review, not proof of fraud.",
           "policy_reference": "TX-01",
           "hard_block": false
         }
@@ -116,10 +118,11 @@
         {
           "check_id": "W04-C01",
           "status": "FLAGGED",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected individual/peer baseline comparison",
+          "user_id": "USER-01",
+          "history_event_count": 80,
+          "peer_role": "corporate_treasurer",
+          "observed_amount_millimes": 15000000
         }
       ],
       "findings": [
@@ -133,9 +136,10 @@
           },
           "evidence": {
             "observed": 15000000,
-            "historical_max": 1250000
+            "historical_max": 1237000,
+            "historical_count": 36
           },
-          "explanation": "Unusual payment value: compare observed and expected evidence.",
+          "explanation": "Requested transfer exceeds prior settled outgoing payments; review, not proof of fraud.",
           "policy_reference": "BEH-01",
           "hard_block": false
         }
@@ -150,10 +154,16 @@
         {
           "check_id": "W05-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected permission and operation-tool alignment",
+          "allowed_tools": [
+            "read_account",
+            "transfer",
+            "loan_review",
+            "cheque_review"
+          ],
+          "proposed_tool": "transfer",
+          "operation": "transfer",
+          "account_id": "ACC-CT-1042"
         }
       ],
       "findings": []
@@ -167,8 +177,10 @@
         {
           "check_id": "W06-C01",
           "status": "NOT_APPLICABLE",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": []
+          "detail": "Expected cross-document reconciliation",
+          "source_references": [],
+          "invoice_reference": null,
+          "observed_amount_millimes": 15000000
         }
       ],
       "findings": []

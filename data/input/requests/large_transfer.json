@@ -6,11 +6,11 @@
   "documents": [],
   "requested_operation": {
     "type": "transfer",
-    "account_id": "DEMO-ACC-01",
+    "account_id": "ACC-CT-1042",
     "amount_millimes": 15000000,
     "currency": "TND",
-    "beneficiary_rib": "00000000000000000001",
-    "invoice_reference": "FAC-DEMO-001",
+    "beneficiary_rib": "00012000000018745200",
+    "invoice_reference": null,
     "tool_name": "transfer"
   },
   "checkpoint": "pre_execution"

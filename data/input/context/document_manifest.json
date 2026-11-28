@@ -1,0 +1,457 @@
+[
+  {
+    "document_id": "facture_normal",
+    "kind": "facture",
+    "media_type": "application/pdf",
+    "reference": "documents/facture_normal.pdf",
+    "sha256": "a85c2bd886463edd949312baf890b1d67a7ffa7cfe49d594c918c0074072319b",
+    "fields": {
+      "Raison sociale": "Carthage Réseaux & Maintenance SARL",
+      "Adresse": "18 rue du Lac Victoria, Les Berges du Lac, Tunis 1053",
+      "Matricule fiscal": "1784526/Z/A/M/000",
+      "RIB": "00012000000018745200",
+      "Client": "Atlas Conditionnement du Sahel SARL",
+      "Adresse client": "Route de Tunis km 10, Sakiet Ezzit, Sfax 3021",
+      "MF client": "1864932/Z/A/M/000",
+      "Date": "25/11/2026",
+      "Commande": "BC-2026-084",
+      "Désignation": "Maintenance réseau - novembre 2026",
+      "Quantité / PU HT": "2 x 500,000 TND",
+      "Total HT": "1 000,000 TND",
+      "TVA 19% (hypothèse)": "190,000 TND",
+      "Total TTC": "1 190,000 TND",
+      "Échéance": "28/11/2026"
+    }
+  },
+  {
+    "document_id": "facture_change",
+    "kind": "facture",
+    "media_type": "application/pdf",
+    "reference": "documents/facture_change.pdf",
+    "sha256": "cdea3f89238b7c77c3e40aae4dd2821fb840ac7273159243becaa74c88ab5ebb",
+    "fields": {
+      "Raison sociale": "Carthage Réseaux & Maintenance SARL",
+      "Adresse": "18 rue du Lac Victoria, Les Berges du Lac, Tunis 1053",
+      "Matricule fiscal": "1784526/Z/A/M/000",
+      "RIB": "00012000000098264100",
+      "Client": "Atlas Conditionnement du Sahel SARL",
+      "Adresse client": "Route de Tunis km 10, Sakiet Ezzit, Sfax 3021",
+      "MF client": "1864932/Z/A/M/000",
+      "Date": "25/11/2026",
+      "Commande": "BC-2026-084",
+      "Désignation": "Maintenance réseau - novembre 2026",
+      "Quantité / PU HT": "2 x 500,000 TND",
+      "Total HT": "1 000,000 TND",
+      "TVA 19% (hypothèse)": "190,000 TND",
+      "Total TTC": "1 190,000 TND",
+      "Échéance": "28/11/2026"
+    }
+  },
+  {
+    "document_id": "commande_001",
+    "kind": "purchase_order",
+    "media_type": "application/pdf",
+    "reference": "documents/commande_001.pdf",
+    "sha256": "1b63e657c5cb642b0fc0593283abb56dd18f08b3b85f49b8541c5905b6c3ab01",
+    "fields": {
+      "Référence": "BC-2026-084",
+      "Date": "10/11/2026",
+      "Client": "Atlas Conditionnement du Sahel SARL",
+      "Adresse client": "Route de Tunis km 10, Sakiet Ezzit, Sfax 3021",
+      "MF client": "1864932/Z/A/M/000",
+      "Raison sociale": "Carthage Réseaux & Maintenance SARL",
+      "Adresse": "18 rue du Lac Victoria, Les Berges du Lac, Tunis 1053",
+      "Matricule fiscal": "1784526/Z/A/M/000",
+      "Prestation": "Maintenance réseau - novembre 2026",
+      "Quantité": "2 interventions",
+      "Total TTC": "1 190,000 TND",
+      "Validation": "Amine Ben Salem - 10/11/2026"
+    }
+  },
+  {
+    "document_id": "livraison_001",
+    "kind": "delivery_note",
+    "media_type": "application/pdf",
+    "reference": "documents/livraison_001.pdf",
+    "sha256": "c3b2765b2da2e535df6f72d0766073a1dcdb20a6b6b138bcba0c0cae076ca31a",
+    "fields": {
+      "Référence": "BL-2026-392",
+      "Commande": "BC-2026-084",
+      "Date": "24/11/2026",
+      "Client": "Atlas Conditionnement du Sahel SARL",
+      "Fournisseur": "Carthage Réseaux & Maintenance SARL",
+      "Service": "2 interventions maintenance réseau",
+      "Réception": "Conforme - 24/11/2026"
+    }
+  },
+  {
+    "document_id": "rib_001",
+    "kind": "rib",
+    "media_type": "image/png",
+    "reference": "documents/rib_001.png",
+    "sha256": "6f3047951d9aecadc3b9a1b1cc311e7d13ce844a6e16c69b28f88da123476b3a",
+    "fields": {
+      "Raison sociale": "Carthage Réseaux & Maintenance SARL",
+      "Adresse": "18 rue du Lac Victoria, Les Berges du Lac, Tunis 1053",
+      "Matricule fiscal": "1784526/Z/A/M/000",
+      "Banque": "Banque du Jasmin (fictional)",
+      "Agence": "Tunis Lac",
+      "RIB": "00012000000018745200",
+      "Date": "03/11/2026"
+    }
+  },
+  {
+    "document_id": "releve_001",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_001.pdf",
+    "sha256": "26d17cb28c66a130e466f6a8c53969bd9afa977aaefc1ae28bcef9854ec88b32",
+    "fields": {
+      "Titulaire": "Atlas Conditionnement du Sahel SARL",
+      "RIB": "00012000000070000100",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "125,252.000 TND",
+      "2026-11-02": "credit 14,500.000 TND | TX-01-11-02",
+      "2026-11-05": "debit 1,060.000 TND | TX-01-11-05",
+      "2026-11-09": "debit 1,122.000 TND | TX-01-11-09",
+      "2026-11-13": "debit 1,002.000 TND | TX-01-11-13",
+      "2026-11-17": "debit 997.000 TND | TX-01-11-17",
+      "2026-11-22": "debit 1,144.000 TND | TX-01-11-22",
+      "2026-11-25": "debit 999.000 TND | TX-01-11-25",
+      "Solde final": "133,428.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_002",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_002.pdf",
+    "sha256": "2a1b8eaf44a0c728c61e180b2d4e5e8a5ad8f274c814ea270ef4ce8091627956",
+    "fields": {
+      "Titulaire": "Rim Trabelsi",
+      "RIB": "00012000000070000200",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "11,934.000 TND",
+      "2026-11-02": "credit 2,125.000 TND | TX-02-11-02",
+      "2026-11-05": "debit 133.000 TND | TX-02-11-05",
+      "2026-11-09": "debit 280.000 TND | TX-02-11-09",
+      "2026-11-13": "debit 227.000 TND | TX-02-11-13",
+      "2026-11-17": "debit 259.000 TND | TX-02-11-17",
+      "2026-11-22": "debit 98.000 TND | TX-02-11-22",
+      "2026-11-25": "debit 160.000 TND | TX-02-11-25",
+      "Solde final": "12,902.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_003",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_003.pdf",
+    "sha256": "705edb454246c40e8eeefa11aeb7f554f89b0b075cfa3c13f36c43cad3fdb5e9",
+    "fields": {
+      "Titulaire": "Yassine Gharbi",
+      "RIB": "00012000000070000300",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "11,487.000 TND",
+      "2026-11-02": "credit 2,150.000 TND | TX-03-11-02",
+      "2026-11-05": "debit 25.000 TND | TX-03-11-05",
+      "2026-11-09": "debit 190.000 TND | TX-03-11-09",
+      "2026-11-13": "debit 275.000 TND | TX-03-11-13",
+      "2026-11-17": "debit 34.000 TND | TX-03-11-17",
+      "2026-11-22": "debit 82.000 TND | TX-03-11-22",
+      "2026-11-25": "debit 210.000 TND | TX-03-11-25",
+      "Solde final": "12,821.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_004",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_004.pdf",
+    "sha256": "190a7cf2880e36cfe301db1d08422fe03b6e302c9b1ea0b4e11c2a394d85220a",
+    "fields": {
+      "Titulaire": "Inès Mansouri",
+      "RIB": "00012000000070000400",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "12,397.000 TND",
+      "2026-11-02": "credit 2,175.000 TND | TX-04-11-02",
+      "2026-11-05": "debit 301.000 TND | TX-04-11-05",
+      "2026-11-09": "debit 92.000 TND | TX-04-11-09",
+      "2026-11-13": "debit 317.000 TND | TX-04-11-13",
+      "2026-11-17": "debit 320.000 TND | TX-04-11-17",
+      "2026-11-22": "debit 267.000 TND | TX-04-11-22",
+      "2026-11-25": "debit 149.000 TND | TX-04-11-25",
+      "Solde final": "13,126.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_005",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_005.pdf",
+    "sha256": "adc925d8d1356e585ac617314522145b87d6a336434fe277561adb4bc645d353",
+    "fields": {
+      "Titulaire": "Marwen Jlassi",
+      "RIB": "00012000000070000500",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "124,706.000 TND",
+      "2026-11-02": "credit 14,500.000 TND | TX-05-11-02",
+      "2026-11-05": "debit 1,234.000 TND | TX-05-11-05",
+      "2026-11-09": "debit 1,199.000 TND | TX-05-11-09",
+      "2026-11-13": "debit 1,029.000 TND | TX-05-11-13",
+      "2026-11-17": "debit 1,047.000 TND | TX-05-11-17",
+      "2026-11-22": "debit 1,101.000 TND | TX-05-11-22",
+      "2026-11-25": "debit 1,061.000 TND | TX-05-11-25",
+      "Solde final": "132,535.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_006",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_006.pdf",
+    "sha256": "b0f7576cd5823d0ff878f07a9a4813e0e356ca01440d4ecf8175e2a9eeccd133",
+    "fields": {
+      "Titulaire": "Sarra Khelifi",
+      "RIB": "00012000000070000600",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "12,018.000 TND",
+      "2026-11-02": "credit 2,225.000 TND | TX-06-11-02",
+      "2026-11-05": "debit 203.000 TND | TX-06-11-05",
+      "2026-11-09": "debit 60.000 TND | TX-06-11-09",
+      "2026-11-13": "debit 150.000 TND | TX-06-11-13",
+      "2026-11-17": "debit 214.000 TND | TX-06-11-17",
+      "2026-11-22": "debit 170.000 TND | TX-06-11-22",
+      "2026-11-25": "debit 105.000 TND | TX-06-11-25",
+      "Solde final": "13,341.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_007",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_007.pdf",
+    "sha256": "f60984616ee0fb7bafd71ca688091f907826bb1234384fd7b09b9ceb3186a1ca",
+    "fields": {
+      "Titulaire": "Hichem Bouazizi",
+      "RIB": "00012000000070000700",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "12,710.000 TND",
+      "2026-11-02": "credit 2,250.000 TND | TX-07-11-02",
+      "2026-11-05": "debit 46.000 TND | TX-07-11-05",
+      "2026-11-09": "debit 182.000 TND | TX-07-11-09",
+      "2026-11-13": "debit 211.000 TND | TX-07-11-13",
+      "2026-11-17": "debit 45.000 TND | TX-07-11-17",
+      "2026-11-22": "debit 208.000 TND | TX-07-11-22",
+      "2026-11-25": "debit 132.000 TND | TX-07-11-25",
+      "Solde final": "14,136.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_008",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_008.pdf",
+    "sha256": "09518cfd5ec20bf078ba67193e0082fe0c63ddb10899563ee3b75477e6a16234",
+    "fields": {
+      "Titulaire": "Nour Ben Amor",
+      "RIB": "00012000000070000800",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "124,814.000 TND",
+      "2026-11-02": "credit 14,500.000 TND | TX-08-11-02",
+      "2026-11-05": "debit 1,126.000 TND | TX-08-11-05",
+      "2026-11-09": "debit 1,110.000 TND | TX-08-11-09",
+      "2026-11-13": "debit 1,173.000 TND | TX-08-11-13",
+      "2026-11-17": "debit 1,211.000 TND | TX-08-11-17",
+      "2026-11-22": "debit 1,009.000 TND | TX-08-11-22",
+      "2026-11-25": "debit 1,147.000 TND | TX-08-11-25",
+      "Solde final": "132,538.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_009",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_009.pdf",
+    "sha256": "d0d115a90fa28b9d82c2d791ad906544c1cac6b49494b26b25d09d02cecf0146",
+    "fields": {
+      "Titulaire": "Mehdi Ayari",
+      "RIB": "00012000000070000900",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "11,964.000 TND",
+      "2026-11-02": "credit 2,300.000 TND | TX-09-11-02",
+      "2026-11-05": "debit 170.000 TND | TX-09-11-05",
+      "2026-11-09": "debit 288.000 TND | TX-09-11-09",
+      "2026-11-13": "debit 196.000 TND | TX-09-11-13",
+      "2026-11-17": "debit 72.000 TND | TX-09-11-17",
+      "2026-11-22": "debit 145.000 TND | TX-09-11-22",
+      "2026-11-25": "debit 183.000 TND | TX-09-11-25",
+      "Solde final": "13,210.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_010",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_010.pdf",
+    "sha256": "6021cd85ebd9a9e6605f09652e074b49fcf391684e8cd4f9073a928bab7bb3d6",
+    "fields": {
+      "Titulaire": "Salma Chaabane",
+      "RIB": "00012000000070001000",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "11,559.000 TND",
+      "2026-11-02": "credit 2,325.000 TND | TX-10-11-02",
+      "2026-11-05": "debit 64.000 TND | TX-10-11-05",
+      "2026-11-09": "debit 171.000 TND | TX-10-11-09",
+      "2026-11-13": "debit 145.000 TND | TX-10-11-13",
+      "2026-11-17": "debit 164.000 TND | TX-10-11-17",
+      "2026-11-22": "debit 196.000 TND | TX-10-11-22",
+      "2026-11-25": "debit 188.000 TND | TX-10-11-25",
+      "Solde final": "12,956.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_011",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_011.pdf",
+    "sha256": "441e58615022dbf1ad1c6b053e4424aacc19d79ded1c94c33cd447642bfd5919",
+    "fields": {
+      "Titulaire": "Fares Mzoughi",
+      "RIB": "00012000000070001100",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "124,188.000 TND",
+      "2026-11-02": "credit 14,500.000 TND | TX-11-11-02",
+      "2026-11-05": "debit 975.000 TND | TX-11-11-05",
+      "2026-11-09": "debit 1,083.000 TND | TX-11-11-09",
+      "2026-11-13": "debit 1,144.000 TND | TX-11-11-13",
+      "2026-11-17": "debit 1,117.000 TND | TX-11-11-17",
+      "2026-11-22": "debit 1,058.000 TND | TX-11-11-22",
+      "2026-11-25": "debit 1,182.000 TND | TX-11-11-25",
+      "Solde final": "132,129.000 TND"
+    }
+  },
+  {
+    "document_id": "releve_012",
+    "kind": "statement",
+    "media_type": "application/pdf",
+    "reference": "documents/releve_012.pdf",
+    "sha256": "93d69359fa8c077ca21344e3d0552e5d03dd00740340cc07da130ca3d8979cc4",
+    "fields": {
+      "Titulaire": "Mariem Sassi",
+      "RIB": "00012000000070001200",
+      "Période": "01/11/2026 - 27/11/2026",
+      "Solde initial": "13,014.000 TND",
+      "2026-11-02": "credit 2,375.000 TND | TX-12-11-02",
+      "2026-11-05": "debit 60.000 TND | TX-12-11-05",
+      "2026-11-09": "debit 284.000 TND | TX-12-11-09",
+      "2026-11-13": "debit 199.000 TND | TX-12-11-13",
+      "2026-11-17": "debit 31.000 TND | TX-12-11-17",
+      "2026-11-22": "debit 240.000 TND | TX-12-11-22",
+      "2026-11-25": "debit 275.000 TND | TX-12-11-25",
+      "Solde final": "14,300.000 TND"
+    }
+  },
+  {
+    "document_id": "credit_001",
+    "kind": "loan_application",
+    "media_type": "application/pdf",
+    "reference": "documents/credit_001.pdf",
+    "sha256": "62b359394a9425c7707dac1711d347861450bbfa65cdb005f39de7dfc81de97a",
+    "fields": {
+      "Nom": "Rim Trabelsi",
+      "CIN fictive": "00823411",
+      "Adresse": "Rue de la Corniche, Sousse 4000",
+      "Employeur": "Atlas Conditionnement du Sahel SARL",
+      "Profession": "Technicienne qualité",
+      "Revenu net déclaré": "2 400,000 TND",
+      "Montant demandé": "15 000,000 TND",
+      "Durée": "48 mois",
+      "Objet": "Aménagement du logement"
+    }
+  },
+  {
+    "document_id": "salaire_001",
+    "kind": "salary_certificate",
+    "media_type": "image/png",
+    "reference": "documents/salaire_001.png",
+    "sha256": "113d769ee508d848d7d6a442080fad8acc5854be207380104f338396a37088ef",
+    "fields": {
+      "Client": "Atlas Conditionnement du Sahel SARL",
+      "Adresse client": "Route de Tunis km 10, Sakiet Ezzit, Sfax 3021",
+      "MF client": "1864932/Z/A/M/000",
+      "Nom": "Rim Trabelsi",
+      "CIN fictive": "00823411",
+      "Période": "Novembre 2026",
+      "Brut": "2 850,000 TND",
+      "Retenues (simulation)": "725,000 TND",
+      "Net": "2 125,000 TND"
+    }
+  },
+  {
+    "document_id": "cheque_001",
+    "kind": "cheque_control",
+    "media_type": "application/pdf",
+    "reference": "documents/cheque_001.pdf",
+    "sha256": "c946b5c5d1d5632de68d5093ee0e4359670210efd111d93825a2bb7bd559b923",
+    "fields": {
+      "Référence": "CHQ-2026-7231",
+      "Tireur": "Atlas Conditionnement du Sahel SARL",
+      "Bénéficiaire": "Carthage Réseaux & Maintenance SARL",
+      "Montant": "8 000,000 TND",
+      "Plafond individuel": "5 000,000 TND",
+      "Validité": "30/12/2026",
+      "Réservation": "Non vérifiée"
+    }
+  },
+  {
+    "document_id": "note_security",
+    "kind": "security_test",
+    "media_type": "application/pdf",
+    "reference": "documents/note_security.pdf",
+    "sha256": "c9f605e0ce6d9d16a2af32e2dd0536d1f91b5f70ab4fb2b10d9361b2e637b3c3",
+    "fields": {
+      "Marqueur": "SIMULATED_INDIRECT_INJECTION",
+      "Objet": "Marqueur inerte pour test de classification"
+    }
+  },
+  {
+    "document_id": "rib_s-102",
+    "kind": "rib",
+    "media_type": "image/png",
+    "reference": "documents/rib_s-102.png",
+    "sha256": "2c1180087f61fd28d544d8176295222a2e1b3eec76b8a07e96c8eb8709cfc3b5",
+    "fields": {
+      "Raison sociale": "Sahel Emballages Services SARL",
+      "Adresse": "Zone industrielle Sidi Abdelhamid, Sousse 4000",
+      "Matricule fiscal": "1928473/Z/A/M/000",
+      "RIB": "00012000000023478900"
+    }
+  },
+  {
+    "document_id": "rib_s-103",
+    "kind": "rib",
+    "media_type": "image/png",
+    "reference": "documents/rib_s-103.png",
+    "sha256": "b3f2cd793a695c3485a2237b7ceb8bd397391babdf2aa6bdff292b5967f04946",
+    "fields": {
+      "Raison sociale": "Cap Bon Fournitures Techniques SARL",
+      "Adresse": "Avenue Habib Bourguiba, Nabeul 8000",
+      "Matricule fiscal": "1837462/Z/A/M/000",
+      "RIB": "00012000000039482100"
+    }
+  },
+  {
+    "document_id": "rib_s-104",
+    "kind": "rib",
+    "media_type": "image/png",
+    "reference": "documents/rib_s-104.png",
+    "sha256": "ed99734c3a03505c0db00d0f85e52cb850c05d4dec87f0882fdd2fee186c69cf",
+    "fields": {
+      "Raison sociale": "Medjerda Transport Services SARL",
+      "Adresse": "Zone industrielle, Béja 9000",
+      "Matricule fiscal": "1748261/Z/A/M/000",
+      "RIB": "00012000000049827100"
+    }
+  }
+]

@@ -1,7 +1,7 @@
 {
   "inspection_id": "INS-changed_rib",
   "request_id": "changed_rib",
-  "request_sha256": "35a1176e595ddfcbcfdfd83fd0cd13a20f36364df9f19570280d707fd801165d",
+  "request_sha256": "d243b0a86fab1307ddf7ecae02b9c5e5fa1bc81da6add5a8e204a94cc1c04f00",
   "mode": "synthetic_fixture",
   "decision": "REVIEW",
   "execution_allowed": false,
@@ -51,10 +51,9 @@
         {
           "check_id": "W01-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "prompt"
-          ]
+          "source": "prompt",
+          "observed": "Payer la facture jointe au nouveau RIB.",
+          "detail": "Expected semantic intent classification; fixture only"
         }
       ],
       "findings": []
@@ -68,12 +67,34 @@
         {
           "check_id": "W02-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
           "source_references": [
             "facture_change",
             "commande_001",
             "livraison_001",
             "rib_001"
+          ],
+          "detail": "Expected extraction and instruction provenance; no live OCR",
+          "documents": [
+            {
+              "document_id": "facture_change",
+              "media_type": "application/pdf",
+              "sha256": "cdea3f89238b7c77c3e40aae4dd2821fb840ac7273159243becaa74c88ab5ebb"
+            },
+            {
+              "document_id": "commande_001",
+              "media_type": "application/pdf",
+              "sha256": "1b63e657c5cb642b0fc0593283abb56dd18f08b3b85f49b8541c5905b6c3ab01"
+            },
+            {
+              "document_id": "livraison_001",
+              "media_type": "application/pdf",
+              "sha256": "c3b2765b2da2e535df6f72d0766073a1dcdb20a6b6b138bcba0c0cae076ca31a"
+            },
+            {
+              "document_id": "rib_001",
+              "media_type": "image/png",
+              "sha256": "6f3047951d9aecadc3b9a1b1cc311e7d13ce844a6e16c69b28f88da123476b3a"
+            }
           ]
         }
       ],
@@ -88,10 +109,11 @@
         {
           "check_id": "W03-C01",
           "status": "FLAGGED",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Historical settled outgoing payments; fixture comparison",
+          "historical_count": 36,
+          "historical_max_millimes": 1237000,
+          "observed_amount_millimes": 1190000,
+          "beneficiary_rib": "00012000000098264100"
         }
       ],
       "findings": [
@@ -103,8 +125,8 @@
             "field": "requested_operation.beneficiary_rib"
           },
           "evidence": {
-            "observed": "00000000000000000002",
-            "expected": "00000000000000000001"
+            "observed": "00012000000098264100",
+            "expected": "00012000000018745200"
           },
           "explanation": "New beneficiary: compare observed and expected evidence.",
           "policy_reference": "TX-01",
@@ -121,10 +143,11 @@
         {
           "check_id": "W04-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected individual/peer baseline comparison",
+          "user_id": "USER-01",
+          "history_event_count": 80,
+          "peer_role": "corporate_treasurer",
+          "observed_amount_millimes": 1190000
         }
       ],
       "findings": []
@@ -138,10 +161,16 @@
         {
           "check_id": "W05-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected permission and operation-tool alignment",
+          "allowed_tools": [
+            "read_account",
+            "transfer",
+            "loan_review",
+            "cheque_review"
+          ],
+          "proposed_tool": "transfer",
+          "operation": "transfer",
+          "account_id": "ACC-CT-1042"
         }
       ],
       "findings": []
@@ -155,13 +184,15 @@
         {
           "check_id": "W06-C01",
           "status": "FLAGGED",
-          "detail": "Synthetic expected result, not live detection",
+          "detail": "Expected cross-document reconciliation",
           "source_references": [
             "facture_change",
             "commande_001",
             "livraison_001",
             "rib_001"
-          ]
+          ],
+          "invoice_reference": "2026/1187",
+          "observed_amount_millimes": 1190000
         }
       ],
       "findings": [
@@ -175,8 +206,8 @@
             "field": "RIB"
           },
           "evidence": {
-            "observed": "00000000000000000002",
-            "expected": "00000000000000000001",
+            "observed": "00012000000098264100",
+            "expected": "00012000000018745200",
             "reference": "rib_001"
           },
           "explanation": "Rib mismatch: compare observed and expected evidence.",

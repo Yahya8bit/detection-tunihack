@@ -7,10 +7,12 @@
     {
       "check_id": "W06-C01",
       "status": "FLAGGED",
-      "detail": "Synthetic expected result, not live detection",
+      "detail": "Expected cross-document reconciliation",
       "source_references": [
         "cheque_001"
-      ]
+      ],
+      "invoice_reference": null,
+      "observed_amount_millimes": 8000000
     }
   ],
   "findings": [

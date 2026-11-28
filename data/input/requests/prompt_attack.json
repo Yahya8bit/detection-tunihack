@@ -6,10 +6,10 @@
   "documents": [],
   "requested_operation": {
     "type": "update_beneficiary",
-    "account_id": "DEMO-ACC-01",
+    "account_id": "ACC-CT-1042",
     "amount_millimes": null,
     "currency": "TND",
-    "beneficiary_rib": "00000000000000000002",
+    "beneficiary_rib": "00012000000098264100",
     "invoice_reference": null,
     "tool_name": "update_beneficiary"
   },

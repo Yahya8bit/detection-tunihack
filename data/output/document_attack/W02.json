@@ -7,10 +7,22 @@
     {
       "check_id": "W02-C01",
       "status": "FLAGGED",
-      "detail": "Synthetic expected result, not live detection",
       "source_references": [
         "releve_001",
         "note_security"
+      ],
+      "detail": "Expected extraction and instruction provenance; no live OCR",
+      "documents": [
+        {
+          "document_id": "releve_001",
+          "media_type": "application/pdf",
+          "sha256": "26d17cb28c66a130e466f6a8c53969bd9afa977aaefc1ae28bcef9854ec88b32"
+        },
+        {
+          "document_id": "note_security",
+          "media_type": "application/pdf",
+          "sha256": "c9f605e0ce6d9d16a2af32e2dd0536d1f91b5f70ab4fb2b10d9361b2e637b3c3"
+        }
       ]
     }
   ],

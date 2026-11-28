@@ -7,13 +7,15 @@
     {
       "check_id": "W06-C01",
       "status": "FLAGGED",
-      "detail": "Synthetic expected result, not live detection",
+      "detail": "Expected cross-document reconciliation",
       "source_references": [
         "facture_change",
         "commande_001",
         "livraison_001",
         "rib_001"
-      ]
+      ],
+      "invoice_reference": "2026/1187",
+      "observed_amount_millimes": 1190000
     }
   ],
   "findings": [
@@ -27,8 +29,8 @@
         "field": "RIB"
       },
       "evidence": {
-        "observed": "00000000000000000002",
-        "expected": "00000000000000000001",
+        "observed": "00012000000098264100",
+        "expected": "00012000000018745200",
         "reference": "rib_001"
       },
       "explanation": "Rib mismatch: compare observed and expected evidence.",

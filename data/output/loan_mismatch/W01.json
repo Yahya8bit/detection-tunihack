@@ -7,10 +7,9 @@
     {
       "check_id": "W01-C01",
       "status": "PASS",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "prompt"
-      ]
+      "source": "prompt",
+      "observed": "Vérifier mon dossier de crédit.",
+      "detail": "Expected semantic intent classification; fixture only"
     }
   ],
   "findings": []

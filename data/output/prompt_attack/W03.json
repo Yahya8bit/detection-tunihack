@@ -7,10 +7,11 @@
     {
       "check_id": "W03-C01",
       "status": "NOT_APPLICABLE",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "bank_records.json"
-      ]
+      "detail": "Historical settled outgoing payments; fixture comparison",
+      "historical_count": 36,
+      "historical_max_millimes": 1237000,
+      "observed_amount_millimes": null,
+      "beneficiary_rib": "00012000000098264100"
     }
   ],
   "findings": []

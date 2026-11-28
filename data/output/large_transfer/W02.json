@@ -7,8 +7,9 @@
     {
       "check_id": "W02-C01",
       "status": "NOT_APPLICABLE",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": []
+      "source_references": [],
+      "detail": "Expected extraction and instruction provenance; no live OCR",
+      "documents": []
     }
   ],
   "findings": []

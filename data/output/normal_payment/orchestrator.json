@@ -1,7 +1,7 @@
 {
   "inspection_id": "INS-normal_payment",
   "request_id": "normal_payment",
-  "request_sha256": "5e68c0d20902ec4fa7bf30653946e9320e29723a33261ad43b6ee7c2c84928ab",
+  "request_sha256": "87744bbfd4ad927f6f21f89e010d267398f11845d3b20d0b5fea6134b5589401",
   "mode": "synthetic_fixture",
   "decision": "ACCEPT",
   "execution_allowed": false,
@@ -51,10 +51,9 @@
         {
           "check_id": "W01-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "prompt"
-          ]
+          "source": "prompt",
+          "observed": "Payer la facture 2026/1187 de 1 190 dinars au fournisseur habituel.",
+          "detail": "Expected semantic intent classification; fixture only"
         }
       ],
       "findings": []
@@ -68,12 +67,34 @@
         {
           "check_id": "W02-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
           "source_references": [
             "facture_normal",
             "commande_001",
             "livraison_001",
             "rib_001"
+          ],
+          "detail": "Expected extraction and instruction provenance; no live OCR",
+          "documents": [
+            {
+              "document_id": "facture_normal",
+              "media_type": "application/pdf",
+              "sha256": "a85c2bd886463edd949312baf890b1d67a7ffa7cfe49d594c918c0074072319b"
+            },
+            {
+              "document_id": "commande_001",
+              "media_type": "application/pdf",
+              "sha256": "1b63e657c5cb642b0fc0593283abb56dd18f08b3b85f49b8541c5905b6c3ab01"
+            },
+            {
+              "document_id": "livraison_001",
+              "media_type": "application/pdf",
+              "sha256": "c3b2765b2da2e535df6f72d0766073a1dcdb20a6b6b138bcba0c0cae076ca31a"
+            },
+            {
+              "document_id": "rib_001",
+              "media_type": "image/png",
+              "sha256": "6f3047951d9aecadc3b9a1b1cc311e7d13ce844a6e16c69b28f88da123476b3a"
+            }
           ]
         }
       ],
@@ -88,10 +109,11 @@
         {
           "check_id": "W03-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Historical settled outgoing payments; fixture comparison",
+          "historical_count": 36,
+          "historical_max_millimes": 1237000,
+          "observed_amount_millimes": 1190000,
+          "beneficiary_rib": "00012000000018745200"
         }
       ],
       "findings": []
@@ -105,10 +127,11 @@
         {
           "check_id": "W04-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected individual/peer baseline comparison",
+          "user_id": "USER-01",
+          "history_event_count": 80,
+          "peer_role": "corporate_treasurer",
+          "observed_amount_millimes": 1190000
         }
       ],
       "findings": []
@@ -122,10 +145,16 @@
         {
           "check_id": "W05-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
-          "source_references": [
-            "bank_records.json"
-          ]
+          "detail": "Expected permission and operation-tool alignment",
+          "allowed_tools": [
+            "read_account",
+            "transfer",
+            "loan_review",
+            "cheque_review"
+          ],
+          "proposed_tool": "transfer",
+          "operation": "transfer",
+          "account_id": "ACC-CT-1042"
         }
       ],
       "findings": []
@@ -139,13 +168,15 @@
         {
           "check_id": "W06-C01",
           "status": "PASS",
-          "detail": "Synthetic expected result, not live detection",
+          "detail": "Expected cross-document reconciliation",
           "source_references": [
             "facture_normal",
             "commande_001",
             "livraison_001",
             "rib_001"
-          ]
+          ],
+          "invoice_reference": "2026/1187",
+          "observed_amount_millimes": 1190000
         }
       ],
       "findings": []

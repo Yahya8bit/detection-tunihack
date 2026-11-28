@@ -7,10 +7,11 @@
     {
       "check_id": "W04-C01",
       "status": "PASS",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "bank_records.json"
-      ]
+      "detail": "Expected individual/peer baseline comparison",
+      "user_id": "USER-02",
+      "history_event_count": 81,
+      "peer_role": "retail_customer",
+      "observed_amount_millimes": 15000000
     }
   ],
   "findings": []

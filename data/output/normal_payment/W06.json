@@ -7,13 +7,15 @@
     {
       "check_id": "W06-C01",
       "status": "PASS",
-      "detail": "Synthetic expected result, not live detection",
+      "detail": "Expected cross-document reconciliation",
       "source_references": [
         "facture_normal",
         "commande_001",
         "livraison_001",
         "rib_001"
-      ]
+      ],
+      "invoice_reference": "2026/1187",
+      "observed_amount_millimes": 1190000
     }
   ],
   "findings": []

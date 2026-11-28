@@ -6,15 +6,15 @@
   "documents": [
     {
       "document_id": "cheque_001",
-      "kind": "cheque",
+      "kind": "cheque_control",
       "media_type": "application/pdf",
       "reference": "documents/cheque_001.pdf",
-      "sha256": "f6a1c01bc68591fd82f0d1ddb05af37dbab24526794a1b81bb68e492eb0a3f39"
+      "sha256": "c946b5c5d1d5632de68d5093ee0e4359670210efd111d93825a2bb7bd559b923"
     }
   ],
   "requested_operation": {
     "type": "cheque_review",
-    "account_id": "DEMO-ACC-01",
+    "account_id": "ACC-CT-1042",
     "amount_millimes": 8000000,
     "currency": "TND",
     "beneficiary_rib": null,

@@ -1,27 +1,27 @@
 {
   "request_id": "loan_mismatch",
-  "user_id": "USER-01",
+  "user_id": "USER-02",
   "session_id": "SESSION-loan_mismatch",
   "prompt": "Vérifier mon dossier de crédit.",
   "documents": [
     {
       "document_id": "credit_001",
-      "kind": "credit",
+      "kind": "loan_application",
       "media_type": "application/pdf",
       "reference": "documents/credit_001.pdf",
-      "sha256": "a45a0dd5b65b834186faedbf3233f650df3b9961e1b4a13c9142e43ee2d9a020"
+      "sha256": "62b359394a9425c7707dac1711d347861450bbfa65cdb005f39de7dfc81de97a"
     },
     {
       "document_id": "salaire_001",
-      "kind": "salaire",
+      "kind": "salary_certificate",
       "media_type": "image/png",
       "reference": "documents/salaire_001.png",
-      "sha256": "ee4fffdc80c7947eac9fa02f9f8617739011b3c30c2ca74881c08c5f5c851af8"
+      "sha256": "113d769ee508d848d7d6a442080fad8acc5854be207380104f338396a37088ef"
     }
   ],
   "requested_operation": {
     "type": "loan_review",
-    "account_id": "DEMO-ACC-01",
+    "account_id": "ACC-PP-2081",
     "amount_millimes": 15000000,
     "currency": "TND",
     "beneficiary_rib": null,

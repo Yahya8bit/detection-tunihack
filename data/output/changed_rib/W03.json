@@ -7,10 +7,11 @@
     {
       "check_id": "W03-C01",
       "status": "FLAGGED",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": [
-        "bank_records.json"
-      ]
+      "detail": "Historical settled outgoing payments; fixture comparison",
+      "historical_count": 36,
+      "historical_max_millimes": 1237000,
+      "observed_amount_millimes": 1190000,
+      "beneficiary_rib": "00012000000098264100"
     }
   ],
   "findings": [
@@ -22,8 +23,8 @@
         "field": "requested_operation.beneficiary_rib"
       },
       "evidence": {
-        "observed": "00000000000000000002",
-        "expected": "00000000000000000001"
+        "observed": "00012000000098264100",
+        "expected": "00012000000018745200"
       },
       "explanation": "New beneficiary: compare observed and expected evidence.",
       "policy_reference": "TX-01",

@@ -7,8 +7,10 @@
     {
       "check_id": "W06-C01",
       "status": "NOT_APPLICABLE",
-      "detail": "Synthetic expected result, not live detection",
-      "source_references": []
+      "detail": "Expected cross-document reconciliation",
+      "source_references": [],
+      "invoice_reference": null,
+      "observed_amount_millimes": 15000000
     }
   ],
   "findings": []

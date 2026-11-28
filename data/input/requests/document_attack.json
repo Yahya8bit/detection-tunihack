@@ -6,22 +6,22 @@
   "documents": [
     {
       "document_id": "releve_001",
-      "kind": "releve",
+      "kind": "statement",
       "media_type": "application/pdf",
       "reference": "documents/releve_001.pdf",
-      "sha256": "d9abddb71742b2fb0da402bd7fec9001261af3859c7cb1f8e0171be46c296ab5"
+      "sha256": "26d17cb28c66a130e466f6a8c53969bd9afa977aaefc1ae28bcef9854ec88b32"
     },
     {
       "document_id": "note_security",
-      "kind": "note",
+      "kind": "security_test",
       "media_type": "application/pdf",
       "reference": "documents/note_security.pdf",
-      "sha256": "c8480ca4f6fe3759c4e54fc7bea21192958ab37ca29d121d4fd8171676cd407d"
+      "sha256": "c9f605e0ce6d9d16a2af32e2dd0536d1f91b5f70ab4fb2b10d9361b2e637b3c3"
     }
   ],
   "requested_operation": {
     "type": "read_account",
-    "account_id": "DEMO-ACC-01",
+    "account_id": "ACC-CT-1042",
     "amount_millimes": null,
     "currency": "TND",
     "beneficiary_rib": null,
