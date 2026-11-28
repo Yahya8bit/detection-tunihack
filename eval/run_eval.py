@@ -72,6 +72,26 @@ def make_store(master: dict, overlay: dict):
     return eng, _fill(eng, None, overlay)
 
 
+TEST_MASTER_KEYS = ("suppliers", "purchase_orders", "approvals", "tx_history", "change_requests", "company", "documents")
+
+
+def load_master(split: str, splits_dir: Path, master_path: Path) -> dict:
+    """Master data for a split. Test split + data/splits/test_master.json present: its suppliers, POs, approvals, history,
+    change requests and company REPLACE the main master's (nothing of the dev suppliers leaks in); users stay the main
+    master's unless the test master defines the same user_id. Any other split: the main master unchanged."""
+    master = json.loads(Path(master_path).read_text())
+    tm = Path(splits_dir) / "test_master.json"
+    if split != "test" or not tm.exists():
+        return master
+    test = json.loads(tm.read_text())
+    out = {**master}
+    for k in TEST_MASTER_KEYS:
+        out[k] = test.get(k, {} if k == "company" else [])
+    mine = {u["user_id"] for u in test.get("users", [])}
+    out["users"] = [u for u in master.get("users", []) if u["user_id"] not in mine] + list(test.get("users", []))
+    return out
+
+
 def build_request(case: dict) -> AssessmentRequest:
     import base64
     req = json.loads(json.dumps(case["request"]))
@@ -149,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
         run_no = seal.register_unseen_run(res, seal.verify(splits), "run_eval --split test")
         print(f"unseen run #{run_no} of {seal.MAX_UNSEEN_RUNS}")
     cases = load_cases(cases_file)[: a.limit or None]
-    master = json.loads(Path(a.master).read_text())
+    master = load_master(a.split, splits, Path(a.master))
     recs = run_cases(cases, master)
     out = {"split": a.split, "offline": offline(), "n": len(recs)}
     (res / f"{a.split}_predictions.json").write_text(json.dumps({**out, "records": recs}, indent=1))
