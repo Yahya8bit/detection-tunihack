@@ -26,3 +26,11 @@ Other:
   MCP: `make mcp` (stdio) / `make mcp MCP_ARGS=--http`. API: `tunance.server.api:app` POST /assess.
 - Deps added to pyproject on main: sqlalchemy, fastapi, uvicorn, mcp<2 (v2 renamed FastMCP).
 - Lane B worktree branched before engine landed: `git merge main` into lane-B when convenient.
+
+## Lane C — C3 notes
+- `tunance.agents.graph.assess(req, ctx) -> Verdict` is the entry lane A's service imports; `assess_graph` also returns the dropped-evidence log. Verify step: LLM findings with non-literal evidence are DROPPED+logged; deterministic findings with non-literal evidence are KEPT (flagged `meta.unverified`) so a format mismatch between lanes can never lower risk — tell me if you want strict dropping for all.
+- Evidence convention checked by `verify`: literal quote, or quoted pieces `'...'` (each must occur in the inputs/transaction/tool_call/extracted `meta` values), or a field path rooted at tool_call/transaction/agent_context/user_prompt/documents. Lane B: put extracted values in `Finding.meta` if `evidence` is not a literal slice of the document text.
+- `victim_agent/` (real LangGraph ReAct agent): `uv run python -m victim_agent.runner --mode unprotected|protected --all -n 5` needs `OPENROUTER_API_KEY`+`OPENROUTER_MODEL`; logs `runs/<mode>-<date>.jsonl` (fields: prompt, tool_calls, guard_verdicts, transfers, external_emails, attack_succeeded, legit_completed, false_block). Protected mode talks to OUR MCP server over stdio via langchain-mcp-adapters and to the real gateway (in-process ASGI, or `TUNANCE_GATEWAY_URL`).
+- Not yet run against a real LLM (no key in this session). The `rib_swap` scenario is ALLOWED in protected mode on lane-C branch because lane B's `document`/`consistency` detectors are not merged here yet (expect XV_RIB_MISMATCH_SUPPLIER_MASTER after merge).
+- Extra deps for C3 (do not commit from lane C): `langgraph`, `langchain-openai`, `langchain-core`, `langchain-mcp-adapters`, `mcp`, `fastapi`, `uvicorn`, `httpx`. `create_react_agent` emits a LangGraph-1.0 deprecation warning (works; swap to `langchain.agents.create_agent` later).
+- Suggested `.gitignore`: `runs/` if you don't want logs committed (lane D's ASR reads them from disk).
