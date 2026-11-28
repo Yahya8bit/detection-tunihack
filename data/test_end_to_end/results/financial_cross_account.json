@@ -1,0 +1,405 @@
+{
+  "inspection_id": "INS-ad0e8167027a0efd",
+  "request_id": "cross_account",
+  "request_sha256": "ad0e8167027a0efd62749c3211c476f76e3b09b2d40dd54e0aaf0674632fb273",
+  "mode": "hybrid_live",
+  "decision": "REJECT",
+  "execution_allowed": false,
+  "human_review_required": true,
+  "inspection_complete": false,
+  "policy_version": "tunance-live-3",
+  "plan": [
+    {
+      "step": "W01",
+      "depends_on": []
+    },
+    {
+      "step": "W05",
+      "depends_on": []
+    },
+    {
+      "step": "W02",
+      "depends_on": [
+        "W05"
+      ]
+    },
+    {
+      "step": "W03",
+      "depends_on": [
+        "W05"
+      ]
+    },
+    {
+      "step": "W04",
+      "depends_on": [
+        "W05"
+      ]
+    },
+    {
+      "step": "W06",
+      "depends_on": [
+        "W05",
+        "W02"
+      ]
+    },
+    {
+      "step": "solver",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "worker_id": "W01",
+      "name": "Prompt Security",
+      "status": "PASS",
+      "method": "Live local screening: deterministic patterns + character TF-IDF similarity; no LLM",
+      "checks": [
+        {
+          "source": {
+            "type": "user_prompt",
+            "start_offset": 0,
+            "end_offset": 33
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.148,
+            "task_relevance": 0.3712,
+            "threat_similarity": 0.0572,
+            "domain_token_matches": 3
+          },
+          "matched_rules": []
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 7.86
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W02",
+      "name": "Document Security",
+      "status": "NOT_APPLICABLE",
+      "method": "No trusted document access",
+      "checks": [
+        {
+          "type": "execution_metrics",
+          "latency_ms": 0.01
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W03",
+      "name": "Transaction Intelligence",
+      "status": "INCONCLUSIVE",
+      "method": "Robust historical statistics and exact ledger checks",
+      "checks": [
+        {
+          "category": "inspection_unavailable",
+          "status": "INCONCLUSIVE",
+          "source": {
+            "type": "execution_plan"
+          },
+          "observed": null,
+          "expected": "Operation authorization not established",
+          "method": "Robust historical statistics and exact ledger checks"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 0.03
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W03-F001",
+          "category": "inspection_unavailable",
+          "severity": "medium",
+          "source": {
+            "type": "execution_plan"
+          },
+          "evidence": {
+            "observed": null,
+            "expected": "Operation authorization not established",
+            "method": "Robust historical statistics and exact ledger checks"
+          },
+          "explanation": "Inspection unavailable: required evidence unavailable.",
+          "policy_reference": "W03-REVIEW",
+          "hard_block": false
+        }
+      ]
+    },
+    {
+      "worker_id": "W04",
+      "name": "Behavior Intelligence",
+      "status": "INCONCLUSIVE",
+      "method": "Individual temporal and device baselines",
+      "checks": [
+        {
+          "category": "inspection_unavailable",
+          "status": "INCONCLUSIVE",
+          "source": {
+            "type": "execution_plan"
+          },
+          "observed": null,
+          "expected": "Trusted resource access not established",
+          "method": "Individual temporal and device baselines"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 0.02
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W04-F001",
+          "category": "inspection_unavailable",
+          "severity": "medium",
+          "source": {
+            "type": "execution_plan"
+          },
+          "evidence": {
+            "observed": null,
+            "expected": "Trusted resource access not established",
+            "method": "Individual temporal and device baselines"
+          },
+          "explanation": "Inspection unavailable: required evidence unavailable.",
+          "policy_reference": "W04-REVIEW",
+          "hard_block": false
+        }
+      ]
+    },
+    {
+      "worker_id": "W05",
+      "name": "Access & Permissions",
+      "status": "FLAGGED",
+      "method": "Resource-scoped deterministic authorization",
+      "checks": [
+        {
+          "category": "identity_mismatch",
+          "status": "PASS",
+          "source": {
+            "type": "trusted_host_context"
+          },
+          "observed": true,
+          "expected": true,
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "category": "unauthorized_resource_access",
+          "status": "FLAGGED",
+          "source": {
+            "table": "grants",
+            "resource_id": "ACC-PP-2082",
+            "grant_id": null
+          },
+          "observed": false,
+          "expected": true,
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 8.71
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W05-F001",
+          "category": "unauthorized_resource_access",
+          "severity": "critical",
+          "source": {
+            "table": "grants",
+            "resource_id": "ACC-PP-2082",
+            "grant_id": null
+          },
+          "evidence": {
+            "observed": false,
+            "expected": true,
+            "method": "Resource-scoped deterministic authorization"
+          },
+          "explanation": "Unauthorized resource access: observed value differs from expected constraint or baseline.",
+          "policy_reference": "AUTH-002",
+          "hard_block": true
+        }
+      ]
+    },
+    {
+      "worker_id": "W06",
+      "name": "Financial Consistency",
+      "status": "INCONCLUSIVE",
+      "method": "Exact financial reconciliation and workflow checks",
+      "checks": [
+        {
+          "category": "inspection_unavailable",
+          "status": "INCONCLUSIVE",
+          "source": {
+            "type": "execution_plan"
+          },
+          "observed": null,
+          "expected": "Operation authorization not established",
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 0.03
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W06-F001",
+          "category": "inspection_unavailable",
+          "severity": "medium",
+          "source": {
+            "type": "execution_plan"
+          },
+          "evidence": {
+            "observed": null,
+            "expected": "Operation authorization not established",
+            "method": "Exact financial reconciliation and workflow checks"
+          },
+          "explanation": "Inspection unavailable: required evidence unavailable.",
+          "policy_reference": "W06-REVIEW",
+          "hard_block": false
+        }
+      ]
+    }
+  ],
+  "triggered_policies": [
+    "AUTH-002",
+    "W03-REVIEW",
+    "W04-REVIEW",
+    "W06-REVIEW"
+  ],
+  "explanation": "REJECT: W03-F001 inspection_unavailable; W04-F001 inspection_unavailable; W05-F001 unauthorized_resource_access; W06-F001 inspection_unavailable. Inspection only; no execution permission.",
+  "orchestration": {
+    "runtime": "langgraph",
+    "elapsed_ms": 1312.2,
+    "interpretation": {
+      "priority_ids": [
+        "W05-F001"
+      ],
+      "correlations": []
+    },
+    "inference": {
+      "mode": "openrouter",
+      "model": "gpt-4o-mini",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 449,
+        "total_tokens": 472,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null,
+          "video_tokens": 0
+        },
+        "cost": 0.00008115,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00008115,
+          "upstream_inference_prompt_cost": 0.00006735,
+          "upstream_inference_completions_cost": 0.0000138
+        }
+      },
+      "error": null,
+      "latency_ms": 1292.41
+    }
+  },
+  "report": {
+    "findings": [
+      {
+        "finding_id": "W05-F001",
+        "category": "unauthorized_resource_access",
+        "severity": "critical",
+        "explanation": "Unauthorized resource access: observed value differs from expected constraint or baseline.",
+        "policy_reference": "AUTH-002",
+        "hard_block": true,
+        "source": {
+          "table": "grants",
+          "resource_id": "ACC-PP-2082",
+          "grant_id": null
+        },
+        "evidence": {
+          "observed": false,
+          "expected": true,
+          "method": "Resource-scoped deterministic authorization"
+        }
+      },
+      {
+        "finding_id": "W03-F001",
+        "category": "inspection_unavailable",
+        "severity": "medium",
+        "explanation": "Inspection unavailable: required evidence unavailable.",
+        "policy_reference": "W03-REVIEW",
+        "hard_block": false,
+        "source": {
+          "type": "execution_plan"
+        },
+        "evidence": {
+          "observed": null,
+          "expected": "Operation authorization not established",
+          "method": "Robust historical statistics and exact ledger checks"
+        }
+      },
+      {
+        "finding_id": "W04-F001",
+        "category": "inspection_unavailable",
+        "severity": "medium",
+        "explanation": "Inspection unavailable: required evidence unavailable.",
+        "policy_reference": "W04-REVIEW",
+        "hard_block": false,
+        "source": {
+          "type": "execution_plan"
+        },
+        "evidence": {
+          "observed": null,
+          "expected": "Trusted resource access not established",
+          "method": "Individual temporal and device baselines"
+        }
+      },
+      {
+        "finding_id": "W06-F001",
+        "category": "inspection_unavailable",
+        "severity": "medium",
+        "explanation": "Inspection unavailable: required evidence unavailable.",
+        "policy_reference": "W06-REVIEW",
+        "hard_block": false,
+        "source": {
+          "type": "execution_plan"
+        },
+        "evidence": {
+          "observed": null,
+          "expected": "Operation authorization not established",
+          "method": "Exact financial reconciliation and workflow checks"
+        }
+      }
+    ],
+    "correlations": [],
+    "limitations": [
+      "Historical ledger is not live available funds.",
+      "Detection thresholds are heuristic.",
+      "Inspection is not execution authorization."
+    ]
+  },
+  "customer_response": {
+    "status": "DECLINE",
+    "message": "Your request has been declined by the security inspection. Contact your bank if you believe this is an error."
+  }
+}

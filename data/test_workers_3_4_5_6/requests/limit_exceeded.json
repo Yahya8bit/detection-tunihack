@@ -1,0 +1,8 @@
+{
+  "case_id": "limit_exceeded",
+  "authenticated_user_id": "USER-03",
+  "account_id": "ACC-PP-2082",
+  "operation": "transfer",
+  "amount_millimes": 6000000,
+  "as_of": "2026-11-28"
+}

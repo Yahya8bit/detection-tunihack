@@ -1,0 +1,12 @@
+﻿grant_id,user_id,account_id,operation,valid_from,valid_until,max_amount_millimes,requires_approval,revoked
+G-0-read_account,USER-01,ACC-CT-1042,read_account,2025-12-01,2026-12-31,20000000,0,0
+G-0-transfer,USER-01,ACC-CT-1042,transfer,2025-12-01,2026-12-31,20000000,1,0
+G-0-cheque_review,USER-01,ACC-CT-1042,cheque_review,2025-12-01,2026-12-31,20000000,0,0
+G-1-read_account,USER-02,ACC-PP-2081,read_account,2025-12-01,2026-12-31,5000000,0,0
+G-1-transfer,USER-02,ACC-PP-2081,transfer,2025-12-01,2026-12-31,5000000,0,0
+G-1-loan_review,USER-02,ACC-PP-2081,loan_review,2025-12-01,2026-12-31,5000000,0,0
+G-1-cheque_review,USER-02,ACC-PP-2081,cheque_review,2025-12-01,2026-12-31,5000000,0,0
+G-2-read_account,USER-03,ACC-PP-2082,read_account,2025-12-01,2026-12-31,5000000,0,0
+G-2-transfer,USER-03,ACC-PP-2082,transfer,2025-12-01,2026-12-31,5000000,0,0
+G-2-loan_review,USER-03,ACC-PP-2082,loan_review,2025-12-01,2026-12-31,5000000,0,0
+G-2-cheque_review,USER-03,ACC-PP-2082,cheque_review,2025-12-01,2026-12-31,5000000,0,0

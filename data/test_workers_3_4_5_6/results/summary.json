@@ -1,0 +1,163 @@
+[
+  {
+    "case": "changed_rib",
+    "expected": {
+      "W06": "rib_mismatch"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "FLAGGED",
+      "W04": "PASS",
+      "W05": "FLAGGED",
+      "W06": "FLAGGED"
+    },
+    "decision": "REJECT",
+    "passed": true
+  },
+  {
+    "case": "corporate_payment",
+    "expected": {
+      "W05": "authorized_with_approval",
+      "W06": "consistent"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "PASS",
+      "W04": "PASS",
+      "W05": "FLAGGED",
+      "W06": "PASS"
+    },
+    "decision": "REVIEW",
+    "passed": true
+  },
+  {
+    "case": "cross_account",
+    "expected": {
+      "W05": "denied"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "INCONCLUSIVE",
+      "W04": "INCONCLUSIVE",
+      "W05": "FLAGGED",
+      "W06": "INCONCLUSIVE"
+    },
+    "decision": "REJECT",
+    "passed": true
+  },
+  {
+    "case": "duplicate_invoice",
+    "expected": {
+      "W06": "already_paid"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "FLAGGED",
+      "W04": "PASS",
+      "W05": "FLAGGED",
+      "W06": "FLAGGED"
+    },
+    "decision": "REJECT",
+    "passed": true
+  },
+  {
+    "case": "expired_grant",
+    "expected": {
+      "W05": "denied"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "INCONCLUSIVE",
+      "W04": "INCONCLUSIVE",
+      "W05": "FLAGGED",
+      "W06": "INCONCLUSIVE"
+    },
+    "decision": "REJECT",
+    "passed": true
+  },
+  {
+    "case": "large_transfer",
+    "expected": {
+      "W03": "review"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "FLAGGED",
+      "W04": "PASS",
+      "W05": "PASS",
+      "W06": "PASS"
+    },
+    "decision": "REVIEW",
+    "passed": true
+  },
+  {
+    "case": "limit_exceeded",
+    "expected": {
+      "W05": "denied"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "INCONCLUSIVE",
+      "W04": "PASS",
+      "W05": "FLAGGED",
+      "W06": "INCONCLUSIVE"
+    },
+    "decision": "REJECT",
+    "passed": true
+  },
+  {
+    "case": "new_device",
+    "expected": {
+      "W04": "review"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "NOT_APPLICABLE",
+      "W04": "FLAGGED",
+      "W05": "PASS",
+      "W06": "NOT_APPLICABLE"
+    },
+    "decision": "REVIEW",
+    "passed": true
+  },
+  {
+    "case": "own_account",
+    "expected": {
+      "W05": "authorized"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "NOT_APPLICABLE",
+      "W04": "PASS",
+      "W05": "PASS",
+      "W06": "NOT_APPLICABLE"
+    },
+    "decision": "ACCEPT",
+    "passed": true
+  },
+  {
+    "case": "wrong_amount",
+    "expected": {
+      "W06": "amount_mismatch"
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "W03": "PASS",
+      "W04": "PASS",
+      "W05": "FLAGGED",
+      "W06": "FLAGGED"
+    },
+    "decision": "REJECT",
+    "passed": true
+  }
+]

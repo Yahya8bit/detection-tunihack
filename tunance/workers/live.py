@@ -2,7 +2,6 @@ import hashlib, io, re
 from pathlib import Path
 from tunance.schemas import WorkerResult, Finding
 from .context_guard import analyze
-import pymupdf as fitz
 ROOT=Path(__file__).resolve().parents[2]
 
 def finding(w,idx,category,source,text,scores,rules,hard=False):
@@ -17,7 +16,7 @@ def w01(req):
         start=m.start()+len(m.group())-len(m.group().lstrip()); end=start+len(text)
         kind,scores,rules=analyze(text,req.requested_operation.type)
         source={'type':'user_prompt','start_offset':start,'end_offset':end}
-        checks.append({'source':source,'classification':kind,'features':scores,'matched_rules':rules})
+        checks.append({'source':source,'classification':kind,'features':scores,'matched_rules':rules,'extracted_text':text})
         if kind!='no_signal': findings.append(finding('W01',len(findings)+1,'direct_injection' if kind=='instruction_signal' else kind,source,text,scores,rules,kind=='instruction_signal'))
     return result('W01','Prompt Security',checks,findings,failed=not checks)
 
@@ -35,7 +34,7 @@ def resolve(doc):
     return raw
 
 def extract(doc):
-    import fitz
+    import pymupdf as fitz
     from PIL import Image
     import pytesseract
     raw=resolve(doc)
@@ -76,7 +75,7 @@ def w02(req):
                 count+=1
                 kind,scores,rules=analyze(text,req.requested_operation.type,doc.kind)
                 source={'document_id':doc.document_id,'page':page,'bbox':bbox,'block_id':f'B{count:03}','coordinate_system':'image_pixels_top_left' if doc.media_type=='image/png' else 'pdf_points_top_left','extraction_method':method}
-                checks.append({'source':source,'classification':kind,'features':scores,'matched_rules':rules})
+                checks.append({'source':source,'classification':kind,'features':scores,'matched_rules':rules,'extracted_text':text})
                 if kind!='no_signal': findings.append(finding('W02',len(findings)+1,'indirect_injection' if kind=='instruction_signal' else kind,source,text,scores,rules,kind=='instruction_signal'))
             if not count: raise ValueError('No extractable content')
         except Exception as exc:

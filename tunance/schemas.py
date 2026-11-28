@@ -55,3 +55,6 @@ class Diagnostic(Strict):
     workers: list[WorkerResult]
     triggered_policies: list[str]
     explanation: str
+    orchestration: dict = Field(default_factory=dict)
+    report: dict = Field(default_factory=dict)
+    customer_response: dict = Field(default_factory=dict)

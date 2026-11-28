@@ -1,4 +1,0 @@
-# Tunance — Tunisian synthetic banking corpus
-All persons, companies, financial identifiers and bank records are invented; real Tunisian city and district names are used for context. RIBs use a deliberately non-routable fixture prefix and are not valid banking coordinates. No official logos, seals or signatures. Amounts are integer millimes. VAT and internal approval policies are illustrative, not legal determinations.
-
-The seven existing request IDs and strict schemas are preserved. The bank records contain six months of linked account movements and November activity. The document manifest is ground truth for evaluation, not an input to live OCR or a security authority. The changed invoice is an alternate version, not a second payable invoice. Output files are synthetic expected diagnostics, not actual model findings. The MCP engine replays only exact fixtures. The original generator in the project would overwrite this replacement corpus: do not run it.

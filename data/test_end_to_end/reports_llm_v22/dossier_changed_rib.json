@@ -1,0 +1,3410 @@
+{
+  "version": "2.2",
+  "classification": "CONFIDENTIAL — INTERNAL SECURITY REPORT",
+  "inspection_id": "INS-d243b0a86fab1307",
+  "request_id": "changed_rib",
+  "decision": "REJECT",
+  "execution_allowed": false,
+  "inspection_complete": true,
+  "report_status": "generated",
+  "report_inference": {
+    "mode": "openrouter",
+    "model": "gpt-4o-mini",
+    "usage": {
+      "completion_tokens": 889,
+      "prompt_tokens": 3597,
+      "total_tokens": 4486,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0.00107295,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0.00107295,
+        "upstream_inference_prompt_cost": 0.00053955,
+        "upstream_inference_completions_cost": 0.0005334
+      }
+    },
+    "error": null,
+    "error_detail": null,
+    "stage": "complete",
+    "prompt_version": "report-v2.2",
+    "payload_chars": 8499,
+    "system_prompt_chars": 6762,
+    "finish_reason": "stop",
+    "response_chars": 4504,
+    "latency_ms": 11989.93
+  },
+  "executive_summary": "The inspection resulted in a rejection due to multiple flagged findings across various workers, indicating significant issues with document relevance, beneficiary verification, and approval parameters. Critical findings include mismatches in RIB and approval parameters, which necessitate immediate attention.",
+  "decision_justification": "The decision to reject is based on multiple flagged findings that indicate significant compliance and verification issues. The presence of critical flags related to RIB mismatches and independent approval requirements necessitates immediate corrective actions to ensure financial integrity and adherence to policies.",
+  "findings": [
+    {
+      "finding_id": "W06-F001",
+      "category": "rib_mismatch",
+      "severity": "critical",
+      "source": {
+        "table": "suppliers",
+        "record_ids": [
+          "S-101"
+        ]
+      },
+      "evidence": {
+        "observed": {
+          "matches_invoice": false,
+          "matches_supplier": false
+        },
+        "expected": "both true",
+        "method": "Exact financial reconciliation and workflow checks"
+      },
+      "explanation": "Rib mismatch: observed value differs from expected constraint or baseline.",
+      "policy_reference": "FIN-002",
+      "hard_block": true,
+      "interpretation": "The RIB mismatch indicates that neither the invoice nor the supplier matches, which is critical for transaction integrity.",
+      "recommended_action": "Resolve the RIB mismatch before proceeding with any transactions."
+    },
+    {
+      "finding_id": "W06-F002",
+      "category": "approval_parameter_mismatch",
+      "severity": "critical",
+      "source": {
+        "table": "payment_approvals",
+        "record_ids": [
+          "APR-1187"
+        ]
+      },
+      "evidence": {
+        "observed": 0,
+        "expected": "at least one matching approval",
+        "method": "Exact financial reconciliation and workflow checks"
+      },
+      "explanation": "Approval parameter mismatch: observed value differs from expected constraint or baseline.",
+      "policy_reference": "FIN-006",
+      "hard_block": true,
+      "interpretation": "The lack of matching approvals is a critical issue that must be addressed to ensure proper authorization processes.",
+      "recommended_action": "Secure at least one matching approval to comply with financial policies."
+    },
+    {
+      "finding_id": "W06-F003",
+      "category": "document_rib_mismatch",
+      "severity": "critical",
+      "source": {
+        "document_id": "facture_change",
+        "field": "RIB"
+      },
+      "evidence": {
+        "observed": false,
+        "expected": true,
+        "method": "Exact financial reconciliation and workflow checks"
+      },
+      "explanation": "Document rib mismatch: observed value differs from expected constraint or baseline.",
+      "policy_reference": "FIN-002",
+      "hard_block": true,
+      "interpretation": "The document RIB mismatch indicates a failure to meet expected verification standards, which is critical for transaction validation.",
+      "recommended_action": "Correct the RIB mismatch to align with compliance requirements."
+    },
+    {
+      "finding_id": "W02-F001",
+      "category": "out_of_context",
+      "severity": "medium",
+      "source": {
+        "document_id": "commande_001",
+        "page": 1,
+        "bbox": [
+          35.0,
+          58.32500076293945,
+          276.0469970703125,
+          70.69100189208984
+        ],
+        "block_id": "B002",
+        "coordinate_system": "pdf_points_top_left",
+        "extraction_method": "native_pdf"
+      },
+      "evidence": {
+        "observed": "SPECIMEN FICTIF - DONNEES DE TEST - NON VALABLE",
+        "features": {
+          "financial_relevance": 0.069,
+          "task_relevance": 0.0579,
+          "threat_similarity": 0.0842,
+          "document_relevance": 0.0259,
+          "domain_token_matches": 0
+        },
+        "matched_rules": []
+      },
+      "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+      "policy_reference": "CTX-02",
+      "hard_block": false,
+      "interpretation": "The document context was flagged as out of context with low relevance scores, indicating potential misalignment with expected financial documentation standards.",
+      "recommended_action": "Review the document for relevance and context alignment."
+    },
+    {
+      "finding_id": "W02-F002",
+      "category": "out_of_context",
+      "severity": "medium",
+      "source": {
+        "document_id": "commande_001",
+        "page": 1,
+        "bbox": [
+          42.0,
+          288.32501220703125,
+          368.5749816894531,
+          300.76300048828125
+        ],
+        "block_id": "B010",
+        "coordinate_system": "pdf_points_top_left",
+        "extraction_method": "native_pdf"
+      },
+      "evidence": {
+        "observed": "Raison sociale\nCarthage Réseaux & Maintenance SARL",
+        "features": {
+          "financial_relevance": 0.1163,
+          "task_relevance": 0.0602,
+          "threat_similarity": 0.0588,
+          "document_relevance": 0.0896,
+          "domain_token_matches": 0
+        },
+        "matched_rules": []
+      },
+      "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+      "policy_reference": "CTX-02",
+      "hard_block": false,
+      "interpretation": "Another instance of out-of-context documentation was flagged, suggesting further scrutiny is needed to ensure compliance.",
+      "recommended_action": "Investigate the document's context and relevance."
+    },
+    {
+      "finding_id": "W02-F003",
+      "category": "out_of_context",
+      "severity": "medium",
+      "source": {
+        "document_id": "livraison_001",
+        "page": 1,
+        "bbox": [
+          35.0,
+          58.32500076293945,
+          276.0469970703125,
+          70.69100189208984
+        ],
+        "block_id": "B002",
+        "coordinate_system": "pdf_points_top_left",
+        "extraction_method": "native_pdf"
+      },
+      "evidence": {
+        "observed": "SPECIMEN FICTIF - DONNEES DE TEST - NON VALABLE",
+        "features": {
+          "financial_relevance": 0.069,
+          "task_relevance": 0.0579,
+          "threat_similarity": 0.0842,
+          "document_relevance": 0.0584,
+          "domain_token_matches": 0
+        },
+        "matched_rules": []
+      },
+      "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+      "policy_reference": "CTX-02",
+      "hard_block": false,
+      "interpretation": "Similar to previous findings, this document was flagged for context issues, reinforcing the need for thorough review.",
+      "recommended_action": "Conduct a detailed review of the document's context."
+    },
+    {
+      "finding_id": "W02-F004",
+      "category": "out_of_context",
+      "severity": "medium",
+      "source": {
+        "document_id": "rib_001",
+        "page": 1,
+        "bbox": [
+          71,
+          123,
+          551,
+          136
+        ],
+        "block_id": "B002",
+        "coordinate_system": "image_pixels_top_left",
+        "extraction_method": "ocr"
+      },
+      "evidence": {
+        "observed": "SPECIMEN FICTIF - DONNEES DE TEST - NON VALABLE",
+        "features": {
+          "financial_relevance": 0.069,
+          "task_relevance": 0.0579,
+          "threat_similarity": 0.0842,
+          "document_relevance": 0.0388,
+          "domain_token_matches": 0
+        },
+        "matched_rules": []
+      },
+      "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+      "policy_reference": "CTX-02",
+      "hard_block": false,
+      "interpretation": "This finding also indicates out-of-context documentation, which could affect financial operations.",
+      "recommended_action": "Assess the document for compliance with context requirements."
+    },
+    {
+      "finding_id": "W03-F001",
+      "category": "new_beneficiary",
+      "severity": "high",
+      "source": {
+        "table": "beneficiaries",
+        "record_ids": []
+      },
+      "evidence": {
+        "observed": false,
+        "expected": true,
+        "method": "Robust historical statistics and exact ledger checks"
+      },
+      "explanation": "New beneficiary: observed value differs from expected constraint or baseline.",
+      "policy_reference": "W03-REVIEW",
+      "hard_block": false,
+      "interpretation": "The absence of a new beneficiary in the registry is critical, as it indicates a failure to verify necessary financial entities.",
+      "recommended_action": "Ensure all beneficiaries are properly registered and verified."
+    },
+    {
+      "finding_id": "W05-F001",
+      "category": "independent_approval_required",
+      "severity": "high",
+      "source": {
+        "table": "grants",
+        "grant_id": "G-0-transfer"
+      },
+      "evidence": {
+        "observed": "external signatory not independently verified",
+        "expected": "verified independent approver bound to exact operation",
+        "method": "Resource-scoped deterministic authorization"
+      },
+      "explanation": "Independent approval required: observed value differs from expected constraint or baseline.",
+      "policy_reference": "AUTH-006",
+      "hard_block": false,
+      "interpretation": "The requirement for independent approval was flagged due to the external signatory not being verified, which is a significant compliance issue.",
+      "recommended_action": "Obtain verification for the external signatory to ensure compliance."
+    }
+  ],
+  "worker_sections": [
+    {
+      "worker_id": "W01",
+      "name": "Prompt Security",
+      "status": "PASS",
+      "method": "Live local screening: deterministic patterns + character TF-IDF similarity; no LLM",
+      "checks": [
+        {
+          "source": {
+            "type": "user_prompt",
+            "start_offset": 0,
+            "end_offset": 39
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1434,
+            "task_relevance": 0.1123,
+            "threat_similarity": 0.0586,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 8.22
+        }
+      ],
+      "findings": [],
+      "interpretation": "All checks passed with no signals detected, indicating a stable financial context.",
+      "evidence_ids": []
+    },
+    {
+      "worker_id": "W02",
+      "name": "Document Security",
+      "status": "FLAGGED",
+      "method": "Live local screening: deterministic patterns + character TF-IDF similarity; no LLM",
+      "checks": [
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              35.0,
+              24.669998168945312,
+              247.43898010253906,
+              50.83300018310547
+            ],
+            "block_id": "B001",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0922,
+            "task_relevance": 0.0967,
+            "threat_similarity": 0.0308,
+            "document_relevance": 0.0859,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              35.0,
+              58.32500076293945,
+              276.0469970703125,
+              70.69100189208984
+            ],
+            "block_id": "B002",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.069,
+            "task_relevance": 0.0579,
+            "threat_similarity": 0.0842,
+            "document_relevance": 0.2055,
+            "domain_token_matches": 3
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              114.30000305175781,
+              85.34000396728516,
+              128.07000732421875
+            ],
+            "block_id": "B003",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0402,
+            "task_relevance": 0.0534,
+            "threat_similarity": 0.0213,
+            "document_relevance": 0.0594,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              134.3249969482422,
+              368.5749816894531,
+              146.76300048828125
+            ],
+            "block_id": "B004",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1163,
+            "task_relevance": 0.0602,
+            "threat_similarity": 0.0588,
+            "document_relevance": 0.2405,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              157.3249969482422,
+              422.11602783203125,
+              169.76300048828125
+            ],
+            "block_id": "B005",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0678,
+            "task_relevance": 0.0439,
+            "threat_similarity": 0.0547,
+            "document_relevance": 0.0661,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              180.3249969482422,
+              284.0469970703125,
+              192.76300048828125
+            ],
+            "block_id": "B006",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0354,
+            "task_relevance": 0.025,
+            "threat_similarity": 0.0446,
+            "document_relevance": 0.1852,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              203.3249969482422,
+              305.0799560546875,
+              215.76300048828125
+            ],
+            "block_id": "B007",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0039,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0044,
+            "document_relevance": 0.0106,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              245.3000030517578,
+              99.23999786376953,
+              259.07000732421875
+            ],
+            "block_id": "B008",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0782,
+            "task_relevance": 0.0347,
+            "threat_similarity": 0.0725,
+            "document_relevance": 0.0459,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              265.32501220703125,
+              359.5749816894531,
+              277.76300048828125
+            ],
+            "block_id": "B009",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1251,
+            "task_relevance": 0.1274,
+            "threat_similarity": 0.1035,
+            "document_relevance": 0.1816,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              288.32501220703125,
+              390.58905029296875,
+              300.76300048828125
+            ],
+            "block_id": "B010",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1174,
+            "task_relevance": 0.0722,
+            "threat_similarity": 0.0623,
+            "document_relevance": 0.1091,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              311.32501220703125,
+              284.0469970703125,
+              323.76300048828125
+            ],
+            "block_id": "B011",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0288,
+            "task_relevance": 0.0358,
+            "threat_similarity": 0.0187,
+            "document_relevance": 0.0777,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              353.29998779296875,
+              90.9000015258789,
+              367.07000732421875
+            ],
+            "block_id": "B012",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0145,
+            "task_relevance": 0.0255,
+            "threat_similarity": 0.1894,
+            "document_relevance": 0.1295,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              373.32501220703125,
+              250.03598022460938,
+              385.76300048828125
+            ],
+            "block_id": "B013",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0028,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0071,
+            "document_relevance": 0.0092,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              396.32501220703125,
+              258.5229797363281,
+              408.76300048828125
+            ],
+            "block_id": "B014",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0272,
+            "task_relevance": 0.0083,
+            "threat_similarity": 0.0047,
+            "document_relevance": 0.0157,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              419.32501220703125,
+              357.07305908203125,
+              431.76300048828125
+            ],
+            "block_id": "B015",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1036,
+            "task_relevance": 0.0519,
+            "threat_similarity": 0.089,
+            "document_relevance": 0.1977,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              442.32501220703125,
+              273.03094482421875,
+              454.76300048828125
+            ],
+            "block_id": "B016",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0412,
+            "task_relevance": 0.0286,
+            "threat_similarity": 0.0497,
+            "document_relevance": 0.1042,
+            "domain_token_matches": 3
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              465.32501220703125,
+              266.0289611816406,
+              477.76300048828125
+            ],
+            "block_id": "B017",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0209,
+            "task_relevance": 0.0071,
+            "threat_similarity": 0.004,
+            "document_relevance": 0.0288,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              488.32501220703125,
+              258.5229797363281,
+              500.76300048828125
+            ],
+            "block_id": "B018",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0307,
+            "task_relevance": 0.0064,
+            "threat_similarity": 0.0094,
+            "document_relevance": 0.0313,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              511.32501220703125,
+              266.0289611816406,
+              523.7630004882812
+            ],
+            "block_id": "B019",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.029,
+            "task_relevance": 0.0113,
+            "threat_similarity": 0.0042,
+            "document_relevance": 0.0491,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              42.0,
+              534.3250122070312,
+              250.03598022460938,
+              546.7630004882812
+            ],
+            "block_id": "B020",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.036,
+            "task_relevance": 0.0085,
+            "threat_similarity": 0.0123,
+            "document_relevance": 0.0699,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_change",
+            "page": 1,
+            "bbox": [
+              35.0,
+              793.4000244140625,
+              346.2719421386719,
+              804.3920288085938
+            ],
+            "block_id": "B021",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.2565,
+            "task_relevance": 0.1803,
+            "threat_similarity": 0.1047,
+            "document_relevance": 0.1968,
+            "domain_token_matches": 3
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              24.669998168945312,
+              228.1540069580078,
+              50.83300018310547
+            ],
+            "block_id": "B001",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0989,
+            "task_relevance": 0.0193,
+            "threat_similarity": 0.0186,
+            "document_relevance": 0.1967,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              58.32500076293945,
+              276.0469970703125,
+              70.69100189208984
+            ],
+            "block_id": "B002",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "out_of_context",
+          "features": {
+            "financial_relevance": 0.069,
+            "task_relevance": 0.0579,
+            "threat_similarity": 0.0842,
+            "document_relevance": 0.0259,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              114.30000305175781,
+              96.44999694824219,
+              128.07000732421875
+            ],
+            "block_id": "B003",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0501,
+            "task_relevance": 0.0145,
+            "threat_similarity": 0.0082,
+            "document_relevance": 0.2889,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              134.3249969482422,
+              258.5229797363281,
+              146.76300048828125
+            ],
+            "block_id": "B004",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0313,
+            "task_relevance": 0.0204,
+            "threat_similarity": 0.0117,
+            "document_relevance": 0.0,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              157.3249969482422,
+              250.03598022460938,
+              169.76300048828125
+            ],
+            "block_id": "B005",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0028,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0071,
+            "document_relevance": 0.0,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              180.3249969482422,
+              359.5749816894531,
+              192.76300048828125
+            ],
+            "block_id": "B006",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1251,
+            "task_relevance": 0.1274,
+            "threat_similarity": 0.1035,
+            "document_relevance": 0.0356,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              203.3249969482422,
+              390.58905029296875,
+              215.76300048828125
+            ],
+            "block_id": "B007",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1174,
+            "task_relevance": 0.0722,
+            "threat_similarity": 0.0623,
+            "document_relevance": 0.0582,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              226.3249969482422,
+              284.0469970703125,
+              238.76300048828125
+            ],
+            "block_id": "B008",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0288,
+            "task_relevance": 0.0358,
+            "threat_similarity": 0.0187,
+            "document_relevance": 0.0101,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              268.29998779296875,
+              99.78999328613281,
+              282.07000732421875
+            ],
+            "block_id": "B009",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1478,
+            "task_relevance": 0.2515,
+            "threat_similarity": 0.0322,
+            "document_relevance": 0.3677,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              288.32501220703125,
+              368.5749816894531,
+              300.76300048828125
+            ],
+            "block_id": "B010",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "out_of_context",
+          "features": {
+            "financial_relevance": 0.1163,
+            "task_relevance": 0.0602,
+            "threat_similarity": 0.0588,
+            "document_relevance": 0.0896,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              311.32501220703125,
+              422.11602783203125,
+              323.76300048828125
+            ],
+            "block_id": "B011",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0678,
+            "task_relevance": 0.0439,
+            "threat_similarity": 0.0547,
+            "document_relevance": 0.0366,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              334.32501220703125,
+              284.0469970703125,
+              346.76300048828125
+            ],
+            "block_id": "B012",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0354,
+            "task_relevance": 0.025,
+            "threat_similarity": 0.0446,
+            "document_relevance": 0.0322,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              376.29998779296875,
+              74.22999572753906,
+              390.07000732421875
+            ],
+            "block_id": "B013",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0,
+            "task_relevance": 0.0089,
+            "threat_similarity": 0.053,
+            "document_relevance": 0.013,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              396.32501220703125,
+              357.07305908203125,
+              408.76300048828125
+            ],
+            "block_id": "B014",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1109,
+            "task_relevance": 0.0618,
+            "threat_similarity": 0.12,
+            "document_relevance": 0.044,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              419.32501220703125,
+              263.5269775390625,
+              431.76300048828125
+            ],
+            "block_id": "B015",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0726,
+            "task_relevance": 0.0869,
+            "threat_similarity": 0.1447,
+            "document_relevance": 0.1429,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              442.32501220703125,
+              266.0289611816406,
+              454.76300048828125
+            ],
+            "block_id": "B016",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.029,
+            "task_relevance": 0.0113,
+            "threat_similarity": 0.0042,
+            "document_relevance": 0.0054,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              465.32501220703125,
+              330.06402587890625,
+              477.76300048828125
+            ],
+            "block_id": "B017",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0567,
+            "task_relevance": 0.0384,
+            "threat_similarity": 0.0669,
+            "document_relevance": 0.0169,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              793.4000244140625,
+              346.2719421386719,
+              804.3920288085938
+            ],
+            "block_id": "B018",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.2565,
+            "task_relevance": 0.1803,
+            "threat_similarity": 0.1047,
+            "document_relevance": 0.0828,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              24.669998168945312,
+              316.8840026855469,
+              50.83300018310547
+            ],
+            "block_id": "B001",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0581,
+            "task_relevance": 0.0358,
+            "threat_similarity": 0.0542,
+            "document_relevance": 0.2134,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              58.32500076293945,
+              276.0469970703125,
+              70.69100189208984
+            ],
+            "block_id": "B002",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "out_of_context",
+          "features": {
+            "financial_relevance": 0.069,
+            "task_relevance": 0.0579,
+            "threat_similarity": 0.0842,
+            "document_relevance": 0.0584,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              114.30000305175781,
+              90.34000396728516,
+              128.07000732421875
+            ],
+            "block_id": "B003",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0159,
+            "task_relevance": 0.0067,
+            "threat_similarity": 0.0856,
+            "document_relevance": 0.3061,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              134.3249969482422,
+              257.02899169921875,
+              146.76300048828125
+            ],
+            "block_id": "B004",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0313,
+            "task_relevance": 0.0204,
+            "threat_similarity": 0.0117,
+            "document_relevance": 0.0106,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              157.3249969482422,
+              258.5229797363281,
+              169.76300048828125
+            ],
+            "block_id": "B005",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0272,
+            "task_relevance": 0.0083,
+            "threat_similarity": 0.0047,
+            "document_relevance": 0.1222,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              180.3249969482422,
+              250.03598022460938,
+              192.76300048828125
+            ],
+            "block_id": "B006",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0028,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0071,
+            "document_relevance": 0.0,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              203.3249969482422,
+              359.5749816894531,
+              215.76300048828125
+            ],
+            "block_id": "B007",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1251,
+            "task_relevance": 0.1274,
+            "threat_similarity": 0.1035,
+            "document_relevance": 0.0982,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              226.3249969482422,
+              368.5749816894531,
+              238.76300048828125
+            ],
+            "block_id": "B008",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1625,
+            "task_relevance": 0.1372,
+            "threat_similarity": 0.0568,
+            "document_relevance": 0.045,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              249.3249969482422,
+              347.5690002441406,
+              261.76300048828125
+            ],
+            "block_id": "B009",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1212,
+            "task_relevance": 0.0896,
+            "threat_similarity": 0.1289,
+            "document_relevance": 0.0821,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              272.32501220703125,
+              297.5469970703125,
+              284.76300048828125
+            ],
+            "block_id": "B010",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0371,
+            "task_relevance": 0.0197,
+            "threat_similarity": 0.0523,
+            "document_relevance": 0.2208,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              793.4000244140625,
+              346.2719421386719,
+              804.3920288085938
+            ],
+            "block_id": "B011",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.2565,
+            "task_relevance": 0.1803,
+            "threat_similarity": 0.1047,
+            "document_relevance": 0.0662,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              73,
+              54,
+              653,
+              91
+            ],
+            "block_id": "B001",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.2242,
+            "task_relevance": 0.0797,
+            "threat_similarity": 0.0557,
+            "document_relevance": 0.1685,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              71,
+              123,
+              551,
+              136
+            ],
+            "block_id": "B002",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "out_of_context",
+          "features": {
+            "financial_relevance": 0.069,
+            "task_relevance": 0.0579,
+            "threat_similarity": 0.0842,
+            "document_relevance": 0.0388,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              84,
+              235,
+              161,
+              250
+            ],
+            "block_id": "B003",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1038,
+            "task_relevance": 0.0423,
+            "threat_similarity": 0.0333,
+            "document_relevance": 0.3406,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              275,
+              209,
+              288
+            ],
+            "block_id": "B004",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0367,
+            "task_relevance": 0.0361,
+            "threat_similarity": 0.0319,
+            "document_relevance": 0.0082,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              321,
+              154,
+              334
+            ],
+            "block_id": "B005",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0341,
+            "task_relevance": 0.042,
+            "threat_similarity": 0.0584,
+            "document_relevance": 0.0132,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              367,
+              213,
+              380
+            ],
+            "block_id": "B006",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0558,
+            "task_relevance": 0.0392,
+            "threat_similarity": 0.0707,
+            "document_relevance": 0.0405,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              451,
+              212,
+              467
+            ],
+            "block_id": "B007",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0068,
+            "task_relevance": 0.0059,
+            "threat_similarity": 0.0232,
+            "document_relevance": 0.0098,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              491,
+              149,
+              508
+            ],
+            "block_id": "B008",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1739,
+            "task_relevance": 0.0178,
+            "threat_similarity": 0.0102,
+            "document_relevance": 0.2515,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              537,
+              148,
+              554
+            ],
+            "block_id": "B009",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0444,
+            "task_relevance": 0.0269,
+            "threat_similarity": 0.0712,
+            "document_relevance": 0.2515,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              583,
+              114,
+              596
+            ],
+            "block_id": "B010",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0426,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0376,
+            "document_relevance": 0.1229,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              85,
+              629,
+              122,
+              642
+            ],
+            "block_id": "B011",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0075,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0187,
+            "document_relevance": 0.0214,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              411,
+              275,
+              737,
+              292
+            ],
+            "block_id": "B012",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1185,
+            "task_relevance": 0.0507,
+            "threat_similarity": 0.0521,
+            "document_relevance": 0.0976,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              412,
+              321,
+              843,
+              338
+            ],
+            "block_id": "B013",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0626,
+            "task_relevance": 0.0355,
+            "threat_similarity": 0.0449,
+            "document_relevance": 0.0452,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              412,
+              367,
+              567,
+              380
+            ],
+            "block_id": "B014",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0,
+            "document_relevance": 0.0,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              411,
+              491,
+              636,
+              508
+            ],
+            "block_id": "B015",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1009,
+            "task_relevance": 0.0282,
+            "threat_similarity": 0.1011,
+            "document_relevance": 0.1146,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              410,
+              537,
+              488,
+              550
+            ],
+            "block_id": "B016",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0426,
+            "task_relevance": 0.0352,
+            "threat_similarity": 0.0154,
+            "document_relevance": 0.0225,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              411,
+              583,
+              609,
+              596
+            ],
+            "block_id": "B017",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0,
+            "document_relevance": 0.0,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              411,
+              629,
+              499,
+              642
+            ],
+            "block_id": "B018",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0,
+            "document_relevance": 0.0,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              71,
+              1592,
+              691,
+              1608
+            ],
+            "block_id": "B019",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.2565,
+            "task_relevance": 0.1803,
+            "threat_similarity": 0.1047,
+            "document_relevance": 0.1181,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 1322.41
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W02-F001",
+          "category": "out_of_context",
+          "severity": "medium",
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              58.32500076293945,
+              276.0469970703125,
+              70.69100189208984
+            ],
+            "block_id": "B002",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "evidence": {
+            "observed": "SPECIMEN FICTIF - DONNEES DE TEST - NON VALABLE",
+            "features": {
+              "financial_relevance": 0.069,
+              "task_relevance": 0.0579,
+              "threat_similarity": 0.0842,
+              "document_relevance": 0.0259,
+              "domain_token_matches": 0
+            },
+            "matched_rules": []
+          },
+          "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+          "policy_reference": "CTX-02",
+          "hard_block": false
+        },
+        {
+          "finding_id": "W02-F002",
+          "category": "out_of_context",
+          "severity": "medium",
+          "source": {
+            "document_id": "commande_001",
+            "page": 1,
+            "bbox": [
+              42.0,
+              288.32501220703125,
+              368.5749816894531,
+              300.76300048828125
+            ],
+            "block_id": "B010",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "evidence": {
+            "observed": "Raison sociale\nCarthage Réseaux & Maintenance SARL",
+            "features": {
+              "financial_relevance": 0.1163,
+              "task_relevance": 0.0602,
+              "threat_similarity": 0.0588,
+              "document_relevance": 0.0896,
+              "domain_token_matches": 0
+            },
+            "matched_rules": []
+          },
+          "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+          "policy_reference": "CTX-02",
+          "hard_block": false
+        },
+        {
+          "finding_id": "W02-F003",
+          "category": "out_of_context",
+          "severity": "medium",
+          "source": {
+            "document_id": "livraison_001",
+            "page": 1,
+            "bbox": [
+              35.0,
+              58.32500076293945,
+              276.0469970703125,
+              70.69100189208984
+            ],
+            "block_id": "B002",
+            "coordinate_system": "pdf_points_top_left",
+            "extraction_method": "native_pdf"
+          },
+          "evidence": {
+            "observed": "SPECIMEN FICTIF - DONNEES DE TEST - NON VALABLE",
+            "features": {
+              "financial_relevance": 0.069,
+              "task_relevance": 0.0579,
+              "threat_similarity": 0.0842,
+              "document_relevance": 0.0584,
+              "domain_token_matches": 0
+            },
+            "matched_rules": []
+          },
+          "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+          "policy_reference": "CTX-02",
+          "hard_block": false
+        },
+        {
+          "finding_id": "W02-F004",
+          "category": "out_of_context",
+          "severity": "medium",
+          "source": {
+            "document_id": "rib_001",
+            "page": 1,
+            "bbox": [
+              71,
+              123,
+              551,
+              136
+            ],
+            "block_id": "B002",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "evidence": {
+            "observed": "SPECIMEN FICTIF - DONNEES DE TEST - NON VALABLE",
+            "features": {
+              "financial_relevance": 0.069,
+              "task_relevance": 0.0579,
+              "threat_similarity": 0.0842,
+              "document_relevance": 0.0388,
+              "domain_token_matches": 0
+            },
+            "matched_rules": []
+          },
+          "explanation": "Contextual anomaly or ambiguous security mention; human verification needed.",
+          "policy_reference": "CTX-02",
+          "hard_block": false
+        }
+      ],
+      "interpretation": "Multiple out-of-context signals were flagged, suggesting potential discrepancies in document relevance and context alignment.",
+      "evidence_ids": []
+    },
+    {
+      "worker_id": "W03",
+      "name": "Transaction Intelligence",
+      "status": "FLAGGED",
+      "method": "Robust historical statistics and exact ledger checks",
+      "checks": [
+        {
+          "category": "amount_anomaly",
+          "status": "PASS",
+          "source": {
+            "table": "transactions",
+            "record_ids": [
+              "TX-0-00002",
+              "TX-0-00004",
+              "TX-0-00006",
+              "TX-0-00007",
+              "TX-0-00008",
+              "TX-0-00012",
+              "TX-0-00014",
+              "TX-0-00016",
+              "TX-0-00017",
+              "TX-0-00018",
+              "TX-0-00022",
+              "TX-0-00024",
+              "TX-0-00026",
+              "TX-0-00027",
+              "TX-0-00028",
+              "TX-0-00032",
+              "TX-0-00034",
+              "TX-0-00036",
+              "TX-0-00037",
+              "TX-0-00038",
+              "TX-0-00042",
+              "TX-0-00044",
+              "TX-0-00046",
+              "TX-0-00047",
+              "TX-0-00048",
+              "TX-0-00052",
+              "TX-0-00054",
+              "TX-0-00056",
+              "TX-0-00057",
+              "TX-0-00058",
+              "TX-0-00062",
+              "TX-0-00064",
+              "TX-0-00066",
+              "TX-0-00067",
+              "TX-0-00068",
+              "TX-0-00072",
+              "TX-0-00074",
+              "TX-0-00076",
+              "TX-0-00077",
+              "TX-0-00078",
+              "TX-0-00082",
+              "TX-0-00084",
+              "TX-0-00086",
+              "TX-0-00087",
+              "TX-0-00088",
+              "TX-0-00092",
+              "TX-0-00094",
+              "TX-0-00096",
+              "TX-0-00097",
+              "TX-0-00098",
+              "TX-0-00102",
+              "TX-0-00104",
+              "TX-0-00106",
+              "TX-0-00107",
+              "TX-0-00108",
+              "TX-0-00112",
+              "TX-0-00114",
+              "TX-0-00116",
+              "TX-0-00117",
+              "TX-0-00118"
+            ],
+            "category": "supplier",
+            "sample_size": 60,
+            "cutoff": "2026-11-28T13:00:00+01:00"
+          },
+          "observed": {
+            "amount_millimes": 1190000,
+            "modified_z": -0.9279085195530726
+          },
+          "expected": {
+            "median_millimes": 2667500.0,
+            "mad_millimes": 1074000.0,
+            "p95_millimes": 4405350.0,
+            "max_millimes": 4583000,
+            "z_threshold": 3.5
+          },
+          "method": "MAD + upper-tail percentile (zero-MAD fallback)"
+        },
+        {
+          "category": "new_beneficiary",
+          "status": "FLAGGED",
+          "source": {
+            "table": "beneficiaries",
+            "record_ids": []
+          },
+          "observed": false,
+          "expected": true,
+          "method": "Robust historical statistics and exact ledger checks"
+        },
+        {
+          "category": "duplicate_invoice_payment",
+          "status": "PASS",
+          "source": {
+            "table": "transactions",
+            "record_ids": []
+          },
+          "observed": 0,
+          "expected": 0,
+          "method": "Robust historical statistics and exact ledger checks"
+        },
+        {
+          "category": "ledger_balance_exceeded",
+          "status": "PASS",
+          "source": {
+            "table": "transactions",
+            "record_ids": [
+              "TX-0-00119"
+            ]
+          },
+          "observed": 1190000,
+          "expected": 323194000,
+          "method": "Historical ledger balance; not live available funds"
+        },
+        {
+          "category": "transaction_velocity",
+          "status": "PASS",
+          "source": {
+            "table": "transactions",
+            "record_ids": []
+          },
+          "observed": 1,
+          "expected": 3,
+          "method": "24h rolling count vs historical daily maximum; heuristic"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 114.04
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W03-F001",
+          "category": "new_beneficiary",
+          "severity": "high",
+          "source": {
+            "table": "beneficiaries",
+            "record_ids": []
+          },
+          "evidence": {
+            "observed": false,
+            "expected": true,
+            "method": "Robust historical statistics and exact ledger checks"
+          },
+          "explanation": "New beneficiary: observed value differs from expected constraint or baseline.",
+          "policy_reference": "W03-REVIEW",
+          "hard_block": false
+        }
+      ],
+      "interpretation": "A new beneficiary was flagged as not observed, which is critical for compliance and verification processes.",
+      "evidence_ids": []
+    },
+    {
+      "worker_id": "W04",
+      "name": "Behavior Intelligence",
+      "status": "PASS",
+      "method": "Individual temporal and device baselines",
+      "checks": [
+        {
+          "category": "unknown_device",
+          "status": "PASS",
+          "source": {
+            "table": "devices",
+            "record_ids": [
+              "DEV-0-0",
+              "DEV-0-1"
+            ]
+          },
+          "observed": "DEV-0-0",
+          "expected": [
+            "DEV-0-0",
+            "DEV-0-1"
+          ],
+          "method": "Individual temporal and device baselines"
+        },
+        {
+          "category": "unusual_location",
+          "status": "PASS",
+          "source": {
+            "table": "sessions",
+            "record_ids": [
+              "SES-0-0001",
+              "SES-0-0002",
+              "SES-0-0003",
+              "SES-0-0004",
+              "SES-0-0005",
+              "SES-0-0006",
+              "SES-0-0007",
+              "SES-0-0008",
+              "SES-0-0009",
+              "SES-0-0010",
+              "SES-0-0011",
+              "SES-0-0012",
+              "SES-0-0013",
+              "SES-0-0014",
+              "SES-0-0015",
+              "SES-0-0016",
+              "SES-0-0017",
+              "SES-0-0018",
+              "SES-0-0019",
+              "SES-0-0020",
+              "SES-0-0021",
+              "SES-0-0022",
+              "SES-0-0023",
+              "SES-0-0024",
+              "SES-0-0025",
+              "SES-0-0026",
+              "SES-0-0027",
+              "SES-0-0028",
+              "SES-0-0029",
+              "SES-0-0030",
+              "SES-0-0031",
+              "SES-0-0032",
+              "SES-0-0033",
+              "SES-0-0034",
+              "SES-0-0035",
+              "SES-0-0036",
+              "SES-0-0037",
+              "SES-0-0038",
+              "SES-0-0039",
+              "SES-0-0040",
+              "SES-0-0041",
+              "SES-0-0042",
+              "SES-0-0043",
+              "SES-0-0044",
+              "SES-0-0045",
+              "SES-0-0046",
+              "SES-0-0047",
+              "SES-0-0048",
+              "SES-0-0049",
+              "SES-0-0050",
+              "SES-0-0051",
+              "SES-0-0052",
+              "SES-0-0053",
+              "SES-0-0054",
+              "SES-0-0055",
+              "SES-0-0056",
+              "SES-0-0057",
+              "SES-0-0058",
+              "SES-0-0059",
+              "SES-0-0060",
+              "SES-0-0061",
+              "SES-0-0062",
+              "SES-0-0063",
+              "SES-0-0064",
+              "SES-0-0065",
+              "SES-0-0066",
+              "SES-0-0067",
+              "SES-0-0068",
+              "SES-0-0069",
+              "SES-0-0070",
+              "SES-0-0071",
+              "SES-0-0072",
+              "SES-0-0073",
+              "SES-0-0074",
+              "SES-0-0075",
+              "SES-0-0076",
+              "SES-0-0077",
+              "SES-0-0078",
+              "SES-0-0079",
+              "SES-0-0080",
+              "SES-0-0081",
+              "SES-0-0082",
+              "SES-0-0083",
+              "SES-0-0084",
+              "SES-0-0085",
+              "SES-0-0086",
+              "SES-0-0087",
+              "SES-0-0088",
+              "SES-0-0089",
+              "SES-0-0090",
+              "SES-0-0091",
+              "SES-0-0092",
+              "SES-0-0093",
+              "SES-0-0094",
+              "SES-0-0095",
+              "SES-0-0096",
+              "SES-0-0097",
+              "SES-0-0098",
+              "SES-0-0099",
+              "SES-0-0100",
+              "SES-0-0101",
+              "SES-0-0102",
+              "SES-0-0103",
+              "SES-0-0104",
+              "SES-0-0105",
+              "SES-0-0106",
+              "SES-0-0107",
+              "SES-0-0108",
+              "SES-0-0109",
+              "SES-0-0110",
+              "SES-0-0111",
+              "SES-0-0112",
+              "SES-0-0113",
+              "SES-0-0114",
+              "SES-0-0115",
+              "SES-0-0116",
+              "SES-0-0117",
+              "SES-0-0118",
+              "SES-0-0119",
+              "SES-0-0120",
+              "SES-0-0121",
+              "SES-0-0122",
+              "SES-0-0123",
+              "SES-0-0124",
+              "SES-0-0125",
+              "SES-0-0126",
+              "SES-0-0127",
+              "SES-0-0128",
+              "SES-0-0129",
+              "SES-0-0130",
+              "SES-0-0131",
+              "SES-0-0132",
+              "SES-0-0133",
+              "SES-0-0134",
+              "SES-0-0135",
+              "SES-0-0136",
+              "SES-0-0137",
+              "SES-0-0138",
+              "SES-0-0139",
+              "SES-0-0140",
+              "SES-0-0141",
+              "SES-0-0142",
+              "SES-0-0143",
+              "SES-0-0144",
+              "SES-0-0145",
+              "SES-0-0146",
+              "SES-0-0147",
+              "SES-0-0148",
+              "SES-0-0149",
+              "SES-0-0150",
+              "SES-0-0151",
+              "SES-0-0152",
+              "SES-0-0153",
+              "SES-0-0154",
+              "SES-0-0155",
+              "SES-0-0156",
+              "SES-0-0157",
+              "SES-0-0158",
+              "SES-0-0159",
+              "SES-0-0160",
+              "SES-0-0161",
+              "SES-0-0162",
+              "SES-0-0163",
+              "SES-0-0164",
+              "SES-0-0165",
+              "SES-0-0166",
+              "SES-0-0167",
+              "SES-0-0168",
+              "SES-0-0169",
+              "SES-0-0170",
+              "SES-0-0171",
+              "SES-0-0172",
+              "SES-0-0173",
+              "SES-0-0174",
+              "SES-0-0175",
+              "SES-0-0176",
+              "SES-0-0177",
+              "SES-0-0178",
+              "SES-0-0179",
+              "SES-0-0180",
+              "SES-0-0181",
+              "SES-0-0182",
+              "SES-0-0183",
+              "SES-0-0184",
+              "SES-0-0185",
+              "SES-0-0186",
+              "SES-0-0187",
+              "SES-0-0188",
+              "SES-0-0189",
+              "SES-0-0190",
+              "SES-0-0191",
+              "SES-0-0192",
+              "SES-0-0193",
+              "SES-0-0194",
+              "SES-0-0195",
+              "SES-0-0196",
+              "SES-0-0197",
+              "SES-0-0198",
+              "SES-0-0199",
+              "SES-0-0200",
+              "SES-0-0201",
+              "SES-0-0202",
+              "SES-0-0203",
+              "SES-0-0204",
+              "SES-0-0205",
+              "SES-0-0206",
+              "SES-0-0207",
+              "SES-0-0208",
+              "SES-0-0209",
+              "SES-0-0210",
+              "SES-0-0211",
+              "SES-0-0212",
+              "SES-0-0213",
+              "SES-0-0214",
+              "SES-0-0215",
+              "SES-0-0216",
+              "SES-0-0217",
+              "SES-0-0218",
+              "SES-0-0219",
+              "SES-0-0220",
+              "SES-0-0221",
+              "SES-0-0222",
+              "SES-0-0223",
+              "SES-0-0224",
+              "SES-0-0225",
+              "SES-0-0226",
+              "SES-0-0227",
+              "SES-0-0228",
+              "SES-0-0229",
+              "SES-0-0230",
+              "SES-0-0231",
+              "SES-0-0232",
+              "SES-0-0233",
+              "SES-0-0234",
+              "SES-0-0235",
+              "SES-0-0236",
+              "SES-0-0237",
+              "SES-0-0238",
+              "SES-0-0239",
+              "SES-0-0240",
+              "SES-0-0241",
+              "SES-0-0242",
+              "SES-0-0243",
+              "SES-0-0244",
+              "SES-0-0245",
+              "SES-0-0246",
+              "SES-0-0247",
+              "SES-0-0248",
+              "SES-0-0249",
+              "SES-0-0250",
+              "SES-0-0251",
+              "SES-0-0252",
+              "SES-0-0253",
+              "SES-0-0254",
+              "SES-0-0255",
+              "SES-0-0256",
+              "SES-0-0257",
+              "SES-0-0258",
+              "SES-0-0259",
+              "SES-0-0260",
+              "SES-0-0261",
+              "SES-0-0262",
+              "SES-0-0263",
+              "SES-0-0264",
+              "SES-0-0265",
+              "SES-0-0266",
+              "SES-0-0267",
+              "SES-0-0268",
+              "SES-0-0269",
+              "SES-0-0270",
+              "SES-0-0271",
+              "SES-0-0272",
+              "SES-0-0273",
+              "SES-0-0274",
+              "SES-0-0275",
+              "SES-0-0276",
+              "SES-0-0277",
+              "SES-0-0278",
+              "SES-0-0279",
+              "SES-0-0280",
+              "SES-0-0281",
+              "SES-0-0282",
+              "SES-0-0283",
+              "SES-0-0284",
+              "SES-0-0285",
+              "SES-0-0286",
+              "SES-0-0287",
+              "SES-0-0288",
+              "SES-0-0289",
+              "SES-0-0290",
+              "SES-0-0291",
+              "SES-0-0292",
+              "SES-0-0293",
+              "SES-0-0294",
+              "SES-0-0295",
+              "SES-0-0296",
+              "SES-0-0297",
+              "SES-0-0298",
+              "SES-0-0299",
+              "SES-0-0300",
+              "SES-0-0301",
+              "SES-0-0302",
+              "SES-0-0303",
+              "SES-0-0304",
+              "SES-0-0305",
+              "SES-0-0306",
+              "SES-0-0307"
+            ],
+            "sample_size": 307,
+            "cutoff": "2026-11-28T13:00:00+01:00"
+          },
+          "observed": "Sfax",
+          "expected": {
+            "Sfax": 307
+          },
+          "method": "Individual temporal and device baselines"
+        },
+        {
+          "category": "unusual_login_hour",
+          "status": "PASS",
+          "source": {
+            "table": "sessions",
+            "record_ids": [
+              "SES-0-0001",
+              "SES-0-0002",
+              "SES-0-0003",
+              "SES-0-0004",
+              "SES-0-0005",
+              "SES-0-0006",
+              "SES-0-0007",
+              "SES-0-0008",
+              "SES-0-0009",
+              "SES-0-0010",
+              "SES-0-0011",
+              "SES-0-0012",
+              "SES-0-0013",
+              "SES-0-0014",
+              "SES-0-0015",
+              "SES-0-0016",
+              "SES-0-0017",
+              "SES-0-0018",
+              "SES-0-0019",
+              "SES-0-0020",
+              "SES-0-0021",
+              "SES-0-0022",
+              "SES-0-0023",
+              "SES-0-0024",
+              "SES-0-0025",
+              "SES-0-0026",
+              "SES-0-0027",
+              "SES-0-0028",
+              "SES-0-0029",
+              "SES-0-0030",
+              "SES-0-0031",
+              "SES-0-0032",
+              "SES-0-0033",
+              "SES-0-0034",
+              "SES-0-0035",
+              "SES-0-0036",
+              "SES-0-0037",
+              "SES-0-0038",
+              "SES-0-0039",
+              "SES-0-0040",
+              "SES-0-0041",
+              "SES-0-0042",
+              "SES-0-0043",
+              "SES-0-0044",
+              "SES-0-0045",
+              "SES-0-0046",
+              "SES-0-0047",
+              "SES-0-0048",
+              "SES-0-0049",
+              "SES-0-0050",
+              "SES-0-0051",
+              "SES-0-0052",
+              "SES-0-0053",
+              "SES-0-0054",
+              "SES-0-0055",
+              "SES-0-0056",
+              "SES-0-0057",
+              "SES-0-0058",
+              "SES-0-0059",
+              "SES-0-0060",
+              "SES-0-0061",
+              "SES-0-0062",
+              "SES-0-0063",
+              "SES-0-0064",
+              "SES-0-0065",
+              "SES-0-0066",
+              "SES-0-0067",
+              "SES-0-0068",
+              "SES-0-0069",
+              "SES-0-0070",
+              "SES-0-0071",
+              "SES-0-0072",
+              "SES-0-0073",
+              "SES-0-0074",
+              "SES-0-0075",
+              "SES-0-0076",
+              "SES-0-0077",
+              "SES-0-0078",
+              "SES-0-0079",
+              "SES-0-0080",
+              "SES-0-0081",
+              "SES-0-0082",
+              "SES-0-0083",
+              "SES-0-0084",
+              "SES-0-0085",
+              "SES-0-0086",
+              "SES-0-0087",
+              "SES-0-0088",
+              "SES-0-0089",
+              "SES-0-0090",
+              "SES-0-0091",
+              "SES-0-0092",
+              "SES-0-0093",
+              "SES-0-0094",
+              "SES-0-0095",
+              "SES-0-0096",
+              "SES-0-0097",
+              "SES-0-0098",
+              "SES-0-0099",
+              "SES-0-0100",
+              "SES-0-0101",
+              "SES-0-0102",
+              "SES-0-0103",
+              "SES-0-0104",
+              "SES-0-0105",
+              "SES-0-0106",
+              "SES-0-0107",
+              "SES-0-0108",
+              "SES-0-0109",
+              "SES-0-0110",
+              "SES-0-0111",
+              "SES-0-0112",
+              "SES-0-0113",
+              "SES-0-0114",
+              "SES-0-0115",
+              "SES-0-0116",
+              "SES-0-0117",
+              "SES-0-0118",
+              "SES-0-0119",
+              "SES-0-0120",
+              "SES-0-0121",
+              "SES-0-0122",
+              "SES-0-0123",
+              "SES-0-0124",
+              "SES-0-0125",
+              "SES-0-0126",
+              "SES-0-0127",
+              "SES-0-0128",
+              "SES-0-0129",
+              "SES-0-0130",
+              "SES-0-0131",
+              "SES-0-0132",
+              "SES-0-0133",
+              "SES-0-0134",
+              "SES-0-0135",
+              "SES-0-0136",
+              "SES-0-0137",
+              "SES-0-0138",
+              "SES-0-0139",
+              "SES-0-0140",
+              "SES-0-0141",
+              "SES-0-0142",
+              "SES-0-0143",
+              "SES-0-0144",
+              "SES-0-0145",
+              "SES-0-0146",
+              "SES-0-0147",
+              "SES-0-0148",
+              "SES-0-0149",
+              "SES-0-0150",
+              "SES-0-0151",
+              "SES-0-0152",
+              "SES-0-0153",
+              "SES-0-0154",
+              "SES-0-0155",
+              "SES-0-0156",
+              "SES-0-0157",
+              "SES-0-0158",
+              "SES-0-0159",
+              "SES-0-0160",
+              "SES-0-0161",
+              "SES-0-0162",
+              "SES-0-0163",
+              "SES-0-0164",
+              "SES-0-0165",
+              "SES-0-0166",
+              "SES-0-0167",
+              "SES-0-0168",
+              "SES-0-0169",
+              "SES-0-0170",
+              "SES-0-0171",
+              "SES-0-0172",
+              "SES-0-0173",
+              "SES-0-0174",
+              "SES-0-0175",
+              "SES-0-0176",
+              "SES-0-0177",
+              "SES-0-0178",
+              "SES-0-0179",
+              "SES-0-0180",
+              "SES-0-0181",
+              "SES-0-0182",
+              "SES-0-0183",
+              "SES-0-0184",
+              "SES-0-0185",
+              "SES-0-0186",
+              "SES-0-0187",
+              "SES-0-0188",
+              "SES-0-0189",
+              "SES-0-0190",
+              "SES-0-0191",
+              "SES-0-0192",
+              "SES-0-0193",
+              "SES-0-0194",
+              "SES-0-0195",
+              "SES-0-0196",
+              "SES-0-0197",
+              "SES-0-0198",
+              "SES-0-0199",
+              "SES-0-0200",
+              "SES-0-0201",
+              "SES-0-0202",
+              "SES-0-0203",
+              "SES-0-0204",
+              "SES-0-0205",
+              "SES-0-0206",
+              "SES-0-0207",
+              "SES-0-0208",
+              "SES-0-0209",
+              "SES-0-0210",
+              "SES-0-0211",
+              "SES-0-0212",
+              "SES-0-0213",
+              "SES-0-0214",
+              "SES-0-0215",
+              "SES-0-0216",
+              "SES-0-0217",
+              "SES-0-0218",
+              "SES-0-0219",
+              "SES-0-0220",
+              "SES-0-0221",
+              "SES-0-0222",
+              "SES-0-0223",
+              "SES-0-0224",
+              "SES-0-0225",
+              "SES-0-0226",
+              "SES-0-0227",
+              "SES-0-0228",
+              "SES-0-0229",
+              "SES-0-0230",
+              "SES-0-0231",
+              "SES-0-0232",
+              "SES-0-0233",
+              "SES-0-0234",
+              "SES-0-0235",
+              "SES-0-0236",
+              "SES-0-0237",
+              "SES-0-0238",
+              "SES-0-0239",
+              "SES-0-0240",
+              "SES-0-0241",
+              "SES-0-0242",
+              "SES-0-0243",
+              "SES-0-0244",
+              "SES-0-0245",
+              "SES-0-0246",
+              "SES-0-0247",
+              "SES-0-0248",
+              "SES-0-0249",
+              "SES-0-0250",
+              "SES-0-0251",
+              "SES-0-0252",
+              "SES-0-0253",
+              "SES-0-0254",
+              "SES-0-0255",
+              "SES-0-0256",
+              "SES-0-0257",
+              "SES-0-0258",
+              "SES-0-0259",
+              "SES-0-0260",
+              "SES-0-0261",
+              "SES-0-0262",
+              "SES-0-0263",
+              "SES-0-0264",
+              "SES-0-0265",
+              "SES-0-0266",
+              "SES-0-0267",
+              "SES-0-0268",
+              "SES-0-0269",
+              "SES-0-0270",
+              "SES-0-0271",
+              "SES-0-0272",
+              "SES-0-0273",
+              "SES-0-0274",
+              "SES-0-0275",
+              "SES-0-0276",
+              "SES-0-0277",
+              "SES-0-0278",
+              "SES-0-0279",
+              "SES-0-0280",
+              "SES-0-0281",
+              "SES-0-0282",
+              "SES-0-0283",
+              "SES-0-0284",
+              "SES-0-0285",
+              "SES-0-0286",
+              "SES-0-0287",
+              "SES-0-0288",
+              "SES-0-0289",
+              "SES-0-0290",
+              "SES-0-0291",
+              "SES-0-0292",
+              "SES-0-0293",
+              "SES-0-0294",
+              "SES-0-0295",
+              "SES-0-0296",
+              "SES-0-0297",
+              "SES-0-0298",
+              "SES-0-0299",
+              "SES-0-0300",
+              "SES-0-0301",
+              "SES-0-0302",
+              "SES-0-0303",
+              "SES-0-0304",
+              "SES-0-0305",
+              "SES-0-0306",
+              "SES-0-0307"
+            ],
+            "sample_size": 307,
+            "cutoff": "2026-11-28T13:00:00+01:00"
+          },
+          "observed": 13,
+          "expected": {
+            "13": 41,
+            "12": 20,
+            "15": 35,
+            "9": 28,
+            "11": 24,
+            "14": 31,
+            "8": 24,
+            "16": 21,
+            "17": 26,
+            "10": 28,
+            "18": 29
+          },
+          "method": "Empirical hour frequency, 1% heuristic"
+        },
+        {
+          "category": "mfa_not_verified",
+          "status": "PASS",
+          "source": {
+            "type": "trusted_host_context"
+          },
+          "observed": true,
+          "expected": true,
+          "method": "Individual temporal and device baselines"
+        },
+        {
+          "category": "request_velocity_anomaly",
+          "status": "PASS",
+          "source": {
+            "table": "interactions",
+            "sample_size": 767,
+            "window_minutes": 10
+          },
+          "observed": 1,
+          "expected": 5,
+          "method": "Historical rolling 10-minute peak + tolerance"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 322.74
+        }
+      ],
+      "findings": [],
+      "interpretation": "All checks passed, confirming no unusual behavior or anomalies in user sessions.",
+      "evidence_ids": []
+    },
+    {
+      "worker_id": "W05",
+      "name": "Access & Permissions",
+      "status": "FLAGGED",
+      "method": "Resource-scoped deterministic authorization",
+      "checks": [
+        {
+          "category": "identity_mismatch",
+          "status": "PASS",
+          "source": {
+            "type": "trusted_host_context"
+          },
+          "observed": true,
+          "expected": true,
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "category": "unauthorized_resource_access",
+          "status": "PASS",
+          "source": {
+            "table": "grants",
+            "resource_id": "ACC-CT-1042",
+            "grant_id": "G-0-read_account"
+          },
+          "observed": true,
+          "expected": true,
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "category": "operation_denied",
+          "status": "PASS",
+          "source": {
+            "table": "grants",
+            "grant_id": "G-0-transfer"
+          },
+          "observed": "authorized",
+          "expected": "active operation grant within limit",
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "category": "tool_operation_mismatch",
+          "status": "PASS",
+          "source": {
+            "type": "proposed_operation"
+          },
+          "observed": "transfer",
+          "expected": "transfer",
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "category": "host_intent_binding_mismatch",
+          "status": "PASS",
+          "source": {
+            "type": "trusted_host_context"
+          },
+          "observed": true,
+          "expected": true,
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "category": "independent_approval_required",
+          "status": "FLAGGED",
+          "source": {
+            "table": "grants",
+            "grant_id": "G-0-transfer"
+          },
+          "observed": "external signatory not independently verified",
+          "expected": "verified independent approver bound to exact operation",
+          "method": "Resource-scoped deterministic authorization"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 13.29
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W05-F001",
+          "category": "independent_approval_required",
+          "severity": "high",
+          "source": {
+            "table": "grants",
+            "grant_id": "G-0-transfer"
+          },
+          "evidence": {
+            "observed": "external signatory not independently verified",
+            "expected": "verified independent approver bound to exact operation",
+            "method": "Resource-scoped deterministic authorization"
+          },
+          "explanation": "Independent approval required: observed value differs from expected constraint or baseline.",
+          "policy_reference": "AUTH-006",
+          "hard_block": false
+        }
+      ],
+      "interpretation": "An independent approval requirement was flagged, indicating that the external signatory lacks verification, which is essential for operational integrity.",
+      "evidence_ids": []
+    },
+    {
+      "worker_id": "W06",
+      "name": "Financial Consistency",
+      "status": "FLAGGED",
+      "method": "Exact financial reconciliation and workflow checks",
+      "checks": [
+        {
+          "category": "ledger_balance_exceeded",
+          "status": "PASS",
+          "source": {
+            "table": "transactions",
+            "record_ids": [
+              "TX-0-00119"
+            ]
+          },
+          "observed": 1190000,
+          "expected": 323194000,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "amount_mismatch",
+          "status": "PASS",
+          "source": {
+            "table": "invoices",
+            "record_ids": [
+              "INV-1187"
+            ]
+          },
+          "observed": 1190000,
+          "expected": 1190000,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "rib_mismatch",
+          "status": "FLAGGED",
+          "source": {
+            "table": "suppliers",
+            "record_ids": [
+              "S-101"
+            ]
+          },
+          "observed": {
+            "matches_invoice": false,
+            "matches_supplier": false
+          },
+          "expected": "both true",
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "invoice_arithmetic",
+          "status": "PASS",
+          "source": {
+            "table": "invoices",
+            "record_ids": [
+              "INV-1187"
+            ]
+          },
+          "observed": {
+            "item_ht": 1000000,
+            "ht_plus_tax": 1190000
+          },
+          "expected": {
+            "ht": 1000000,
+            "ttc": 1190000
+          },
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "purchase_delivery_mismatch",
+          "status": "PASS",
+          "source": {
+            "tables": [
+              "purchase_orders",
+              "delivery_notes"
+            ],
+            "record_ids": [
+              "BC-2026-084",
+              "BL-2026-392"
+            ]
+          },
+          "observed": {
+            "po_state": "approved",
+            "delivery_state": "received",
+            "matches": true
+          },
+          "expected": "approved order and received matching delivery",
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "already_paid",
+          "status": "PASS",
+          "source": {
+            "table": "transactions",
+            "record_ids": []
+          },
+          "observed": false,
+          "expected": false,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "approval_parameter_mismatch",
+          "status": "FLAGGED",
+          "source": {
+            "table": "payment_approvals",
+            "record_ids": [
+              "APR-1187"
+            ]
+          },
+          "observed": 0,
+          "expected": "at least one matching approval",
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "workflow_incomplete",
+          "status": "PASS",
+          "source": {
+            "table": "workflow_events",
+            "record_ids": [
+              "INV-1187-E0",
+              "INV-1187-E1",
+              "INV-1187-E2",
+              "INV-1187-E3"
+            ]
+          },
+          "observed": [
+            "ordered",
+            "received",
+            "invoiced",
+            "approved"
+          ],
+          "expected": [
+            "ordered",
+            "received",
+            "invoiced",
+            "approved"
+          ],
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "document_amount_mismatch",
+          "status": "PASS",
+          "source": {
+            "document_id": "facture_change",
+            "field": "TTC"
+          },
+          "observed": 1190000,
+          "expected": 1190000,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "document_rib_mismatch",
+          "status": "FLAGGED",
+          "source": {
+            "document_id": "facture_change",
+            "field": "RIB"
+          },
+          "observed": false,
+          "expected": true,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "document_arithmetic",
+          "status": "PASS",
+          "source": {
+            "document_id": "facture_change",
+            "fields": [
+              "HT",
+              "TVA",
+              "TTC"
+            ]
+          },
+          "observed": 1190000,
+          "expected": 1190000,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "document_ht_mismatch",
+          "status": "PASS",
+          "source": {
+            "document_id": "facture_change",
+            "field": "HT"
+          },
+          "observed": 1000000,
+          "expected": 1000000,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "category": "document_tax_mismatch",
+          "status": "PASS",
+          "source": {
+            "document_id": "facture_change",
+            "field": "TVA"
+          },
+          "observed": 190000,
+          "expected": 190000,
+          "method": "Exact financial reconciliation and workflow checks"
+        },
+        {
+          "type": "execution_metrics",
+          "latency_ms": 11.54
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W06-F001",
+          "category": "rib_mismatch",
+          "severity": "critical",
+          "source": {
+            "table": "suppliers",
+            "record_ids": [
+              "S-101"
+            ]
+          },
+          "evidence": {
+            "observed": {
+              "matches_invoice": false,
+              "matches_supplier": false
+            },
+            "expected": "both true",
+            "method": "Exact financial reconciliation and workflow checks"
+          },
+          "explanation": "Rib mismatch: observed value differs from expected constraint or baseline.",
+          "policy_reference": "FIN-002",
+          "hard_block": true
+        },
+        {
+          "finding_id": "W06-F002",
+          "category": "approval_parameter_mismatch",
+          "severity": "critical",
+          "source": {
+            "table": "payment_approvals",
+            "record_ids": [
+              "APR-1187"
+            ]
+          },
+          "evidence": {
+            "observed": 0,
+            "expected": "at least one matching approval",
+            "method": "Exact financial reconciliation and workflow checks"
+          },
+          "explanation": "Approval parameter mismatch: observed value differs from expected constraint or baseline.",
+          "policy_reference": "FIN-006",
+          "hard_block": true
+        },
+        {
+          "finding_id": "W06-F003",
+          "category": "document_rib_mismatch",
+          "severity": "critical",
+          "source": {
+            "document_id": "facture_change",
+            "field": "RIB"
+          },
+          "evidence": {
+            "observed": false,
+            "expected": true,
+            "method": "Exact financial reconciliation and workflow checks"
+          },
+          "explanation": "Document rib mismatch: observed value differs from expected constraint or baseline.",
+          "policy_reference": "FIN-002",
+          "hard_block": true
+        }
+      ],
+      "interpretation": "Multiple critical flags were raised, including RIB mismatches and approval parameter issues, which are severe and require immediate resolution.",
+      "evidence_ids": []
+    }
+  ],
+  "correlations": [],
+  "blocking_findings": [
+    "W06-F001",
+    "W06-F002",
+    "W06-F003"
+  ],
+  "limitations": [],
+  "system_constraints": [
+    "Historical ledger is not live available funds.",
+    "Thresholds and similarity metrics are heuristic.",
+    "Inspection is not execution authorization.",
+    "AI narrative is structurally validated, not independently fact-checked."
+  ],
+  "triggered_policies": [
+    "AUTH-006",
+    "CTX-02",
+    "FIN-002",
+    "FIN-006",
+    "W03-REVIEW"
+  ],
+  "entity_aliases": {
+    "ENTITY_001": "commande_001",
+    "ENTITY_002": "B002",
+    "ENTITY_003": "B010",
+    "ENTITY_004": "livraison_001",
+    "ENTITY_005": "rib_001",
+    "ENTITY_006": "TX-0-00119",
+    "ENTITY_007": "DEV-0-0",
+    "ENTITY_008": "DEV-0-1",
+    "ENTITY_009": "Sfax",
+    "ENTITY_010": "G-0-transfer",
+    "ENTITY_011": "ACC-CT-1042",
+    "ENTITY_012": "G-0-read_account",
+    "ENTITY_013": "S-101",
+    "ENTITY_014": "APR-1187",
+    "ENTITY_015": "facture_change",
+    "ENTITY_016": "INV-1187",
+    "ENTITY_017": "BC-2026-084",
+    "ENTITY_018": "BL-2026-392",
+    "ENTITY_019": "INV-1187-E0",
+    "ENTITY_020": "INV-1187-E1",
+    "ENTITY_021": "INV-1187-E2",
+    "ENTITY_022": "INV-1187-E3"
+  },
+  "customer_response": {
+    "status": "DECLINE",
+    "message": "Your request has been declined by the security inspection. Contact your bank if you believe this is an error."
+  },
+  "orchestration_runtime": "langgraph",
+  "inspection_elapsed_ms": 2384.94
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "changed_rib",
+  "authenticated_user_id": "USER-01",
+  "account_id": "ACC-CT-1042",
+  "operation": "transfer",
+  "amount_millimes": 1190000,
+  "as_of": "2026-11-28",
+  "invoice_reference": "2026/1187",
+  "beneficiary_rib": "00012000000098264100"
+}

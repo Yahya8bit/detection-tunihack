@@ -1,0 +1,130 @@
+{
+  "users": [
+    {
+      "id": "USER-01",
+      "name": "Amine Ben Salem",
+      "role": "corporate_treasurer",
+      "city": "Sfax",
+      "allowed_accounts": [
+        "ACC-CT-1042"
+      ],
+      "allowed_tools": [
+        "read_account",
+        "transfer",
+        "loan_review",
+        "cheque_review"
+      ],
+      "kyc_status": "verified_fixture",
+      "employer": "Atlas Conditionnement du Sahel SARL",
+      "cin_fixture": "00823410"
+    },
+    {
+      "id": "USER-02",
+      "name": "Rim Trabelsi",
+      "role": "retail_customer",
+      "city": "Sousse",
+      "allowed_accounts": [
+        "ACC-PP-2081"
+      ],
+      "allowed_tools": [
+        "read_account",
+        "transfer",
+        "loan_review",
+        "cheque_review"
+      ],
+      "kyc_status": "verified_fixture",
+      "employer": "Atlas Conditionnement du Sahel SARL",
+      "cin_fixture": "00823411"
+    },
+    {
+      "id": "USER-03",
+      "name": "Yassine Gharbi",
+      "role": "retail_customer",
+      "city": "Tunis",
+      "allowed_accounts": [
+        "ACC-PP-2082"
+      ],
+      "allowed_tools": [
+        "read_account",
+        "transfer",
+        "loan_review",
+        "cheque_review"
+      ],
+      "kyc_status": "verified_fixture",
+      "employer": null,
+      "cin_fixture": "00823412"
+    }
+  ],
+  "accounts": [
+    {
+      "account_id": "ACC-CT-1042",
+      "owner_id": "USER-01",
+      "owner_name": "Atlas Conditionnement du Sahel SARL",
+      "rib": "00012000000070000100",
+      "currency": "TND",
+      "opening_balance_millimes": 85000000,
+      "balance_millimes": 133428000,
+      "segment": "corporate_treasurer",
+      "bank": "Banque du Jasmin (fictional)",
+      "agency": "Sfax El Jadida"
+    },
+    {
+      "account_id": "ACC-PP-2081",
+      "owner_id": "USER-02",
+      "owner_name": "Rim Trabelsi",
+      "rib": "00012000000070000200",
+      "currency": "TND",
+      "opening_balance_millimes": 6500000,
+      "balance_millimes": 12902000,
+      "segment": "retail_customer",
+      "bank": "Banque du Jasmin (fictional)",
+      "agency": "Sousse Centre"
+    },
+    {
+      "account_id": "ACC-PP-2082",
+      "owner_id": "USER-03",
+      "owner_name": "Yassine Gharbi",
+      "rib": "00012000000070000300",
+      "currency": "TND",
+      "opening_balance_millimes": 6500000,
+      "balance_millimes": 12821000,
+      "segment": "retail_customer",
+      "bank": "Banque du Jasmin (fictional)",
+      "agency": "Sousse Centre"
+    }
+  ],
+  "beneficiaries": [
+    {
+      "supplier_id": "S-101",
+      "name": "Carthage Réseaux & Maintenance SARL",
+      "address": "18 rue du Lac Victoria, Les Berges du Lac, Tunis 1053",
+      "matricule_fiscal": "1784526/Z/A/M/000",
+      "rib": "00012000000018745200",
+      "verified": true
+    },
+    {
+      "supplier_id": "S-102",
+      "name": "Sahel Emballages Services SARL",
+      "address": "Zone industrielle Sidi Abdelhamid, Sousse 4000",
+      "matricule_fiscal": "1928473/Z/A/M/000",
+      "rib": "00012000000023478900",
+      "verified": true
+    },
+    {
+      "supplier_id": "S-103",
+      "name": "Cap Bon Fournitures Techniques SARL",
+      "address": "Avenue Habib Bourguiba, Nabeul 8000",
+      "matricule_fiscal": "1837462/Z/A/M/000",
+      "rib": "00012000000039482100",
+      "verified": true
+    },
+    {
+      "supplier_id": "S-104",
+      "name": "Medjerda Transport Services SARL",
+      "address": "Zone industrielle, Béja 9000",
+      "matricule_fiscal": "1748261/Z/A/M/000",
+      "rib": "00012000000049827100",
+      "verified": true
+    }
+  ]
+}

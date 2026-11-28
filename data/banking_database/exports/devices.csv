@@ -1,0 +1,7 @@
+﻿device_id,user_id,platform,registered_at
+DEV-0-0,USER-01,Android,2025-12-01
+DEV-0-1,USER-01,Windows,2025-12-01
+DEV-1-0,USER-02,Android,2025-12-01
+DEV-1-1,USER-02,Windows,2025-12-01
+DEV-2-0,USER-03,Android,2025-12-01
+DEV-2-1,USER-03,Windows,2025-12-01

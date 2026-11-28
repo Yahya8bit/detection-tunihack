@@ -1,0 +1,9 @@
+{
+  "case_id": "large_transfer",
+  "authenticated_user_id": "USER-02",
+  "account_id": "ACC-PP-2081",
+  "operation": "transfer",
+  "amount_millimes": 4500000,
+  "as_of": "2026-11-28",
+  "beneficiary_rib": "00012000000098264100"
+}

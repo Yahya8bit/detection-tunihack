@@ -1,0 +1,8 @@
+{
+  "case_id": "own_account",
+  "authenticated_user_id": "USER-02",
+  "account_id": "ACC-PP-2081",
+  "operation": "read_account",
+  "amount_millimes": null,
+  "as_of": "2026-11-28"
+}
