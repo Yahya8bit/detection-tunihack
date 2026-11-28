@@ -1,4 +1,5 @@
 export TUNANCE_OFFLINE ?= 1
+MASTER ?= tests/fixtures/master_small.json
 UV ?= $(HOME)/.local/bin/uv
 RUN = $(UV) run
 
@@ -7,7 +8,7 @@ setup:
 test:
 	$(RUN) ruff check src tests && $(RUN) pytest -q
 seed:
-	@echo "seed: not implemented (lane A: store/seed.py)"
+	$(RUN) python -m tunance.store.seed $(MASTER)
 data:
 	@echo "data: not implemented (lane D: data/generator)"
 eval:
