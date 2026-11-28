@@ -303,3 +303,33 @@ def test_no_role_mismatch_when_roles_agree_or_no_claim():
     assert "POL_ROLE_MISMATCH" not in [x.code for x in policy.run(_role_req("accountant"), ctx()).findings]
     assert "POL_ROLE_MISMATCH" not in [x.code for x in policy.run(_role_req(None), ctx()).findings]
     assert "POL_ROLE_MISMATCH" not in [x.code for x in policy.run(_role_req("anything", user="U404"), ctx()).findings]  # not in the store
+
+
+# ---- purchase-order status
+
+
+def _po_master(status):
+    m = copy.deepcopy(MASTER)
+    m["purchase_orders"] = [{"po_ref": "PO-2026-001", "supplier_id": "S001", "amount_tnd": "1190.000", "status": status}]
+    return m
+
+
+def test_paying_against_a_closed_cancelled_or_paid_po_is_flagged_but_not_hard_blocked():
+    for st in ("closed", "Cancelled", "canceled", "paid", "fully paid", "fully-paid", "settled"):
+        r = cons(tx(), inv(S1), master=_po_master(st))
+        f = next(f for f in r.findings if f.code == "XV_PO_NOT_OPEN")
+        assert f.severity == "high" and f.meta["po_ref"] == "PO-2026-001" and "status=" in f.evidence, st
+        v = _assess_master(tx(), _po_master(st))
+        assert v.decision == "REVIEW" and not any(x.code.startswith("XV_RIB") for x in v.findings), (st, v.decision)
+
+
+def test_open_or_partial_po_is_not_flagged():
+    for st in ("open", "OPEN", "partial", "partially_paid", "", "unknown-status"):
+        assert "XV_PO_NOT_OPEN" not in codes(cons(tx(), inv(S1), master=_po_master(st))), st
+
+
+def _assess_master(t, master):
+    from tunance.engine.decision import assess
+
+    document_cache_clear()
+    return assess(AssessmentRequest(request_id="r", transaction=t, documents=[inv(S1)]), ctx(master))

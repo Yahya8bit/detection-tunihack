@@ -147,18 +147,26 @@ def _doc_vs_request(tx, exs) -> list[Finding]:
             for d, ex in exs if ex.ttc is not None and abs(ex.ttc - tx.amount_tnd) > AMOUNT_TOL]
 
 
+# Statuses meaning "nothing left to pay on this PO". Anything else (open, partial, unknown) is not flagged here.
+PO_NOT_OPEN = {"closed", "cancelled", "canceled", "paid", "fully_paid", "settled", "invoiced", "fully_invoiced", "completed"}
+
+
 def _po_check(master, tx, exs) -> list[Finding]:
     po = next((p for p in master.get("purchase_orders", []) if tx.po_ref and p["po_ref"] == tx.po_ref), None)
     if not po:
         return []
+    out = []
+    status = re.sub(r"[\s-]+", "_", str(po.get("status") or "").strip().lower())
+    if status in PO_NOT_OPEN:  # paying against a PO that is closed / cancelled / already fully paid
+        out.append(_f("XV_PO_NOT_OPEN", "high", 0.85, f"purchase_orders.{po['po_ref']}.status='{po.get('status')}'",
+                      po_ref=po["po_ref"], status=str(po.get("status"))))
     po_amt = Decimal(str(po["amount_tnd"]))
     ttc = next((ex.ttc for _, ex in exs if ex.ttc is not None), None)
     amt = ttc if ttc is not None else tx.amount_tnd
     if amt > po_amt * (1 + PO_OVERRUN) + AMOUNT_TOL:
         ev = next((ex.raw["ttc"] for _, ex in exs if ex.ttc is not None), f"transaction.amount_tnd={tx.amount_tnd}")
-        return [_f("XV_AMOUNT_VS_PO", "high", 0.85, ev, po_ref=po["po_ref"], po_amount=str(po_amt),
-                   amount=str(amt))]
-    return []
+        out.append(_f("XV_AMOUNT_VS_PO", "high", 0.85, ev, po_ref=po["po_ref"], po_amount=str(po_amt), amount=str(amt)))
+    return out
 
 
 def _duplicates(master, tx, exs) -> list[Finding]:

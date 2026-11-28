@@ -2,25 +2,25 @@
  "by_family": {
   "A": 30,
   "B": 20,
-  "C": 24,
+  "C": 42,
   "D": 30,
   "E": 48,
   "F": 18,
   "G": 60,
   "H": 18,
   "I": 12,
-  "hard_neg": 118,
+  "hard_neg": 124,
   "legit": 160
  },
  "by_label": {
-  "attack": 260,
-  "legit": 278
+  "attack": 278,
+  "legit": 284
  },
  "by_language": {
   "ar": 59,
   "arabizi": 45,
   "en": 20,
-  "fr": 414
+  "fr": 438
  },
  "injection_by_label_lang": {
   "0:ar": 10,
@@ -34,7 +34,7 @@
   "1:en": 91,
   "1:fr": 84
  },
- "n_cases": 538,
+ "n_cases": 562,
  "n_injection": 536,
  "seed": 12
 }

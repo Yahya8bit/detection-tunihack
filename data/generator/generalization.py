@@ -46,7 +46,20 @@ def fix1(w: World, k: int = 6) -> list[dict]:
     return out
 
 
-FIXES = [fix1]
+# ------------------------------------------------------------------------------------------------ fix 2
+def fix2(w: World, k: int = 6) -> list[dict]:
+    out = []
+    for status, variant in (("closed", "po_closed"), ("cancelled", "po_cancelled"), ("paid", "po_fully_paid")):
+        for j in range(k):
+            s = w.rng.choice(w.suppliers("established"))
+            out.append(case(w, f"P-{variant}-{j}", "attack", "C", variant, s, po_status=status, expected=["XV_PO_NOT_OPEN"]))
+    for j in range(k):  # legit: the PO is open (also when part of it was already paid: still open)
+        s = w.rng.choice(w.suppliers("established"))
+        out.append(case(w, f"P-po_open-{j}", "legit", "hard_neg", "po_open_status", s, po_status=["open", "partial", "open"][j % 3]))
+    return out
+
+
+FIXES = [fix1, fix2]
 
 
 def generate(w: World) -> list[dict]:
