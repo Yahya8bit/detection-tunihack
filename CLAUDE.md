@@ -36,6 +36,7 @@ Read `docs/BUILD_PLAN.md` before doing anything. This file is the short list of 
 12. **Own the AI:** the learned injection classifier and the anomaly-model ablation are core, not optional. Every eval run
     reports FPR on legitimate cases, per-slice FPR (supplier age, amount band, language incl. Arabizi), and REVIEW rate.
 13. Wording rule: user-facing text says "operation flagged / suspicious", never accuses a person.
+15. Never pipe `make test` (or any check) into `tail`/`grep`/`head`; a failed check must fail the command.
 
 ## Stack
 Python 3.11, `uv`, pydantic v2, FastAPI, FastMCP (check current docs before coding the server), LangGraph,

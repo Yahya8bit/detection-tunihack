@@ -1,3 +1,5 @@
+SHELL := /bin/bash
+.SHELLFLAGS := -eo pipefail -c
 export TUNANCE_OFFLINE ?= 1
 MASTER ?= tests/fixtures/master_small.json
 UV ?= $(HOME)/.local/bin/uv
