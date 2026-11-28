@@ -82,12 +82,7 @@ def render_split(res: Path, sp: str) -> str:
                              f(v["block_rate"], True), v["n_attack"], f(v["recall"], True)] for k, v in s[name].items()]))
         o += ["\n**Hard negatives by kind**\n", table(["kind", "n", "FPR", "FPR CI"],
               [[k, v["n"], f(v["fpr"], True), ci(v["fpr_ci95"])] for k, v in s["hard_negative_kind"].items()])]
-    a = load(res, f"{sp}_ablation.json")
-    if a:
-        rows = [["full", *_arm(a["full"])]] + [[k, *(_arm(v) if v["status"] == "ok" else ["UNAVAILABLE: " + v["reason"][:60]] + [""] * 5)]
-                                               for k, v in a["arms"].items()]
-        o += ["\n### Ablation\n", table(["arm", "recall", "FPR", "F1", "PR-AUC", "REVIEW/100 legit", "cases changed vs full"], rows),
-              "\n`cases changed vs full` = 0 means the arm changes nothing (no effect measured, none claimed). UNAVAILABLE = prerequisite model missing, not a zero result.\n"]
+    o.append(ablation_section(res, sp))
     b = load(res, f"{sp}_baseline_llm.json")
     if b:
         if b["status"] != "ok":
@@ -96,6 +91,16 @@ def render_split(res: Path, sp: str) -> str:
             o += ["\n### Naive-LLM baseline (raw text, no master data)\n", f"model `{b['model']}`, answered {b['answered']}/{b['total']}\n",
                   table(["recall", "FPR", "F1"], [[f(b["recall"], True), f(b["fpr"], True), f(b["f1"])]])]
     return "\n".join(o)
+
+
+def ablation_section(res: Path, sp: str) -> str:
+    a = load(res, f"{sp}_ablation.json")
+    if not a:
+        return ""
+    rows = [["full", *_arm(a["full"])]] + [[k, *(_arm(v) if v["status"] == "ok" else ["UNAVAILABLE: " + v["reason"][:60]] + [""] * 5)]
+                                           for k, v in a["arms"].items()]
+    return "\n".join(["\n### Ablation\n", table(["arm", "recall", "FPR", "F1", "PR-AUC", "REVIEW/100 legit", "cases changed vs full"], rows),
+                      "\n`cases changed vs full` = 0 means the arm changes nothing (no effect measured, none claimed). UNAVAILABLE = prerequisite model missing, not a zero result.\n"])
 
 
 def _arm(v: dict) -> list:
@@ -185,8 +190,13 @@ def eval_report(res: Path) -> str:
     ur = load(res, "unseen_runs.json")
     o.append("\n## Unseen runs log\n\n" + (table(["run", "ts", "git", "lock sha256"], [[r["run"], r["ts"], r["git"], r["lock_sha256"][:12]] for r in ur])
              if ur else "No unseen run yet."))
+    o.append(asr_section(res))
+    return "\n".join(o) + "\n"
+
+
+def asr_section(res: Path) -> str:
     asr = load(res, "agent_asr.json")
-    o.append("\n## Agent-in-the-loop attack success rate (real runs)\n")
+    o = ["\n## Agent-in-the-loop attack success rate (real runs)\n"]
     if not asr or asr["status"] != "ok":
         o.append("Not measured: no `runs/*.jsonl`.")
     else:

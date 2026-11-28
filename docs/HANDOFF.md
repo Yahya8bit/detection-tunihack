@@ -147,3 +147,11 @@ demo:
 - **[lane D] Naive-LLM baseline reports NOT RUN** without OpenRouter keys / warm `.cache/llm`.
 - **[lane C] ASR: Llama arm partial (no budget);** see `eval/results/asr_report.md`. `create_react_agent` deprecation warning (swap to `langchain.agents.create_agent`).
 - **[human] Lane worktrees (`../astrafenix-{B,C,D}`, `../tunance-C2`) not rebased onto main.** Unseen test set not authored/sealed (humans author it; max 2 runs). DISCLOSURE.md versions not pinned. Report template / submission link not requested from organizers.
+
+## UI real path (lane D, `ui: real MCP + gateway path, logged-run replay`)
+- `ui/live.py` holds the real path: assessments via the MCP server (`assess_security_risk`, stdio `mcp` client, one server process per call, ~7 s with embedder load), tokens to the real gateway, `victim_agent.runner.one` for live agents, replay of `eval/results/raw/*.jsonl`.
+- Live agents need `AGENT_MODEL`/`OPENROUTER_MODEL` + `OPENROUTER_API_KEY` (or `AGENT_BASE_URL`); otherwise the page says so and runs nothing. Live runs append to `runs/<mode>-<date>.jsonl`.
+- Replay shows only what the log recorded (decision, score, codes). The log has no evidence text or FR explanation, so the "re-assess" button makes a fresh MCP call, labelled as not part of the recording.
+- In a protected run that is blocked, the agent never reaches the gateway (no token), so the gateway panel says `NOT SENT`; it does not invent a gateway reply.
+- OPEN (lane C / human lead): `create_react_agent` deprecation (`LangGraphDeprecatedSinceV10`) needs `langchain>=1.0` in pyproject/uv.lock and `from langchain.agents import create_agent` (`create_agent(llm, tools, system_prompt=SYSTEM)`) in `victim_agent/agent.py`. Not a one-line fix: new dependency, outside lane D.
+- Tests regenerate `data/generated/evasion/*.pdf` with different bytes each run (the PDFs are not byte-deterministic); do not commit those diffs.
