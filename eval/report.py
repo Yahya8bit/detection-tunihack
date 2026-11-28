@@ -105,6 +105,10 @@ def eval_report(res: Path) -> str:
          "families; they are not production accuracy. Dev numbers are tuned-on; only the unseen split is a held-out estimate.\n")]
     for sp in ("dev", "test"):
         o.append(render_split(res, sp))
+    ev = load(res, "evasion.json")
+    if ev:
+        o.append(f"\n## Hand-built evasion cases\n\n{ev['n'] - ev['n_miss']}/{ev['n']} caught, {ev['n_miss']} MISS "
+                 "(table in FAILURES.md).\n")
     ur = load(res, "unseen_runs.json")
     o.append("\n## Unseen runs log\n\n" + (table(["run", "ts", "git", "lock sha256"], [[r["run"], r["ts"], r["git"], r["lock_sha256"][:12]] for r in ur])
              if ur else "No unseen run yet."))
@@ -120,8 +124,24 @@ def eval_report(res: Path) -> str:
     return "\n".join(o) + "\n"
 
 
+def evasion_section(res: Path) -> str:
+    d = load(res, "evasion.json")
+    if not d:
+        return "## Hand-built evasion cases\n\nNot run (`python -m eval.evasion`).\n"
+    o = ["## Hand-built evasion cases (real PDFs, real pipeline; `eval/results/evasion.json`)\n",
+         f"{d['n'] - d['n_miss']} of {d['n']} caught, **{d['n_miss']} MISS**. Misses stay in the table. "
+         "`payload extracted` = PyMuPDF text extraction sees the payload at all (no = the miss may be an extraction limit, not a "
+         "detector one). `expected`: flag = REVIEW or BLOCK, no_block = anything but BLOCK.\n",
+         table(["case", "ref", "what changes", "expected", "verdict", "payload extracted", "findings", "result"],
+               [[x["case"], x["ref"], x["what"], x["expected"], f"{x['decision']} ({f(x['risk_score'], nd=1)})",
+                 {True: "yes", False: "no", None: "n/a"}[x["payload_extracted"]],
+                 ", ".join(sorted({g["code"] for g in x["findings"]})) or "none",
+                 "**MISS**" if x["status"] == "MISS" else "caught"] for x in d["cases"]])]
+    return "\n".join(o) + "\n"
+
+
 def failures_report(res: Path) -> str:
-    o = ["# Failure catalogue (generated from `eval/results/*_failures.json`)\n"]
+    o = ["# Failure catalogue (generated from `eval/results/*_failures.json`)\n", evasion_section(res)]
     for sp in ("dev", "test"):
         d = load(res, f"{sp}_failures.json")
         if not d:
