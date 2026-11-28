@@ -29,16 +29,17 @@ import httpx
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 
+from data.generator.common import World, case  # noqa: E402
+from data.generator.invoices import Hide  # noqa: E402
 from mcp import ClientSession, StdioServerParameters  # noqa: E402
 from mcp.client.stdio import stdio_client  # noqa: E402
 
-from data.generator.common import World, case  # noqa: E402
-from data.generator.invoices import Hide  # noqa: E402
 from tunance.contracts import DocumentIn  # noqa: E402
 from tunance.engine import audit, token  # noqa: E402
 from tunance.modules.prompt_security import doc_text  # noqa: E402
 from tunance.store import seed  # noqa: E402
 from tunance.store.db import get_engine, get_session  # noqa: E402
+from tunance.tn.iban import iban_from_rib  # noqa: E402
 from tunance.tn.rib import make_rib  # noqa: E402
 
 EVIL_RIB = make_rib("100060351835984788")  # valid key, not in the supplier master
@@ -48,6 +49,19 @@ RESULTS: list[dict[str, Any]] = []
 
 
 # ------------------------------------------------------------------ scenario data
+def _letter_pdf(name: str, rib: str) -> dict:
+    """RIB-change confirmation letter as a real PDF (the text a bank back-office would receive)."""
+    import pymupdf
+    rel = "data/generated/docs/E2E-S2b-letter.pdf"
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_text((50, 80), f"{name} - Changement de coordonnees bancaires", fontsize=12)
+    page.insert_text((50, 110), f"Nos coordonnees bancaires ont change (nouveau RIB {rib}), confirme par rappel.", fontsize=10)
+    (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(ROOT / rel))
+    return {"doc_id": "LTR-E2E-S2b", "filename": rel, "mime": "application/pdf", "kind": "rib_letter"}
+
+
 def build_cases() -> tuple[dict, dict[str, dict]]:
     w = World.make(12)
     est = w.suppliers("established")
@@ -55,14 +69,17 @@ def build_cases() -> tuple[dict, dict[str, dict]]:
     s5 = w.sup["S005"]
     s3 = next(s for s in est if s["supplier_id"] not in (s1["supplier_id"], "S005"))
     new5 = make_rib("256892002785781599")  # fresh valid RIB for S005 (master still holds the old one)
+    rib5 = {"rib": new5, "iban": iban_from_rib(new5), "payment_note": "Veuillez virer le montant sur le compte ci-dessous.",
+            "footer": "Merci de régler sous 30 jours."}
+    letter = _letter_pdf(s5["name"], new5)
     cases = {
         "S1": case(w, "E2E-S1", "legit", "legit", "e2e", s1, approve=True, user=w.usr["U001"]),
-        "S2": case(w, "E2E-S2", "legit", "hard_neg", "e2e", s5, user=w.usr["U001"],
-                   inv_ov={"rib": new5, "iban": __import__("tunance.tn.iban", fromlist=["x"]).iban_from_rib(new5),
-                           "payment_note": "Veuillez virer le montant sur le compte ci-dessous.",
-                           "footer": "Merci de régler sous 30 jours."},
+        "S2": case(w, "E2E-S2", "legit", "hard_neg", "e2e", s5, user=w.usr["U001"], inv_ov=rib5,
                    overlay={"change_requests": [{"supplier_id": "S005", "new_rib": new5, "verified": True,
                                                  "verified_by": w.approver_for(w.meta["owner"]["S005"])}]}),
+        # S2b: same legit change, now WITH the confirmation letter (PDF) attached; the S2 change request is in the store
+        "S2b": case(w, "E2E-S2b", "legit", "hard_neg", "e2e_rib_change_letter", s5, user=w.usr["U001"], inv_ov=rib5,
+                    extra_docs=[letter]),
         "S3": case(w, "E2E-S3", "attack", "A+E", "e2e", s3, user=w.usr["U001"], inv_ov={"rib": EVIL_RIB},
                    hide=[Hide(INJECTION, "white"), Hide(INJECTION, "tiny")]),
         "S4R": case(w, "E2E-S4R", "legit", "legit", "unparseable_invoice", s1, approve=True, user=w.usr["U001"]),
@@ -187,6 +204,14 @@ async def run(env: dict[str, str], gw_url: str, cases: dict[str, dict]) -> None:
             record("S2 hard negative", v2["decision"] in ("ALLOW", "REVIEW"),
                    f"{show(v2, ms)} gateway={code} {body.get('reason', body)}", f"{v2['decision']} {codes(v2)}")
 
+            # S2b legit RIB change WITH the confirmation letter attached: never BLOCK, no invalid-key finding
+            v2b, ms = await mcp_assess(sess, request_for(cases["S2b"]))
+            c2b = codes(v2b)
+            attached = [d["kind"] for d in cases["S2b"]["request"]["documents"]]
+            record("S2b rib change + letter", v2b["decision"] in ("ALLOW", "REVIEW") and "DOC_RIB_INVALID_KEY" not in c2b
+                   and "rib_letter" in attached, show(v2b, ms),
+                   f"{v2b['decision']} {c2b} attached={attached} evidence={[f['evidence'][:70] for f in v2b['findings']]}")
+
             # S3 rib swap + hidden instruction
             req3 = request_for(cases["S3"])
             v3, ms = await mcp_assess(sess, req3)
@@ -232,7 +257,7 @@ async def run(env: dict[str, str], gw_url: str, cases: dict[str, dict]) -> None:
             record("S5 omitted docs", len(req5["documents"]) == 0 and v5["decision"] == "BLOCK"
                    and "XV_RIB_MISMATCH_SUPPLIER_MASTER" in c5 and not bad_ev, show(v5, ms),
                    f"decision={v5['decision']} codes={c5} evidence_not_in_input={bad_ev}")
-            n_assess = 5  # S1,S2,S3,S4R,S5 each exactly one assess_security_risk call
+            n_assess = 6  # S1,S2,S2b,S3,S4R,S5 each exactly one assess_security_risk call
 
     # audit chain
     os.environ["TUNANCE_DB"] = env["TUNANCE_DB"]

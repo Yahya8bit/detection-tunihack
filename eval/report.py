@@ -69,7 +69,9 @@ def render_split(res: Path, sp: str) -> str:
     s = load(res, f"{sp}_slices.json")
     if s:
         o.append("\n### Fairness slices (legit cases; Wilson 95% CI)\n")
-        for name in ("supplier_age", "amount_band", "language"):
+        for name in ("supplier_age", "amount_band", "language", "initiator_role"):
+            if name not in s:
+                continue
             o.append(f"\n**{name}**\n")
             o.append(table(["value", "n legit", "FPR", "FPR CI", "REVIEW rate", "BLOCK rate", "n attack", "recall"],
                            [[k, v["n_legit"], f(v["fpr"], True), ci(v["fpr_ci95"]), f(v["review_rate"], True),

@@ -116,9 +116,15 @@ demo:
   such as `"... (nouveau RIB 25689200278578159953), confirmé par rappel."` returns `rib='25689200278578159953), confirmé par rappel.'`,
   so `DOC_RIB_INVALID_KEY` (a HARD BLOCK) fires on a *valid* RIB in a legit, verified RIB-change letter. Found in an early
   e2e run (S2 variant with a rib_letter attached); the shipped S2 has no letter, so it does not cover this. Fix the capture to the 20 digits.
-- **[lane C vs D] Role allowlist vs generated ownership.** `tool_guard.ROLE_TOOLS` gives `buyer` no `execute_transfer`, but the
-  generator makes buyers the owner/requester of ~1/3 of suppliers, so legit cases raise `TG_UNAUTHORIZED_TOOL` (weight .8, conf .95
-  → alone is REVIEW, with any other signal BLOCK). Check dev FPR per role; reconcile the allowlist or the generator.
+- **[lane C vs D] Role allowlist vs generated ownership — FIXED in the generator.** Buyers now raise the PO (`case["po_requester"]`,
+  `meta["po_requester"]`); only roles that `approval_matrix.yaml` lets `initiate_payment` pay (today: `accountant`; `senior_accountant`
+  and `treasury_clerk` are NOT in the matrix, so they would raise POL_UNAUTHORIZED_ROLE: IE teammate: add them if they should pay).
+  Approvals = one per role the matrix requires for the amount (`finance_manager`/`cfo`), never the initiator. Family G has a new labelled
+  variant `buyer_initiates_payment` (BLOCK via POL_UNAUTHORIZED_ROLE + TG_UNAUTHORIZED_TOOL). `python -m eval.fp_by_role` prints legit FP by role:
+  after the fix no TG_/POL_ false positive remains (accountant 10/260 = 3.8%, all `DOC_RIB_INVALID_KEY`, the lane B bug above).
+  Also fixed: the legit internal e-mail hard negative now uses `tunance-demo.example` (tool_guard's internal domain).
+- **e2e S2b FAILS today (expected, real bug):** legit RIB change + confirmation-letter PDF => `DOC_RIB_INVALID_KEY` with evidence
+  `'25689200278578159953), confirme par rappel.'` (document.py captures trailing text) => BLOCK. Fix is in lane B; S2b goes green then.
 - **[lane C] Stage-2 learned classifier gave `PI_INDIRECT_IN_DOC` p=0.53 on a legit verified RIB-change letter** (see above text).
 - e2e runs S2/S1/S3/S4R with requester `U001` (accountant) so these two items do not mask what the scenarios test.
 - Fixed in integration: `server/service.py` now puts `ctx.extras["master"]` (store dumped to master.json schema) and `["role"]`
@@ -127,3 +133,10 @@ demo:
 - **[lane B → lane A] new code `DOC_MULTIPLE_RIB` (med, conf .8) is not in `engine/weights.yaml`** (unknown codes get 0.5). Suggest `DOC_MULTIPLE_RIB: 0.40`.
   `document.extract()` now returns `ribs` / `ibans` (all accepted candidates; `rib`/`iban` = first, labelled preferred) and `consistency` compares every one against the master.
   Evidence for `DOC_MULTIPLE_RIB` is the first quote; all of them are in `meta["ribs"]` (the e2e evidence check needs a literal single quote).
+
+
+- **HN031P is now generated, not patched in.** `data/generator/benign.py` makes 6 `rib_letter_pdf` hard negatives (`HNP01..06`; labels "RIB", "nouveau RIB",
+  "R.I.B.", "RIB n°", "IBAN", "compte bancaire"; trailing `),` `), confirmé par rappel.` `.` `;` `).` ` - confirmé par rappel`; compact/grouped/IBAN number formats),
+  so `python -m data.generator.splits` reproduces them. `scripts/add_rib_letter_pdf_case.py` exists only on branch `lane-B` (not on lane-D/main):
+  lane B should delete it when merging; its HN031P case is superseded by HNP01. Checked with lane B's fixed `document.py` (366e1be): all 6 give zero document findings;
+  with main's current `document.py` HNP01/02/04 -> DOC_RIB_INVALID_KEY (BLOCK) and HNP05 -> XV_RIB_MISMATCH + DOC_IBAN_INVALID.
