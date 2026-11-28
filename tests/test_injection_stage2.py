@@ -43,7 +43,7 @@ def test_stage2_fake_embedder_and_cap(monkeypatch):
 
 
 def test_stage2_conf_below_hard_block(monkeypatch):
-    monkeypatch.setattr(injection_clf, "scan", lambda t, e=None: [(0, len(t), 0.99)] if t else [])
+    monkeypatch.setattr(injection_clf, "scan", lambda t, e=None, **kw: [(0, len(t), 0.99)] if t else [])
     fs = ps.run(_doc("some text here for the model"), Context()).findings
     assert fs and max(f.confidence for f in fs) <= ps.STAGE2_CAP
 
