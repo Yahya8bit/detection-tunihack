@@ -1,0 +1,18 @@
+{
+  "worker_id": "W04",
+  "name": "Behavior Intelligence",
+  "status": "PASS",
+  "method": "Individual and peer baseline comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W04-C01",
+      "status": "PASS",
+      "detail": "Expected individual/peer baseline comparison",
+      "user_id": "USER-02",
+      "history_event_count": 81,
+      "peer_role": "retail_customer",
+      "observed_amount_millimes": 15000000
+    }
+  ],
+  "findings": []
+}

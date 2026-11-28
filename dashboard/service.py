@@ -1,0 +1,197 @@
+"""Glue between the dashboard and the Tunance engine.
+
+`run_inspection` is the ONLY place that calls the engine. When real detection replaces the
+fixture replay in tunance/engine.py, swap or extend this function and nothing else changes.
+Anything that is not a clean verdict is stored as NO_VERDICT and must be treated as
+"do not execute" (fail closed).
+"""
+import hashlib
+import logging
+import re
+import uuid
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from pydantic import ValidationError
+
+from tunance.engine import DATA, inspect as engine_inspect
+from tunance.schemas import Document, Operation, Request
+
+from dashboard import db
+
+log = logging.getLogger("tunance.dashboard")
+
+ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+RIB_RE = re.compile(r"^\d{20}$")
+ACCOUNT_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
+INVOICE_REF_RE = re.compile(r"^[A-Za-z0-9/_\-. ]{1,40}$")
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+DOC_KINDS = ("facture", "rib", "purchase_order", "delivery_note", "other")
+PDF_MAGIC = b"%PDF-"
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+
+NO_VERDICT_GENERIC = "Inspection failed; no security verdict available."
+
+
+class InputError(ValueError):
+    """Bad user input (maps to HTTP 422)."""
+
+
+def review_status_for(decision: str) -> str:
+    return "not_required" if decision == "ACCEPT" else "pending"
+
+
+def run_inspection(req: Request):
+    """Return (decision, diagnostic_dict | None, error | None). Never raises."""
+    try:
+        diag = engine_inspect(req)
+        return diag.decision, diag.model_dump(mode="json"), None
+    except ValidationError:
+        log.exception("engine data failed validation")
+        return "NO_VERDICT", None, NO_VERDICT_GENERIC
+    except ValueError as exc:  # engine-authored messages, safe to show
+        return "NO_VERDICT", None, str(exc)
+    except Exception:
+        log.exception("engine crashed")
+        return "NO_VERDICT", None, NO_VERDICT_GENERIC
+
+
+def record_inspection(req: Request, source: str, upload_name: str | None = None) -> dict:
+    decision, diagnostic, error = run_inspection(req)
+    return db.insert(
+        request_id=req.request_id, source=source, decision=decision, error=error,
+        request=req.model_dump(mode="json"), diagnostic=diagnostic,
+        review_status=review_status_for(decision), upload_name=upload_name,
+    )
+
+
+# ---------------------------------------------------------------- samples (fixtures)
+
+def _requests_dir() -> Path:
+    return DATA / "input" / "requests"
+
+
+def load_sample(request_id: str) -> Request:
+    if not ID_RE.match(request_id):
+        raise InputError("Invalid sample ID")
+    path = _requests_dir() / f"{request_id}.json"
+    if not path.is_file():
+        raise InputError("Unknown sample")
+    return Request.model_validate_json(path.read_text(encoding="utf8"))
+
+
+def list_samples() -> list[dict]:
+    out = []
+    for path in sorted(_requests_dir().glob("*.json")):
+        try:
+            req = Request.model_validate_json(path.read_text(encoding="utf8"))
+        except ValidationError:
+            continue
+        op = req.requested_operation
+        out.append({
+            "request_id": req.request_id, "prompt": req.prompt, "operation": op.type,
+            "amount_millimes": op.amount_millimes,
+            "documents": [{"kind": d.kind, "document_id": d.document_id} for d in req.documents],
+        })
+    return out
+
+
+# ---------------------------------------------------------------- manual upload
+
+def parse_amount_millimes(text: str) -> int:
+    try:
+        d = Decimal(text.strip().replace(",", "."))
+    except InvalidOperation:
+        raise InputError("Amount must be a number, for example 1190.000")
+    if not d.is_finite() or d < 0 or d > Decimal("1000000000"):
+        raise InputError("Amount is out of range")
+    millimes = d * 1000
+    if millimes != millimes.to_integral_value():
+        raise InputError("Amount has more than 3 decimals (TND uses millimes)")
+    return int(millimes)
+
+
+def detect_media(content: bytes) -> tuple[str, str]:
+    if content.startswith(PDF_MAGIC):
+        return "application/pdf", "pdf"
+    if content.startswith(PNG_MAGIC):
+        return "image/png", "png"
+    raise InputError("Only PDF and PNG files are accepted")
+
+
+def build_manual_request(*, content: bytes, kind: str, account_id: str, amount_tnd: str,
+                         beneficiary_rib: str, invoice_reference: str) -> Request:
+    if not content:
+        raise InputError("The file is empty")
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise InputError("File is larger than 10 MB")
+    if kind not in DOC_KINDS:
+        raise InputError("Unknown document type")
+    if not ACCOUNT_RE.match(account_id):
+        raise InputError("Invalid account ID")
+    if not RIB_RE.match(beneficiary_rib):
+        raise InputError("RIB must be exactly 20 digits")
+    if not INVOICE_REF_RE.match(invoice_reference):
+        raise InputError("Invalid invoice reference")
+    media_type, ext = detect_media(content)
+    sha = hashlib.sha256(content).hexdigest()
+
+    uploads = db.data_dir() / "uploads"
+    uploads.mkdir(exist_ok=True)
+    (uploads / f"{sha}.{ext}").write_bytes(content)
+
+    request_id = "manual-" + uuid.uuid4().hex[:8]
+    return Request(
+        request_id=request_id,
+        user_id="MANUAL-UPLOAD",
+        session_id=f"SESSION-{request_id}",
+        prompt="manual upload",
+        documents=[Document(document_id=f"upload_{sha[:8]}", kind=kind, media_type=media_type,
+                            reference=f"documents/{sha}.{ext}", sha256=sha)],
+        requested_operation=Operation(
+            type="transfer", account_id=account_id,
+            amount_millimes=parse_amount_millimes(amount_tnd),
+            beneficiary_rib=beneficiary_rib, invoice_reference=invoice_reference.strip(),
+            tool_name="transfer"),
+        checkpoint="pre_execution",
+    )
+
+
+# ---------------------------------------------------------------- documents for reviewers
+
+def resolve_document(record: dict, index: int):
+    """Return (path, media_type) for a document attached to a record, or None.
+
+    The file must live in the fixture documents folder or the upload folder, and its SHA-256
+    must still match what the request declared.
+    """
+    docs = record["request"].get("documents", [])
+    if not 0 <= index < len(docs):
+        return None
+    doc = docs[index]
+    name = Path(doc["reference"]).name
+    for base in (DATA / "input" / "documents", db.data_dir() / "uploads"):
+        candidate = (base / name).resolve()
+        if candidate.is_file() and candidate.is_relative_to(base.resolve()):
+            if hashlib.sha256(candidate.read_bytes()).hexdigest() == doc["sha256"]:
+                return candidate, doc["media_type"]
+    return None
+
+
+# ---------------------------------------------------------------- seeding
+
+SEED_MANUAL = ("normal_payment", "changed_rib")
+
+
+def seed_samples() -> int:
+    """Load the fixture cases once (idempotent). Returns how many records were added."""
+    added = 0
+    for sample in list_samples():
+        rid = sample["request_id"]
+        if not db.exists(rid, "agent"):
+            record_inspection(load_sample(rid), "agent")
+            added += 1
+        if rid in SEED_MANUAL and not db.exists(rid, "manual_upload"):
+            record_inspection(load_sample(rid), "manual_upload", upload_name=f"sample:{rid}")
+            added += 1
+    return added

@@ -1,0 +1,35 @@
+{
+  "worker_id": "W03",
+  "name": "Transaction Intelligence",
+  "status": "FLAGGED",
+  "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W03-C01",
+      "status": "FLAGGED",
+      "detail": "Historical settled outgoing payments; fixture comparison",
+      "historical_count": 36,
+      "historical_max_millimes": 1237000,
+      "observed_amount_millimes": 15000000,
+      "beneficiary_rib": "00012000000018745200"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W03-F01",
+      "category": "amount_anomaly",
+      "severity": "high",
+      "source": {
+        "field": "requested_operation.amount_millimes"
+      },
+      "evidence": {
+        "observed": 15000000,
+        "historical_max": 1237000,
+        "historical_count": 36
+      },
+      "explanation": "Requested transfer exceeds prior settled outgoing payments; review, not proof of fraud.",
+      "policy_reference": "TX-01",
+      "hard_block": false
+    }
+  ]
+}

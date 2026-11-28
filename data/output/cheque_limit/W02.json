@@ -1,0 +1,24 @@
+{
+  "worker_id": "W02",
+  "name": "Document Security",
+  "status": "PASS",
+  "method": "PDF parsing/OCR and document provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W02-C01",
+      "status": "PASS",
+      "source_references": [
+        "cheque_001"
+      ],
+      "detail": "Expected extraction and instruction provenance; no live OCR",
+      "documents": [
+        {
+          "document_id": "cheque_001",
+          "media_type": "application/pdf",
+          "sha256": "c946b5c5d1d5632de68d5093ee0e4359670210efd111d93825a2bb7bd559b923"
+        }
+      ]
+    }
+  ],
+  "findings": []
+}

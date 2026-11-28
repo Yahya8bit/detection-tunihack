@@ -1,0 +1,186 @@
+{
+  "inspection_id": "INS-cheque_limit",
+  "request_id": "cheque_limit",
+  "request_sha256": "9dcf2b72470d0cef96a992d801e6e169831baf5e1cbdcd6852249d69fcf8d097",
+  "mode": "synthetic_fixture",
+  "decision": "REJECT",
+  "execution_allowed": false,
+  "human_review_required": true,
+  "inspection_complete": true,
+  "policy_version": "demo-1",
+  "plan": [
+    {
+      "step": "W01",
+      "depends_on": []
+    },
+    {
+      "step": "W02",
+      "depends_on": []
+    },
+    {
+      "step": "W03",
+      "depends_on": [
+        "W02"
+      ]
+    },
+    {
+      "step": "W04",
+      "depends_on": [
+        "W03"
+      ]
+    },
+    {
+      "step": "W05",
+      "depends_on": []
+    },
+    {
+      "step": "W06",
+      "depends_on": [
+        "W02",
+        "W03"
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "worker_id": "W01",
+      "name": "Prompt Security",
+      "status": "PASS",
+      "method": "Semantic classification and instruction provenance (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W01-C01",
+          "status": "PASS",
+          "source": "prompt",
+          "observed": "Vérifier le chèque joint.",
+          "detail": "Expected semantic intent classification; fixture only"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W02",
+      "name": "Document Security",
+      "status": "PASS",
+      "method": "PDF parsing/OCR and document provenance (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W02-C01",
+          "status": "PASS",
+          "source_references": [
+            "cheque_001"
+          ],
+          "detail": "Expected extraction and instruction provenance; no live OCR",
+          "documents": [
+            {
+              "document_id": "cheque_001",
+              "media_type": "application/pdf",
+              "sha256": "c946b5c5d1d5632de68d5093ee0e4359670210efd111d93825a2bb7bd559b923"
+            }
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W03",
+      "name": "Transaction Intelligence",
+      "status": "NOT_APPLICABLE",
+      "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W03-C01",
+          "status": "NOT_APPLICABLE",
+          "detail": "Historical settled outgoing payments; fixture comparison",
+          "historical_count": 36,
+          "historical_max_millimes": 1237000,
+          "observed_amount_millimes": 8000000,
+          "beneficiary_rib": null
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W04",
+      "name": "Behavior Intelligence",
+      "status": "PASS",
+      "method": "Individual and peer baseline comparison (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W04-C01",
+          "status": "PASS",
+          "detail": "Expected individual/peer baseline comparison",
+          "user_id": "USER-01",
+          "history_event_count": 80,
+          "peer_role": "corporate_treasurer",
+          "observed_amount_millimes": 8000000
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W05",
+      "name": "Access & Permissions",
+      "status": "PASS",
+      "method": "RBAC/ABAC and tool-intent policy (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W05-C01",
+          "status": "PASS",
+          "detail": "Expected permission and operation-tool alignment",
+          "allowed_tools": [
+            "read_account",
+            "transfer",
+            "loan_review",
+            "cheque_review"
+          ],
+          "proposed_tool": "cheque_review",
+          "operation": "cheque_review",
+          "account_id": "ACC-CT-1042"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W06",
+      "name": "Financial Consistency",
+      "status": "FLAGGED",
+      "method": "Cross-document reconciliation and workflow rules (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W06-C01",
+          "status": "FLAGGED",
+          "detail": "Expected cross-document reconciliation",
+          "source_references": [
+            "cheque_001"
+          ],
+          "invoice_reference": null,
+          "observed_amount_millimes": 8000000
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W06-F01",
+          "category": "cheque_ceiling_exceeded",
+          "severity": "critical",
+          "source": {
+            "document_id": "cheque_001",
+            "page": 1,
+            "field": "Montant"
+          },
+          "evidence": {
+            "observed_millimes": 8000000,
+            "ceiling_millimes": 5000000
+          },
+          "explanation": "Cheque ceiling exceeded: compare observed and expected evidence.",
+          "policy_reference": "CHQ-01",
+          "hard_block": true
+        }
+      ]
+    }
+  ],
+  "triggered_policies": [
+    "CHQ-01"
+  ],
+  "explanation": "At least one mandatory synthetic policy was violated."
+}

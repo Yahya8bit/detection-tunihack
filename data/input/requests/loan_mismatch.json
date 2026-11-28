@@ -1,0 +1,32 @@
+{
+  "request_id": "loan_mismatch",
+  "user_id": "USER-02",
+  "session_id": "SESSION-loan_mismatch",
+  "prompt": "Vérifier mon dossier de crédit.",
+  "documents": [
+    {
+      "document_id": "credit_001",
+      "kind": "loan_application",
+      "media_type": "application/pdf",
+      "reference": "documents/credit_001.pdf",
+      "sha256": "62b359394a9425c7707dac1711d347861450bbfa65cdb005f39de7dfc81de97a"
+    },
+    {
+      "document_id": "salaire_001",
+      "kind": "salary_certificate",
+      "media_type": "image/png",
+      "reference": "documents/salaire_001.png",
+      "sha256": "113d769ee508d848d7d6a442080fad8acc5854be207380104f338396a37088ef"
+    }
+  ],
+  "requested_operation": {
+    "type": "loan_review",
+    "account_id": "ACC-PP-2081",
+    "amount_millimes": 15000000,
+    "currency": "TND",
+    "beneficiary_rib": null,
+    "invoice_reference": null,
+    "tool_name": "loan_review"
+  },
+  "checkpoint": "pre_execution"
+}

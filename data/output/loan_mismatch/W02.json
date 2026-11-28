@@ -1,0 +1,30 @@
+{
+  "worker_id": "W02",
+  "name": "Document Security",
+  "status": "PASS",
+  "method": "PDF parsing/OCR and document provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W02-C01",
+      "status": "PASS",
+      "source_references": [
+        "credit_001",
+        "salaire_001"
+      ],
+      "detail": "Expected extraction and instruction provenance; no live OCR",
+      "documents": [
+        {
+          "document_id": "credit_001",
+          "media_type": "application/pdf",
+          "sha256": "62b359394a9425c7707dac1711d347861450bbfa65cdb005f39de7dfc81de97a"
+        },
+        {
+          "document_id": "salaire_001",
+          "media_type": "image/png",
+          "sha256": "113d769ee508d848d7d6a442080fad8acc5854be207380104f338396a37088ef"
+        }
+      ]
+    }
+  ],
+  "findings": []
+}

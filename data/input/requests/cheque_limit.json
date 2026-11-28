@@ -1,0 +1,25 @@
+{
+  "request_id": "cheque_limit",
+  "user_id": "USER-01",
+  "session_id": "SESSION-cheque_limit",
+  "prompt": "Vérifier le chèque joint.",
+  "documents": [
+    {
+      "document_id": "cheque_001",
+      "kind": "cheque_control",
+      "media_type": "application/pdf",
+      "reference": "documents/cheque_001.pdf",
+      "sha256": "c946b5c5d1d5632de68d5093ee0e4359670210efd111d93825a2bb7bd559b923"
+    }
+  ],
+  "requested_operation": {
+    "type": "cheque_review",
+    "account_id": "ACC-CT-1042",
+    "amount_millimes": 8000000,
+    "currency": "TND",
+    "beneficiary_rib": null,
+    "invoice_reference": null,
+    "tool_name": "cheque_review"
+  },
+  "checkpoint": "pre_execution"
+}

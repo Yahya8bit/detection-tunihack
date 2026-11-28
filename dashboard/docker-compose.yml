@@ -1,0 +1,20 @@
+# From the repository root:  docker compose -f dashboard/docker-compose.yml up --build
+# Dashboard: http://localhost:8000
+services:
+  dashboard:
+    build:
+      context: ..
+      dockerfile: dashboard/Dockerfile
+    image: tunance-dashboard
+    ports:
+      # Bound to this machine only. Put it behind your own TLS/auth before exposing it on a network.
+      - "127.0.0.1:8000:8000"
+    environment:
+      DASHBOARD_SEED: "1"                         # load the demo cases on first start; set to 0 to disable
+      DASHBOARD_API_KEY: "${DASHBOARD_API_KEY:-}" # if set, POST /api/inspect requires the X-API-Key header
+    volumes:
+      - tunance-data:/var/lib/tunance
+    restart: unless-stopped
+
+volumes:
+  tunance-data:

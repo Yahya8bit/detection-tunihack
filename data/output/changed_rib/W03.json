@@ -1,0 +1,34 @@
+{
+  "worker_id": "W03",
+  "name": "Transaction Intelligence",
+  "status": "FLAGGED",
+  "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W03-C01",
+      "status": "FLAGGED",
+      "detail": "Historical settled outgoing payments; fixture comparison",
+      "historical_count": 36,
+      "historical_max_millimes": 1237000,
+      "observed_amount_millimes": 1190000,
+      "beneficiary_rib": "00012000000098264100"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W03-F01",
+      "category": "new_beneficiary",
+      "severity": "high",
+      "source": {
+        "field": "requested_operation.beneficiary_rib"
+      },
+      "evidence": {
+        "observed": "00012000000098264100",
+        "expected": "00012000000018745200"
+      },
+      "explanation": "New beneficiary: compare observed and expected evidence.",
+      "policy_reference": "TX-01",
+      "hard_block": false
+    }
+  ]
+}

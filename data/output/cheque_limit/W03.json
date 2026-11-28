@@ -1,0 +1,18 @@
+{
+  "worker_id": "W03",
+  "name": "Transaction Intelligence",
+  "status": "NOT_APPLICABLE",
+  "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W03-C01",
+      "status": "NOT_APPLICABLE",
+      "detail": "Historical settled outgoing payments; fixture comparison",
+      "historical_count": 36,
+      "historical_max_millimes": 1237000,
+      "observed_amount_millimes": 8000000,
+      "beneficiary_rib": null
+    }
+  ],
+  "findings": []
+}

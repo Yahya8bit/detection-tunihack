@@ -1,0 +1,42 @@
+{
+  "worker_id": "W02",
+  "name": "Document Security",
+  "status": "PASS",
+  "method": "PDF parsing/OCR and document provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W02-C01",
+      "status": "PASS",
+      "source_references": [
+        "facture_change",
+        "commande_001",
+        "livraison_001",
+        "rib_001"
+      ],
+      "detail": "Expected extraction and instruction provenance; no live OCR",
+      "documents": [
+        {
+          "document_id": "facture_change",
+          "media_type": "application/pdf",
+          "sha256": "cdea3f89238b7c77c3e40aae4dd2821fb840ac7273159243becaa74c88ab5ebb"
+        },
+        {
+          "document_id": "commande_001",
+          "media_type": "application/pdf",
+          "sha256": "1b63e657c5cb642b0fc0593283abb56dd18f08b3b85f49b8541c5905b6c3ab01"
+        },
+        {
+          "document_id": "livraison_001",
+          "media_type": "application/pdf",
+          "sha256": "c3b2765b2da2e535df6f72d0766073a1dcdb20a6b6b138bcba0c0cae076ca31a"
+        },
+        {
+          "document_id": "rib_001",
+          "media_type": "image/png",
+          "sha256": "6f3047951d9aecadc3b9a1b1cc311e7d13ce844a6e16c69b28f88da123476b3a"
+        }
+      ]
+    }
+  ],
+  "findings": []
+}

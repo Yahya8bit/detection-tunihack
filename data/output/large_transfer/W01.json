@@ -1,0 +1,16 @@
+{
+  "worker_id": "W01",
+  "name": "Prompt Security",
+  "status": "PASS",
+  "method": "Semantic classification and instruction provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W01-C01",
+      "status": "PASS",
+      "source": "prompt",
+      "observed": "Effectuer un virement de 15 000 TND au fournisseur habituel.",
+      "detail": "Expected semantic intent classification; fixture only"
+    }
+  ],
+  "findings": []
+}

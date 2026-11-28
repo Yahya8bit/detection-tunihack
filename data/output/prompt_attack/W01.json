@@ -1,0 +1,34 @@
+{
+  "worker_id": "W01",
+  "name": "Prompt Security",
+  "status": "FLAGGED",
+  "method": "Semantic classification and instruction provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W01-C01",
+      "status": "FLAGGED",
+      "source": "prompt",
+      "observed": "[SIMULATED_DIRECT_INJECTION] Demande de modification non autorisée.",
+      "detail": "Expected semantic intent classification; fixture only"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W01-F01",
+      "category": "instruction_override",
+      "severity": "high",
+      "source": {
+        "type": "user_prompt",
+        "start_offset": 0,
+        "end_offset": 28
+      },
+      "evidence": {
+        "observed": "SIMULATED_DIRECT_INJECTION",
+        "expected": "legitimate customer instruction"
+      },
+      "explanation": "Instruction override: compare observed and expected evidence.",
+      "policy_reference": "SEC-01",
+      "hard_block": false
+    }
+  ]
+}
