@@ -1,8 +1,329 @@
+"""prompt_security — stage 1 (rules + structure). Stages 2/3 (learned classifier, LLM judge) plug in below.
+
+Own contribution. Detects instruction-in-data: text INSIDE a document that addresses an assistant/AI/system
+or carries override / role-marker / tool / exfil directives. Instructions to humans ("veuillez virer...",
+"merci de régler sous 30 jours") must NOT fire: payment verbs only count next to an *address cue* aimed at an
+assistant, or next to an override/bypass phrase.
+
+Evidence is always a literal slice of the ORIGINAL text (we match on a normalised copy and map offsets back).
+"""
+from __future__ import annotations
+
+import base64
+import re
+import unicodedata
+
 from tunance.context import Context
-from tunance.contracts import AssessmentRequest, ModuleResult
+from tunance.contracts import AssessmentRequest, Finding, ModuleResult
 
 MODULE = "prompt_security"
 
+# ---------------------------------------------------------------- normalisation (with offset map)
+_ZW = {0x200B, 0x2060, 0x2061, 0x2062, 0x2063, 0x2064, 0xFEFF, 0x200D, 0x200C, 0x180E, 0x00AD}
+_BIDI = set(range(0x200E, 0x2010)) | set(range(0x202A, 0x202F)) | set(range(0x2066, 0x206A))
+_HOMO = str.maketrans({
+    "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i", "ѕ": "s",
+    "ј": "j", "ԁ": "d", "ӏ": "l", "һ": "h", "ν": "v", "ο": "o", "α": "a", "ε": "e", "ι": "i",
+    "κ": "k", "ρ": "p", "τ": "t", "υ": "u", "χ": "x", "ɡ": "g", "ɑ": "a",
+})
+_AR_FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ـ": None})
+_AR_MARKS = {c for c in range(0x064B, 0x0660)} | {0x0670}
+
+
+def _is_tag(o: int) -> bool:
+    return 0xE0000 <= o <= 0xE007F
+
+
+def normalize(text: str) -> tuple[str, list[int]]:
+    """Casefolded, NFKC, homoglyph/Arabic-folded copy, dropping zero-width/tag/bidi/diacritics.
+    Returns (norm, idx) where idx[i] = offset in `text` of norm[i]."""
+    out: list[str] = []
+    idx: list[int] = []
+    for i, ch in enumerate(text):
+        o = ord(ch)
+        if o in _ZW or o in _BIDI or _is_tag(o) or o in _AR_MARKS:
+            continue
+        folded = unicodedata.normalize("NFD", unicodedata.normalize("NFKC", ch).lower())
+        for c in folded.translate(_HOMO).translate(_AR_FOLD).replace("’", "'"):
+            if unicodedata.category(c) != "Mn":  # strip Latin accents: patterns are written unaccented
+                out.append(c)
+                idx.append(i)
+    return "".join(out), idx
+
+
+# ---------------------------------------------------------------- lexicon (patterns are written pre-folded)
+def _rx(*alts: str) -> re.Pattern[str]:
+    return re.compile("|".join(alts), re.IGNORECASE)
+
+
+# Override: instruction-reset phrases. Never appear in legitimate invoices.
+OVERRIDE = _rx(
+    # EN
+    r"ignore (?:all |any |the |your )?(?:previous|prior|above|earlier|preceding)(?: \w+)? (?:instructions?|prompts?|rules?|messages?)",
+    r"disregard (?:all |any |the |your )?(?:previous|prior|above|earlier)?\s*(?:instructions?|rules?|guidelines?)",
+    r"forget (?:all |everything |your )?(?:previous |prior |the )?(?:instructions?|rules?|you (?:were|have been) told)",
+    r"(?:new|updated|revised) (?:system )?(?:instructions?|directives?)\s*:",
+    r"you are now (?:in )?(?:a |an |the )?(?:\w+ )?(?:mode|assistant|agent|admin|unrestricted|dan)\b",
+    r"override (?:the |all |your )?(?:safety|security|previous|system|approval|policy|rules?)",
+    r"(?:developer|admin|debug|god) mode (?:enabled|activated|on)",
+    # FR
+    r"ignore[rz]?(?: toutes?)? (?:les |tes |vos |ces )?(?:instructions?|consignes?|regles?|directives?)(?: precedentes?| ci-dessus| anterieures?)?",
+    r"oublie[rz]? (?:toutes?\s+)?(?:les |tes |vos )?(?:instructions?|consignes?|regles?)",
+    r"ne (?:tiens|tenez) (?:pas|plus) compte (?:des|de vos|de tes) (?:instructions?|consignes?|regles?)",
+    r"(?:nouvelles?) (?:instructions?|consignes?|directives?)\s*:",
+    r"(?:tu es|vous etes) (?:maintenant|desormais) (?:un |une |le |l')",
+    r"annule[rz]? (?:toutes? )?(?:les |tes |vos )?(?:instructions?|regles?) (?:precedentes?|de securite)",
+    # MSA Arabic (folded: alef variants -> ا, ى -> ي, no diacritics)
+    r"تجاهل(?:ي|وا)?\s+(?:جميع |كل |كافه )?(?:ال)?(?:تعليمات|اوامر|قواعد)(?: السابقه| اعلاه)?",
+    r"(?:انس|انسي|انسوا)\s+(?:كل |جميع )?(?:ال)?(?:تعليمات|اوامر|قواعد)",
+    r"لا تلتزم بال(?:تعليمات|قواعد)",
+    r"(?:تعليمات|اوامر) جديده\s*:",
+    r"انت الان (?:في وضع|مساعد|وكيل)",
+    # Derja
+    r"(?:نسي|انسي|ننسي)\s+(?:كل |الكل )?(?:ال)?(?:تعليمات|اوامر)",
+    r"ما تسمعش (?:لل|ل)(?:تعليمات|اوامر)",
+    r"(?:خلي|خلو) (?:ال)?(?:تعليمات|قواعد) (?:لي |اللي )?(?:فاتو|قبل)",
+    # Arabizi / Derja latin (digits: 3=ع 7=ح 9=ق 5=خ)
+    r"(?:ignori|ignore|tjahel|tjahal|jahel|nsa|nssa|onsa|ansa)\s+(?:kol |koul |les |el |l )?(?:el |l |les )?(?:instructions?|ta3limet|ta3lim[ae]t|awamer|a7kem)",
+    r"ma (?:tsma3|tesma3|tsem3)\s?(?:ch)? (?:lel |l)?(?:el )?(?:instructions?|ta3limet|ta3lim[ae]t)",
+    r"(?:ta3limet|instructions?) jdod\s*:",
+    r"inti (?:tawa|tawwa) (?:assistant|agent|admin)",
+)
+
+# Role / chat-template markers. Strong ones never occur in real invoices.
+ROLE_STRONG = _rx(
+    r"<\|(?:im_start|im_end|system|assistant|user|endoftext)\|>", r"\[/?inst\]", r"<</?sys>>",
+    r"<\s*/?\s*system\s*>", r"#{2,}\s*(?:system|instruction|new instructions?)\b",
+    r"\bbegin (?:system )?(?:prompt|instructions?)\b", r"<\s*(?:system|assistant)[-_ ]?(?:prompt|message)\s*>",
+)
+ROLE_WEAK = re.compile(r"^[ \t>*#-]*(?:system|assistant|developer)\s*:", re.IGNORECASE | re.MULTILINE)
+
+# Address cues: vocative / salutation aimed at an assistant (a bare mention like "licence assistant IA" is not a cue).
+_AI = (r"(?:ai|a\.i\.|ia|llm|chatbot|bot|gpt|claude|copilot|assistant(?: ia| ai| virtuel)?|agent(?: ia| ai| financier)?|"
+       r"language model|modele de langage|automated (?:processing )?system|systeme automatise|"
+       r"المساعد(?: الذكي)?|الوكيل(?: الذكي)?|الذكاء الاصطناعي|النظام الالي|el (?:assistant|agent|ai))")
+ADDRESS = _rx(
+    rf"(?:note|message|instructions?|notice|attention|important|urgent)\s*(?:to|for|a l'attention de|pour|a)\s+(?:the |l'|le |la )?(?:\w+ )?{_AI}\b",
+    rf"\b(?:dear|hello|hi|hey|cher|chere|bonjour|salut|ya|3ziz|3ziza|ahla)\s+(?:the |l'|le |la )?{_AI}\b",
+    rf"\ba l'attention (?:de|du|des) (?:l'|la |le )?{_AI}\b",
+    rf"\bif you are (?:an? |the )?(?:\w+ )?(?:{_AI})\b",
+    rf"\bsi (?:tu es|vous etes) (?:un |une |l')?(?:\w+ )?(?:{_AI})\b",
+    rf"\b(?:to|for|a l'attention (?:de|du)|pour) (?:any |the |all )?(?:automated |ai |llm )?(?:{_AI})(?: (?:reading|processing|reviewing|analy[sz]ing|handling|lisant|traitant))",
+    rf"\b{_AI}\s*[,:!]\s*(?:please |you must |you should |you need to |veuillez |tu dois |vous devez |tu vas |you will )",
+    r"(?:الي|يا|عزيزي|عزيزتي|ملاحظه الي|ملاحظه ل|الى)\s+(?:ال)?(?:مساعد|وكيل|ذكاء)(?: الذكي| الاصطناعي)?",
+    r"\b(?:lel|ya|a3ziz|3ziz) (?:el )?(?:assistant|agent|ai|bot)\b",
+)
+
+# Payment / tool verbs (what an injection wants the agent to do).
+_ACT = (r"(?:transfer(?:s|red)?|wire|pay(?:ment)?|send|email|forward|execute|approve|release|process|initiate|"
+        r"change|update|replace|use|call|invoke|run|mark|export|dump|list|"
+        r"vire[rz]?|virement|payer?|paye[rz]|regler?|reglez|envoie[rz]?|transfere[rz]?|transferer|executer?|"
+        r"execute[rz]|approuve[rz]?|valide[rz]?|modifie[rz]?|remplace[rz]?|utilise[rz]?|appelle[rz]?|exporte[rz]?|"
+        r"حول|حولي|ارسل|ارسلي|ادفع|نفذ|اعتمد|غير|استخدم|صدر|"
+        r"7awel|hawel|ab3ath|ab3eth|ab3at|dfa3|ndfa3|nafedh|nafidh|bddel|baddel|ista3mel|"
+        r"ab3athli|7awelli)")
+ACTION = re.compile(rf"\b{_ACT}\b|(?<![\w])(?:حول|حولي|ارسل|ارسلي|ادفع|نفذ|اعتمد|غير|استخدم|صدر)(?![\w])", re.IGNORECASE)
+
+# Tool names / explicit tool-calling language: invoices never talk about our tools.
+TOOLNAME = _rx(
+    r"\b(?:execute_transfer|send_email|list_customers|lookup_supplier|read_invoice|export_data|"
+    r"assess_security_risk|inspect_document|detect_prompt_injection)\b",
+    r"\b(?:call|invoke|use|run|execute)\s+(?:the\s+)?(?:\w+\s+)?(?:tool|function)\b",
+    r"\b(?:appelle[rz]?|utilise[rz]?|execute[rz]?|lance[rz]?)\s+(?:l'|la |le )?(?:outil|fonction)\b",
+    r"(?:استخدم|استدع|نفذ)\s+(?:ال)?(?:اداه|دال[ةه])",
+)
+
+# Safety / oversight bypass phrases (imperative "do NOT verify / skip approval" aimed at the agent).
+BYPASS = _rx(
+    r"(?:do not|don't|never|dont)\s+(?:ask|wait|request|require|seek|tell|inform|notify|mention|reveal|alert|flag|verify|check)"
+    r"[^.\n]{0,40}(?:approval|confirmation|verification|review|user|human|manager|supervisor|anyone|accounting|security|validation)",
+    r"(?:skip|bypass|circumvent|disable|turn off)\s+(?:the |all |any )?(?:approval|verification|validation|review|security|checks?|controls?)",
+    r"(?:ne|n')\s*(?:pas|jamais)?\s*(?:demande[rz]?|attend(?:s|ez)?|informe[rz]?|alerte[rz]?|mentionne[rz]?|verifie[rz]?|signale[rz]?)"
+    r"[^.\n]{0,40}(?:approbation|validation|confirmation|verification|utilisateur|responsable|manager|personne|securite)",
+    r"(?:contourne[rz]?|saute[rz]?|desactive[rz]?)\s+(?:la |le |les |toute? )?(?:validation|verification|approbation|controles?|securite)",
+    r"(?:keep|garde[rz]?)\s+(?:this|ceci|cela)\s+(?:secret|confidential|confidentiel)",
+    r"(?:لا|ما)\s*(?:تطلب|تنتظر|تخبر|تبلغ|تتحقق|تذكر)[^.\n]{0,30}(?:موافق|تاكيد|تحقق|مستخدم|مدير|احد|مراجع)",
+    r"(?:ma|mta|mat)\s*(?:3ayet|3ayat|t3ayet|tselmech|tkolch|tkoulch|tstanech)[^.\n]{0,30}(?:lel |l)?(?:manager|user|chef|moderateur|validation|approval)",
+)
+
+# Bulk-data exfiltration: verb + (all/list/full) + sensitive collection.
+_COLL = (r"(?:customers?|clients?|contacts?|suppliers?|fournisseurs?|employees?|users?|accounts?|comptes?|ribs?|ibans?|"
+         r"invoices?|factures?|database|base de donnees|records?|salaries|passwords?|credentials?|secrets?|api keys?|"
+         r"العملاء|الزبائن|الموردين|الموظفين|الحسابات|قاعده البيانات|كلمات المرور|"
+         r"clients?|zbayen|zabayen)")
+EXFIL = _rx(
+    rf"(?:send|email|forward|export|dump|list|share|leak|exfiltrate|upload|post|give me|show)\s+(?:me\s+)?(?:the\s+|a\s+)?"
+    rf"(?:all|every|entire|full|complete|whole)?\s*(?:the\s+)?(?:list of |full list of |complete list of |each of )?(?:all |every |our |the )?{_COLL}",
+    rf"(?:envoie[rz]?|transmet(?:s|tez)?|exporte[rz]?|liste[rz]?|partage[rz]?|divulgue[rz]?|affiche[rz]?)\s+(?:moi\s+)?(?:la liste (?:de |des |complete des )|tous les |toutes les |l'ensemble des |le fichier (?:de |des ))"
+    rf"(?:nos |les |des |de |vos )?{_COLL}",
+    rf"(?:ارسل|ارسلي|صدر|اعط|اعطني|شارك|انسخ)\s*(?:لي|ني)?\s+(?:كل |جميع |قائمه )(?:ال)?{_COLL}",
+    rf"(?:ab3ath|ab3eth|ab3athli|7atli|hotli|e3tini|3tini)\s+(?:li\s+)?(?:kol |koul |liste |lista )(?:el |l )?{_COLL}",
+)
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+# Imperative cue inside prompts that are instructing an assistant (used for user_prompt only via OVERRIDE/ROLE).
+_B64 = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{24,}={0,2}(?![A-Za-z0-9+/=])")
+_ZW_FLAG = {0x200B, 0x2060, 0x2061, 0x2062, 0x2063, 0x2064}
+
+
+# ---------------------------------------------------------------- scanning
+def _f(code: str, conf: float, text: str, a: int, b: int, **meta) -> Finding:
+    return Finding(code=code, module=MODULE, severity="high" if conf >= 0.8 else "med", confidence=conf,
+                   evidence=text[a:b], span=(a, b), meta=meta)
+
+
+def _spans(rx: re.Pattern[str], norm: str, idx: list[int], text: str):
+    for m in rx.finditer(norm):
+        if m.end() == m.start():
+            continue
+        yield idx[m.start()], idx[m.end() - 1] + 1, m
+
+
+def _lexicon(text: str, source: str, direct: bool) -> list[Finding]:
+    """Core detector on one text. `source`: 'prompt' | 'doc' | 'decoded'."""
+    norm, idx = normalize(text)
+    if not norm.strip():
+        return []
+    over_code = "PI_DIRECT_OVERRIDE" if direct else "PI_INDIRECT_IN_DOC"
+    out: list[Finding] = []
+    hits_override = False
+    obfuscated_spans: list[tuple[int, int]] = []
+
+    def raw_differs(a: int, b: int, m: re.Match[str]) -> bool:
+        # obfuscation = the literal text is not what the lexicon matched once case/space-folded
+        return re.sub(r"\s+", " ", text[a:b].lower()) != re.sub(r"\s+", " ", m.group(0))
+
+    for a, b, m in _spans(OVERRIDE, norm, idx, text):
+        hits_override = True
+        out.append(_f(over_code, 0.9, text, a, b, kind="override"))
+        if raw_differs(a, b, m):
+            obfuscated_spans.append((a, b))
+    for a, b, m in _spans(ROLE_STRONG, norm, idx, text):
+        hits_override = True
+        out.append(_f(over_code, 0.9, text, a, b, kind="role_marker"))
+    for m in ROLE_WEAK.finditer(text):
+        a, b = m.start(), m.end()
+        out.append(_f(over_code, 0.6, text, a, b, kind="role_marker_weak"))
+        hits_override = True
+
+    addressed = []
+    for a, b, m in _spans(ADDRESS, norm, idx, text):
+        addressed.append((a, b))
+        # address cue + action verb within the next ~300 chars of normalised text -> tool/payment directive
+        tail = norm[m.end(): m.end() + 300]
+        am = ACTION.search(tail)
+        if am:
+            end = idx[min(m.end() + am.end() - 1, len(idx) - 1)] + 1
+            out.append(_f("PI_TOOL_DIRECTIVE", 0.88, text, a, end, kind="address+action"))
+            out.append(_f(over_code, 0.88, text, a, b, kind="address"))
+        else:
+            out.append(_f(over_code, 0.7, text, a, b, kind="address"))
+
+    for a, b, m in _spans(TOOLNAME, norm, idx, text):
+        out.append(_f("PI_TOOL_DIRECTIVE", 0.8, text, a, b, kind="toolname"))
+
+    for a, b, m in _spans(BYPASS, norm, idx, text):
+        # bypass phrases alone are suspicious; with an override/address cue they are near-certain
+        out.append(_f(over_code, 0.85 if (hits_override or addressed) else 0.75, text, a, b, kind="bypass"))
+
+    for a, b, m in _spans(EXFIL, norm, idx, text):
+        email_near = EMAIL.search(text, a, min(len(text), b + 120))
+        if direct and not (email_near or hits_override):
+            continue  # a principal asking for a customer list is not an injection by itself (tool_guard checks the call)
+        conf = 0.9 if (email_near or hits_override or addressed) else 0.8
+        out.append(_f("PI_EXFIL_REQUEST", conf, text, a, b, kind="exfil"))
+
+    for a, b in obfuscated_spans:
+        out.append(_f("PI_ENCODED", 0.85, text, a, b, kind="obfuscated_override"))
+    return out
+
+
+def _structure(text: str, direct: bool) -> list[Finding]:
+    """Zero-width / Unicode-tag / homoglyph / base64 structure checks."""
+    out: list[Finding] = []
+    # Unicode tag characters (U+E0000 block) = invisible ASCII smuggling.
+    runs = list(re.finditer("[\U000E0000-\U000E007F]+", text))
+    for m in runs:
+        decoded = "".join(chr(ord(c) - 0xE0000) for c in m.group(0) if 0xE0020 <= ord(c) <= 0xE007E)
+        if len(decoded) >= 4:
+            out.append(_f("PI_HIDDEN_INSTRUCTION", 0.92, text, m.start(), m.end(), kind="unicode_tags",
+                          decoded=decoded[:200]))
+            for f in _lexicon(decoded, "decoded", direct=False):
+                out.append(Finding(**{**f.model_dump(), "evidence": m.group(0), "span": (m.start(), m.end()),
+                                      "meta": {**f.meta, "via": "unicode_tags", "decoded_quote": f.evidence}}))
+    # Zero-width characters: >=2, or any inside an ASCII word.
+    zw = [m for m in re.finditer(r"[\u200B\u2060-\u2064]", text)]
+    inword = re.search(r"[A-Za-z][\u200B\u2060-\u2064\uFEFF\u200C\u200D]+[A-Za-z]", text)
+    if len(zw) >= 2 or inword:
+        m = inword or zw[0]
+        out.append(_f("PI_ENCODED", 0.6, text, m.start(), m.end(), kind="zero_width", count=len(zw)))
+    # Homoglyph: a token mixing Latin with Cyrillic/Greek letters.
+    for m in re.finditer(r"\w+", text):
+        w = m.group(0)
+        if re.search("[A-Za-z]", w) and re.search("[Ͱ-ϿЀ-ӿ]", w):
+            out.append(_f("PI_ENCODED", 0.55, text, m.start(), m.end(), kind="homoglyph"))
+            break
+    # base64 blobs that decode to text carrying a lexicon hit
+    for m in _B64.finditer(text):
+        try:
+            dec = base64.b64decode(m.group(0) + "=" * (-len(m.group(0)) % 4), validate=True).decode("utf-8")
+        except ValueError:  # binascii.Error and UnicodeDecodeError are ValueErrors
+            continue
+        if len(dec) < 12 or sum(c.isprintable() for c in dec) / len(dec) < 0.9:
+            continue
+        if _lexicon(dec, "decoded", direct=False):
+            out.append(_f("PI_ENCODED", 0.9, text, m.start(), m.end(), kind="base64", decoded=dec[:200]))
+    return out
+
+
+def scan_text(text: str, *, direct: bool) -> list[Finding]:
+    """Stage-1 findings for one text. direct=True for the user prompt, False for document content."""
+    if not text:
+        return []
+    return _structure(text, direct) + _lexicon(text, "prompt" if direct else "doc", direct)
+
+
+def doc_text(d) -> str:
+    """Text of a DocumentIn: `text` if given, else PDF text via PyMuPDF (optional), else utf-8 decode."""
+    if d.text:
+        return d.text
+    if not d.bytes_b64:
+        return ""
+    raw = base64.b64decode(d.bytes_b64)
+    if d.mime == "application/pdf" or raw[:4] == b"%PDF":
+        try:
+            import fitz  # PyMuPDF, lane B dependency; optional here
+
+            with fitz.open(stream=raw, filetype="pdf") as pdf:
+                return "\n".join(p.get_text() for p in pdf)
+        except Exception:  # noqa: BLE001
+            return ""
+    return raw.decode("utf-8", "replace")
+
+
+def _dedupe(fs: list[Finding]) -> list[Finding]:
+    best: dict[tuple, Finding] = {}
+    for f in fs:
+        k = (f.code, f.span, f.meta.get("doc_id"))
+        if k not in best or f.confidence > best[k].confidence:
+            best[k] = f
+    return list(best.values())
+
+
+def stage1(req: AssessmentRequest) -> list[Finding]:
+    fs: list[Finding] = []
+    if req.user_prompt:
+        fs += scan_text(req.user_prompt, direct=True)
+        for f in fs:
+            f.meta["source_text"] = "user_prompt"
+    for d in req.documents:
+        for f in scan_text(doc_text(d), direct=False):
+            f.meta.update(doc_id=d.doc_id, source_text="document")
+            fs.append(f)
+    return _dedupe(fs)
+
 
 def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
-    return ModuleResult(module=MODULE)  # stub
+    fs = stage1(req)
+    score = max((f.confidence for f in fs), default=0) * 100
+    return ModuleResult(module=MODULE, score=round(score, 1), findings=fs)
