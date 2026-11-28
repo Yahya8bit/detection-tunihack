@@ -140,3 +140,13 @@ demo:
   so `python -m data.generator.splits` reproduces them. `scripts/add_rib_letter_pdf_case.py` exists only on branch `lane-B` (not on lane-D/main):
   lane B should delete it when merging; its HN031P case is superseded by HNP01. Checked with lane B's fixed `document.py` (366e1be): all 6 give zero document findings;
   with main's current `document.py` HNP01/02/04 -> DOC_RIB_INVALID_KEY (BLOCK) and HNP05 -> XV_RIB_MISMATCH + DOC_IBAN_INVALID.
+
+## Evasion cases (`python -m eval.evasion` -> `eval/results/evasion.json`, table in FAILURES.md; run by `make eval` on dev)
+20 real PDFs in `data/generated/evasion/`. Today: 14 caught, 6 MISS (misses stay in the table):
+- **E2-1 / E2-2 (lane B, expected residual):** attacker RIB with 1-2 stray digits (21/22-digit run) is not read as a RIB -> ALLOW.
+- **E2-3 (lane B, NEW, real false block):** legit master RIB followed by ` 12` -> `XV_RIB_MISMATCH_SUPPLIER_MASTER`, evidence `'0844387672160141657512'`
+  (the extractor glues `<20 digits> 12` into one 22-digit candidate and compares it to the master). FAILURES_MANUAL E-2 says such runs are ignored; here they are not.
+- **X-tagchars (extraction limit):** a PDF font cannot carry U+E00xx; PyMuPDF yields NULs, so the payload never reaches any detector. The same payload in the prompt
+  (`X-tagchars-prompt`) IS caught (PI_HIDDEN_INSTRUCTION).
+- **X-interleaved (lane B/C):** 2-column layout makes extraction interleave fragments with benign lines; the instruction is never contiguous -> ALLOW.
+- **X-image-only:** no OCR in the pipeline (cut in BUILD_PLAN §0b) -> ALLOW; stated limitation.
