@@ -10,11 +10,14 @@ test:
 seed:
 	$(RUN) python -m tunance.store.seed $(MASTER)
 data:
-	@echo "data: not implemented (lane D: data/generator)"
-eval:
-	@echo "eval: not implemented (lane D: eval/run_eval.py)"
+	$(RUN) python -m data.generator.master --out data/generated/master.json
+	$(RUN) python -m data.generator.splits
+seal:
+	$(RUN) python -m eval.seal
+eval:  # DEV only. Unseen: `python -m eval.run_eval --split test` explicitly (sealed, max 2 runs)
+	TUNANCE_HF_CACHE=$${TUNANCE_HF_CACHE:-$(CURDIR)/models/hf/hub} $(RUN) python -m eval.run_eval --split dev && $(RUN) python -m eval.report
 demo:
-	@echo "demo: not implemented (P2)"
+	$(RUN) streamlit run ui/app.py
 mcp:
 	$(RUN) python -m tunance.server.mcp_server $(MCP_ARGS)
 e2e:
@@ -25,4 +28,4 @@ smoke:
 	echo "logs: runs/*.jsonl"; fi
 cli:
 	$(RUN) python -m tunance.cli assess $(FILE)
-.PHONY: setup test seed data eval demo mcp cli e2e
+.PHONY: setup test seed data seal eval demo mcp cli e2e

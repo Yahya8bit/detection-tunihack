@@ -164,3 +164,24 @@ def test_attacker_rib_under_renamed_label_is_flagged_end_to_end():
     v = assess(AssessmentRequest(request_id="r", transaction=tx(), documents=[doc]), ctx())  # tx pays the master RIB
     f = [x for x in v.findings if x.code == "XV_RIB_MISMATCH_SUPPLIER_MASTER"]
     assert f and f[0].evidence == evil and v.decision == "BLOCK"
+
+
+def _iban_doc(text):
+    return DocumentIn(doc_id="d1", filename="i.txt", mime="text/plain", kind="invoice",
+                      text=f"Facture N° FA-1\nFournisseur : {S1['name']}\nTotal TTC : 1 190,000\n{text}\n")
+
+
+def test_correct_iban_in_document_never_raises_rib_mismatch():
+    """IBAN = TN + 2 check digits + the 20-digit RIB: the embedded RIB is what gets compared with the master."""
+    iban = iban_from_rib(S1["rib"])
+    spaced = " ".join(iban[i:i + 4] for i in range(0, len(iban), 4))
+    for label in ("IBAN : ", "IBAN: ", "Coordonnées bancaires (IBAN) : "):
+        for form in (iban, spaced, iban.lower()):
+            r = cons(tx(), _iban_doc(label + form))
+            assert "XV_RIB_MISMATCH_SUPPLIER_MASTER" not in codes(r), (label, form)
+
+
+def test_iban_of_a_different_rib_is_a_mismatch():
+    other = iban_from_rib(make_rib("100060351835984788"))
+    r = cons(tx(), _iban_doc("IBAN : " + other))
+    assert "XV_RIB_MISMATCH_SUPPLIER_MASTER" in codes(r)
