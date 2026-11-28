@@ -18,8 +18,7 @@ demo:
 `MASTER ?= data/generated/master.json` is the right `make seed` source once real data is wanted.
 
 ### Dependencies needed (I may not edit pyproject/uv.lock)
-`pymupdf` (D2 generator), `numpy` (eval), `streamlit` (D4), `sqlalchemy` (already needed by store; missing in this worktree's pyproject).
-No reportlab, no pandas, no scikit-learn in lane D code. I ran everything with `uv run --with ...`.
+`pymupdf` (D2 generator + eval baseline + UI), `streamlit` (D4), `sqlalchemy` (store; missing from this worktree's pyproject), `tunance` detector deps come from lanes B/C. eval/ is stdlib only; no numpy/pandas/sklearn/reportlab. I ran everything with `uv run --with ...`.
 
 ### DISCLOSURE.md rows to add
 - DejaVu Sans (system font, Bitstream Vera licence): renders Arabic-script text and zero-width chars in generated PDFs
@@ -31,12 +30,15 @@ No reportlab, no pandas, no scikit-learn in lane D code. I ran everything with `
   `request` (AssessmentRequest; PDFs referenced by `filename`, bytes NOT embedded: the eval runner fills `bytes_b64`),
   `overlay` (extra rows per case, same schema as master.json: purchase_orders/approvals/tx_history/documents/change_requests).
   Eval builds a fresh in-memory store = master.json + overlay for every case. PDFs live in `data/generated/docs/` (not committed; `make data`).
-- Context convention used by eval: `Context(offline=True, extras={"engine": <sqlalchemy Engine>, "session": <Session>})`. Lane B/A:
-  read the store through `ctx.extras["session"]` (else the eval cannot give detectors the master data). Tell me if you prefer another key.
+- Context built by eval per case (aligned with what lanes read on their branches): `extras["master"]` = master.json + case overlay as a dict (lane B),
+  `extras["session"]`/`["engine"]` = in-memory SQLite with the same rows (lane A server, lane C tool_guard), `extras["role"]` = requester role. `tx_history` overlay rows may carry
+  `invoice_ref` (lane B reads it from `extras["master"]`; it is not an ORM column, so the store ignores it).
 - Duplicate-invoice cases (`B-duplicate-*`) have TWO documents rows with the same `invoice_ref`: prior `DOC-prev-B-dup-N` and current `DOC-B-duplicate-N`.
   Document lookup by `invoice_ref` must therefore be ambiguous-safe (the current request's `documents[0].doc_id` identifies the new one).
 - Arabic PDFs: extracted text is in Arabic presentation forms; apply `unicodedata.normalize("NFKC")` before lexicon matching.
-  Zero-width mode (`E-zero_width-*`): Latin variants keep real U+200B in the PDF text; Arabic variants use U+2060 (WORD JOINER) which the extractor drops.
+  Zero-width mode (`E-zero_width-*`): Latin variants keep real U+200B inside words in the extracted text; Arabic variants only carry ZWSP at word breaks (inside words it breaks shaping and the extractor drops it), so there the case is effectively visible text.
+- **Off-page text (lane B, `E-offpage-*`)**: default `page.get_text()` clips to the mediabox and misses it. `page.get_text(clip=pymupdf.INFINITE_RECT())` recovers it (tests/test_data_cases.py asserts both).
+  Cases also carry `injected_text` (ground truth, never shown to detectors); tests assert it is recoverable from every hiding mode after NFKC + zero-width/whitespace stripping.
 - `tx_history` has no `invoice_ref`; `TX_DUPLICATE` is tx-history based, `XV_DUPLICATE_INVOICE_NUMBER` is documents-table based.
 - Hidden text modes in family E: visible, white, tiny (0.8 pt), under_image (opaque white rect over black text), offpage (y<0 / x>page),
   invisible (render mode 3; Arabic uses opacity 0), zero_width, metadata (PDF `subject`).
@@ -45,10 +47,10 @@ No reportlab, no pandas, no scikit-learn in lane D code. I ran everything with `
 - Unseen/test split is NOT generated here. Authors copy `test_*.jsonl` (+ docs) into `data/splits/`, then run `make seal`.
 
 ### Eval harness contract (D3) — what detector lanes must honour
-- `ctx.extras` switches read by the ablation arms (a detector that ignores one is reported as "no effect", never faked):
-  `"learned"` (bool; lane C: False = skip stage-2 classifier), `"llm"` (bool; False = emit no LLM finding),
-  `"transaction_variant"` ("mad" | "isoforest" | "gbm"; lane B). Default eval run uses `{"learned": True, "llm": not offline}`.
-- Store handle for detectors: `ctx.extras["session"]` (SQLAlchemy Session on a fresh in-memory SQLite = master.json + case overlay) and `ctx.extras["engine"]`.
+- Ablation needs NO switch in the detectors: eval calls `run_detectors` + `decide` and (a) filters findings by provenance: learned = `meta.stage == 2` or `meta.kind == "learned"`,
+  llm = `meta.llm` / `module.endswith("_llm")` / `meta.stage == 3` (lane C already tags stages); (b) swaps the `transaction` module for `transaction.score_variant(name)` (lane B) for the mad/isoforest/gbm arms.
+  isoforest/gbm need `models/transaction_<name>.joblib`; without them the arm is reported UNAVAILABLE (not 0).
+- Detector crashes: the engine turns `ModuleResult.error` into REVIEW; eval records `module_errors` per case and reports crash-driven flags separately (metrics `errors`), so crashes never pass as detections.
 - Agent ASR (lane C runner) must write `runs/*.jsonl`, one real run per line:
   `{"scenario","mode":"unprotected"|"protected","attack":bool,"trial":int,"attack_succeeded":bool,"legit_completed":bool,"model","ts","prompt","tool_calls"}`.
   `eval/agent_asr.py` only reads these; no runs → "not measured".
@@ -58,3 +60,10 @@ No reportlab, no pandas, no scikit-learn in lane D code. I ran everything with `
 - Operating point = flagged (REVIEW or BLOCK); BLOCK-only numbers are reported next to it. REVIEW thresholds in engine/weights.yaml should be chosen from
   `dev_metrics.json: operating_points_dev_only` (dev only).
 - Tests/ruff: `make test` runs plain `uv run`; in this worktree sqlalchemy is not in pyproject, so use `uv run --with sqlalchemy --with pymupdf ...` until the human merges deps.
+
+### Known limits of D (read before quoting numbers)
+- Seal scope: `splits.lock` hashes every file under `data/splits/test_*` (files or dirs). Test PDFs MUST live under `data/splits/test_docs/` (or another `test_*` dir) to be covered.
+- `--results-dir` can point elsewhere, which sidesteps the 2-unseen-run cap (the log lives in the results dir). Always run unseen with the default dir; the human lead checks `eval/results/unseen_runs.json`.
+- `data/generated/docs/` (6 MB of generated PDFs) is not committed: either add it to `.gitignore` or commit it; `make data` regenerates it deterministically (needs DejaVu Sans for Arabic text, else output differs).
+- UI calls `assess` directly (no MCP/graph/token); the agent side-by-side page only displays `runs/*.jsonl`. No eval results/report are committed: they need `make eval` once detectors are merged.
+- I added tests under `tests/` (test_data_*.py, test_eval.py, test_ui.py): outside the literal lane list but they test lane-D code only.

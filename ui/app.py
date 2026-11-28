@@ -56,7 +56,10 @@ def evidence_panel(v, request: dict) -> None:
             spans[name].append((a, b))
         rows.append({"code": f.code, "module": f.module, "severity": f.severity, "confidence": round(f.confidence, 2),
                      "evidence": f.evidence, "found in": ", ".join(sorted({h[0] for h in hits})) or "field reference"})
-    st.dataframe(rows, use_container_width=True) if rows else st.info("No finding: nothing suspicious detected.")
+    if rows:
+        st.dataframe(rows, use_container_width=True)
+    else:
+        st.info("No finding: nothing suspicious detected.")
     for name, text in srcs.items():
         with st.expander(name, expanded=bool(spans[name])):
             st.markdown(helpers.highlight_html(text, spans[name]), unsafe_allow_html=True)

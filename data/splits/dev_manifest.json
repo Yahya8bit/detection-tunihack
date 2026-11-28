@@ -17,9 +17,10 @@
   "legit": 260
  },
  "by_language": {
-  "ar": 52,
-  "arabizi": 41,
-  "fr": 397
+  "ar": 58,
+  "arabizi": 42,
+  "en": 20,
+  "fr": 370
  },
  "injection_by_label_lang": {
   "0:ar": 10,

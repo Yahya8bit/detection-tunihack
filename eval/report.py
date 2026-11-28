@@ -42,6 +42,9 @@ def headline(m: dict) -> str:
         ["REVIEW per 100 legit ops", f(m["review_per_100_legit"], nd=1), ""],
         ["REVIEW per 100 ops (all)", f(m["review_per_100_all"], nd=1), ""],
         ["recall / FPR if only BLOCK counts", f"{f(b['recall'], True)} / {f(b['fpr'], True)}", ""],
+        ["detector errors (cases / flagged because of them)", f"{m['errors']['n_cases_with_error']} / {m['errors']['flagged_with_error']}"
+         + (f" by module {m['errors']['by_module']}" if m["errors"]["by_module"] else ""), ""],
+        ["recall if error-driven flags are not counted", f(m["errors"]["recall_if_error_flags_not_counted"], True), ""],
         ["latency p50 / p95 (ms, no LLM offline)", f"{f(m['latency_ms']['p50'], nd=2)} / {f(m['latency_ms']['p95'], nd=2)}", ""],
     ])
 
@@ -75,9 +78,10 @@ def render_split(res: Path, sp: str) -> str:
               [[k, v["n"], f(v["fpr"], True), ci(v["fpr_ci95"])] for k, v in s["hard_negative_kind"].items()])]
     a = load(res, f"{sp}_ablation.json")
     if a:
-        rows = [["full", *_arm(a["full"])]] + [[k, *_arm(v)] for k, v in a["arms"].items()]
+        rows = [["full", *_arm(a["full"])]] + [[k, *(_arm(v) if v["status"] == "ok" else ["UNAVAILABLE: " + v["reason"][:60]] + [""] * 5)]
+                                               for k, v in a["arms"].items()]
         o += ["\n### Ablation\n", table(["arm", "recall", "FPR", "F1", "PR-AUC", "REVIEW/100 legit", "cases changed vs full"], rows),
-              "\n`cases changed vs full` = 0 means the detector lanes ignore that switch (no effect measured, none claimed).\n"]
+              "\n`cases changed vs full` = 0 means the arm changes nothing (no effect measured, none claimed). UNAVAILABLE = prerequisite model missing, not a zero result.\n"]
     b = load(res, f"{sp}_baseline_llm.json")
     if b:
         if b["status"] != "ok":

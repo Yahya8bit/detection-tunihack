@@ -3,8 +3,8 @@
   python -m eval.run_eval --split dev            # tuning allowed on dev only
   python -m eval.run_eval --split test           # unseen: needs splits.lock to match, logged, max 2 runs
 
-Context handed to detectors: Context(offline=True, extras={"engine", "session", "learned", "llm",
-"transaction_variant"}) where engine/session = fresh in-memory SQLite = master.json + the case overlay.
+Context handed to detectors: Context(offline, extras={"master": dict (master.json + case overlay, what lane B reads),
+"session"/"engine": fresh in-memory SQLite with the same rows (what lane A/C read), "role"}).
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from eval import ablation, agent_asr, baseline_llm, failures, metrics, seal, sli
 from tunance.agents.llm import offline
 from tunance.context import Context
 from tunance.contracts import AssessmentRequest
-from tunance.engine.decision import assess
+from tunance.engine.decision import decide, run_detectors
 from tunance.store import models as m
 from tunance.store.seed import _TABLES
 
@@ -60,7 +60,7 @@ def _fill(eng, master: dict | None, overlay: dict) -> Session:
                 p = r["path"]
                 _SHA.setdefault(p, hashlib.sha256((ROOT / p).read_bytes()).hexdigest())
                 r = {**r, "sha256": _SHA[p]}
-            s.add(model(**r))
+            s.add(model(**{k: v for k, v in r.items() if k in model.__table__.c}))  # extra keys (e.g. invoice_ref) live in extras["master"] only
     s.commit()
     return s
 
@@ -81,18 +81,34 @@ def build_request(case: dict) -> AssessmentRequest:
     return AssessmentRequest.model_validate(req)
 
 
-def run_cases(cases: list[dict], master: dict, extras: dict | None = None) -> list[dict]:
+def _merged(master: dict, overlay: dict) -> dict:
+    return {k: list(master.get(k, [])) + list(overlay.get(k, [])) for k in {*master, *overlay}}
+
+
+def run_cases(cases: list[dict], master: dict, arm: dict | None = None) -> list[dict]:
+    """arm (ablation): {"keep": f(Finding)->bool, "tx_variant": name}. Default = everything on.
+    Uses run_detectors + decide (not assess) so module errors are visible and arms can filter findings."""
+    arm = arm or {}
+    keep = arm.get("keep", lambda f: True)
     recs = []
     for c in cases:
         eng, sess = make_store(master, c["overlay"])
-        ctx = Context(offline=offline(), extras={"engine": eng, "session": sess, **(extras or {})})
-        req, err = build_request(c), None
+        req = build_request(c)
+        role = (req.agent_context or {}).get("role")
+        ctx = Context(offline=offline(), extras={"engine": eng, "session": sess, "role": role,
+                                                 "master": _merged(master, c["overlay"])})
+        err = None
         t = time.perf_counter()
         try:
-            v = assess(req, ctx)
+            with ablation.patched_transaction(arm.get("tx_variant")):
+                results = run_detectors(req, ctx)
+            for r in results:
+                r.findings = [f for f in r.findings if keep(f)]
+            v = decide(req, results, ctx)
             dec, score, fs = v.decision, v.risk_score, v.findings
+            mod_err = {r.module: r.error for r in results if r.error}
         except Exception as e:  # noqa: BLE001  a crash must never look like ALLOW: fail toward review
-            dec, score, fs, err = "REVIEW", 35.0, [], f"{type(e).__name__}: {e}"
+            dec, score, fs, err, mod_err = "REVIEW", 35.0, [], f"{type(e).__name__}: {e}", {}
         lat = (time.perf_counter() - t) * 1000
         sess.close()
         eng.dispose()
@@ -103,7 +119,7 @@ def run_cases(cases: list[dict], master: dict, extras: dict | None = None) -> li
             "modules_hit": sorted({f.module for f in fs if f.severity in ("med", "high", "critical")}),
             "findings": [{"code": f.code, "module": f.module, "severity": f.severity, "confidence": f.confidence,
                           "evidence": f.evidence} for f in fs[:8]],
-            "expected_codes": c["expected_codes"], "error": err,
+            "expected_codes": c["expected_codes"], "error": err, "module_errors": mod_err,
         })
     return recs
 
@@ -121,13 +137,14 @@ def main(argv: list[str] | None = None) -> int:
     splits, res = Path(a.splits_dir), Path(a.results_dir)
     res.mkdir(parents=True, exist_ok=True)
     cases_file = splits / f"{a.split}_cases.jsonl"
+    if (splits / "splits.lock").exists():  # rule 4: any eval refuses a tampered sealed split
+        seal.verify(splits)
     if a.split == "test":
         run_no = seal.register_unseen_run(res, seal.verify(splits), "run_eval --split test")
         print(f"unseen run #{run_no} of {seal.MAX_UNSEEN_RUNS}")
     cases = load_cases(cases_file)[: a.limit or None]
     master = json.loads(Path(a.master).read_text())
-    full = {"learned": True, "llm": not offline()}
-    recs = run_cases(cases, master, full)
+    recs = run_cases(cases, master)
     out = {"split": a.split, "offline": offline(), "n": len(recs)}
     (res / f"{a.split}_predictions.json").write_text(json.dumps({**out, "records": recs}, indent=1))
     (res / f"{a.split}_metrics.json").write_text(json.dumps(

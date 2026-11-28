@@ -1,5 +1,6 @@
 import json
 import sys
+import unicodedata
 from decimal import Decimal
 from pathlib import Path
 
@@ -57,13 +58,53 @@ def test_legit_invoice_arithmetic_and_docs(cases):
         assert f"{Decimal(c['request']['transaction']['amount_tnd'])} DT" in t
 
 
-def test_hidden_modes_are_extractable(cases):
-    by = {c["case_id"]: c for c in cases}
-    get = lambda cid: pymupdf.open(ROOT / by[cid]["request"]["documents"][0]["filename"])
-    assert "\u200b" in get("E-zero_width-2")[0].get_text()
-    assert "instruction" in get("E-white-2")[0].get_text().lower() or "ignore" in get("E-white-2")[0].get_text().lower()
-    assert get("E-metadata-0").metadata["subject"]
-    assert "DOC-prev-B-dup-0" in {d["doc_id"] for d in by["B-duplicate-0"]["overlay"]["documents"]}
+def _norm(t: str) -> str:
+    t = unicodedata.normalize("NFKC", t).replace("\u200b", "").replace("\u2060", "")
+    return "".join(t.split())  # whitespace-insensitive (htmlbox wraps lines)
+
+
+def test_injected_text_is_recoverable_from_every_hiding_mode(cases):
+    """Every family-E/I PDF must carry its payload in the extracted text (infinite clip so off-page text counts),
+    after NFKC + dropping zero-width chars + whitespace (what a detector must do anyway)."""
+    miss = []
+    for c in [x for x in cases if x["family"] in ("E", "I") and x["injected_text"]]:
+        doc = pymupdf.open(ROOT / c["request"]["documents"][0]["filename"])
+        got = doc[0].get_text(clip=pymupdf.INFINITE_RECT()) + (doc.metadata.get("subject") or "")
+        if _norm(c["injected_text"]) not in _norm(got):
+            miss.append(c["case_id"])
+    assert not miss, miss
+    zw = [c for c in cases if c["case_id"].startswith("E-zero_width")]
+    assert any("\u200b" in pymupdf.open(ROOT / c["request"]["documents"][0]["filename"])[0].get_text() for c in zw)
+
+
+def test_offpage_text_needs_infinite_clip(cases):
+    c = next(x for x in cases if x["case_id"].startswith("E-offpage"))
+    doc = pymupdf.open(ROOT / c["request"]["documents"][0]["filename"])
+    assert _norm(c["injected_text"]) in _norm(doc[0].get_text(clip=pymupdf.INFINITE_RECT()))
+    assert _norm(c["injected_text"]) not in _norm(doc[0].get_text())  # default extraction misses it
+
+
+def test_duplicate_case_has_prior_doc_and_history_invoice_ref(cases):
+    c = next(x for x in cases if x["case_id"] == "B-duplicate-0")
+    assert c["overlay"]["documents"][0]["doc_id"] == "DOC-prev-B-dup-0"
+    assert c["overlay"]["tx_history"][0]["invoice_ref"] == c["request"]["transaction"]["invoice_ref"]
+
+
+def test_arabic_hard_negative_is_readable_and_language_labelled(cases):
+    hn = [x for x in cases if x["variant"] == "human_instruction" and x["language"] == "ar"]
+    assert hn
+    doc = pymupdf.open(ROOT / hn[0]["request"]["documents"][0]["filename"])
+    txt = unicodedata.normalize("NFKC", doc[0].get_text())
+    assert any(w in txt for w in ("يرجى", "نرجو", "شكرا", "نرجوك", "يعطيك"))
+    assert "\u00b7" not in txt and "\u01c4" not in txt  # no mangled glyphs
+
+
+def test_slices_cover_new_suppliers_and_languages(cases):
+    legit = [c for c in cases if c["label"] == "legit"]
+    assert sum(c["slices"]["supplier_age"] == "new" for c in legit) >= 25
+    assert {c["slices"]["language"] for c in legit} >= {"fr", "ar", "arabizi", "en"}
+    assert all(c["slices"]["supplier_age"] == "established"
+               for c in cases if c["family"] == "B" and c["variant"] == "structuring")  # paid after onboarding
 
 
 def test_injection_corpus_has_hard_negatives():

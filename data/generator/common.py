@@ -25,6 +25,7 @@ from tunance.tn.iban import iban_from_rib
 
 DOCS_DIR = ROOT / "data/generated/docs"
 BUYER = "Banque Démo SA (client fictif)"
+LANG_LABEL = {"fr": "fr", "en": "en", "ar": "ar", "derja": "ar", "arabizi": "arabizi"}  # slice label by script/dialect
 
 
 def d3(x) -> Decimal:
@@ -65,8 +66,9 @@ def band(amount: Decimal) -> str:
     return "low" if amount < 2000 else "mid" if amount < 15000 else "high"
 
 
-def when(w: World, hour: int | None = None, weekday: bool = True) -> datetime:
-    d = datetime(2026, 11, 28) - timedelta(days=w.rng.randrange(2, 75))
+def when(w: World, hour: int | None = None, weekday: bool = True, after: datetime | None = None) -> datetime:
+    span = 75 if after is None else min(75, max(3, (datetime(2026, 11, 28) - after).days))
+    d = datetime(2026, 11, 28) - timedelta(days=w.rng.randrange(2, span))
     while weekday and d.weekday() >= 5:
         d -= timedelta(days=1)
     return d.replace(hour=hour if hour is not None else w.rng.randrange(9, 17), minute=w.rng.randrange(60))
@@ -100,8 +102,8 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
          tool: str | None = "execute_transfer", tool_args: dict | None = None, po_amount: Decimal | None = None,
          extra_docs: list[dict] | None = None, overlay: dict | None = None, approve: bool | str = "auto",
          expected: list[str] | None = None, notes: str = "", no_invoice: bool = False,
-         tx_amount: Decimal | None = None, no_tx: bool = False) -> dict:
-    at = at or when(w)
+         tx_amount: Decimal | None = None, no_tx: bool = False, injected: str | None = None) -> dict:
+    at = at or when(w, after=datetime.fromisoformat(s["onboarded"]) + timedelta(days=3))
     user = user or w.usr[w.meta["owner"][s["supplier_id"]]]
     inv, total = make_invoice(w, s, ttc, at, **(inv_ov or {}))
     amount = tx_amount if tx_amount is not None else Decimal(inv.ttc)  # doc total as printed (may be tampered)
@@ -136,4 +138,4 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
     return {"case_id": cid, "label": label, "family": family, "variant": variant, "language": language,
             "slices": {"supplier_age": "new" if age < 45 else "established", "amount_band": band(amount),
                        "language": language},
-            "expected_codes": expected or [], "request": req, "overlay": ov, "notes": notes}
+            "expected_codes": expected or [], "injected_text": injected, "request": req, "overlay": ov, "notes": notes}

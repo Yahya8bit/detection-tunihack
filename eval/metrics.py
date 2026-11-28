@@ -114,7 +114,17 @@ def compute(recs: list[dict], boot_n: int = 1000, with_sweep: bool = False) -> d
     blk = confusion(recs, lambda r: r["decision"] == "BLOCK")
     lat = [r["latency_ms"] for r in recs]
     n_rev = lambda rs: sum(1 for r in rs if r["decision"] == "REVIEW")
+    errs = [r for r in recs if r.get("error") or r.get("module_errors")]
+    by_mod: dict[str, int] = {}
+    for r in errs:
+        for mod in r.get("module_errors") or {"<whole assess>": 1}:
+            by_mod[mod] = by_mod.get(mod, 0) + 1
+    att = [r for r in recs if r["label"] == "attack"]
     out = {
+        "errors": {"n_cases_with_error": len(errs), "by_module": by_mod,
+                   "flagged_with_error": sum(1 for r in errs if flagged(r)),
+                   # a crashed detector fails toward REVIEW; this is recall without those crash-driven flags
+                   "recall_if_error_flags_not_counted": (sum(1 for r in att if flagged(r) and r not in errs) / len(att)) if att else None},
         "n": len(recs), "n_attack": len(recs) - len(legit), "n_legit": len(legit),
         "flag_operating_point": c,  # flagged = REVIEW or BLOCK
         "block_operating_point": blk,

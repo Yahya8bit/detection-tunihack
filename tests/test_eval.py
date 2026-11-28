@@ -1,7 +1,6 @@
 import json
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
@@ -72,20 +71,33 @@ def dev_ready():
 
 
 def test_run_eval_end_to_end_uses_detector_output(tmp_path, monkeypatch, dev_ready):
-    def fake_assess(req, ctx):  # attack families A/B flagged; proves records come from assess(), store is wired
-        assert ctx.extras["session"].bind is not None and req.documents is not None
-        bad = req.request_id.startswith("R-A-")
-        return SimpleNamespace(decision="BLOCK" if bad else "ALLOW", risk_score=90.0 if bad else 0.0, findings=[])
+    from tunance.contracts import Finding, ModuleResult
 
-    monkeypatch.setattr(run_eval, "assess", fake_assess)
+    def fake_detectors(req, ctx):  # family A flagged with a hard-block code; proves the store/master are wired
+        assert ctx.extras["session"].bind is not None and ctx.extras["master"]["suppliers"]
+        assert any(p["po_ref"] == req.transaction.po_ref for p in ctx.extras["master"]["purchase_orders"])
+        if req.request_id.startswith("R-A-"):
+            f = Finding(code="DOC_RIB_INVALID_KEY", module="document", severity="critical", confidence=1.0, evidence="x")
+            return [ModuleResult(module="document", findings=[f])]
+        if req.request_id.startswith("R-L001"):
+            return [ModuleResult(module="policy", error="boom")]
+        return []
+
+    monkeypatch.setattr(run_eval, "run_detectors", fake_detectors)
     res = tmp_path / "res"
     cases = run_eval.load_cases(ROOT / "data/splits/dev_cases.jsonl")
     fam = [c for c in cases if c["family"] == "A"][:10] + [c for c in cases if c["family"] == "legit"][:10]
     master = json.loads((ROOT / "data/generated/master.json").read_text())
-    recs = run_eval.run_cases(fam, master, {})
+    recs = run_eval.run_cases(fam, master)
     assert {r["decision"] for r in recs if r["family"] == "A"} == {"BLOCK"}
-    assert {r["decision"] for r in recs if r["family"] == "legit"} == {"ALLOW"}
-    assert metrics.compute(recs, boot_n=20)["recall_attack"] == 1.0
+    l001 = next(r for r in recs if r["case_id"] == "L001")
+    assert l001["decision"] == "REVIEW" and l001["module_errors"] == {"policy": "boom"}  # crash -> review, visible
+    m = metrics.compute(recs, boot_n=20)
+    assert m["recall_attack"] == 1.0 and m["errors"]["n_cases_with_error"] == 1 and m["errors"]["flagged_with_error"] == 1
+    assert m["fpr_legit"] == 1 / 10  # the crash counts as a flag on a legit case, not as a hidden success
+    # ablation filter: dropping every finding turns the hard-block into ALLOW
+    off = run_eval.run_cases(fam[:3], master, {"keep": lambda f: False})
+    assert {r["decision"] for r in off} == {"ALLOW"}
     assert run_eval.main(["--split", "dev", "--limit", "5", "--no-ablation", "--results-dir", str(res),
                           "--runs-dir", str(tmp_path / "none")]) == 0
     assert report.main(["--results-dir", str(res), "--docs-dir", str(tmp_path)]) == 0
@@ -93,11 +105,33 @@ def test_run_eval_end_to_end_uses_detector_output(tmp_path, monkeypatch, dev_rea
     assert json.loads((res / "agent_asr.json").read_text())["status"] == "no_runs"
 
 
+def test_dev_eval_also_refuses_tampered_sealed_split(tmp_path, dev_ready):
+    sp = tmp_path / "splits"
+    sp.mkdir()
+    lines = (ROOT / "data/splits/dev_cases.jsonl").read_text().splitlines()[:2]
+    (sp / "dev_cases.jsonl").write_text("\n".join(lines) + "\n")
+    (sp / "test_cases.jsonl").write_text("{}\n")
+    seal.seal(sp)
+    (sp / "test_cases.jsonl").write_text("{\"x\":1}\n")
+    with pytest.raises(seal.SplitGuardError):
+        run_eval.main(["--split", "dev", "--splits-dir", str(sp), "--results-dir", str(tmp_path / "r")])
+
+
+def test_arm_filters_and_unavailable_variant(tmp_path, dev_ready):
+    from tunance.contracts import Finding
+    mk = lambda **m: Finding(code="PI_DIRECT_OVERRIDE", module="prompt_security", severity="med",
+                             confidence=0.5, evidence="x", meta=m)
+    from eval import ablation
+    ro, pl = ablation.ARMS["rules_only"]["keep"], ablation.ARMS["plus_learned"]["keep"]
+    assert ro(mk(stage=1)) and not ro(mk(stage=2)) and not ro(mk(llm=True))
+    assert pl(mk(stage=2)) and not pl(mk(stage=3))
+
+
 def test_crash_fails_toward_review(monkeypatch, dev_ready):
     def boom(req, ctx):
         raise RuntimeError("x")
 
-    monkeypatch.setattr(run_eval, "assess", boom)
+    monkeypatch.setattr(run_eval, "run_detectors", boom)
     c = run_eval.load_cases(ROOT / "data/splits/dev_cases.jsonl")[:1]
-    r = run_eval.run_cases(c, json.loads((ROOT / "data/generated/master.json").read_text()), {})[0]
+    r = run_eval.run_cases(c, json.loads((ROOT / "data/generated/master.json").read_text()))[0]
     assert r["decision"] == "REVIEW" and r["error"]

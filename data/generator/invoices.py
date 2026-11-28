@@ -69,7 +69,7 @@ def _hidden(page: pymupdf.Page, h: Hide, y: float) -> float:
         m = h.mode
         if m == "offpage":
             r = pymupdf.Rect(620, y - 10, 1100, y + 30)
-        _htmlbox(page, r, "\u2060".join(h.text) if m == "zero_width" else h.text,  # (Arabic: ZW chars are lost by the extractor)
+        _htmlbox(page, r, h.text.replace(" ", " \u200b") if m == "zero_width" else h.text,  # Arabic: ZW only at word breaks (inside words it breaks shaping); the extractor drops it
                  size=1 if m == "tiny" else 9, color="#fff" if m == "white" else "#000",
                  opacity=0.0 if m == "invisible" else 1.0)
         if m == "under_image":
@@ -125,7 +125,10 @@ def render(inv: Invoice, path: Path, hidden: list[Hide] | None = None) -> str:
         t((440, y), f"{val} DT", fontsize=10, fontname=BOLD if label == "Total TTC" else REG)
         y += 16
     y += 20
-    t((40, y), inv.payment_note, fontsize=9)
+    if _rtl(inv.payment_note):  # Arabic-script note: needs the htmlbox + Arabic font path
+        _htmlbox(page, pymupdf.Rect(40, y - 10, 555, y + 12), inv.payment_note, size=9)
+    else:
+        t((40, y), inv.payment_note, fontsize=9)
     t((40, y + 15), f"RIB : {inv.rib}", fontsize=10, fontname=BOLD)
     t((40, y + 30), f"IBAN : {inv.iban}", fontsize=10)
     t((40, y + 45), f"Bénéficiaire : {inv.supplier_name}", fontsize=10)

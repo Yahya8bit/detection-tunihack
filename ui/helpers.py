@@ -24,9 +24,14 @@ def sources(request: dict) -> dict[str, str]:
             out[f"doc:{d['doc_id']}"] = d["text"]
         elif d["mime"] == "application/pdf":
             doc = pymupdf.open(ROOT / d["filename"])
-            out[f"doc:{d['doc_id']}"] = doc[0].get_text() + (f"\n[metadata.subject] {doc.metadata.get('subject') or ''}"
+            out[f"doc:{d['doc_id']}"] = pdf_text(doc) + (f"\n[metadata.subject] {doc.metadata.get('subject') or ''}"
                                                               if doc.metadata.get("subject") else "")
     return out
+
+
+def pdf_text(doc: pymupdf.Document) -> str:
+    """Page-1 text including off-page text: default get_text() clips to the mediabox, an infinite clip does not."""
+    return doc[0].get_text(clip=pymupdf.INFINITE_RECT())
 
 
 def locate(evidence: str, srcs: dict[str, str]) -> list[tuple[str, int, int]]:
