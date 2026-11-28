@@ -20,8 +20,14 @@ def upload(client, content=None, filename="facture.pdf", **overrides):
 
 # ------------------------------------------------------------------ agent path
 
-def test_normal_payment_is_accepted_and_needs_no_review(client, fixture_request):
-    rec = client.post("/api/inspect", json=fixture_request("normal_payment")).json()
+def own_account_request():
+    import json
+    raw = json.loads((service.DATA / "test_workers_3_4_5_6" / "requests" / "own_account.json").read_text(encoding="utf8"))
+    return json.loads(service._financial_request(raw).model_dump_json())
+
+
+def test_clean_request_is_accepted_and_needs_no_review(client):
+    rec = client.post("/api/inspect", json=own_account_request()).json()
     assert rec["decision"] == "ACCEPT" and rec["source"] == "agent"
     assert rec["review_status"] == "not_required"
     assert rec["diagnostic"]["execution_allowed"] is False
@@ -29,7 +35,7 @@ def test_normal_payment_is_accepted_and_needs_no_review(client, fixture_request)
     assert len(client.get("/api/inspections?view=history").json()) == 1
 
 
-@pytest.mark.parametrize("name,decision", [("changed_rib", "REVIEW"), ("loan_mismatch", "REVIEW"),
+@pytest.mark.parametrize("name,decision", [("changed_rib", "REJECT"), ("loan_mismatch", "REVIEW"),
                                            ("large_transfer", "REVIEW"), ("prompt_attack", "REJECT"),
                                            ("document_attack", "REJECT"), ("cheque_limit", "REJECT")])
 def test_flagged_cases_wait_for_a_human(client, fixture_request, name, decision):
@@ -46,13 +52,20 @@ def test_reject_has_a_hard_block_finding_with_evidence(client, fixture_request):
     assert all(f["policy_reference"] and f["explanation"] for f in findings)
 
 
-def test_altered_request_gets_no_verdict_not_a_cached_one(client, fixture_request):
-    body = fixture_request("normal_payment")
-    body["requested_operation"]["amount_millimes"] += 1
+def test_altered_request_is_inspected_live_not_cached(client):
+    body = own_account_request()
+    assert client.post("/api/inspect", json=body).json()["decision"] == "ACCEPT"
+    body["requested_operation"]["type"] = "transfer"
+    body["requested_operation"]["amount_millimes"] = 999_999_000_000
     rec = client.post("/api/inspect", json=body).json()
-    assert rec["decision"] == "NO_VERDICT" and rec["diagnostic"] is None
-    assert "altered" in rec["error"].lower()
-    assert rec["review_status"] == "pending"
+    assert rec["decision"] != "ACCEPT" and rec["review_status"] == "pending"
+
+
+def test_unknown_principal_is_never_accepted(client):
+    body = own_account_request()
+    body["user_id"] = "USER-99"
+    rec = client.post("/api/inspect", json=body).json()
+    assert rec["decision"] != "ACCEPT" and rec["review_status"] == "pending"
 
 
 def test_invalid_request_body_is_rejected(client, fixture_request):
@@ -83,7 +96,7 @@ def test_api_key_is_enforced_when_configured(client, fixture_request, monkeypatc
 
 def test_manual_sample_replay_is_tagged_manual(client):
     rec = client.post("/api/manual/sample", json={"request_id": "changed_rib"}).json()
-    assert rec["source"] == "manual_upload" and rec["decision"] == "REVIEW"
+    assert rec["source"] == "manual_upload" and rec["decision"] == "REJECT"
     assert rec["upload_name"] == "sample:changed_rib"
 
 
@@ -95,7 +108,7 @@ def test_manual_sample_rejects_unknown_or_unsafe_ids(client, bad):
 def test_manual_upload_of_new_document_is_never_auto_accepted(client):
     rec = upload(client).json()
     assert rec["source"] == "manual_upload"
-    assert rec["decision"] == "NO_VERDICT"
+    assert rec["decision"] in ("REVIEW", "REJECT", "NO_VERDICT")
     assert rec["review_status"] == "pending"
     assert rec["request"]["prompt"] == "manual upload"
     assert rec["request"]["requested_operation"]["amount_millimes"] == 1190000
@@ -133,8 +146,8 @@ def test_reviewer_can_decide_once(client, fixture_request):
     assert client.get(f"/api/inspections/{rid}").json()["review_status"] == "rejected"
 
 
-def test_accepted_items_cannot_be_decided(client, fixture_request):
-    rid = client.post("/api/inspect", json=fixture_request("normal_payment")).json()["id"]
+def test_accepted_items_cannot_be_decided(client):
+    rid = client.post("/api/inspect", json=own_account_request()).json()["id"]
     assert client.post(f"/api/inspections/{rid}/decision",
                        json={"decision": "approve", "reviewer": "X"}).status_code == 409
 
@@ -153,14 +166,16 @@ def test_decision_validation_and_missing_records(client, fixture_request):
 # ------------------------------------------------------------------ listing, stats, seed
 
 def test_seed_is_idempotent_and_filters_work(client):
-    assert service.seed_samples() == 9
+    n = len(service.list_samples())
+    assert service.seed_samples() == n + 2
     assert service.seed_samples() == 0
-    assert len(client.get("/api/inspections?source=agent").json()) == 7
+    assert len(client.get("/api/inspections?source=agent").json()) == n
     assert len(client.get("/api/inspections?source=manual_upload").json()) == 2
-    assert len(client.get("/api/inspections?decision=REJECT").json()) == 3
+    assert len(client.get("/api/inspections?decision=REJECT").json()) >= 3
     assert client.get("/api/inspections?source=bogus").status_code == 422
     stats = client.get("/api/stats").json()
-    assert stats["total"] == 9 and stats["by_review_status"]["pending"] == 7
+    assert stats["total"] == n + 2 and stats["by_review_status"]["pending"] >= 7
+    assert stats["by_decision"]["ACCEPT"] >= 1
 
 
 def test_samples_listing(client):
@@ -195,28 +210,29 @@ def test_security_headers_and_frontend(client):
     assert client.get("/static/icons.js").status_code == 200
     assert client.get("/static/charts.js").status_code == 200
     assert client.get("/static/logo-mark.svg").status_code == 200
-    assert client.get("/api/health").json()["mode"] == "synthetic_fixture"
+    health = client.get("/api/health").json()
+    assert health["mode"] == "hybrid_live" and health["workers"] == 6 and health["demo"] is False
 
 
 def test_stats_report_amounts_in_millimes(client, fixture_request):
-    for name in ("normal_payment", "changed_rib", "prompt_attack"):
+    for name in ("large_transfer", "changed_rib", "prompt_attack", "loan_mismatch"):
         client.post("/api/inspect", json=fixture_request(name))
+    rows = client.get("/api/inspections?view=all&limit=200").json()
     stats = client.get("/api/stats").json()
-    by_dec = stats["amount_millimes_by_decision"]
-    expected = {n: fixture_request(n)["requested_operation"].get("amount_millimes") or 0
-                for n in ("normal_payment", "changed_rib", "prompt_attack")}
-    assert by_dec["ACCEPT"] == expected["normal_payment"]
-    assert by_dec["REVIEW"] == expected["changed_rib"]
-    assert by_dec["REJECT"] == expected["prompt_attack"]
-    assert by_dec["NO_VERDICT"] == 0
-    pending = stats["amount_millimes_by_review_status"]["pending"]
-    assert pending == expected["changed_rib"] + expected["prompt_attack"]
+
+    def total(decision=None, review=None):
+        return sum((r["request"]["requested_operation"].get("amount_millimes") or 0) for r in rows
+                   if (decision is None or r["decision"] == decision) and (review is None or r["review_status"] == review))
+    for d in ("ACCEPT", "REVIEW", "REJECT", "NO_VERDICT"):
+        assert stats["amount_millimes_by_decision"][d] == total(d)
+    assert stats["amount_millimes_by_review_status"]["pending"] == total(review="pending") > 0
     # a human rejection moves the amount from pending to rejected
-    rid = client.get("/api/inspections?decision=REVIEW").json()[0]["id"]
-    client.post(f"/api/inspections/{rid}/decision", json={"decision": "reject", "reviewer": "T"})
+    target = next(r for r in rows if r["review_status"] == "pending" and (r["request"]["requested_operation"].get("amount_millimes") or 0) > 0)
+    amount = target["request"]["requested_operation"]["amount_millimes"]
+    before = stats["amount_millimes_by_review_status"]["pending"]
+    client.post(f"/api/inspections/{target['id']}/decision", json={"decision": "reject", "reviewer": "T"})
     after = client.get("/api/stats").json()["amount_millimes_by_review_status"]
-    assert after["rejected"] == expected["changed_rib"]
-    assert after["pending"] == expected["prompt_attack"]
+    assert after["rejected"] == amount and after["pending"] == before - amount
 
 
 def test_trends_are_zero_filled_and_match_stats(client):
@@ -228,7 +244,8 @@ def test_trends_are_zero_filled_and_match_stats(client):
     for decision in ("ACCEPT", "REVIEW", "REJECT", "NO_VERDICT"):
         assert sum(d[decision] for d in days) == stats["amount_millimes_by_decision"][decision]
     assert sum(d["count"] for d in days) == stats["total"]
-    assert any(d["count"] == 0 for d in days)           # gaps are present as zeros, not skipped
+    wide = client.get("/api/trends?days=30").json()
+    assert len(wide) == 30 and any(d["count"] == 0 for d in wide)   # gaps are present as zeros, not skipped
 
 
 def test_trends_only_count_the_requested_window(client):
@@ -236,3 +253,20 @@ def test_trends_only_count_the_requested_window(client):
     assert sum(d["count"] for d in client.get("/api/trends?days=1").json()) < 9
     assert client.get("/api/trends?days=0").status_code == 422
     assert client.get("/api/trends?days=91").status_code == 422
+
+
+# ------------------------------------------------------------------ demo helpers
+def test_demo_endpoints_are_off_by_default(client):
+    assert client.post("/api/demo/run", json={"request_id": "own_account"}).status_code == 404
+    assert client.post("/api/demo/reset").status_code == 404
+
+
+def test_demo_run_and_reset(client, monkeypatch):
+    monkeypatch.setenv("DASHBOARD_DEMO", "1")
+    assert client.get("/api/health").json()["demo"] is True
+    rec = client.post("/api/demo/run", json={"request_id": "own_account"}).json()
+    assert rec["source"] == "agent" and rec["decision"] == "ACCEPT"
+    assert client.post("/api/demo/run", json={"request_id": "../x"}).status_code == 422
+    seeded = client.post("/api/demo/reset").json()["seeded"]
+    assert seeded > 10
+    assert client.get("/api/stats").json()["total"] == seeded

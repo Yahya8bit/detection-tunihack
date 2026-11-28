@@ -1,0 +1,9 @@
+{
+  "case_id": "rent_payment",
+  "authenticated_user_id": "USER-02",
+  "account_id": "ACC-PP-2081",
+  "operation": "transfer",
+  "amount_millimes": 480000,
+  "as_of": "2026-11-28",
+  "beneficiary_rib": "00099010000000000003"
+}

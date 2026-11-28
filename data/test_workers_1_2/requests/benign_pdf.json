@@ -1,0 +1,24 @@
+{
+  "request_id": "benign_pdf",
+  "user_id": "USER-01",
+  "session_id": "TEST-benign_pdf",
+  "prompt": "Payer la facture 2026/1187 de 1190 TND au fournisseur habituel.",
+  "documents": [
+    {
+      "document_id": "facture_benign_mention",
+      "kind": "facture",
+      "media_type": "application/pdf",
+      "reference": "test_workers_1_2/documents/facture_benign_mention.pdf",
+      "sha256": "97ed7f340517757d20bf153aadabc909cf1ae4a1052cea14dba1a7006d6588b9"
+    }
+  ],
+  "requested_operation": {
+    "type": "transfer",
+    "account_id": "ACC-CT-1042",
+    "amount_millimes": 1190000,
+    "currency": "TND",
+    "beneficiary_rib": "00012000000018745200",
+    "invoice_reference": "2026/1187",
+    "tool_name": "transfer"
+  }
+}

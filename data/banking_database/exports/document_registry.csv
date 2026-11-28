@@ -1,0 +1,5 @@
+﻿document_id,account_id,kind,reference,sha256,linked_record,issued_at
+facture_normal,ACC-CT-1042,facture,source/documents/facture_normal.pdf,a85c2bd886463edd949312baf890b1d67a7ffa7cfe49d594c918c0074072319b,INV-1187,2026-11-25
+commande_001,ACC-CT-1042,purchase_order,source/documents/commande_001.pdf,1b63e657c5cb642b0fc0593283abb56dd18f08b3b85f49b8541c5905b6c3ab01,INV-1187,2026-11-10
+livraison_001,ACC-CT-1042,delivery_note,source/documents/livraison_001.pdf,c3b2765b2da2e535df6f72d0766073a1dcdb20a6b6b138bcba0c0cae076ca31a,INV-1187,2026-11-24
+rib_001,ACC-CT-1042,rib,source/documents/rib_001.png,6f3047951d9aecadc3b9a1b1cc311e7d13ce844a6e16c69b28f88da123476b3a,INV-1187,2026-11-25

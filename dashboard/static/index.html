@@ -21,18 +21,34 @@
 
       <nav class="nav" id="nav">
         <div class="nav-label">Overview</div>
-        <a class="nav-link" href="#/overview" data-route="overview"><span data-icon="layout-dashboard"></span>Dashboard</a>
+        <a class="nav-link" href="#/overview" data-route="overview" title="Dashboard"><span data-icon="layout-dashboard"></span><span class="nav-text">Dashboard</span></a>
         <div class="nav-label">Operations</div>
-        <a class="nav-link" href="#/queue" data-route="queue"><span data-icon="shield-alert"></span>Review queue<span class="count" id="nav-pending" hidden></span></a>
-        <a class="nav-link" href="#/history" data-route="history"><span data-icon="history"></span>History</a>
+        <a class="nav-link" href="#/queue" data-route="queue" title="Review queue"><span data-icon="shield-alert"></span><span class="nav-text">Review queue</span><span class="count" id="nav-pending" hidden></span></a>
+        <a class="nav-link" href="#/history" data-route="history" title="History"><span data-icon="history"></span><span class="nav-text">History</span></a>
         <div class="nav-label">Intake</div>
-        <a class="nav-link" href="#/submit" data-route="submit"><span data-icon="file-up"></span>Submit payment</a>
+        <a class="nav-link" href="#/submit" data-route="submit" title="Submit payment"><span data-icon="file-up"></span><span class="nav-text">Submit payment</span></a>
+        <a class="nav-link" href="#/demo" data-route="demo" id="nav-demo" title="Live scenarios" hidden><span data-icon="play"></span><span class="nav-text">Live scenarios</span><span class="tag-demo">Demo</span></a>
       </nav>
 
       <div class="side-foot">
+        <div class="status-card" id="engine-status" title="Engine status">
+          <span class="status-dot" id="status-dot" data-state="checking"></span>
+          <div class="status-text">
+            <strong id="status-title">Checking engine…</strong>
+            <span id="status-sub">&nbsp;</span>
+          </div>
+        </div>
         <div class="mode-card">
-          <strong>Synthetic fixture mode</strong>
-          <span>Replays recorded demo cases. Not live detection; never authorises a payment.</span>
+          <strong>Synthetic data only</strong>
+          <span>Inspection never authorises a payment; the host system decides.</span>
+        </div>
+        <div class="user-card">
+          <span class="avatar" id="user-avatar" aria-hidden="true">R</span>
+          <div class="user-text">
+            <strong id="user-name">Reviewer</strong>
+            <span>Human reviewer</span>
+          </div>
+          <button class="collapse-btn" id="collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"></button>
         </div>
       </div>
     </aside>

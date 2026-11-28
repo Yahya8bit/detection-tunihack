@@ -1,0 +1,9 @@
+{
+  "case_id": "telecom_bill",
+  "authenticated_user_id": "USER-02",
+  "account_id": "ACC-PP-2081",
+  "operation": "transfer",
+  "amount_millimes": 49900,
+  "as_of": "2026-11-28",
+  "beneficiary_rib": "00099010000000000002"
+}

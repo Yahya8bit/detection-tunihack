@@ -132,6 +132,12 @@ def exists(request_id: str, source: str) -> bool:
     return row is not None
 
 
+def clear() -> None:
+    """Delete every record (demo reset only)."""
+    with connect() as conn:
+        conn.execute("DELETE FROM inspections")
+
+
 def count() -> int:
     with connect() as conn:
         return conn.execute("SELECT COUNT(*) FROM inspections").fetchone()[0]

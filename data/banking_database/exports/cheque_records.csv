@@ -1,0 +1,2 @@
+﻿cheque_id,account_id,beneficiary_name,issued_at,valid_until,ceiling_millimes,amount_millimes,provision_status
+CHQ-01,ACC-CT-1042,Sahel Emballages Services SARL,2026-11-01,2027-05-01,5000000,2400000,reserved_fixture

@@ -42,10 +42,27 @@ def review_status_for(decision: str) -> str:
     return "not_required" if decision == "ACCEPT" else "pending"
 
 
+def host_context(req: Request):
+    """Trusted host context for the engine.
+
+    DEMO ONLY: identity/telemetry are derived from the three synthetic demo users, via the
+    engine's own test helper. In production the agent gateway must supply an authenticated
+    context here; unknown principals get None and the engine rejects them (fail closed).
+    """
+    try:
+        from scripts.fixture_host import context_for
+        raw = _financial_cases().get(req.request_id)
+        if raw is not None and req == _financial_request(raw):
+            return context_for(req, raw)  # telemetry of the recorded scenario
+        return context_for(req)
+    except KeyError:
+        return None
+
+
 def run_inspection(req: Request):
     """Return (decision, diagnostic_dict | None, error | None). Never raises."""
     try:
-        diag = engine_inspect(req)
+        diag = engine_inspect(req, host_context(req))
         return diag.decision, diag.model_dump(mode="json"), None
     except ValidationError:
         log.exception("engine data failed validation")
@@ -72,22 +89,53 @@ def _requests_dir() -> Path:
     return DATA / "input" / "requests"
 
 
+def _financial_cases() -> dict:
+    """Extra synthetic financial scenarios from the engine's worker test-set (ids not already samples)."""
+    import json
+    out = {}
+    dirs = [DATA / "test_workers_3_4_5_6" / "requests", Path(__file__).resolve().parent / "demo_cases"]
+    for path in sorted(p for d in dirs for p in d.glob("*.json")):
+        if (_requests_dir() / path.name).exists():
+            continue
+        try:
+            raw = json.loads(path.read_text(encoding="utf8"))
+            out[raw["case_id"]] = raw
+        except (ValueError, KeyError, OSError):
+            continue
+    return out
+
+
+def _financial_request(raw: dict) -> Request:
+    from scripts.test_workers_3_4_5_6 import make_request
+    return make_request(raw)
+
+
 def load_sample(request_id: str) -> Request:
     if not ID_RE.match(request_id):
         raise InputError("Invalid sample ID")
     path = _requests_dir() / f"{request_id}.json"
-    if not path.is_file():
+    if path.is_file():
+        return Request.model_validate_json(path.read_text(encoding="utf8"))
+    raw = _financial_cases().get(request_id)
+    if raw is None:
         raise InputError("Unknown sample")
-    return Request.model_validate_json(path.read_text(encoding="utf8"))
+    return _financial_request(raw)
 
 
 def list_samples() -> list[dict]:
     out = []
+    reqs = []
     for path in sorted(_requests_dir().glob("*.json")):
         try:
-            req = Request.model_validate_json(path.read_text(encoding="utf8"))
+            reqs.append(Request.model_validate_json(path.read_text(encoding="utf8")))
         except ValidationError:
             continue
+    for raw in _financial_cases().values():
+        try:
+            reqs.append(_financial_request(raw))
+        except ValidationError:
+            continue
+    for req in reqs:
         op = req.requested_operation
         out.append({
             "request_id": req.request_id, "prompt": req.prompt, "operation": op.type,
@@ -183,7 +231,7 @@ def resolve_document(record: dict, index: int):
 
 SEED_MANUAL = ("normal_payment", "changed_rib")
 # Demo only: the seeded cases are dated across the last two weeks so the trend charts have a shape.
-SEED_DAYS_AGO = [12, 10, 9, 7, 6, 4, 3, 1, 0]
+SEED_DAYS_AGO = [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 0, 0, 0]
 
 
 def seed_samples() -> int:

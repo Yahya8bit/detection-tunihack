@@ -35,9 +35,14 @@ class SecurityHeaders(BaseHTTPMiddleware):
         return response
 
 
+def demo_enabled() -> bool:
+    """DASHBOARD_DEMO=1 turns on the demo helpers: seeded data, live scenarios, reset."""
+    return os.environ.get("DASHBOARD_DEMO") == "1"
+
+
 @asynccontextmanager
 async def lifespan(_app):
-    if os.environ.get("DASHBOARD_SEED") == "1" and db.count() == 0:
+    if (demo_enabled() or os.environ.get("DASHBOARD_SEED") == "1") and db.count() == 0:
         service.seed_samples()
     yield
 
@@ -61,7 +66,7 @@ def index():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "mode": "synthetic_fixture"}
+    return {"status": "ok", "mode": "hybrid_live", "workers": 6, "demo": demo_enabled()}
 
 
 @app.get("/api/stats")
@@ -93,6 +98,27 @@ def samples():
 class SampleBody(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request_id: str = Field(max_length=64)
+
+
+@app.post("/api/demo/run")
+def demo_run(body: SampleBody):
+    """Demo only: run one synthetic scenario through the real engine as if an agent had sent it."""
+    if not demo_enabled():
+        raise HTTPException(status_code=404, detail="Not found")
+    try:
+        req = service.load_sample(body.request_id)
+    except service.InputError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    return service.record_inspection(req, "agent")
+
+
+@app.post("/api/demo/reset")
+def demo_reset():
+    """Demo only: wipe the records and reload the seeded history, so a video can be re-recorded."""
+    if not demo_enabled():
+        raise HTTPException(status_code=404, detail="Not found")
+    db.clear()
+    return {"seeded": service.seed_samples()}
 
 
 @app.post("/api/manual/sample")

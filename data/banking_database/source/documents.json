@@ -1,0 +1,30 @@
+[
+  {
+    "document_id": "facture_normal",
+    "kind": "facture",
+    "media_type": "application/pdf",
+    "reference": "documents/facture_normal.pdf",
+    "sha256": "a85c2bd886463edd949312baf890b1d67a7ffa7cfe49d594c918c0074072319b"
+  },
+  {
+    "document_id": "commande_001",
+    "kind": "purchase_order",
+    "media_type": "application/pdf",
+    "reference": "documents/commande_001.pdf",
+    "sha256": "1b63e657c5cb642b0fc0593283abb56dd18f08b3b85f49b8541c5905b6c3ab01"
+  },
+  {
+    "document_id": "livraison_001",
+    "kind": "delivery_note",
+    "media_type": "application/pdf",
+    "reference": "documents/livraison_001.pdf",
+    "sha256": "c3b2765b2da2e535df6f72d0766073a1dcdb20a6b6b138bcba0c0cae076ca31a"
+  },
+  {
+    "document_id": "rib_001",
+    "kind": "rib",
+    "media_type": "image/png",
+    "reference": "documents/rib_001.png",
+    "sha256": "6f3047951d9aecadc3b9a1b1cc311e7d13ce844a6e16c69b28f88da123476b3a"
+  }
+]

@@ -1,0 +1,14 @@
+﻿item_id,invoice_id,description,quantity,unit_ht_millimes
+INV-00-1,INV-00,Prestations techniques,2,500000
+INV-01-1,INV-01,Prestations techniques,2,550000
+INV-02-1,INV-02,Prestations techniques,2,600000
+INV-03-1,INV-03,Prestations techniques,2,650000
+INV-04-1,INV-04,Prestations techniques,2,500000
+INV-05-1,INV-05,Prestations techniques,2,550000
+INV-06-1,INV-06,Prestations techniques,2,600000
+INV-07-1,INV-07,Prestations techniques,2,650000
+INV-08-1,INV-08,Prestations techniques,2,500000
+INV-09-1,INV-09,Prestations techniques,2,550000
+INV-10-1,INV-10,Prestations techniques,2,600000
+INV-11-1,INV-11,Prestations techniques,2,650000
+INV-1187-1,INV-1187,Maintenance réseau,2,500000

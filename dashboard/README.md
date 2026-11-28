@@ -97,3 +97,19 @@ payment credentials.
 - The overview opens with two finance charts: value inspected per day (stacked columns by engine decision) and a decision-mix donut. Both are hand-built SVG, no chart library.
 - `GET /api/trends?days=14` (1-90) returns the zero-filled per-day series used by the chart.
 - With `DASHBOARD_SEED=1` the demo records are spread over the last two weeks so the charts have something to show.
+
+
+## Demo mode (for the video)
+
+```powershell
+git checkout ilef; git pull
+pip install -r dashboard/requirements.txt -r requirements-orchestrator.txt
+$env:DASHBOARD_DEMO = "1"
+python -m uvicorn dashboard.api:app --port 8000
+```
+
+`DASHBOARD_DEMO=1` seeds two weeks of synthetic history, adds a **Live scenarios** page (one click runs a synthetic request through the real engine as if an agent had sent it) and a **Reset demo data** button, so a take can be repeated. `POST /api/demo/run` and `POST /api/demo/reset` return 404 unless demo mode is on.
+
+The dashboard calls the engine from `kabil` (six live workers). The trusted identity/telemetry context is DEMO ONLY (derived from the three synthetic users); a production gateway must supply an authenticated context in `dashboard/service.py::host_context`. Without an LLM key the engine still returns decisions; only the narrative report is unavailable.
+
+The sidebar can be collapsed to an icon rail (handy when recording) and shows live engine status.

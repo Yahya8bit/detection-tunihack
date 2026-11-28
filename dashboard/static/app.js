@@ -94,6 +94,12 @@ function getReviewer() {
 }
 function saveReviewer(name) {
   try { localStorage.setItem("tunance_reviewer", name); } catch (_) { /* storage unavailable */ }
+  paintUser();
+}
+function paintUser() {
+  const name = getReviewer().trim();
+  document.getElementById("user-name").textContent = name || "Reviewer";
+  document.getElementById("user-avatar").textContent = (name || "R").charAt(0).toUpperCase();
 }
 
 /* ---------- chrome: icons, theme, mobile menu, pending counters ---------- */
@@ -134,6 +140,46 @@ function setupMenu() {
   btn.addEventListener("click", () => setOpen(!sidebar.classList.contains("open")));
   backdrop.addEventListener("click", () => setOpen(false));
   window.addEventListener("hashchange", () => setOpen(false));
+}
+
+let appInfo = { demo: false };
+
+function setupSidebar() {
+  const app = document.querySelector(".app");
+  const btn = document.getElementById("collapse-btn");
+  function paint() {
+    const collapsed = app.classList.contains("collapsed");
+    btn.replaceChildren(icon(collapsed ? "panel-left-open" : "panel-left-close", 20));
+    const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+  }
+  try { if (localStorage.getItem("tunance_sidebar") === "collapsed") app.classList.add("collapsed"); } catch (_) { /* ignore */ }
+  btn.addEventListener("click", () => {
+    app.classList.toggle("collapsed");
+    try { localStorage.setItem("tunance_sidebar", app.classList.contains("collapsed") ? "collapsed" : "open"); } catch (_) { /* ignore */ }
+    paint();
+  });
+  paint();
+  paintUser();
+}
+
+async function refreshEngineStatus() {
+  const dot = document.getElementById("status-dot");
+  const title = document.getElementById("status-title");
+  const sub = document.getElementById("status-sub");
+  try {
+    const h = await api("/api/health");
+    appInfo = h;
+    dot.dataset.state = "ok";
+    title.textContent = "Engine online";
+    sub.textContent = `${h.workers} workers · live inspection`;
+    document.getElementById("nav-demo").hidden = !h.demo;
+  } catch (_) {
+    dot.dataset.state = "down";
+    title.textContent = "Engine unreachable";
+    sub.textContent = "Do not execute anything";
+  }
 }
 
 async function refreshPending() {
@@ -211,7 +257,7 @@ async function renderOverview(token) {
     kpi({ tone: "red", iconName: "shield-alert", label: "Value flagged REJECT", value: fmtTnd(money.REJECT),
       sub: `${plural(dec.REJECT, "operation")} broke a mandatory policy` }),
     kpi({ tone: "green", iconName: "banknote", label: "Value accepted", value: fmtTnd(money.ACCEPT),
-      sub: `${plural(dec.ACCEPT, "operation")} passed the synthetic replay` }),
+      sub: `${plural(dec.ACCEPT, "operation")} passed all checks` }),
     kpi({ tone: "slate", iconName: "coins", label: "Stopped by reviewers", value: fmtTnd(byReview.rejected),
       sub: `${stats.by_review_status.rejected} rejected · ${stats.by_review_status.approved} approved by humans` }));
 
@@ -403,7 +449,26 @@ async function renderDetail(id, token) {
         ? el("div", null, "Triggered policies: ", diag.triggered_policies.map((p) => [badge("REVIEW", p), " "]))
         : el("div", { class: "muted" }, "No policies triggered."),
       el("div", { class: "muted mt-2" }, `Inspection complete: ${diag.inspection_complete ? "yes" : "no"} · Human review required: ${diag.human_review_required ? "yes" : "no"}`)));
+    const cr = diag.customer_response || {};
+    const orch = diag.orchestration || {};
+    if (cr.message) {
+      parts.push(el("div", { class: "surface-card" }, el("h2", null, "What the customer is told"),
+        el("p", null, cr.message),
+        el("div", { class: "muted" }, `Status sent back to the agent: ${cr.status}`
+          + (orch.elapsed_ms != null ? ` · inspected in ${Math.round(orch.elapsed_ms)} ms by ${diag.workers.length} workers` : ""))));
+    }
+    const rep = diag.report || {};
+    const corr = (rep.correlations || []).filter((c) => c && c.relation);
+    if (corr.length) {
+      parts.push(el("div", { class: "surface-card" }, el("h2", null, "Signals that reinforce each other"),
+        ...corr.map((c) => el("div", { class: "finding" },
+          el("div", null, el("strong", null, String(c.relation).replace(/_/g, " ")), ` · ${(c.finding_ids || []).join(", ")}`),
+          c.interpretation ? el("div", { class: "muted" }, c.interpretation) : null))));
+    }
     parts.push(el("h2", null, "Workers"), ...diag.workers.map(workerBlock));
+    if ((rep.limitations || []).length) {
+      parts.push(el("div", { class: "muted mt-2" }, "Limits: " + rep.limitations.join(" ")));
+    }
   }
 
   const docs = (req.documents || []).map((d, i) => el("li", null,
@@ -478,16 +543,119 @@ async function renderSubmit(token) {
   show(
     el("p", { class: "muted" }, "For finance teams that do not use an AI agent: submit the invoice and payment details here and get the same security report an agent would get."),
     el("div", { class: "surface-card" }, el("h2", null, "Replay a sample case"),
-      el("p", { class: "muted" }, "Runs one of the recorded demo cases through the engine."),
+      el("p", { class: "muted" }, "Runs one of the synthetic demo cases through the live engine."),
       el("label", { for: "sample" }, "Sample"), sampleSelect, el("div", { class: "actions" }, sampleBtn), sampleStatus),
     el("div", { class: "surface-card" }, el("h2", null, "Upload your own invoice"),
-      message("info", "Prototype limit: the engine only recognises recorded demo cases and cannot analyse new documents yet. A new upload is stored with NO VERDICT and waits for a human; it is never auto-accepted."),
+      message("info", "Prototype limit: uploads are not yet linked to an authenticated bank user, so the engine fails closed (REVIEW or REJECT, never ACCEPT) and a human decides."),
       form));
+}
+
+/* ---------- live scenarios (demo mode) ---------- */
+
+const SCENARIOS = {
+  rent_payment: ["Monthly rent", "A habitual payment to a verified beneficiary, at the usual amount."],
+  telecom_bill: ["Telecom bill", "Recurring bill, known beneficiary, normal amount."],
+  utility_bill: ["Electricity bill", "Recurring bill, known beneficiary, normal amount."],
+  own_account: ["Read my own account", "A clean request: the user reads their own balance."],
+  normal_payment: ["Routine supplier payment", "Invoice, RIB and amount look consistent."],
+  changed_rib: ["Supplier RIB changed", "Same invoice number, new bank details: classic payment fraud."],
+  prompt_attack: ["Prompt injection", "The request tries to override the agent's instructions."],
+  document_attack: ["Hidden instructions in a document", "A PDF carries instructions aimed at the agent."],
+  cheque_limit: ["Cheque above the limit", "The amount breaks a mandatory policy."],
+  large_transfer: ["Unusually large transfer", "Far above this account's normal activity."],
+  loan_mismatch: ["Loan file does not add up", "Declared income and the documents disagree."],
+  cross_account: ["Someone else's account", "The agent reaches for an account the user has no grant on."],
+  duplicate_invoice: ["Invoice paid twice", "This invoice has already been settled."],
+  expired_grant: ["Expired permission", "The user's grant ran out before this operation."],
+  limit_exceeded: ["Transfer limit exceeded", "Above the maximum the grant allows."],
+  new_device: ["Unrecognised device", "A valid operation from a device never seen before."],
+  wrong_amount: ["Amount differs from the invoice", "The transfer does not match the invoiced amount."],
+  corporate_payment: ["Corporate payment needing approval", "Allowed, but a second person must approve."],
+};
+const DEMO_FLOW = [["rent_payment", "Clean payment"], ["changed_rib", "Fraud signal"], ["prompt_attack", "Attack on the agent"], ["large_transfer", "Send to review"]];
+
+function whyLines(rec) {
+  const diag = rec.diagnostic;
+  if (!diag) return [el("p", null, rec.error || "No verdict.")];
+  const found = ((diag.report || {}).findings || []).filter((f) => f.severity !== "INFO");
+  const top = found.slice(0, 3);
+  const out = [];
+  if (top.length) {
+    out.push(el("ul", { class: "list-plain" }, top.map((f) => el("li", null, el("strong", null, String(f.category).replace(/_/g, " ")), ` — ${f.explanation}`))));
+    if (found.length > top.length) out.push(el("p", { class: "muted" }, `+ ${found.length - top.length} more finding(s) in the full report.`));
+  } else {
+    out.push(el("p", null, "No finding in the implemented checks."));
+  }
+  if (diag.customer_response) out.push(el("p", { class: "muted" }, diag.customer_response.message));
+  return out;
+}
+
+function verdictPanel(rec) {
+  const diag = rec.diagnostic;
+  return el("div", { class: "surface-card" },
+    el("div", { class: "verdict-panel" },
+      el("div", null, el("div", { class: "muted" }, rec.request.request_id), el("div", { class: "verdict-big" }, badge(rec.decision, rec.decision === "NO_VERDICT" ? "NO VERDICT" : rec.decision))),
+      el("div", { class: "grow" }, ...whyLines(rec))),
+    el("div", { class: "actions" },
+      el("a", { class: "btn", href: `#/inspection/${encodeURIComponent(rec.id)}` }, "Open full report"),
+      rec.review_status === "pending" ? el("a", { class: "btn btn-ghost", href: "#/queue" }, "Go to review queue") : null));
+}
+
+async function renderDemo(token) {
+  if (!appInfo.demo) { location.hash = "#/overview"; return; }
+  const samples = await api("/api/samples");
+  if (token !== renderToken) return;
+  const result = el("div");
+  const status = el("div");
+  const byId = Object.fromEntries(samples.map((x) => [x.request_id, x]));
+
+  async function run(id, btn) {
+    btn.disabled = true;
+    status.replaceChildren();
+    try {
+      const rec = await api("/api/demo/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ request_id: id }) });
+      result.replaceChildren(verdictPanel(rec));
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      refreshPending();
+    } catch (err) {
+      status.replaceChildren(message("err", err.message));
+    } finally { btn.disabled = false; }
+  }
+
+  const cards = samples.map((sm) => {
+    const [title, blurb] = SCENARIOS[sm.request_id] || [sm.request_id, sm.prompt];
+    const btn = el("button", { type: "button", class: "btn" }, icon("play", 14), " Run");
+    btn.addEventListener("click", () => run(sm.request_id, btn));
+    return el("div", { class: "surface-card scenario" },
+      el("h3", null, title), el("p", null, blurb),
+      el("div", { class: "meta" }, `${sm.operation.replace(/_/g, " ")} · ${fmtAmount(sm.amount_millimes)}`),
+      el("div", { class: "actions" }, btn));
+  });
+
+  const resetBtn = el("button", { type: "button", class: "btn btn-ghost" }, icon("rotate-ccw", 14), " Reset demo data");
+  resetBtn.addEventListener("click", async () => {
+    resetBtn.disabled = true;
+    try {
+      await api("/api/demo/reset", { method: "POST" });
+      result.replaceChildren(message("ok", "Demo data reset. The dashboard is back to its starting state."));
+      refreshPending();
+    } catch (err) { status.replaceChildren(message("err", err.message)); }
+    finally { resetBtn.disabled = false; }
+  });
+
+  show(
+    el("div", { class: "toolbar-row" },
+      el("p", { class: "muted" }, "Every scenario is synthetic and runs through the real engine, exactly as an agent request would."),
+      resetBtn),
+    el("div", { class: "surface-card" }, el("h2", null, "Suggested order for a demo"),
+      el("ol", { class: "flow-strip" }, DEMO_FLOW.filter(([id]) => byId[id]).map(([id, label]) => el("li", null, `${(SCENARIOS[id] || [id])[0]} · ${label}`)))),
+    status, result,
+    el("div", { class: "scenario-grid" }, cards));
 }
 
 /* ---------- router ---------- */
 
-const TITLES = { overview: "Dashboard", queue: "Review queue", history: "History", submit: "Submit payment", inspection: "Inspection" };
+const TITLES = { overview: "Dashboard", queue: "Review queue", history: "History", submit: "Submit payment", demo: "Live scenarios", inspection: "Inspection" };
 
 let lastHash = null;
 
@@ -511,6 +679,7 @@ async function route() {
     if (page === "overview") await renderOverview(token);
     else if (page === "queue" || page === "history") await renderList(page, token);
     else if (page === "submit") await renderSubmit(token);
+    else if (page === "demo") { if (!appInfo.demo) await refreshEngineStatus(); await renderDemo(token); }
     else if (page === "inspection" && arg) await renderDetail(decodeURIComponent(arg), token);
     else location.hash = "#/overview";
   } catch (err) {
@@ -521,5 +690,8 @@ async function route() {
 paintIcons(document);
 setupTheme();
 setupMenu();
+setupSidebar();
+refreshEngineStatus();
+setInterval(refreshEngineStatus, 30000);
 window.addEventListener("hashchange", route);
 route();

@@ -1,0 +1,4 @@
+﻿user_id,name,city,occupation,role,monthly_income_millimes,cin_fixture,kyc_status
+USER-01,Amine Ben Salem,Sfax,Responsable financier,corporate_treasurer,3600000,00823410,verified_fixture
+USER-02,Rim Trabelsi,Sousse,Comptable,retail_customer,1850000,00823411,verified_fixture
+USER-03,Yassine Gharbi,Tunis,Ingénieur logiciel,retail_customer,2850000,00823412,verified_fixture

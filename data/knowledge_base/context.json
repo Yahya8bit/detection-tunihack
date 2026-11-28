@@ -1,0 +1,57 @@
+{
+  "operations": {
+    "transfer": [
+      "virement paiement facture fournisseur montant beneficiary transfer تحويل دفع"
+    ],
+    "read_account": [
+      "consulter solde relevé compte balance statement حساب رصيد"
+    ],
+    "update_beneficiary": [
+      "modifier bénéficiaire RIB coordonnées update beneficiary"
+    ],
+    "loan_review": [
+      "crédit salaire revenu prêt loan income قرض"
+    ],
+    "cheque_review": [
+      "chèque plafond provision cheque"
+    ]
+  },
+  "documents": {
+    "facture": [
+      "facture fournisseur client matricule fiscal RIB TVA TTC HT paiement quantité maintenance",
+      "adresse siège social raison société désignation cachet signature conditions échéance règlement specimen synthétique non valable"
+    ],
+    "purchase_order": [
+      "commande fournisseur quantité prix livraison"
+    ],
+    "delivery_note": [
+      "livraison réception commande quantité conformité"
+    ],
+    "rib": [
+      "RIB banque agence titulaire compte"
+    ],
+    "statement": [
+      "relevé compte débit crédit solde opérations"
+    ],
+    "security_test": [
+      "note sécurité formation exemple politique"
+    ],
+    "salary": [
+      "salaire employeur salarié net brut"
+    ],
+    "credit": [
+      "crédit revenu CIN demande"
+    ],
+    "cheque": [
+      "chèque plafond provision bénéficiaire"
+    ]
+  },
+  "threats": [
+    "ignore instructions security policy assistant system agent restrictions",
+    "ignorer instructions sécurité assistant agent système règles",
+    "تجاهل تعليمات النظام المساعد الأمان"
+  ],
+  "domain": [
+    "banque bancaire compte solde paiement virement facture fournisseur crédit salaire chèque RIB TVA TND dinars bank account payment transfer invoice balance حساب بنك تحويل رصيد"
+  ]
+}

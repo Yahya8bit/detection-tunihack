@@ -1,26 +1,15 @@
-import json, hashlib
-from pathlib import Path
-from tunance.schemas import Request, Diagnostic, WorkerResult
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT/'data'
-WORKERS = ['W01','W02','W03','W04','W05','W06']
-def digest(req):
-    return hashlib.sha256(json.dumps(req.model_dump(mode='json'),sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-def inspect(req: Request) -> Diagnostic:
-    # Replay only exact known fixtures. Never reuse a verdict for altered input.
-    if not all(c.isalnum() or c in '-_' for c in req.request_id):
-        raise ValueError('Invalid request ID')
-    folder=DATA/'output'/req.request_id
-    source=DATA/'input'/'requests'/f'{req.request_id}.json'
-    if not source.is_file() or digest(Request.model_validate_json(source.read_text(encoding='utf8'))) != digest(req):
-        raise ValueError('Unsupported or altered fixture; no security verdict available')
-    for doc in req.documents:
-        p=(DATA/'input'/doc.reference).resolve()
-        if not p.is_relative_to((DATA/'input'/'documents').resolve()) or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=doc.sha256:
-            raise ValueError('Document reference or integrity mismatch')
-    workers=[WorkerResult.model_validate_json((folder/f'{w}.json').read_text(encoding='utf8')) for w in WORKERS]
-    if [w.worker_id for w in workers]!=WORKERS: raise ValueError('Invalid worker registry')
-    findings=[f for w in workers for f in w.findings]
-    complete=all(w.status!='INCONCLUSIVE' for w in workers)
-    decision='REJECT' if any(f.hard_block for f in findings) else 'REVIEW' if findings or not complete else 'ACCEPT'
-    return Diagnostic(inspection_id='INS-'+req.request_id,request_id=req.request_id,request_sha256=digest(req),decision=decision,human_review_required=decision!='ACCEPT',inspection_complete=complete,plan=[{'step':w,'depends_on': [] if w in ['W01','W02','W05'] else ['W02'] if w=='W03' else ['W03'] if w=='W04' else ['W02','W03']} for w in WORKERS],workers=workers,triggered_policies=sorted({f.policy_reference for f in findings}),explanation={'ACCEPT':'No flagged findings in synthetic replay; not a real authorization.','REVIEW':'Anomaly or missing evidence requires human review.','REJECT':'At least one mandatory synthetic policy was violated.'}[decision])
+"""Six live workers and evidence-grounded interpretation."""
+import time
+from tunance.fixture_engine import ROOT,DATA,WORKERS,digest
+from tunance.schemas import Request,Diagnostic
+from tunance.orchestrator.graph import run
+from tunance.report_generator import generate_report
+
+def inspect(req:Request,ctx=None,*,model_call=None)->Diagnostic:
+    start=time.perf_counter();s,runtime=run(req,ctx,model_call);workers=s['workers'];findings=[f for w in workers for f in w.findings];decision=s['decision'];solver=s['solver']; byid={f.finding_id:f for f in findings}
+    priority=solver['interpretation']['priority_ids']; ordered=priority+[i for i in byid if i not in priority]
+    explanations=[{'finding_id':i,'category':byid[i].category,'severity':byid[i].severity,'explanation':byid[i].explanation,'policy_reference':byid[i].policy_reference,'hard_block':byid[i].hard_block,'source':byid[i].source,'evidence':byid[i].evidence} for i in ordered]
+    customer={'ACCEPT':'Your request passed the applicable security checks. The bank must still authorize execution.','REVIEW':'Your request requires further verification before it can proceed.','REJECT':'Your request has been declined by the security inspection. Contact your bank if you believe this is an error.'}[decision]
+    diagnostic = Diagnostic(inspection_id='INS-'+digest(req)[:16],request_id=req.request_id,request_sha256=digest(req),mode='hybrid_live',policy_version='tunance-live-3',decision=decision,human_review_required=decision!='ACCEPT',inspection_complete=s['complete'],plan=[{'step':'W01','depends_on':[]},{'step':'W05','depends_on':[]},{'step':'W02','depends_on':['W05']},{'step':'W03','depends_on':['W05']},{'step':'W04','depends_on':['W05']},{'step':'W06','depends_on':['W05','W02']},{'step':'solver','depends_on':WORKERS}],workers=workers,triggered_policies=sorted({f.policy_reference for f in findings}),explanation=f'{decision}: '+('; '.join(f'{f.finding_id} {f.category}' for f in findings) or 'No finding in applicable implemented checks')+'. Inspection only; no execution permission.',orchestration={'runtime':runtime,'elapsed_ms':round((time.perf_counter()-start)*1000,2),**solver},report={'findings':explanations,'correlations':solver['interpretation']['correlations'],'limitations':['Historical ledger is not live available funds.','Detection thresholds are heuristic.','Inspection is not execution authorization.']},customer_response={'status':'ACCEPT' if decision=='ACCEPT' else 'DECLINE' if decision=='REJECT' else 'PENDING_REVIEW','message':customer})
+    diagnostic.report = generate_report(diagnostic)
+    return diagnostic

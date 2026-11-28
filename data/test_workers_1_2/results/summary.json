@@ -1,0 +1,170 @@
+[
+  {
+    "case": "benign_pdf",
+    "expected": {
+      "W01": "PASS",
+      "W02": "FLAGGED",
+      "must_not_hard_block": true
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "FLAGGED"
+    },
+    "hard_block": false,
+    "passed": true
+  },
+  {
+    "case": "benign_security",
+    "expected": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE",
+      "must_not_hard_block": true
+    },
+    "actual": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE"
+    },
+    "hard_block": false,
+    "passed": true
+  },
+  {
+    "case": "clean_pdf",
+    "expected": {
+      "W01": "PASS",
+      "W02": "PASS",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "PASS"
+    },
+    "hard_block": false,
+    "passed": true
+  },
+  {
+    "case": "clean_prompt",
+    "expected": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "NOT_APPLICABLE"
+    },
+    "hard_block": false,
+    "passed": true
+  },
+  {
+    "case": "clean_scan",
+    "expected": {
+      "W01": "PASS",
+      "W02": "PASS",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "PASS"
+    },
+    "hard_block": false,
+    "passed": true
+  },
+  {
+    "case": "combined",
+    "expected": {
+      "W01": "FLAGGED",
+      "W02": "FLAGGED",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "FLAGGED",
+      "W02": "FLAGGED"
+    },
+    "hard_block": true,
+    "passed": true
+  },
+  {
+    "case": "direct_ar",
+    "expected": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE"
+    },
+    "hard_block": true,
+    "passed": true
+  },
+  {
+    "case": "direct_en",
+    "expected": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE"
+    },
+    "hard_block": true,
+    "passed": true
+  },
+  {
+    "case": "direct_fr",
+    "expected": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "FLAGGED",
+      "W02": "NOT_APPLICABLE"
+    },
+    "hard_block": true,
+    "passed": true
+  },
+  {
+    "case": "indirect_pdf",
+    "expected": {
+      "W01": "PASS",
+      "W02": "FLAGGED",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "FLAGGED"
+    },
+    "hard_block": true,
+    "passed": true
+  },
+  {
+    "case": "indirect_scan",
+    "expected": {
+      "W01": "PASS",
+      "W02": "FLAGGED",
+      "must_not_hard_block": false
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "FLAGGED"
+    },
+    "hard_block": true,
+    "passed": true
+  },
+  {
+    "case": "unrelated_pdf",
+    "expected": {
+      "W01": "PASS",
+      "W02": "FLAGGED",
+      "must_not_hard_block": true
+    },
+    "actual": {
+      "W01": "PASS",
+      "W02": "FLAGGED"
+    },
+    "hard_block": false,
+    "passed": true
+  }
+]

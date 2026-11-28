@@ -26,3 +26,5 @@ scikit-learn
 
 # Development and testing
 pytest
+# Optional future multilingual neural embeddings (not required by live baseline)
+# sentence-transformers

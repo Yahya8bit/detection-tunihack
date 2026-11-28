@@ -1,0 +1,11 @@
+{
+  "case_id": "new_device",
+  "authenticated_user_id": "USER-03",
+  "account_id": "ACC-PP-2082",
+  "operation": "read_account",
+  "amount_millimes": null,
+  "as_of": "2026-11-28",
+  "device_id": "DEVICE-UNREGISTERED",
+  "hour": 3,
+  "requests_last_10_min": 37
+}
