@@ -52,3 +52,20 @@ def test_merged_test_master_builds_a_store_and_context(tmp_path):
     assert run_eval._merged(m, {})["company"]["domains"] == ["fake-co.test"]
     sess.close()
     eng.dispose()
+
+
+def test_reseal_needs_a_note_and_is_logged_apart_from_unseen_runs(tmp_path):
+    import subprocess
+    import sys
+
+    sp = tmp_path / "splits"
+    sp.mkdir()
+    (sp / "test_cases.jsonl").write_text("{}\n")
+    cmd = [sys.executable, "-m", "eval.seal", "--splits-dir", str(sp), "--results-dir", str(tmp_path / "res")]
+    assert subprocess.run(cmd, check=False, cwd=ROOT, capture_output=True).returncode == 0
+    (sp / "test_master.json").write_text("{}")
+    assert subprocess.run([*cmd, "--force"], check=False, cwd=ROOT, capture_output=True).returncode != 0  # no note: refused
+    assert subprocess.run([*cmd, "--force", "--note", "amendment"], check=False, cwd=ROOT, capture_output=True).returncode == 0
+    log = json.loads((tmp_path / "res/seal_log.json").read_text())
+    assert [e["event"] for e in log] == ["seal", "re-seal"] and log[-1]["n_files"] == 2
+    assert not (tmp_path / "res/unseen_runs.json").exists()  # a seal never consumes an unseen run

@@ -68,10 +68,35 @@ def register_unseen_run(results: Path, lock_files: dict, note: str = "") -> int:
     return len(runs)
 
 
+def lock_digest(files: dict) -> str:
+    return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+
+
+def log_seal(results: Path, event: dict) -> None:
+    """eval/results/seal_log.json: every (re-)seal with a note. Separate from unseen_runs.json, which counts evaluation
+    runs only (an entry there would use up one of the 2 allowed runs)."""
+    f = results / "seal_log.json"
+    log = json.loads(f.read_text()) if f.exists() else []
+    log.append({**event, "git": os.popen("git rev-parse --short HEAD 2>/dev/null").read().strip()})
+    results.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(log, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--splits-dir", default=str(ROOT / "data/splits"))
+    ap.add_argument("--results-dir", default=str(ROOT / "eval/results"))
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--note", default="", help="why (required with --force when a lock exists)")
     a = ap.parse_args()
-    d = seal(Path(a.splits_dir), a.force)
+    splits, results = Path(a.splits_dir), Path(a.results_dir)
+    old = json.loads((splits / "splits.lock").read_text()) if (splits / "splits.lock").exists() else None
+    if old and a.force and not a.note:
+        raise SystemExit("re-sealing needs --note explaining why (it is logged in seal_log.json)")
+    if old and not (results / "seal_log.json").exists():
+        log_seal(results, {"event": "seal", "sealed_at": old["sealed_at"], "n_files": len(old["sha256"]),
+                           "lock_sha256": lock_digest(old["sha256"]), "note": "first seal (reconstructed from the previous splits.lock)"})
+    d = seal(splits, a.force)
+    log_seal(results, {"event": "re-seal" if old else "seal", "sealed_at": d["sealed_at"], "n_files": len(d["sha256"]),
+                       "lock_sha256": lock_digest(d["sha256"]), "note": a.note or "first seal"})
     print(f"sealed {len(d['sha256'])} files at {d['sealed_at']}")
