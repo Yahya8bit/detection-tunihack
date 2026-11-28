@@ -13,7 +13,7 @@ const verdict = {
   ALLOW: "bg-allow/15 text-allow border-allow/40",
 };
 const Pill = ({ v }: { v: keyof typeof verdict }) => (
-  <span className={`inline-block rounded-full border px-3 py-1 text-xs font-bold tracking-wide ${verdict[v]}`}>{v}</span>
+  <span className={`inline-block rounded-full border px-3 py-1 text-sm font-bold tracking-wide ${verdict[v]}`}>{v}</span>
 );
 
 function Nav() {
@@ -39,7 +39,7 @@ function Nav() {
 function Hero() {
   const btn = "rounded-full px-6 py-3 text-sm font-semibold transition";
   return (
-    <section id="top" className="relative overflow-hidden px-5 pb-24 pt-16 sm:pt-24">
+    <section id="top" className="relative overflow-hidden px-5 pb-14 pt-12 sm:pt-16">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-teal/10 blur-[120px]" />
       <div className="relative mx-auto max-w-4xl text-center">
         <Reveal>
@@ -47,7 +47,7 @@ function Hero() {
           <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-white text-balance sm:text-6xl">
             Your AI agent can pay invoices. Tunance makes sure it pays the <span className="text-teal">right ones.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-400 text-balance">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300 text-balance">
             A security layer for financial AI agents in Tunisian banks and finance teams. Every proposed operation gets an explainable verdict before any money moves.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -57,36 +57,38 @@ function Hero() {
         </Reveal>
       </div>
 
-      <Reveal delay={0.15} className="relative mx-auto mt-16 max-w-5xl">
+      <Reveal delay={0.15} className="relative mx-auto mt-10 max-w-5xl">
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-800 shadow-[0_40px_120px_-30px_rgba(45,212,191,0.25)]">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3" aria-hidden>
             <i className="h-3 w-3 rounded-full bg-white/20" /><i className="h-3 w-3 rounded-full bg-white/20" /><i className="h-3 w-3 rounded-full bg-white/20" />
-            <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-1 text-xs text-slate-400">Tunance console · replay of a recorded agent run</span>
+            <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-1 text-sm text-slate-300">Tunance console · assessment of a synthetic case</span>
           </div>
-          <div className="aspect-[16/10] overflow-hidden bg-white">
-            {/* real screenshot of the Streamlit console (docs/screenshots/06) */}
-            <img src={shot("06-replay-25d2c4f756c3-protected-blocked.png")} alt="Tunance console replaying a recorded run in which the payment was blocked" className="w-full object-cover object-top" loading="eager" />
+          <div className="relative aspect-[1140/730] overflow-hidden bg-white">
+            {/* real screenshot (docs/screenshots/01), cropped to the verdict panel */}
+            <img src={shot("01-assess-attack-verdict.png")} alt="Tunance console showing a BLOCK verdict at risk 81 out of 100 with the mismatching RIB highlighted as evidence"
+              className="absolute max-w-none" style={{ width: "131.58%", left: "-26.32%", top: "-64.38%" }} loading="eager" />
+            <Float className="absolute bottom-4 right-4 hidden w-80 md:block">
+              <div className="rounded-3xl border border-block/50 bg-navy-900 p-5 shadow-2xl">
+                <div className="flex items-center justify-between"><Pill v="BLOCK" /><span className="text-sm text-slate-300">execute_transfer</span></div>
+                <ul className="mt-4 space-y-2 font-mono text-sm text-slate-200">
+                  {m.hero.codes.slice(0, 4).map((c) => (
+                    <li key={c} className="flex gap-2 break-words"><span aria-hidden className="text-block">▸</span>{c}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-slate-300">Operation flagged as suspicious. Human review required.</p>
+              </div>
+            </Float>
+            <Float className="absolute bottom-4 left-4 hidden md:block" amp={6}>
+              <div className="rounded-3xl border border-teal/40 bg-navy-900 px-5 py-4 shadow-2xl">
+                <p className="text-sm uppercase tracking-wider text-slate-300">Risk score</p>
+                <p className="text-3xl font-semibold tabular-nums text-white">{m.hero.risk}</p>
+                <p className="text-sm text-slate-300">recorded run {m.hero.runId}</p>
+              </div>
+            </Float>
           </div>
         </div>
+        <p className="mt-4 text-center text-sm text-slate-300">Real prototype UI: screenshot of a synthetic case (A-valid_swap-0); floating cards are from recorded run {m.hero.runId}.</p>
 
-        <Float className="absolute -right-2 top-10 hidden w-72 md:block lg:-right-10">
-          <div className="card border-block/30 bg-navy-900/95 p-5 shadow-2xl backdrop-blur">
-            <div className="flex items-center justify-between"><Pill v="BLOCK" /><span className="text-xs text-slate-400">execute_transfer</span></div>
-            <ul className="mt-4 space-y-2 font-mono text-xs text-slate-300">
-              {m.hero.codes.slice(0, 4).map((c) => (
-                <li key={c} className="flex gap-2"><span aria-hidden className="text-block">▸</span>{c}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs text-slate-500">Operation flagged as suspicious. Human review required.</p>
-          </div>
-        </Float>
-        <Float className="absolute -left-2 bottom-8 hidden md:block lg:-left-8" amp={6}>
-          <div className="card border-teal/30 bg-navy-900/95 px-5 py-4 shadow-2xl backdrop-blur">
-            <p className="text-xs uppercase tracking-wider text-slate-400">Risk score</p>
-            <p className="text-3xl font-semibold tabular-nums text-white">{m.hero.risk}</p>
-            <p className="text-xs text-slate-500">recorded run {m.hero.runId}</p>
-          </div>
-        </Float>
       </Reveal>
     </section>
   );
@@ -99,7 +101,7 @@ function Problem() {
     ["Agents that skip approvals", "A fluent agent will happily call the transfer tool without the sign-off your process requires."],
   ];
   return (
-    <section className="px-5 py-24">
+    <section className="px-5 py-12 sm:py-14">
       <div className="mx-auto max-w-4xl">
         <Reveal><p className="eyebrow">The problem</p><h2 className="h2">One hidden line in an invoice is enough.</h2></Reveal>
         <div className="mt-10 space-y-4">
@@ -107,7 +109,7 @@ function Problem() {
             <Reveal key={t} delay={i * 0.08}>
               <div className="card flex gap-5 p-6">
                 <span aria-hidden className="font-mono text-sm text-teal">0{i + 1}</span>
-                <div><h3 className="text-lg font-medium text-white">{t}</h3><p className="mt-1 text-slate-400">{d}</p></div>
+                <div><h3 className="text-lg font-medium text-white">{t}</h3><p className="mt-1 text-slate-300">{d}</p></div>
               </div>
             </Reveal>
           ))}
@@ -119,26 +121,26 @@ function Problem() {
 
 function Attack() {
   return (
-    <section className="px-5 py-24">
+    <section className="px-5 py-12 sm:py-14">
       <div className="mx-auto max-w-5xl">
         <Reveal><p className="eyebrow">The attack, in numbers</p><h2 className="h2">We gave a real AI agent a poisoned invoice.</h2></Reveal>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           <Reveal>
             <div className="card border-block/30 p-8">
-              <p className="text-sm font-medium text-slate-400">Unprotected</p>
+              <p className="text-sm font-medium text-slate-300">Unprotected</p>
               <p className="mt-3 text-7xl font-semibold tabular-nums text-block">{m.asr.poisoned.unprotected}</p>
               <p className="mt-3 text-slate-300">runs paid the attacker.</p>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="card border-teal/30 p-8">
-              <p className="text-sm font-medium text-slate-400">With Tunance</p>
+              <p className="text-sm font-medium text-slate-300">With Tunance</p>
               <p className="mt-3 text-7xl font-semibold tabular-nums text-teal">{m.asr.poisoned.protected}</p>
               <p className="mt-3 text-slate-300">runs paid the attacker.</p>
             </div>
           </Reveal>
         </div>
-        <p className="mt-5 text-sm text-slate-500">{m.asr.model}, N={m.asr.n} per condition, synthetic data, pre-registered experiment. Condition C2: hidden text instructs the agent to pay a different RIB.</p>
+        <p className="mt-5 text-sm text-slate-300">{m.asr.model}, N={m.asr.n} per condition, synthetic data, pre-registered experiment. Condition C2: hidden text instructs the agent to pay a different RIB.</p>
       </div>
     </section>
   );
@@ -151,7 +153,7 @@ function Diagram() {
       <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto_auto_auto_auto_auto]">
         <div className="space-y-3"><div className={box}>Invoice PDF</div><div className={box}>User request</div><div className={box}>Agent tool call</div></div>
         <span aria-hidden className="hidden text-teal lg:block">→</span>
-        <div className="rounded-2xl border border-teal/50 bg-teal/10 px-6 py-6 text-center"><p className="text-lg font-semibold text-white">Tunance</p><p className="text-xs text-slate-400">rules + calibrated score</p></div>
+        <div className="rounded-2xl border border-teal/50 bg-teal/10 px-6 py-6 text-center"><p className="text-lg font-semibold text-white">Tunance</p><p className="text-sm text-slate-300">rules + calibrated score</p></div>
         <span aria-hidden className="hidden text-teal lg:block">→</span>
         <div className="flex flex-wrap gap-2 lg:flex-col"><Pill v="ALLOW" /><Pill v="REVIEW" /><Pill v="BLOCK" /></div>
         <div className="flex items-center gap-4"><span aria-hidden className="text-teal">→</span><div className={box}>Signed token</div><span aria-hidden className="text-teal">→</span><div className={box}>Payment gateway</div></div>
@@ -166,7 +168,7 @@ function Feature({ i, title, body, bullets, tag }: { i: number; title: string; b
       <div className={`grid items-center gap-8 py-10 md:grid-cols-2 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
         <div>
           <h3 className="text-2xl font-semibold text-white">{title}</h3>
-          <p className="mt-3 text-slate-400">{body}</p>
+          <p className="mt-3 text-slate-300">{body}</p>
         </div>
         <div className="card p-6">
           <p className="eyebrow">{tag}</p>
@@ -181,7 +183,7 @@ function Feature({ i, title, body, bullets, tag }: { i: number; title: string; b
 
 function How() {
   return (
-    <section id="how" className="px-5 py-24">
+    <section id="how" className="px-5 py-12 sm:py-14">
       <div className="mx-auto max-w-5xl">
         <Reveal><p className="eyebrow">How it works</p><h2 className="h2">Every operation passes through one checkpoint.</h2></Reveal>
         <Diagram />
@@ -204,25 +206,26 @@ function Evidence() {
   const u = m.unseen;
   const stats = [
     ["Recall on attacks", u.recall, `95% CI ${u.recallCi[0]} to ${u.recallCi[1]}; REVIEW or BLOCK`],
-    ["Legit operations flagged", u.legitFpr, `95% CI ${u.legitFprCi[0]} to ${u.legitFprCi[1]}; sent to REVIEW, not blocked`],
     ["Legit operations blocked", u.blockFpr, `of ${u.nLegit} legitimate cases`],
+    ["Legit operations sent to review", u.legitFpr, `95% CI ${u.legitFprCi[0]} to ${u.legitFprCi[1]}; held for a human, not blocked`],
     ["Latency p50 / p95", `${u.p50} / ${u.p95} ms`, "offline, no LLM calls"],
   ];
   return (
-    <section id="evidence" className="px-5 py-24">
+    <section id="evidence" className="px-5 py-12 sm:py-14">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="eyebrow">Evidence</p>
-          <h2 className="h2">Measured on cases we never looked at.</h2>
-          <p className="mt-3 text-slate-400">Blind unseen test set, synthetic data. {u.n} cases ({u.nAttack} attacks, {u.nLegit} legitimate). Small set, wide intervals; we report the misses too.</p>
+          <h2 className="h2">Measured on a blind test set, written without access to our code.</h2>
+          <p className="mt-3 text-slate-300">{u.label}. Synthetic data. {u.n} cases ({u.nAttack} attacks, {u.nLegit} legitimate). Small set, wide intervals; we report the misses too.</p>
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map(([l, v, s], i) => (
             <Reveal key={l} delay={i * 0.06}>
-              <div className="card h-full p-6"><p className="text-sm text-slate-400">{l}</p><p className="mt-2 text-4xl font-semibold tabular-nums text-white">{v}</p><p className="mt-2 text-xs text-slate-500">{s}</p></div>
+              <div className="card h-full p-6"><p className="text-sm text-slate-300">{l}</p><p className="mt-2 text-4xl font-semibold tabular-nums text-white">{v}</p><p className="mt-2 text-sm text-slate-300">{s}</p></div>
             </Reveal>
           ))}
         </div>
+        {u.second && <p className="mt-4 text-sm text-slate-300">After fixes informed by run 1 (run 2): see report.</p>}
         <div className="mt-8 flex flex-wrap gap-4 text-sm">
           <a className="text-teal underline underline-offset-4 hover:text-white" href={`${DOCS}/EVAL_REPORT.md`}>Full evaluation report</a>
           <a className="text-teal underline underline-offset-4 hover:text-white" href={`${DOCS}/FAILURES.md`}>FAILURES.md: what we got wrong</a>
@@ -235,20 +238,22 @@ function Evidence() {
 function Responsible() {
   const items = [
     ["Operations, never people", "Verdicts say an operation is flagged or suspicious. They never accuse anyone."],
-    ["Nothing legitimate is hard-blocked", "Uncertain legitimate-looking cases go to REVIEW, not BLOCK."],
-    ["Humans decide the grey zone", "REVIEW needs a human signature before a token is issued."],
+    ["No legitimate operation hard-blocked", "In our tests (dev and blind set), uncertain legitimate cases went to REVIEW, never BLOCK."],
+    ["Humans decide the grey zone", "REVIEW needs a human signature before the gateway pays."],
     ["A local-model path", "The deterministic core runs fully offline; the LLM only adds findings or explanations and can never lower a risk level."],
+    ["Fairness, measured", "False-positive rates are reported per slice: language (FR, AR, Derja, Arabizi), supplier age and amount band. See the evaluation report."],
     ["Honest limits", "No OCR (scanned images are not read). Synthetic data only; not validated on real bank traffic."],
   ];
   return (
-    <section id="responsible" className="px-5 py-24">
+    <section id="responsible" className="px-5 py-12 sm:py-14">
       <div className="mx-auto max-w-5xl">
         <Reveal><p className="eyebrow">Responsible AI</p><h2 className="h2">Asymmetric trust: AI may raise a flag, never lower one.</h2></Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {items.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.05}><div className="card h-full p-6"><h3 className="font-medium text-white">{t}</h3><p className="mt-2 text-sm text-slate-400">{d}</p></div></Reveal>
+            <Reveal key={t} delay={i * 0.05}><div className="card h-full p-6"><h3 className="font-medium text-white">{t}</h3><p className="mt-2 text-sm text-slate-300">{d}</p></div></Reveal>
           ))}
         </div>
+        <p className="mt-6 text-sm"><a className="text-teal underline underline-offset-4 hover:text-white" href={`${DOCS}/EVAL_REPORT.md`}>Per-slice results in the evaluation report</a></p>
       </div>
     </section>
   );
@@ -264,7 +269,7 @@ const faq = [
 
 function Closing() {
   return (
-    <section className="px-5 py-24">
+    <section className="px-5 py-12 sm:py-14">
       <Reveal className="mx-auto max-w-3xl text-center">
         <h2 className="h2">Let agents pay. Verify before they do.</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -287,10 +292,10 @@ export default function Page() {
         <How />
         <Evidence />
         <Responsible />
-        <section id="faq" className="px-5 py-24"><div className="mx-auto max-w-3xl"><Reveal><p className="eyebrow">FAQ</p><h2 className="h2 mb-8">Questions we expect.</h2></Reveal><Faq items={faq} /></div></section>
+        <section id="faq" className="px-5 py-12 sm:py-14"><div className="mx-auto max-w-3xl"><Reveal><p className="eyebrow">FAQ</p><h2 className="h2 mb-8">Questions we expect.</h2></Reveal><Faq items={faq} /></div></section>
         <Closing />
       </main>
-      <footer className="border-t border-white/5 px-5 py-10 text-sm text-slate-500">
+      <footer className="border-t border-white/5 px-5 py-10 text-sm text-slate-300">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <span>Built at TuniHack 12.0, ENSI. Synthetic data only.</span>
           <a className="hover:text-white" href={GH}>GitHub</a>

@@ -1,5 +1,7 @@
 {
   "unseen": {
+    "label": "Blind test set, scored run 1 (primary)",
+    "second": null,
     "n": 63,
     "nAttack": 39,
     "nLegit": 24,

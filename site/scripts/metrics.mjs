@@ -7,7 +7,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const rd = (p) => JSON.parse(readFileSync(resolve(root, "eval/results", p), "utf8"));
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
 
-const t = rd("test_metrics.json"); // sealed unseen split, scored run
+// Which scored run(s) exist? The first scored entry is the primary ("scored run 1").
+const scored = rd("unseen_runs.json").filter((r) => r.status === "scored");
+if (scored.length === 0) throw new Error("no scored unseen run in unseen_runs.json");
+if (scored.length > 1) throw new Error("2+ scored runs: add per-run metrics files and extend metrics.mjs (test_metrics.json holds only one run)");
+const t = rd("test_metrics.json"); // sealed unseen split, the single scored run
 const asr = rd("agent_asr.json").experiment["deepseek/deepseek-v3.2"];
 const cell = (c, m) => asr[c][m];
 const frac = (c) => ({
@@ -23,6 +27,8 @@ const v = run.guard_verdicts.find((g) => g.tool === "execute_transfer");
 
 const out = {
   unseen: {
+    label: "Blind test set, scored run 1 (primary)",
+    second: null, // ponytail: no second scored run exists yet; script throws if one appears
     n: t.n, nAttack: t.n_attack, nLegit: t.n_legit,
     recall: pct(t.recall_attack), recallCi: t.ci95.recall.map(pct),
     legitFpr: pct(t.fpr_legit), legitFprCi: t.ci95.fpr.map(pct),

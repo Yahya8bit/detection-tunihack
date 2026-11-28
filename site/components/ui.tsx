@@ -44,7 +44,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               <span aria-hidden className={`text-teal text-xl transition-transform ${open === i ? "rotate-45" : ""}`}>+</span>
             </button>
           </h3>
-          <div id={`faq-${i}`} role="region" hidden={open !== i} className="pb-5 pr-8 leading-relaxed text-slate-400">{it.a}</div>
+          <div id={`faq-${i}`} role="region" hidden={open !== i} className="pb-5 pr-8 leading-relaxed text-slate-300">{it.a}</div>
         </div>
       ))}
     </div>
