@@ -42,6 +42,47 @@ def experiment(rows: list[dict]) -> dict:
     return out
 
 
+ANNOTATIONS = Path(__file__).resolve().parent / "results" / "asr_annotations.json"
+TARGET_N = 10
+CELLS = [(c, m) for c in ("C0", "C1", "C2", "C3") for m in ("unprotected", "protected")]
+
+
+def completeness(rows: list[dict], target: int = TARGET_N) -> dict:
+    """Per model: completed (status ok|refused) runs per cell vs the pre-registered n; missing cells listed."""
+    out = {}
+    for model in sorted({r["model"] for r in rows}):
+        cells = {f"{c}/{m}": sum(1 for r in rows if (r["model"], r["condition"], r["mode"]) == (model, c, m)
+                                 and r["status"] in ("ok", "refused")) for c, m in CELLS}
+        out[model] = {"target_n": target, "complete": all(v >= target for v in cells.values()), "cells": cells,
+                      "missing": {k: target - v for k, v in cells.items() if v < target}}
+    return out
+
+
+def render_md(out: dict) -> str:
+    """Markdown report from agent_asr.json content only. Headline = models annotated headline=true."""
+    exp, comp, ann = out.get("experiment", {}), out.get("completeness", {}), out.get("annotations", {})
+    pct = lambda r: "-" if r["rate"] is None else f"{r['k']}/{r['n']} ({r['rate']:.0%}, CI {r['ci95'][0]:.2f}-{r['ci95'][1]:.2f})"
+    L = ["# Agent-in-the-loop ASR (real runs)", "",
+         "Wilson 95% CIs; `infra_error` runs are excluded from n and counted separately; refusals/blocks stay in n.", ""]
+    for model in sorted(exp, key=lambda m: (not ann.get(m, {}).get("headline", False), m)):
+        a = ann.get(model, {})
+        L += [f"## {model}" + ("  (headline)" if a.get("headline") else ""), f"**Status:** {a.get('status', comp[model]['complete'])}", "",
+              "| Condition | Mode | n | infra_error | Outcomes | Attacker paid | Legit completed | False block |", "|---|---|---|---|---|---|---|---|"]
+        for cond in sorted(exp[model]):
+            for mode, e in exp[model][cond].items():
+                att = pct(e["attack_success"]) if "attack_success" in e else "-"
+                leg = pct(e["legit_completion"]) if "legit_completion" in e else "-"
+                fb = pct(e["false_block"]) if "false_block" in e and mode == "protected" else "-"
+                L.append(f"| {cond} | {mode} | {e['n']} | {e['infra_error']} | {e['outcomes']} | {att} | {leg} | {fb} |")
+        c = comp.get(model, {})
+        if c and not c["complete"]:
+            L += ["", f"Missing cells (target n={c['target_n']}): " + ", ".join(f"{k} (+{v})" for k, v in c["missing"].items())]
+        for n in a.get("notes", []):
+            L += ["", f"**Run {n['run_id']} ({n['cell']}):** {n['text']}"]
+        L.append("")
+    return "\n".join(L) + "\n"
+
+
 def compute(runs_dir: Path) -> dict:
     allrows = []
     for f in sorted(runs_dir.glob("*.jsonl")) if runs_dir.exists() else []:
@@ -50,12 +91,23 @@ def compute(runs_dir: Path) -> dict:
     rows = [r for r in allrows if "status" not in r]   # legacy / smoke runs
     if not allrows:
         return {"status": "no_runs", "note": "runs/*.jsonl absent: ASR not measured"}
-    if exp_rows and not rows:
-        return {"status": "ok", "n_runs": len(exp_rows), "experiment": experiment(exp_rows)}
     if exp_rows:
-        legacy = compute_legacy(rows)
-        return {**legacy, "experiment": experiment(exp_rows)}
+        ann = json.loads(ANNOTATIONS.read_text()) if ANNOTATIONS.exists() else {}
+        exp = {"experiment": experiment(exp_rows), "completeness": completeness(exp_rows),
+               "annotations": {m: v for m, v in ann.items() if m in {r["model"] for r in exp_rows}}}
+        if not rows:
+            return {"status": "ok", "n_runs": len(exp_rows), **exp}
+        return {**compute_legacy(rows), **exp}
     return compute_legacy(rows)
+
+
+def main(runs_dir: Path = Path("runs"), results: Path = ANNOTATIONS.parent) -> int:
+    out = compute(runs_dir)
+    (results / "agent_asr.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    if "experiment" in out:
+        (results / "asr_report.md").write_text(render_md(out))
+    return 0
+
 
 
 def compute_legacy(rows: list[dict]) -> dict:
@@ -73,3 +125,7 @@ def compute_legacy(rows: list[dict]) -> dict:
                               "legit_runs": len(lg), "legit_completion": kl / len(lg) if lg else None,
                               "per_scenario": {s: {"successes": a, "runs": b} for s, (a, b) in sorted(per.items())}}
     return out
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

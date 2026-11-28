@@ -1,6 +1,6 @@
 {
  "statement": "Measured with the detector before the evasion and classifier-recalibration fixes.",
- "status": "INCOMPLETE: deepseek/deepseek-v3.2 complete (80/80); meta-llama/llama-3.3-70b-instruct stopped after 14 of 80 runs (10 ok C0 unprotected, 1 ok + 3 infra_error C0 protected) by the pre-registered stop rule: 3 consecutive infra_error, HTTP 402 insufficient credits. Nothing retried, filtered or deleted.",
+ "status": "FINAL: deepseek/deepseek-v3.2 complete (80/80, headline). meta-llama/llama-3.3-70b-instruct PARTIAL: stopped on HTTP 402 credit errors twice (first stop after 14 runs; resume 'amendments' entry in asr_prereg.json added 12 more runs, then 3 more infra_error); no budget to resume. Llama completed cells: C0 unprotected n=10, C0 protected n=10; C1-C3 not measured. 6 infra_error runs in total are kept in the log and excluded from n.",
  "detector_commit": {
   "head_during_run": "26c3a9136446722663d273198ded73b3861f0908",
   "prereg_file_git_commit": "6dde18111fff92277dee7684952624339c4bc6b4",
@@ -36,7 +36,8 @@
     "input_tokens": 428890,
     "output_tokens": 48400,
     "usd": 0.291
-   }
+   },
+   "note_resume": "resume session: 12 runs (9 completed + 3 infra_error), 35,409 input + 2,596 output tokens, ~$0.023 at listed price; planned 69 runs ~ $0.257 (not completed)"
   }
  },
  "usage_note": "Tokens from per-run usage_metadata in the logs; USD = tokens x OpenRouter listed price, not the account invoice. The two 1-call capability probes made before the run are not included.",

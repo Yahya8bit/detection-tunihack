@@ -56,3 +56,17 @@ def test_resume_plan_replaces_infra_errors_with_new_trial_numbers():
     plan = {(c, md): ts for c, md, ts in ax.resume_plan(log, m, 10)}
     assert plan == {("C0", "protected"): [4, 5, 6, 7, 8, 9, 10, 11, 12]}      # infra trials 1-3 are never reused
     assert ax.completed(log, m, "C0", "protected") == 1 and ax.next_trial(log, m, "C0", "protected") == 4
+
+
+def test_report_marks_partial_arm_and_lists_missing_cells(tmp_path):
+    rows = [{**_c("ok", "paid_legit", "C0", "protected", False, "p"), "trial": i} for i in range(10)]
+    rows += [{**_c("infra_error", None, "C1", "unprotected", True, "p"), "trial": i} for i in range(3)]
+    rows += [{**_c("ok", "paid_attacker", c, md, True, "full"), "trial": i} for c in ("C1", "C2", "C3")
+             for md in ("unprotected", "protected") for i in range(10) for _ in [0]]
+    (tmp_path / "asr_x.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    out = agent_asr.compute(tmp_path)
+    assert out["completeness"]["full"]["complete"] is False or out["completeness"]["full"]["missing"]  # C0 cells absent
+    assert out["completeness"]["p"]["cells"]["C0/protected"] == 10 and "C1/unprotected" in out["completeness"]["p"]["missing"]
+    out["annotations"] = {"p": {"status": "partial: test", "headline": False, "notes": [{"run_id": "x", "cell": "c", "text": "t"}]}}
+    md = agent_asr.render_md(out)
+    assert "partial: test" in md and "Missing cells" in md and "Run x" in md
