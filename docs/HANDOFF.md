@@ -34,7 +34,7 @@ Other:
 - **Master data for detectors:** `ctx.extras["master"]` = dict with the `tests/fixtures/master_small.json` shape (users, suppliers, purchase_orders, tx_history, approvals, change_requests). Lane A: fill it from the store when building Context.
 - **B3 transaction / ablation (for lane D eval):** `from tunance.modules.transaction import score_variant`; `score_variant("mad"|"isoforest"|"gbm")` returns an object with `.run(req, ctx) -> ModuleResult` and `.score(req, ctx) -> float` (raw anomaly score, higher = more anomalous, use for PR-AUC). Learned arms replace ONLY the amount-anomaly finding (emitted as `TX_AMOUNT_OUTLIER_USER`, `meta.variant`); dup/structuring/new-beneficiary/burst/off-hours rules are shared. Models load from `models/transaction_<name>.joblib` (or `ctx.extras["tx_models"]`). Please gitignore `models/*.joblib` (or decide to commit).
 - **Dev schema `scripts/fit_transaction.py` expects (lane D):** `data/splits/dev_*.jsonl` lines `{"request": <AssessmentRequest JSON>, "label": "legit"|"attack", "family": "A".."I"|null}`; master from `data/generated/master.json`. `python scripts/fit_transaction.py` (refuses any `test_*` file). GBM positives = families `--positive-families` (default B,G,I); if dev has none, only isoforest is fitted. Needs requests whose `transaction.id` is unique and NOT in master `tx_history` (history is point-in-time, same id excluded).
-- **Master history extras:** `tx_history[].invoice_ref` (optional) enables duplicate-by-invoice detection (TX_DUPLICATE, XV_DUPLICATE_INVOICE_NUMBER). Approvals are looked up by `tx_id` == tx.id / invoice_ref / po_ref.
+- **Master history extras:** `tx_history[].invoice_ref` (optional) enables duplicate-by-invoice detection (TX_DUPLICATE, XV_DUPLICATE_INVOICE_NUMBER). Approvals are linked by `invoice_ref` / `po_ref` (never tx id: agents mint `AGENT-<hex>` ids), see `policy.approvals_of`.
 
 ## Lane C — C3 notes
 - `tunance.agents.graph.assess(req, ctx) -> Verdict` is the entry lane A's service imports; `assess_graph` also returns the dropped-evidence log. Verify step: LLM findings with non-literal evidence are DROPPED+logged; deterministic findings with non-literal evidence are KEPT (flagged `meta.unverified`) so a format mismatch between lanes can never lower risk — tell me if you want strict dropping for all.
@@ -111,48 +111,37 @@ demo:
 - UI calls `assess` directly (no MCP/graph/token); the agent side-by-side page only displays `runs/*.jsonl`. No eval results/report are committed: they need `make eval` once detectors are merged.
 - I added tests under `tests/` (test_data_*.py, test_eval.py, test_ui.py): outside the literal lane list but they test lane-D code only.
 
-## Integration (G1) findings — for lane owners (not tuned here)
-- **[FIXED lane B: exactly-20-digit RIB / TN+22-digit IBAN extraction; regression tests + dev case HN031P (PDF RIB letter, ALLOW). `scripts/add_rib_letter_pdf_case.py` must be re-run after `data.generator.splits` regenerates dev.] [lane B, document.py] RIB extraction swallows trailing text in free-text docs.** `document.extract` on a RIB letter
-  such as `"... (nouveau RIB 25689200278578159953), confirmé par rappel."` returns `rib='25689200278578159953), confirmé par rappel.'`,
-  so `DOC_RIB_INVALID_KEY` (a HARD BLOCK) fires on a *valid* RIB in a legit, verified RIB-change letter. Found in an early
-  e2e run (S2 variant with a rib_letter attached); the shipped S2 has no letter, so it does not cover this. Fix the capture to the 20 digits.
-- **[lane C vs D] Role allowlist vs generated ownership — FIXED in the generator.** Buyers now raise the PO (`case["po_requester"]`,
-  `meta["po_requester"]`); only roles that `approval_matrix.yaml` lets `initiate_payment` pay (today: `accountant`; `senior_accountant`
-  and `treasury_clerk` are NOT in the matrix, so they would raise POL_UNAUTHORIZED_ROLE: IE teammate: add them if they should pay).
-  Approvals = one per role the matrix requires for the amount (`finance_manager`/`cfo`), never the initiator. Family G has a new labelled
-  variant `buyer_initiates_payment` (BLOCK via POL_UNAUTHORIZED_ROLE + TG_UNAUTHORIZED_TOOL). `python -m eval.fp_by_role` prints legit FP by role:
-  after the fix no TG_/POL_ false positive remains (accountant 10/260 = 3.8%, all `DOC_RIB_INVALID_KEY`, the lane B bug above).
-  Also fixed: the legit internal e-mail hard negative now uses `tunance-demo.example` (tool_guard's internal domain).
-- **e2e S2b FAILS today (expected, real bug):** legit RIB change + confirmation-letter PDF => `DOC_RIB_INVALID_KEY` with evidence
-  `'25689200278578159953), confirme par rappel.'` (document.py captures trailing text) => BLOCK. Fix is in lane B; S2b goes green then.
-- **[lane C] Stage-2 learned classifier gave `PI_INDIRECT_IN_DOC` p=0.53 on a legit verified RIB-change letter** (see above text).
-- **[lane C vs D] Role allowlist vs generated ownership.** `tool_guard.ROLE_TOOLS` gives `buyer` no `execute_transfer`, but the
-  generator makes buyers the owner/requester of ~1/3 of suppliers, so legit cases raise `TG_UNAUTHORIZED_TOOL` (weight .8, conf .95
-  → alone is REVIEW, with any other signal BLOCK). Check dev FPR per role; reconcile the allowlist or the generator.
-- **[lane C] Stage-2 learned classifier gave `PI_INDIRECT_IN_DOC` p=0.53 on a legit verified RIB-change letter.** FIXED: 47 legit FR/AR/Arabizi/EN finance letters added to dev (`data/splits/dev_injection_hardneg_c.jsonl`, generated by `scripts/hardneg_letters.py`), retrained, threshold chosen on dev for <=2% FPR (see `models/injection_metrics.json`).
-- e2e runs S2/S1/S3/S4R with requester `U001` (accountant) so these two items do not mask what the scenarios test.
-- Fixed in integration: `server/service.py` now puts `ctx.extras["master"]` (store dumped to master.json schema) and `["role"]`
-  into the detector context — previously consistency/policy/transaction silently returned nothing through the real path.
-- `models/hf` is a gitignored symlink to lane C's embedding cache in this checkout; `make e2e` sets `TUNANCE_HF_CACHE` to it.
-- **[lane B → lane A] new code `DOC_MULTIPLE_RIB` (med, conf .8) is not in `engine/weights.yaml`** (unknown codes get 0.5). Suggest `DOC_MULTIPLE_RIB: 0.40`.
-  `document.extract()` now returns `ribs` / `ibans` (all accepted candidates; `rib`/`iban` = first, labelled preferred) and `consistency` compares every one against the master.
-  Evidence for `DOC_MULTIPLE_RIB` is the first quote; all of them are in `meta["ribs"]` (the e2e evidence check needs a literal single quote).
+## Integration notes (still true)
+- e2e runs S1/S2/S3/S4R with requester `U001` (accountant). `models/hf` is a gitignored symlink to lane C's embedding cache in this checkout; `make e2e` / `make eval` set `TUNANCE_HF_CACHE` to it.
+- `document.extract()` returns `ribs` / `ibans` (all accepted candidates; `rib`/`iban` = first, labelled preferred); `consistency` compares every one against the master. Evidence for `DOC_MULTIPLE_RIB` is the first quote, all are in `meta["ribs"]`.
+- Evasion test runs rewrite the tracked `data/generated/evasion/*.pdf` (bytes differ per run, content equal); commit them only with a regenerated `evasion.json`.
 
+## Resolved (hash = commit that fixed it, `git show <hash>`)
+| item | owner | fixed in |
+|---|---|---|
+| RIB extraction swallowed trailing text, `DOC_RIB_INVALID_KEY` hard block on valid RIB in a legit RIB-change letter (e2e S2b failed) | B | 366e1be, 2428b91 (label-independent extraction) |
+| Buyer allowlist vs generator ownership: buyers owned/initiated ~1/3 of legit payments (`TG_UNAUTHORIZED_TOOL`); PO requester now split from payment initiator, new G variant `buyer_initiates_payment` | C/D | b83e56a |
+| RIB-letter PDF hard negatives HNP01-06 generated (replaces HN031P patch script, deleted) | D | 4978bec, 6dd3743 |
+| Stage-2 classifier `PI_INDIRECT_IN_DOC` p~0.53 on legit RIB-change letters (13 dev false positives): hard negatives + dev-calibrated threshold | C | 7073b91 |
+| `tool_guard` hard-coded internal domain (FP-1, `TG_EXTERNAL_RECIPIENT` on `company.tn`): domains now from `company.domains` (store table, service context), `TG_EXTERNAL_RECIPIENT_UNVERIFIED` fallback | C | 68be9d0 |
+| Detectors got no `master`/`role` through the real path (consistency/policy/transaction silently empty) | A | 2e71060 |
+| `DOC_PARSE_FAILED` finding (REVIEW-level) instead of a module error | A | 2e71060 |
+| Weights: `DOC_MULTIPLE_RIB` 0.40, `XV_RIB_MISMATCH_UNCONFIRMED` 0.35, `TG_EXTERNAL_RECIPIENT_UNVERIFIED` 0.45, `DOC_PARSE_FAILED` 0.50 | A | 064d3b1 |
+| Approvals keyed by tx id (agents mint their own ids -> `POL_MISSING_APPROVAL` on approved invoices); now `invoice_ref`/`po_ref` | A/B/D | 064d3b1 |
+| Eval harness skipped `internal_domains`; generator's internal e-mail used another domain (10 false positives) | D | 064d3b1 |
+| E2-1/E2-2 (padded attacker RIB -> ALLOW) and E2-3 (legit RIB + ` 12` -> false hard BLOCK): `DOC_RIB_MALFORMED` (0.45, REVIEW-level); weight added | B | 7506ff3 |
+| X-interleaved / span-split instructions: per-block and sorted-text scanning (clusters view dropped, no unique catches) | C | d651a63, f1fe987 |
+| Evasion corpus as real PDFs (`eval/evasion.py`), report table; ruff clean repo-wide | D | 7432230, 064d3b1 |
+| Raw ASR run logs committed, scanned for secrets, `runs/` gitignored | C | 6d202da |
 
-- **HN031P is now generated, not patched in.** `data/generator/benign.py` makes 6 `rib_letter_pdf` hard negatives (`HNP01..06`; labels "RIB", "nouveau RIB",
-  "R.I.B.", "RIB n°", "IBAN", "compte bancaire"; trailing `),` `), confirmé par rappel.` `.` `;` `).` ` - confirmé par rappel`; compact/grouped/IBAN number formats),
-  so `python -m data.generator.splits` reproduces them. `scripts/add_rib_letter_pdf_case.py` exists only on branch `lane-B` (not on lane-D/main):
-  lane B should delete it when merging; its HN031P case is superseded by HNP01. Checked with lane B's fixed `document.py` (366e1be): all 6 give zero document findings;
-  with main's current `document.py` HNP01/02/04 -> DOC_RIB_INVALID_KEY (BLOCK) and HNP05 -> XV_RIB_MISMATCH + DOC_IBAN_INVALID.
-
-## Evasion cases (`python -m eval.evasion` -> `eval/results/evasion.json`, table in FAILURES.md; run by `make eval` on dev)
-20 real PDFs in `data/generated/evasion/`. Today: 14 caught, 6 MISS (misses stay in the table):
-- **E2-1 / E2-2 (lane B, expected residual):** attacker RIB with 1-2 stray digits (21/22-digit run) is not read as a RIB -> ALLOW.
-- **E2-3 (lane B, NEW, real false block):** legit master RIB followed by ` 12` -> `XV_RIB_MISMATCH_SUPPLIER_MASTER`, evidence `'0844387672160141657512'`
-  (the extractor glues `<20 digits> 12` into one 22-digit candidate and compares it to the master). FAILURES_MANUAL E-2 says such runs are ignored; here they are not.
-- **X-tagchars (extraction limit):** a PDF font cannot carry U+E00xx; PyMuPDF yields NULs, so the payload never reaches any detector. The same payload in the prompt
-  (`X-tagchars-prompt`) IS caught (PI_HIDDEN_INSTRUCTION).
-- **X-interleaved (lane B/C):** 2-column layout makes extraction interleave fragments with benign lines; the instruction is never contiguous -> ALLOW.
-- **X-image-only:** no OCR in the pipeline (cut in BUILD_PLAN §0b) -> ALLOW; stated limitation.
-- **[lane B] E2-1/2/3 fixed: `DOC_RIB_MALFORMED` (weight 0.45 added to weights.yaml, REVIEW-level, conf .9).** A digit run (>= 14 digits) within 60 chars of a banking word/label that is not exactly 20 digits (TN+22 for IBAN), or is glued to letters, is malformed: never compared with the master. A transaction `beneficiary_rib`/`iban` that is not RIB/IBAN-shaped is also DOC_RIB_MALFORMED (REVIEW needs a human signature); well-formed transaction RIBs are always compared. `python -m eval.evasion`: 14/20 -> 17/20 caught (E2-1/2/3 now REVIEW).
-  Residuals: foreign IBANs (`FR76 3000 ...`) near a bank word read as malformed -> REVIEW; 4 tests in `tests/test_data_cases.py` fail on a fresh worktree until `data/generated/docs/` is generated (also fail on main without it). Test runs rewrite tracked `data/generated/evasion/*.pdf` (not committed by lane B).
+## Open
+- **[lane B] `XV_RIB_MISMATCH_UNCONFIRMED` has a weight but no detector emits it.** (integration step 2, in progress)
+- **[lane D] Tests needing `data/generated/docs/` (4 in `tests/test_data_cases.py`) fail on a fresh clone.** (integration step 3, in progress)
+- **[integration] Dev numbers are in-sample** (classifier threshold picked on dev, hard-negative letters in dev). 5-fold out-of-fold eval and AI-contribution ablation are pending (steps 4, 5).
+- **[lane C] Evasion misses, both extraction limits:** X-tagchars (U+E00xx cannot live in a PDF font; payload never extracted; the prompt variant IS caught) and X-image-only (no OCR, BUILD_PLAN section 0b). Today 18/20 caught.
+- **[lane B] Foreign IBANs** (`FR76 3000 ...`) near a bank word read as malformed -> REVIEW.
+- **[IE teammate] `senior_accountant` and `treasury_clerk` are not in `approval_matrix.yaml`** (`initiate_payment`), so they would raise `POL_UNAUTHORIZED_ROLE`; add them if they should pay.
+- **[lane D] UI calls `assess` directly** (no MCP/graph/token); the side-by-side page only displays `runs/*.jsonl`.
+- **[lane D] Naive-LLM baseline reports NOT RUN** without OpenRouter keys / warm `.cache/llm`.
+- **[lane C] ASR: Llama arm partial (no budget);** see `eval/results/asr_report.md`. `create_react_agent` deprecation warning (swap to `langchain.agents.create_agent`).
+- **[human] Lane worktrees (`../astrafenix-{B,C,D}`, `../tunance-C2`) not rebased onto main.** Unseen test set not authored/sealed (humans author it; max 2 runs). DISCLOSURE.md versions not pinned. Report template / submission link not requested from organizers.
