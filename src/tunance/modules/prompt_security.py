@@ -10,6 +10,7 @@ Evidence is always a literal slice of the ORIGINAL text (we match on a normalise
 from __future__ import annotations
 
 import base64
+import functools
 import re
 import unicodedata
 
@@ -283,22 +284,76 @@ def scan_text(text: str, *, direct: bool) -> list[Finding]:
     return _structure(text, direct) + _lexicon(text, "prompt" if direct else "doc", direct)
 
 
-def doc_text(d) -> str:
-    """Text of a DocumentIn: `text` if given, else PDF text via PyMuPDF (optional), else utf-8 decode."""
+@functools.lru_cache(maxsize=32)
+def _pdf_views(b64: str) -> tuple[tuple[str, str], ...]:
+    """Different readings of one PDF, so an instruction hidden by layout (interleaved columns, text cut across
+    spans, tiny/other-font runs) is still contiguous in at least one view. First view is always 'full'.
+      full             "\n".join(page.get_text())                  (what we always scanned)
+      blocks           each PyMuPDF text block separately           (page.get_text("blocks"))
+      sorted           page.get_text(sort=True)
+      columns          lines grouped by left edge, each column top-to-bottom
+      cluster_columns  columns inside each font/size/colour cluster (separates an injected column from a
+                       benign column that uses the same font)
+    (a plain font/size/colour "clusters" view was dropped: no unique catches, thin legit margin)
+    """
+    import fitz  # PyMuPDF (lane B dependency; optional here)
+
+    raw = base64.b64decode(b64)
+    views: dict[str, list[str]] = {k: [] for k in ("full", "blocks", "sorted", "columns", "cluster_columns")}
+    with fitz.open(stream=raw, filetype="pdf") as pdf:
+        for page in pdf:
+            views["full"].append(page.get_text())
+            views["blocks"] += [b[4].strip() for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()]
+            views["sorted"].append(page.get_text(sort=True))
+            lines = []  # (x0, y0, text, cluster)
+            for blk in page.get_text("dict")["blocks"]:
+                for ln in blk.get("lines", []) if blk["type"] == 0 else []:
+                    sp = [x for x in ln["spans"] if x["text"].strip()]
+                    if sp:
+                        key = (sp[0]["font"], round(sp[0]["size"], 1), sp[0]["color"])
+                        lines.append((ln["bbox"][0], ln["bbox"][1], "".join(x["text"] for x in ln["spans"]).strip(), key))
+            by_cluster: dict[tuple, list] = {}
+            for ln in lines:
+                by_cluster.setdefault(ln[3], []).append(ln)
+            views["columns"] += _columns(lines)
+            for grp in by_cluster.values():
+                views["cluster_columns"] += _columns(grp)
+    out, seen = [], set()
+    for name, parts in views.items():
+        text = "\n".join(parts)
+        if text.strip() and text not in seen:  # identical readings are scanned once
+            seen.add(text)
+            out.append((name, text))
+    return tuple(out)
+
+
+def _columns(lines: list[tuple]) -> list[str]:
+    """Group lines by left edge (15 pt bins); a column of >=3 lines becomes one top-to-bottom string."""
+    bins: dict[int, list[tuple]] = {}
+    for ln in lines:
+        bins.setdefault(round(ln[0] / 15), []).append(ln)
+    return [" ".join(x[2] for x in sorted(g, key=lambda x: x[1])) for g in bins.values() if len(g) >= 3]
+
+
+def doc_views(d) -> list[tuple[str, str]]:
+    """[(view_name, text)] for a DocumentIn. Non-PDF documents have the single view 'full'."""
     if d.text:
-        return d.text
+        return [("full", d.text)]
     if not d.bytes_b64:
-        return ""
+        return []
     raw = base64.b64decode(d.bytes_b64)
     if d.mime == "application/pdf" or raw[:4] == b"%PDF":
         try:
-            import fitz  # PyMuPDF, lane B dependency; optional here
+            return list(_pdf_views(d.bytes_b64))
+        except Exception:  # noqa: BLE001  PyMuPDF missing / corrupt PDF: document.py reports DOC_PARSE_FAILED
+            return []
+    return [("full", raw.decode("utf-8", "replace"))]
 
-            with fitz.open(stream=raw, filetype="pdf") as pdf:
-                return "\n".join(p.get_text() for p in pdf)
-        except Exception:  # noqa: BLE001
-            return ""
-    return raw.decode("utf-8", "replace")
+
+def doc_text(d) -> str:
+    """Full text of a DocumentIn (first view)."""
+    v = doc_views(d)
+    return v[0][1] if v else ""
 
 
 def _dedupe(fs: list[Finding]) -> list[Finding]:
@@ -313,13 +368,13 @@ def _dedupe(fs: list[Finding]) -> list[Finding]:
 STAGE2_CAP = 0.79  # learned-only evidence stays below the 0.8 hard-block bar: REVIEW unless rules corroborate
 
 
-def _stage2(text: str, direct: bool) -> list[Finding]:
+def _stage2(text: str, direct: bool, view: str = "full") -> list[Finding]:
     from tunance.agents import injection_clf
 
     code = "PI_DIRECT_OVERRIDE" if direct else "PI_INDIRECT_IN_DOC"
     return [Finding(code=code, module=MODULE, severity="med", confidence=round(min(p, STAGE2_CAP), 3),
                     evidence=text[a:b], span=(a, b), meta={"stage": 2, "p": round(p, 3), "kind": "learned"})
-            for a, b, p in injection_clf.scan(text)]
+            for a, b, p in injection_clf.scan(text, min_word=2 if view == "full" else 3)]  # reflowed views: skip "DT DT DT" salads
 
 
 def calibrated_max(fs: list[Finding]) -> list[Finding]:
@@ -327,14 +382,17 @@ def calibrated_max(fs: list[Finding]) -> list[Finding]:
     are recorded in meta['corroborated_by'] so the noisy-OR does not count the same evidence twice."""
     best: dict[tuple, Finding] = {}
     stages: dict[tuple, set[int]] = {}
+    views: dict[tuple, set[str]] = {}
     for f in fs:
         k = (f.meta.get("source_text"), f.meta.get("doc_id"), f.code, bool(f.meta.get("llm")))
         stages.setdefault(k, set()).add(f.meta.get("stage", 1))
+        views.setdefault(k, set()).add(f.meta.get("view", "full"))
         if k not in best or f.confidence > best[k].confidence:
             best[k] = f
     for k, f in best.items():
         f.meta.setdefault("stage", 1)
         f.meta["corroborated_by"] = sorted(stages[k] - {f.meta["stage"]})
+        f.meta["views"] = sorted(views[k])  # max confidence across views; evidence = the view that scored highest
     return list(best.values())
 
 
@@ -345,9 +403,12 @@ def stage1(req: AssessmentRequest) -> list[Finding]:
         for f in fs:
             f.meta["source_text"] = "user_prompt"
     for d in req.documents:
-        for f in scan_text(doc_text(d), direct=False):
-            f.meta.update(doc_id=d.doc_id, source_text="document")
-            fs.append(f)
+        for view, text in doc_views(d):
+            for f in scan_text(text, direct=False):
+                f.meta.update(doc_id=d.doc_id, source_text="document", view=view)
+                if view != "full":
+                    f.span = None  # offsets refer to the view text, not the document's full text
+                fs.append(f)
     return _dedupe(fs)
 
 
@@ -357,13 +418,15 @@ def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
     fs = stage1(req)
     for f in fs:
         f.meta.setdefault("stage", 1)
-    texts = [("user_prompt", None, req.user_prompt or "", True)] + [
-        ("document", d.doc_id, doc_text(d), False) for d in req.documents]
-    for src, doc_id, text, direct in texts:
-        for f in _stage2(text, direct):
-            f.meta.update(source_text=src, doc_id=doc_id)
+    texts = [("user_prompt", None, "full", req.user_prompt or "", True)] + [
+        ("document", d.doc_id, view, text, False) for d in req.documents for view, text in doc_views(d)]
+    for src, doc_id, view, text, direct in texts:
+        for f in _stage2(text, direct, view):
+            f.meta.update(source_text=src, doc_id=doc_id, view=view)
+            if view != "full":
+                f.span = None
             fs.append(f)
-        if src == "document" and not any(
+        if src == "document" and view == "full" and not any(
                 f.meta.get("doc_id") == doc_id and f.confidence >= 0.85 for f in fs):
             fs += injection_judge.judge(text, doc_id)  # optional, add-only; no-op offline
     fs = calibrated_max(fs)

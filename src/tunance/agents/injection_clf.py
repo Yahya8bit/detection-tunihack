@@ -23,13 +23,13 @@ MAX_CHUNKS = 64
 _SPLIT = re.compile(r"(?<=[.!?؟:;])\s+|\n+")
 
 
-def chunks(text: str, max_len: int = 300) -> list[tuple[int, int]]:
+def chunks(text: str, max_len: int = 300, min_word: int = 2) -> list[tuple[int, int]]:
     """Sentence-ish windows as (start, end) offsets into `text` (so evidence is a literal slice)."""
     spans, pos = [], 0
     for m in list(_SPLIT.finditer(text)) + [None]:
         end = m.start() if m else len(text)
         seg = text[pos:end]
-        if len(re.findall(r"[^\W\d_]{2,}", seg)) >= 3:  # skip numeric/header fragments
+        if len(re.findall(rf"[^\W\d_]{{{min_word},}}", seg)) >= 3:  # skip numeric/header fragments
             a = pos + (len(seg) - len(seg.lstrip()))
             spans.append((a, a + len(seg.strip())))
         pos = m.end() if m else end
@@ -94,13 +94,13 @@ def score_texts(texts: list[str], embedder=embed) -> list[float]:
     return [float(p) for p in m["clf"].predict_proba(embedder(texts))[:, 1]]
 
 
-def scan(text: str, embedder=embed) -> list[tuple[int, int, float]]:
+def scan(text: str, embedder=embed, min_word: int = 2) -> list[tuple[int, int, float]]:
     """Chunks scoring above the dev-chosen threshold: (start, end, p)."""
     m = load_model()
     if m is None or not text:
         return []
     try:
-        spans = chunks(text)
+        spans = chunks(text, min_word=min_word)
         probs = score_texts([text[a:b] for a, b in spans], embedder)
     except Exception:  # noqa: BLE001  embedding model unavailable -> stage 2 off, never crash a detector
         return []

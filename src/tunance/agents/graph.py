@@ -27,7 +27,7 @@ from tunance.context import Context
 from tunance.contracts import AssessmentRequest, Finding, ModuleResult, Verdict
 from tunance.engine import aggregate, decision
 from tunance.modules import ALL
-from tunance.modules.prompt_security import doc_text
+from tunance.modules.prompt_security import doc_views
 
 
 class State(TypedDict, total=False):
@@ -46,7 +46,7 @@ def _compact(s: str) -> str:
 
 def normalize(state: State) -> dict:
     req = state["req"]
-    texts = [req.user_prompt or ""] + [doc_text(d) for d in req.documents]
+    texts = [req.user_prompt or ""] + [t for d in req.documents for _, t in doc_views(d)]  # evidence may quote any view
     for part in (req.transaction, req.tool_call):
         if part is not None:
             texts.append(part.model_dump_json())
