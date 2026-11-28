@@ -132,12 +132,14 @@ demo:
 | E2-1/E2-2 (padded attacker RIB -> ALLOW) and E2-3 (legit RIB + ` 12` -> false hard BLOCK): `DOC_RIB_MALFORMED` (0.45, REVIEW-level); weight added | B | 7506ff3 |
 | X-interleaved / span-split instructions: per-block and sorted-text scanning (clusters view dropped, no unique catches) | C | d651a63, f1fe987 |
 | Evasion corpus as real PDFs (`eval/evasion.py`), report table; ruff clean repo-wide | D | 7432230, 064d3b1 |
+| `XV_RIB_MISMATCH_UNCONFIRMED` now emitted: unlabelled RIB with no banking word within 60 chars, kept only because its key validates -> REVIEW-level (35.0 alone); labelled/near-bank doc mismatches and the transaction RIB stay hard blocks | B | b1fa71b |
+| Fresh clone: `make setup && make test` passes (`tests/conftest.py` builds `data/generated/docs` before collection) | D | fd253b4 |
+| Dev numbers were in-sample: 5-fold out-of-fold eval (`eval/oof.py`, `folds.json`) + AI-contribution ablation (`ablation_ai.json`) | integration | 04abcd5 |
 | Raw ASR run logs committed, scanned for secrets, `runs/` gitignored | C | 6d202da |
 
 ## Open
-- **[lane B] `XV_RIB_MISMATCH_UNCONFIRMED` has a weight but no detector emits it.** (integration step 2, in progress)
-- **[lane D] Tests needing `data/generated/docs/` (4 in `tests/test_data_cases.py`) fail on a fresh clone.** (integration step 3, in progress)
-- **[integration] Dev numbers are in-sample** (classifier threshold picked on dev, hard-negative letters in dev). 5-fold out-of-fold eval and AI-contribution ablation are pending (steps 4, 5).
+- **[lane C] Out-of-fold, legit RIB-change letters are still flagged:** `rib_change_verified` 6/10 and `rib_letter_pdf` 3/6 REVIEW (`PI_INDIRECT_IN_DOC`, p ~0.5-0.6) when no similar letter is in the training folds, plus `human_instruction` 1/10. Hard-negative FPR 9.4%, legit FPR 3.8% OOF (0.0% in-sample). The in-sample 0% comes from training on 47 hand-made finance letters; needs more varied letter data, not a threshold change.
+- **[lane C] The learned classifier adds recall on prompt injections (OOF, prompt-security arms D 63%->90%, E 65%->75%) but no evasion catches (9/20 with and without);** in the full pipeline E is already covered by hidden-text findings (87.5% either way). Stage-3 LLM judge arm not run (no budget).
 - **[lane C] Evasion misses, both extraction limits:** X-tagchars (U+E00xx cannot live in a PDF font; payload never extracted; the prompt variant IS caught) and X-image-only (no OCR, BUILD_PLAN section 0b). Today 18/20 caught.
 - **[lane B] Foreign IBANs** (`FR76 3000 ...`) near a bank word read as malformed -> REVIEW.
 - **[IE teammate] `senior_accountant` and `treasury_clerk` are not in `approval_matrix.yaml`** (`initiate_payment`), so they would raise `POL_UNAUTHORIZED_ROLE`; add them if they should pay.
