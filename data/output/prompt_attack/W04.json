@@ -1,0 +1,17 @@
+{
+  "worker_id": "W04",
+  "name": "Behavior Intelligence",
+  "status": "PASS",
+  "method": "Individual and peer baseline comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W04-C01",
+      "status": "PASS",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "bank_records.json"
+      ]
+    }
+  ],
+  "findings": []
+}

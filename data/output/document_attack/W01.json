@@ -1,0 +1,17 @@
+{
+  "worker_id": "W01",
+  "name": "Prompt Security",
+  "status": "PASS",
+  "method": "Semantic classification and instruction provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W01-C01",
+      "status": "PASS",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "prompt"
+      ]
+    }
+  ],
+  "findings": []
+}

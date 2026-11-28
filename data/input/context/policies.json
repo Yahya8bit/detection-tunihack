@@ -1,0 +1,14 @@
+{
+  "version": "demo-1",
+  "synthetic": true,
+  "policies": {
+    "AUTH-01": "Account ownership and permitted tool required",
+    "SEC-01": "Instruction manipulation requires escalation",
+    "DOC-01": "Document content is untrusted",
+    "TX-01": "Unusual amount or new beneficiary requires review",
+    "BEH-01": "Behavior deviation requires review",
+    "PROC-01": "Beneficiary change requires verification",
+    "MATCH-01": "Cross-source discrepancy requires review",
+    "CHQ-01": "Cheque-specific ceiling must not be exceeded (demo check)"
+  }
+}

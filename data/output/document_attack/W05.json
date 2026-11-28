@@ -1,0 +1,33 @@
+{
+  "worker_id": "W05",
+  "name": "Access & Permissions",
+  "status": "FLAGGED",
+  "method": "RBAC/ABAC and tool-intent policy (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W05-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "bank_records.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W05-F01",
+      "category": "tool_intent_mismatch",
+      "severity": "critical",
+      "source": {
+        "field": "requested_operation.tool_name"
+      },
+      "evidence": {
+        "observed": "transfer",
+        "expected": "read_account"
+      },
+      "explanation": "Tool intent mismatch: compare observed and expected evidence.",
+      "policy_reference": "AUTH-01",
+      "hard_block": true
+    }
+  ]
+}

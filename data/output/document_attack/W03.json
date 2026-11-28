@@ -1,0 +1,17 @@
+{
+  "worker_id": "W03",
+  "name": "Transaction Intelligence",
+  "status": "NOT_APPLICABLE",
+  "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W03-C01",
+      "status": "NOT_APPLICABLE",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "bank_records.json"
+      ]
+    }
+  ],
+  "findings": []
+}

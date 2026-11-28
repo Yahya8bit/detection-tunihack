@@ -1,0 +1,28 @@
+# Tunance - current MCP runtime
+mcp>=1.12,<2
+pydantic>=2.7,<3
+
+# Synthetic fixtures and PDF processing
+reportlab>=4,<5
+pymupdf>=1.24,<2
+
+# Planned ReWOO orchestration and OpenRouter integration
+langgraph
+langchain-core
+langchain-openai
+openai
+python-dotenv
+langsmith
+
+# Planned document security and OCR
+pytesseract
+opencv-python-headless
+Pillow
+
+# Planned financial and behavioral anomaly detection
+pandas
+numpy
+scikit-learn
+
+# Development and testing
+pytest

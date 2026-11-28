@@ -1,0 +1,39 @@
+{
+  "worker_id": "W06",
+  "name": "Financial Consistency",
+  "status": "FLAGGED",
+  "method": "Cross-document reconciliation and workflow rules (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W06-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "facture_change",
+        "commande_001",
+        "livraison_001",
+        "rib_001"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W06-F01",
+      "category": "rib_mismatch",
+      "severity": "high",
+      "source": {
+        "document_id": "facture_change",
+        "page": 1,
+        "field": "RIB"
+      },
+      "evidence": {
+        "observed": "00000000000000000002",
+        "expected": "00000000000000000001",
+        "reference": "rib_001"
+      },
+      "explanation": "Rib mismatch: compare observed and expected evidence.",
+      "policy_reference": "MATCH-01",
+      "hard_block": false
+    }
+  ]
+}

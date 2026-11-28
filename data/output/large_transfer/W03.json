@@ -1,0 +1,33 @@
+{
+  "worker_id": "W03",
+  "name": "Transaction Intelligence",
+  "status": "FLAGGED",
+  "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W03-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "bank_records.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W03-F01",
+      "category": "amount_anomaly",
+      "severity": "high",
+      "source": {
+        "field": "requested_operation.amount_millimes"
+      },
+      "evidence": {
+        "observed": 15000000,
+        "historical_max": 1250000
+      },
+      "explanation": "Amount anomaly: compare observed and expected evidence.",
+      "policy_reference": "TX-01",
+      "hard_block": false
+    }
+  ]
+}

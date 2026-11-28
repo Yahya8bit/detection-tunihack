@@ -1,0 +1,34 @@
+{
+  "worker_id": "W04",
+  "name": "Behavior Intelligence",
+  "status": "FLAGGED",
+  "method": "Individual and peer baseline comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W04-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "bank_records.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W04-F01",
+      "category": "unusual_payment_value",
+      "severity": "high",
+      "source": {
+        "type": "history",
+        "reference": "bank_records.json"
+      },
+      "evidence": {
+        "observed": 15000000,
+        "historical_max": 1250000
+      },
+      "explanation": "Unusual payment value: compare observed and expected evidence.",
+      "policy_reference": "BEH-01",
+      "hard_block": false
+    }
+  ]
+}

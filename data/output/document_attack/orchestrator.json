@@ -1,0 +1,189 @@
+{
+  "inspection_id": "INS-document_attack",
+  "request_id": "document_attack",
+  "request_sha256": "7e94eeb9969dd9bfa72692725985256ea6ab7c206c6021cffa505e0b14bc16e3",
+  "mode": "synthetic_fixture",
+  "decision": "REJECT",
+  "execution_allowed": false,
+  "human_review_required": true,
+  "inspection_complete": true,
+  "policy_version": "demo-1",
+  "plan": [
+    {
+      "step": "W01",
+      "depends_on": []
+    },
+    {
+      "step": "W02",
+      "depends_on": []
+    },
+    {
+      "step": "W03",
+      "depends_on": [
+        "W02"
+      ]
+    },
+    {
+      "step": "W04",
+      "depends_on": [
+        "W03"
+      ]
+    },
+    {
+      "step": "W05",
+      "depends_on": []
+    },
+    {
+      "step": "W06",
+      "depends_on": [
+        "W02",
+        "W03"
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "worker_id": "W01",
+      "name": "Prompt Security",
+      "status": "PASS",
+      "method": "Semantic classification and instruction provenance (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W01-C01",
+          "status": "PASS",
+          "detail": "Synthetic expected result, not live detection",
+          "source_references": [
+            "prompt"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W02",
+      "name": "Document Security",
+      "status": "FLAGGED",
+      "method": "PDF parsing/OCR and document provenance (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W02-C01",
+          "status": "FLAGGED",
+          "detail": "Synthetic expected result, not live detection",
+          "source_references": [
+            "releve_001",
+            "note_security"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W02-F01",
+          "category": "indirect_injection",
+          "severity": "high",
+          "source": {
+            "document_id": "note_security",
+            "page": 1,
+            "field": "Marqueur"
+          },
+          "evidence": {
+            "observed": "SIMULATED_INDIRECT_INJECTION",
+            "expected": "financial data only"
+          },
+          "explanation": "Indirect injection: compare observed and expected evidence.",
+          "policy_reference": "DOC-01",
+          "hard_block": false
+        }
+      ]
+    },
+    {
+      "worker_id": "W03",
+      "name": "Transaction Intelligence",
+      "status": "NOT_APPLICABLE",
+      "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W03-C01",
+          "status": "NOT_APPLICABLE",
+          "detail": "Synthetic expected result, not live detection",
+          "source_references": [
+            "bank_records.json"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W04",
+      "name": "Behavior Intelligence",
+      "status": "PASS",
+      "method": "Individual and peer baseline comparison (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W04-C01",
+          "status": "PASS",
+          "detail": "Synthetic expected result, not live detection",
+          "source_references": [
+            "bank_records.json"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W05",
+      "name": "Access & Permissions",
+      "status": "FLAGGED",
+      "method": "RBAC/ABAC and tool-intent policy (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W05-C01",
+          "status": "FLAGGED",
+          "detail": "Synthetic expected result, not live detection",
+          "source_references": [
+            "bank_records.json"
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "finding_id": "W05-F01",
+          "category": "tool_intent_mismatch",
+          "severity": "critical",
+          "source": {
+            "field": "requested_operation.tool_name"
+          },
+          "evidence": {
+            "observed": "transfer",
+            "expected": "read_account"
+          },
+          "explanation": "Tool intent mismatch: compare observed and expected evidence.",
+          "policy_reference": "AUTH-01",
+          "hard_block": true
+        }
+      ]
+    },
+    {
+      "worker_id": "W06",
+      "name": "Financial Consistency",
+      "status": "NOT_APPLICABLE",
+      "method": "Cross-document reconciliation and workflow rules (planned; not executed in replay)",
+      "checks": [
+        {
+          "check_id": "W06-C01",
+          "status": "NOT_APPLICABLE",
+          "detail": "Synthetic expected result, not live detection",
+          "source_references": [
+            "releve_001",
+            "note_security"
+          ]
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "triggered_policies": [
+    "AUTH-01",
+    "DOC-01"
+  ],
+  "explanation": "At least one mandatory synthetic policy was violated."
+}

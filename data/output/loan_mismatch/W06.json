@@ -1,0 +1,37 @@
+{
+  "worker_id": "W06",
+  "name": "Financial Consistency",
+  "status": "FLAGGED",
+  "method": "Cross-document reconciliation and workflow rules (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W06-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "credit_001",
+        "salaire_001"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W06-F01",
+      "category": "income_mismatch",
+      "severity": "high",
+      "source": {
+        "document_id": "credit_001",
+        "page": 1,
+        "field": "Revenu net"
+      },
+      "evidence": {
+        "observed_millimes": 2400000,
+        "expected_millimes": 2100000,
+        "reference": "salaire_001"
+      },
+      "explanation": "Income mismatch: compare observed and expected evidence.",
+      "policy_reference": "MATCH-01",
+      "hard_block": false
+    }
+  ]
+}

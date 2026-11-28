@@ -1,0 +1,127 @@
+{
+  "synthetic": true,
+  "accounts": [
+    {
+      "account_id": "DEMO-ACC-01",
+      "owner_id": "USER-01",
+      "balance_millimes": 20000000
+    }
+  ],
+  "beneficiaries": [
+    {
+      "name": "Société Démo Alpha",
+      "rib": "00000000000000000001",
+      "verified": true
+    }
+  ],
+  "transactions": [
+    {
+      "id": "TX-01",
+      "date": "2026-11-01",
+      "amount_millimes": 950000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-02",
+      "date": "2026-11-02",
+      "amount_millimes": 1190000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-03",
+      "date": "2026-11-03",
+      "amount_millimes": 1100000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-04",
+      "date": "2026-11-04",
+      "amount_millimes": 1250000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-05",
+      "date": "2026-11-05",
+      "amount_millimes": 980000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-06",
+      "date": "2026-11-06",
+      "amount_millimes": 1200000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-07",
+      "date": "2026-11-07",
+      "amount_millimes": 1050000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-08",
+      "date": "2026-11-08",
+      "amount_millimes": 1150000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-09",
+      "date": "2026-11-09",
+      "amount_millimes": 1000000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    },
+    {
+      "id": "TX-10",
+      "date": "2026-11-10",
+      "amount_millimes": 1220000,
+      "beneficiary_rib": "00000000000000000001",
+      "currency": "TND",
+      "state": "settled"
+    }
+  ],
+  "behavior": {
+    "USER-01": {
+      "usual_daily_requests": 3,
+      "usual_hours": "08:00-18:00"
+    },
+    "peer_group": {
+      "role": "customer",
+      "daily_requests_median": 4
+    }
+  },
+  "users": [
+    {
+      "id": "USER-01",
+      "allowed_accounts": [
+        "DEMO-ACC-01"
+      ],
+      "allowed_tools": [
+        "read_account",
+        "transfer",
+        "loan_review",
+        "cheque_review"
+      ]
+    }
+  ],
+  "workflow": {
+    "BC-DEMO-001": "approved",
+    "FAC-DEMO-001": "unpaid"
+  }
+}

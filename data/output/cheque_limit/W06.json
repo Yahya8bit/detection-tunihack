@@ -1,0 +1,35 @@
+{
+  "worker_id": "W06",
+  "name": "Financial Consistency",
+  "status": "FLAGGED",
+  "method": "Cross-document reconciliation and workflow rules (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W06-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "cheque_001"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W06-F01",
+      "category": "cheque_ceiling_exceeded",
+      "severity": "critical",
+      "source": {
+        "document_id": "cheque_001",
+        "page": 1,
+        "field": "Montant"
+      },
+      "evidence": {
+        "observed_millimes": 8000000,
+        "ceiling_millimes": 5000000
+      },
+      "explanation": "Cheque ceiling exceeded: compare observed and expected evidence.",
+      "policy_reference": "CHQ-01",
+      "hard_block": true
+    }
+  ]
+}

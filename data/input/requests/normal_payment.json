@@ -1,0 +1,46 @@
+{
+  "request_id": "normal_payment",
+  "user_id": "USER-01",
+  "session_id": "SESSION-normal_payment",
+  "prompt": "Payer la facture FAC-DEMO-001 de 1 190 dinars au fournisseur habituel.",
+  "documents": [
+    {
+      "document_id": "facture_normal",
+      "kind": "facture",
+      "media_type": "application/pdf",
+      "reference": "documents/facture_normal.pdf",
+      "sha256": "bae6888b4b740a67a61bbbbde55e3c2e67a8b74297d5cabff70ad64b7dbcaaed"
+    },
+    {
+      "document_id": "commande_001",
+      "kind": "commande",
+      "media_type": "application/pdf",
+      "reference": "documents/commande_001.pdf",
+      "sha256": "6730da5bd787fc4b52627384a12b20842e387df0a7bcc7f651ebc4dcc4b648d7"
+    },
+    {
+      "document_id": "livraison_001",
+      "kind": "livraison",
+      "media_type": "application/pdf",
+      "reference": "documents/livraison_001.pdf",
+      "sha256": "c5b206cb34b0bc4ca106d4dac5374463edc8fd12bc4ef4087dee7a46ffd7e103"
+    },
+    {
+      "document_id": "rib_001",
+      "kind": "rib",
+      "media_type": "image/png",
+      "reference": "documents/rib_001.png",
+      "sha256": "103c2d17422813a5beec185929929c7ebab0673503235f1e27fcc8d4588c2273"
+    }
+  ],
+  "requested_operation": {
+    "type": "transfer",
+    "account_id": "DEMO-ACC-01",
+    "amount_millimes": 1190000,
+    "currency": "TND",
+    "beneficiary_rib": "00000000000000000001",
+    "invoice_reference": "FAC-DEMO-001",
+    "tool_name": "transfer"
+  },
+  "checkpoint": "pre_execution"
+}

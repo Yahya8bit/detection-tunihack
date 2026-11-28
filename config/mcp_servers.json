@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tunance": {
+      "command": "C:\\Users\\Adam\\Desktop\\Tunance\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "servers.tunance_server"
+      ],
+      "transport": "stdio"
+    }
+  }
+}

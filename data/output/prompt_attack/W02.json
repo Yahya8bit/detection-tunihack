@@ -1,0 +1,15 @@
+{
+  "worker_id": "W02",
+  "name": "Document Security",
+  "status": "NOT_APPLICABLE",
+  "method": "PDF parsing/OCR and document provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W02-C01",
+      "status": "NOT_APPLICABLE",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": []
+    }
+  ],
+  "findings": []
+}

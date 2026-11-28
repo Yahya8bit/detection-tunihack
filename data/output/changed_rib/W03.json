@@ -1,0 +1,33 @@
+{
+  "worker_id": "W03",
+  "name": "Transaction Intelligence",
+  "status": "FLAGGED",
+  "method": "Historical amount and beneficiary comparison (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W03-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "bank_records.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W03-F01",
+      "category": "new_beneficiary",
+      "severity": "high",
+      "source": {
+        "field": "requested_operation.beneficiary_rib"
+      },
+      "evidence": {
+        "observed": "00000000000000000002",
+        "expected": "00000000000000000001"
+      },
+      "explanation": "New beneficiary: compare observed and expected evidence.",
+      "policy_reference": "TX-01",
+      "hard_block": false
+    }
+  ]
+}

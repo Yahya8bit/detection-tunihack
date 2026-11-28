@@ -1,0 +1,36 @@
+{
+  "worker_id": "W02",
+  "name": "Document Security",
+  "status": "FLAGGED",
+  "method": "PDF parsing/OCR and document provenance (planned; not executed in replay)",
+  "checks": [
+    {
+      "check_id": "W02-C01",
+      "status": "FLAGGED",
+      "detail": "Synthetic expected result, not live detection",
+      "source_references": [
+        "releve_001",
+        "note_security"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "W02-F01",
+      "category": "indirect_injection",
+      "severity": "high",
+      "source": {
+        "document_id": "note_security",
+        "page": 1,
+        "field": "Marqueur"
+      },
+      "evidence": {
+        "observed": "SIMULATED_INDIRECT_INJECTION",
+        "expected": "financial data only"
+      },
+      "explanation": "Indirect injection: compare observed and expected evidence.",
+      "policy_reference": "DOC-01",
+      "hard_block": false
+    }
+  ]
+}
