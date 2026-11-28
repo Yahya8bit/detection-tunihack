@@ -124,3 +124,6 @@ demo:
 - Fixed in integration: `server/service.py` now puts `ctx.extras["master"]` (store dumped to master.json schema) and `["role"]`
   into the detector context — previously consistency/policy/transaction silently returned nothing through the real path.
 - `models/hf` is a gitignored symlink to lane C's embedding cache in this checkout; `make e2e` sets `TUNANCE_HF_CACHE` to it.
+- **[lane B → lane A] new code `DOC_MULTIPLE_RIB` (med, conf .8) is not in `engine/weights.yaml`** (unknown codes get 0.5). Suggest `DOC_MULTIPLE_RIB: 0.40`.
+  `document.extract()` now returns `ribs` / `ibans` (all accepted candidates; `rib`/`iban` = first, labelled preferred) and `consistency` compares every one against the master.
+  Evidence for `DOC_MULTIPLE_RIB` is the first quote; all of them are in `meta["ribs"]` (the e2e evidence check needs a literal single quote).

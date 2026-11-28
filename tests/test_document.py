@@ -189,3 +189,50 @@ def test_rib_letter_pdf_legit_no_findings(pymupdf):
         y += 14
     r = run(b64=base64.b64encode(d.tobytes()).decode(), mime="application/pdf")
     assert r.findings == [] and not r.error
+
+
+# ---- label-independent extraction + digit boundary
+LABELS = ["RIB", "IBAN", "Compte bancaire", "N° de compte", "Coordonnées bancaires", "Domiciliation",
+          "رقم الحساب", "الحساب البنكي", "rib", "COORDONNÉES BANCAIRES"]
+
+
+@pytest.mark.parametrize("label", LABELS)
+def test_same_rib_under_every_label(label):
+    ex = _ex(f"Merci de régler.\n{label} : {RIB}\nCordialement")
+    assert [c.norm for c in ex.ribs] == [RIB] and ex.ribs[0].labelled and document.check(ex) == []
+
+
+def test_same_rib_without_label():
+    for t in (RIB, f"Merci de payer sur {RIB} avant fin du mois", f"{RIB[:5]} {RIB[5:10]} {RIB[10:]}"):
+        ex = _ex(t)
+        assert [c.norm for c in ex.ribs] == [RIB] and not ex.ribs[0].labelled and document.check(ex) == [], t
+
+
+def test_unlabelled_bad_key_counts_only_near_banking_word():
+    near = document.check(_ex(f"Virement sur le compte {BAD_RIB} svp"))
+    assert [f.code for f in near] == ["DOC_RIB_INVALID_KEY"] and near[0].confidence < 0.95  # unlabelled: lower conf
+    assert [f.confidence for f in document.check(_ex(f"RIB {BAD_RIB}"))] == [0.95]
+    far = "Facture " + BAD_RIB + " " + "lorem ipsum dolor sit amet " * 4 + "Total HT : 1 000,000"
+    ex = _ex(far)
+    assert ex.ribs == [] and ex.rib is None and document.check(ex) == []  # 20-digit invoice no.: not a RIB
+
+
+def test_21_and_22_digit_runs_with_separators_are_not_ribs():
+    for extra in ("1", "12"):
+        for t in (f"RIB {RIB} {extra}", f"RIB {RIB}-{extra}", f"RIB {RIB[:10]} {RIB[10:]}.{extra}",
+                  f"RIB {extra} {RIB}", f"Compte bancaire : {RIB[:4]} {RIB[4:]} {extra}"):
+            ex = _ex(t)
+            assert ex.ribs == [] and document.check(ex) == [], t
+    # a digit on the NEXT line does not glue to the RIB (a real RIB followed by a dated line is still found)
+    assert [c.norm for c in _ex(f"RIB : {RIB}\n12/11/2026").ribs] == [RIB]
+
+
+def test_two_distinct_valid_ribs_in_one_document():
+    other = make_rib("256892002785781599")
+    ex = _ex(f"Nouveau RIB : {RIB}\nCoordonnées bancaires : {other}")
+    f = [x for x in document.check(ex) if x.code == "DOC_MULTIPLE_RIB"]
+    assert len(f) == 1 and f[0].severity == "med" and set(f[0].meta["ribs"]) == {RIB, other}
+    assert f[0].evidence in f[0].meta["ribs"]
+    assert not [x for x in document.check(_ex(f"RIB : {RIB}\nIBAN : {IBAN}")) if x.code == "DOC_MULTIPLE_RIB"]
+    iban_other = iban_from_rib(other)  # RIB differs from the one embedded in the IBAN
+    assert "DOC_MULTIPLE_RIB" in {x.code for x in document.check(_ex(f"RIB : {RIB}\nIBAN : {iban_other}"))}
