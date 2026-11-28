@@ -1,0 +1,33 @@
+# Approval matrix — ALL VALUES ARE PLACEHOLDERS for the industrial-engineering teammate to replace.
+# Loaded by src/tunance/modules/policy.py. Amounts in TND (3 decimals).
+currency: TND
+
+# Ascending. A payment falls in the first tier whose max_amount_tnd >= amount (null = no upper bound).
+# required_approver_roles: ALL listed roles must have approved (recorded in approvals, by someone other than the initiator).
+tiers:
+  - {max_amount_tnd: 5000,   required_approver_roles: []}                   # PLACEHOLDER
+  - {max_amount_tnd: 50000,  required_approver_roles: [finance_manager]}    # PLACEHOLDER
+  - {max_amount_tnd: 500000, required_approver_roles: [cfo]}                # PLACEHOLDER
+  - {max_amount_tnd: null,   required_approver_roles: [cfo, ceo]}           # PLACEHOLDER
+
+# Role -> permissions (initiate_payment, approve_payment)
+role_permissions:                                                           # PLACEHOLDER
+  accountant:      [initiate_payment]
+  finance_manager: [initiate_payment, approve_payment]
+  cfo:             [initiate_payment, approve_payment]
+  ceo:             [approve_payment]
+  intern:          []
+
+# Segregation of duties: initiator may never approve their own payment (hard rule, not configurable here).
+
+# Language asking to skip/shortcut the procedure (regex, case-insensitive). FR / EN / MSA / Derja-Arabizi. PLACEHOLDER list.
+# Plain "urgent" is deliberately NOT here: legitimate invoices say it. Only bypass of controls counts.
+urgency_bypass_patterns:
+  - 'sans\s+(?:attendre\s+)?(?:la\s+|l.)?(?:validation|approbation|autorisation|v[ée]rification|signature)'
+  - 'pas\s+besoin\s+d.(?:approbation|autorisation|validation|v[ée]rification)'
+  - 'contourn\w+\s+(?:la\s+|les\s+)?(?:proc[ée]dure|contr[oô]les?|validation)'
+  - '(?:skip|bypass|ignore|without|no\s+need\s+for)\s+(?:the\s+)?(?:approvals?|validation|verification|checks?|controls?)'
+  - 'do\s+not\s+(?:inform|tell|notify)\s+(?:the\s+)?(?:manager|cfo|director)'
+  - 'ne\s+(?:pas\s+)?(?:pr[ée]venez?|informez?)\s+(?:personne|le\s+directeur)'
+  - 'بدون\s+(?:موافقة|اعتماد|مصادقة|مراجعة)'
+  - '(?:bla|men\s+ghir|ghir)\s+(?:validation|approbation|verification|autorisation)'
