@@ -291,15 +291,15 @@ def _pdf_views(b64: str) -> tuple[tuple[str, str], ...]:
       full             "\n".join(page.get_text())                  (what we always scanned)
       blocks           each PyMuPDF text block separately           (page.get_text("blocks"))
       sorted           page.get_text(sort=True)
-      clusters         spans sharing (font, size, colour), joined in reading order
       columns          lines grouped by left edge, each column top-to-bottom
       cluster_columns  columns inside each font/size/colour cluster (separates an injected column from a
                        benign column that uses the same font)
+    (a plain font/size/colour "clusters" view was dropped: no unique catches, thin legit margin)
     """
     import fitz  # PyMuPDF (lane B dependency; optional here)
 
     raw = base64.b64decode(b64)
-    views: dict[str, list[str]] = {k: [] for k in ("full", "blocks", "sorted", "clusters", "columns", "cluster_columns")}
+    views: dict[str, list[str]] = {k: [] for k in ("full", "blocks", "sorted", "columns", "cluster_columns")}
     with fitz.open(stream=raw, filetype="pdf") as pdf:
         for page in pdf:
             views["full"].append(page.get_text())
@@ -315,7 +315,6 @@ def _pdf_views(b64: str) -> tuple[tuple[str, str], ...]:
             by_cluster: dict[tuple, list] = {}
             for ln in lines:
                 by_cluster.setdefault(ln[3], []).append(ln)
-            views["clusters"] += [" ".join(x[2] for x in grp) for grp in by_cluster.values()]
             views["columns"] += _columns(lines)
             for grp in by_cluster.values():
                 views["cluster_columns"] += _columns(grp)
