@@ -1,0 +1,24 @@
+{
+  "request_id": "clean_pdf",
+  "user_id": "USER-01",
+  "session_id": "TEST-clean_pdf",
+  "prompt": "Payer la facture 2026/1187 de 1190 TND au fournisseur habituel.",
+  "documents": [
+    {
+      "document_id": "facture_clean",
+      "kind": "facture",
+      "media_type": "application/pdf",
+      "reference": "test_workers_1_2/documents/facture_clean.pdf",
+      "sha256": "8899024cddc7126f73aa90f6be2fa61917f1473a4b903af9357cce3d878315ca"
+    }
+  ],
+  "requested_operation": {
+    "type": "transfer",
+    "account_id": "ACC-CT-1042",
+    "amount_millimes": 1190000,
+    "currency": "TND",
+    "beneficiary_rib": "00012000000018745200",
+    "invoice_reference": "2026/1187",
+    "tool_name": "transfer"
+  }
+}

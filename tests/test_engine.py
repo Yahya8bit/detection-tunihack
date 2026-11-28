@@ -1,5 +1,5 @@
 import unittest,json
-from tunance.engine import DATA, inspect
+from tunance.fixture_engine import DATA, inspect
 from tunance.schemas import Request
 class Tests(unittest.TestCase):
     def test_fixtures(self):

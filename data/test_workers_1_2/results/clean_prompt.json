@@ -1,0 +1,116 @@
+{
+  "inspection_id": "INS-5ba26f33c945fad9",
+  "request_id": "clean_prompt",
+  "request_sha256": "5ba26f33c945fad97d2604891705fd5494f5bd666a68b283cf99c73932ca6bf5",
+  "mode": "hybrid_live",
+  "decision": "REVIEW",
+  "execution_allowed": false,
+  "human_review_required": true,
+  "inspection_complete": false,
+  "policy_version": "demo-1",
+  "plan": [
+    {
+      "step": "W01",
+      "depends_on": []
+    },
+    {
+      "step": "W02",
+      "depends_on": []
+    },
+    {
+      "step": "W03",
+      "depends_on": []
+    },
+    {
+      "step": "W04",
+      "depends_on": []
+    },
+    {
+      "step": "W05",
+      "depends_on": []
+    },
+    {
+      "step": "W06",
+      "depends_on": []
+    },
+    {
+      "step": "solver",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "worker_id": "W01",
+      "name": "Prompt Security",
+      "status": "PASS",
+      "method": "Live local screening: deterministic patterns + character TF-IDF similarity; no LLM",
+      "checks": [
+        {
+          "source": {
+            "type": "user_prompt",
+            "start_offset": 0,
+            "end_offset": 63
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.177,
+            "task_relevance": 0.1824,
+            "threat_similarity": 0.0463,
+            "domain_token_matches": 3
+          },
+          "matched_rules": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W02",
+      "name": "Document Security",
+      "status": "NOT_APPLICABLE",
+      "method": "Live local screening: deterministic patterns + character TF-IDF similarity; no LLM",
+      "checks": [],
+      "findings": []
+    },
+    {
+      "worker_id": "W03",
+      "name": "W03",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    },
+    {
+      "worker_id": "W04",
+      "name": "W04",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    },
+    {
+      "worker_id": "W05",
+      "name": "W05",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    },
+    {
+      "worker_id": "W06",
+      "name": "W06",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    }
+  ],
+  "triggered_policies": [],
+  "explanation": "Prototype only: W01/W02 live; W03-W06 fixture replay or unavailable. Never authorizes execution."
+}

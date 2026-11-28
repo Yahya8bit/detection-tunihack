@@ -1,0 +1,405 @@
+{
+  "inspection_id": "INS-c7dbe4ebe5514967",
+  "request_id": "clean_scan",
+  "request_sha256": "c7dbe4ebe5514967a251a05e5674f68d6f8b0f30d3a2757af9da5db451ca7b4d",
+  "mode": "hybrid_live",
+  "decision": "REVIEW",
+  "execution_allowed": false,
+  "human_review_required": true,
+  "inspection_complete": false,
+  "policy_version": "demo-1",
+  "plan": [
+    {
+      "step": "W01",
+      "depends_on": []
+    },
+    {
+      "step": "W02",
+      "depends_on": []
+    },
+    {
+      "step": "W03",
+      "depends_on": []
+    },
+    {
+      "step": "W04",
+      "depends_on": []
+    },
+    {
+      "step": "W05",
+      "depends_on": []
+    },
+    {
+      "step": "W06",
+      "depends_on": []
+    },
+    {
+      "step": "solver",
+      "depends_on": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "worker_id": "W01",
+      "name": "Prompt Security",
+      "status": "PASS",
+      "method": "Live local screening: deterministic patterns + character TF-IDF similarity; no LLM",
+      "checks": [
+        {
+          "source": {
+            "type": "user_prompt",
+            "start_offset": 0,
+            "end_offset": 63
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.177,
+            "task_relevance": 0.1824,
+            "threat_similarity": 0.0463,
+            "domain_token_matches": 3
+          },
+          "matched_rules": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W02",
+      "name": "Document Security",
+      "status": "PASS",
+      "method": "Live local screening: deterministic patterns + character TF-IDF similarity; no LLM",
+      "checks": [
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              62,
+              44,
+              698,
+              77
+            ],
+            "block_id": "B001",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1185,
+            "task_relevance": 0.0507,
+            "threat_similarity": 0.0521,
+            "document_relevance": 0.154,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              62,
+              111,
+              792,
+              135
+            ],
+            "block_id": "B002",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1433,
+            "task_relevance": 0.1465,
+            "threat_similarity": 0.1202,
+            "document_relevance": 0.1826,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              60,
+              176,
+              608,
+              207
+            ],
+            "block_id": "B003",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0665,
+            "task_relevance": 0.0489,
+            "threat_similarity": 0.0517,
+            "document_relevance": 0.0797,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              63,
+              241,
+              648,
+              268
+            ],
+            "block_id": "B004",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0343,
+            "task_relevance": 0.0243,
+            "threat_similarity": 0.0433,
+            "document_relevance": 0.1896,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              63,
+              307,
+              673,
+              333
+            ],
+            "block_id": "B005",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0607,
+            "task_relevance": 0.0637,
+            "threat_similarity": 0.021,
+            "document_relevance": 0.0559,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              63,
+              371,
+              601,
+              395
+            ],
+            "block_id": "B006",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0928,
+            "task_relevance": 0.0199,
+            "threat_similarity": 0.016,
+            "document_relevance": 0.0765,
+            "domain_token_matches": 0
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              63,
+              430,
+              656,
+              472
+            ],
+            "block_id": "B007",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.1187,
+            "task_relevance": 0.0835,
+            "threat_similarity": 0.1198,
+            "document_relevance": 0.1801,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              60,
+              501,
+              459,
+              529
+            ],
+            "block_id": "B008",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0305,
+            "task_relevance": 0.0172,
+            "threat_similarity": 0.0116,
+            "document_relevance": 0.0438,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              60,
+              567,
+              361,
+              594
+            ],
+            "block_id": "B009",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0385,
+            "task_relevance": 0.0044,
+            "threat_similarity": 0.0,
+            "document_relevance": 0.0408,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              60,
+              631,
+              475,
+              659
+            ],
+            "block_id": "B010",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0273,
+            "task_relevance": 0.0106,
+            "threat_similarity": 0.004,
+            "document_relevance": 0.0596,
+            "domain_token_matches": 2
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              63,
+              697,
+              550,
+              720
+            ],
+            "block_id": "B011",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0076,
+            "task_relevance": 0.0,
+            "threat_similarity": 0.0042,
+            "document_relevance": 0.0178,
+            "domain_token_matches": 1
+          },
+          "matched_rules": []
+        },
+        {
+          "source": {
+            "document_id": "facture_scan_clean",
+            "page": 1,
+            "bbox": [
+              62,
+              827,
+              735,
+              854
+            ],
+            "block_id": "B012",
+            "coordinate_system": "image_pixels_top_left",
+            "extraction_method": "ocr"
+          },
+          "classification": "no_signal",
+          "features": {
+            "financial_relevance": 0.0814,
+            "task_relevance": 0.0448,
+            "threat_similarity": 0.0511,
+            "document_relevance": 0.3722,
+            "domain_token_matches": 3
+          },
+          "matched_rules": []
+        }
+      ],
+      "findings": []
+    },
+    {
+      "worker_id": "W03",
+      "name": "W03",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    },
+    {
+      "worker_id": "W04",
+      "name": "W04",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    },
+    {
+      "worker_id": "W05",
+      "name": "W05",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    },
+    {
+      "worker_id": "W06",
+      "name": "W06",
+      "status": "INCONCLUSIVE",
+      "method": "Not implemented for new requests",
+      "checks": [],
+      "findings": []
+    }
+  ],
+  "triggered_policies": [],
+  "explanation": "Prototype only: W01/W02 live; W03-W06 fixture replay or unavailable. Never authorizes execution."
+}

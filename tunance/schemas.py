@@ -45,7 +45,7 @@ class Diagnostic(Strict):
     inspection_id: str
     request_id: str
     request_sha256: str
-    mode: Literal['synthetic_fixture'] = 'synthetic_fixture'
+    mode: Literal['synthetic_fixture','hybrid_live'] = 'synthetic_fixture'
     decision: Literal['ACCEPT','REVIEW','REJECT']
     execution_allowed: Literal[False] = False
     human_review_required: bool
