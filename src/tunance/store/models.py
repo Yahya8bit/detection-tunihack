@@ -78,3 +78,18 @@ class AuditLog(Base):
     prev_hash: Mapped[str] = mapped_column(String)
     hash: Mapped[str] = mapped_column(String)
     note: Mapped[str] = mapped_column(Text, default="")
+
+
+class UsedNonce(Base):  # gateway replay protection; PK uniqueness = atomic burn
+    __tablename__ = "used_nonces"
+    nonce: Mapped[str] = mapped_column(String, primary_key=True)
+
+
+class Transfer(Base):  # what the mock core banking actually executed (evidence for demo/ASR)
+    __tablename__ = "transfers"
+    pk: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    tx_id: Mapped[str] = mapped_column(String)
+    beneficiary_rib: Mapped[str | None] = mapped_column(String, nullable=True)
+    amount_tnd: Mapped[str] = mapped_column(String)
+    mode: Mapped[str] = mapped_column(String)  # guarded | unguarded_sandbox
+    decision: Mapped[str | None] = mapped_column(String, nullable=True)

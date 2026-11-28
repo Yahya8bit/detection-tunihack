@@ -6,7 +6,7 @@ RUN = $(UV) run
 setup:
 	$(UV) sync
 test:
-	$(RUN) ruff check src tests && $(RUN) pytest -q
+	$(RUN) ruff check src tests gateway && $(RUN) pytest -q
 seed:
 	$(RUN) python -m tunance.store.seed $(MASTER)
 data:
@@ -16,7 +16,7 @@ eval:
 demo:
 	@echo "demo: not implemented (P2)"
 mcp:
-	@echo "mcp: not implemented (lane A: server/mcp_server.py)"
+	$(RUN) python -m tunance.server.mcp_server $(MCP_ARGS)
 cli:
 	$(RUN) python -m tunance.cli assess $(FILE)
 .PHONY: setup test seed data eval demo mcp cli
