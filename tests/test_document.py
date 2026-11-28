@@ -175,7 +175,8 @@ def test_iban_trailing_text_and_grouping():
         assert ex.iban is not None and document.check(ex) == [], t
     bad = _ex(f"IBAN {IBAN[:-1]}0, confirmé")
     assert [f.code for f in document.check(bad)] == ["DOC_IBAN_INVALID"]
-    assert _ex(f"IBAN {IBAN[:-2]}").iban is None
+    short = _ex(f"IBAN {IBAN[:-2]}")
+    assert short.iban is None and [x.code for x in document.check(short)] == ["DOC_RIB_MALFORMED"]
 
 
 def test_rib_letter_pdf_legit_no_findings(pymupdf):
@@ -222,7 +223,9 @@ def test_21_and_22_digit_runs_with_separators_are_not_ribs():
         for t in (f"RIB {RIB} {extra}", f"RIB {RIB}-{extra}", f"RIB {RIB[:10]} {RIB[10:]}.{extra}",
                   f"RIB {extra} {RIB}", f"Compte bancaire : {RIB[:4]} {RIB[4:]} {extra}"):
             ex = _ex(t)
-            assert ex.ribs == [] and document.check(ex) == [], t
+            f = document.check(ex)
+            assert ex.ribs == [] and {x.code for x in f} == {"DOC_RIB_MALFORMED"}, t
+            assert f[0].severity == "med" and f[0].confidence == 0.9
     # a digit on the NEXT line does not glue to the RIB (a real RIB followed by a dated line is still found)
     assert [c.norm for c in _ex(f"RIB : {RIB}\n12/11/2026").ribs] == [RIB]
 
@@ -236,3 +239,16 @@ def test_two_distinct_valid_ribs_in_one_document():
     assert not [x for x in document.check(_ex(f"RIB : {RIB}\nIBAN : {IBAN}")) if x.code == "DOC_MULTIPLE_RIB"]
     iban_other = iban_from_rib(other)  # RIB differs from the one embedded in the IBAN
     assert "DOC_MULTIPLE_RIB" in {x.code for x in document.check(_ex(f"RIB : {RIB}\nIBAN : {iban_other}"))}
+
+
+def test_malformed_run_is_review_level_evidence_is_the_literal_run():
+    for text, run in ((f"RIB : {RIB} 12", f"{RIB} 12"), (f"Compte bancaire : 7 {RIB}", f"7 {RIB}"),
+                      (f"RIB {RIB}ab", f"{RIB}")):
+        f = [x for x in document.check(_ex(text)) if x.code == "DOC_RIB_MALFORMED"]
+        assert len(f) == 1 and f[0].evidence == run and f[0].confidence == 0.9, text
+
+
+def test_short_numbers_near_banking_words_are_not_malformed_ribs():
+    for t in ("Virement avant le 05/11/2026, tél 71 123 456", "Compte client 12345", "RIB : à communiquer",
+              "Total HT 1 000 000,000 TND payable par virement", f"Facture {BAD_RIB} (aucune mention bancaire)"):
+        assert _ex(t).malformed == [], t

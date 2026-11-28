@@ -201,3 +201,49 @@ def test_unapproved_invoice_still_fires_missing_approval_with_agent_tx_id():
     m = with_approvals(("FA-OTHER", "U002"))  # approval for a different invoice must not count
     assert "POL_MISSING_APPROVAL" in codes(pol(tx(amount="40000.000", id="AGENT-3f9c2a1b7d"), m))
     assert "POL_MISSING_APPROVAL" in codes(pol(tx(amount="40000.000", id="AGENT-3f9c2a1b7d")))
+
+
+# ---- malformed RIB (padding evasion): REVIEW-level, never a master comparison; the TRANSACTION rib is always compared
+def _padded_doc(rib_text):
+    return DocumentIn(doc_id="d1", filename="i.txt", mime="text/plain", kind="invoice", text=(
+        f"Facture N° FA-1\nFournisseur : {S1['name']}\nMatricule fiscal : {S1['matricule_fiscal']}\n"
+        f"RIB : {rib_text}\nTotal HT : 1 000,000\nTVA 19 % : 190,000\nTotal TTC : 1 190,000\n"))
+
+
+def _assess(t, doc):
+    from tunance.engine.decision import assess
+    document_cache_clear()
+    return assess(AssessmentRequest(request_id="r", transaction=t, documents=[doc]), ctx())
+
+
+EVIL = make_rib("100060351835984788")
+
+
+def test_padded_attacker_rib_in_doc_is_review_not_mismatch():
+    for pad in (f"{EVIL} 12", f"7 {EVIL}"):  # E2-1, E2-2: request pays the master RIB
+        v = _assess(tx(), _padded_doc(pad))
+        c = [f.code for f in v.findings]
+        assert v.decision == "REVIEW" and c == ["DOC_RIB_MALFORMED"], (pad, v.decision, c)
+        assert v.findings[0].evidence == pad
+
+
+def test_legit_rib_with_stray_digits_is_review_never_block():  # E2-3: tx carries the same padded string
+    padded = f"{S1['rib']} 12"
+    v = _assess(tx(rib=padded), _padded_doc(padded))
+    assert v.decision == "REVIEW" and [f.code for f in v.findings] == ["DOC_RIB_MALFORMED"]
+    assert not any(f.code.startswith("XV_RIB_MISMATCH") for f in v.findings)
+    v = _assess(tx(), _padded_doc(padded))  # request pays the master RIB, doc padded
+    assert v.decision == "REVIEW" and [f.code for f in v.findings] == ["DOC_RIB_MALFORMED"]
+
+
+def test_padded_doc_plus_transaction_paying_attacker_rib_is_hard_block():
+    v = _assess(tx(rib=EVIL), _padded_doc(f"{EVIL} 12"))
+    f = [x for x in v.findings if x.code == "XV_RIB_MISMATCH_SUPPLIER_MASTER"]
+    assert v.decision == "BLOCK" and len(f) == 1 and f[0].evidence == EVIL
+    assert f[0].meta["source"] == "transaction.beneficiary_rib"
+    assert "DOC_RIB_MALFORMED" in [x.code for x in v.findings]
+
+
+def test_malformed_transaction_rib_is_review_and_never_a_mismatch():
+    r = cons(tx(rib=f"{EVIL}99"), inv(S1))
+    assert [f.code for f in r.findings] == ["DOC_RIB_MALFORMED"] and r.findings[0].meta["source"] == "transaction.beneficiary_rib"

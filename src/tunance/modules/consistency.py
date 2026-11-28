@@ -77,10 +77,32 @@ def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
                         score=min(max((sev[f.severity] * f.confidence for f in out), default=0), 100))
 
 
+def _well_formed_rib(s: str | None) -> bool:
+    return bool(re.fullmatch(r"\d{20}", _rib_of(s)))
+
+
+def _well_formed_iban(s: str | None) -> bool:
+    return bool(re.fullmatch(r"TN\d{22}", re.sub(r"[^A-Za-z\d]", "", s or "").upper()))
+
+
 def _supplier_checks(master, sup, tx, exs) -> list[Finding]:
     out, m_rib, seen = [], _rib_of(sup["rib"]), set()
-    cands = [("transaction.beneficiary_rib", tx.beneficiary_rib, _rib_of(tx.beneficiary_rib)),
-             ("transaction.beneficiary_iban", tx.beneficiary_iban, _rib_of(tx.beneficiary_iban, True))]
+    cands = []
+    # The TRANSACTION's payee account is always compared with the master. A value that is not RIB/IBAN-shaped cannot be
+    # compared (the digits are not an account): DOC_RIB_MALFORMED (REVIEW; a REVIEW token needs a human signature).
+    # Skipped when a document already reported the same malformed run.
+    doc_bad = {_digits(r) for _, ex in exs for r in ex.malformed}
+    for src, raw, ok, rib in (
+            ("transaction.beneficiary_rib", tx.beneficiary_rib, _well_formed_rib(tx.beneficiary_rib), _rib_of(tx.beneficiary_rib)),
+            ("transaction.beneficiary_iban", tx.beneficiary_iban, _well_formed_iban(tx.beneficiary_iban),
+             _rib_of(tx.beneficiary_iban, True))):
+        if not raw:
+            continue
+        if ok:
+            cands.append((src, raw, rib))
+        elif _digits(raw) not in doc_bad:
+            out.append(_f("DOC_RIB_MALFORMED", "med", 0.9, raw, source=src, supplier_id=sup["supplier_id"]))
+    # Documents: only well-formed candidates (document.py puts everything else in ex.malformed, never here).
     for d, ex in exs:
         cands += [(f"doc:{d.doc_id}.rib", c.raw, _rib_of(c.raw)) for c in ex.ribs]  # every RIB in the doc
         cands += [(f"doc:{d.doc_id}.iban", c.raw, _rib_of(c.raw, True)) for c in ex.ibans]

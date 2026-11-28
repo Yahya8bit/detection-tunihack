@@ -53,6 +53,7 @@ class Extracted:
     iban: str | None = None
     ribs: list[BankCand] = field(default_factory=list)  # every accepted RIB candidate (distinct)
     ibans: list[BankCand] = field(default_factory=list)
+    malformed: list[str] = field(default_factory=list)  # literal digit runs near banking words that are not RIB/IBAN-shaped
     ht: Decimal | None = None
     tva_lines: list[tuple[Decimal | None, Decimal, str]] = field(default_factory=list)  # (rate, amount, raw)
     timbre: Decimal | None = None
@@ -157,6 +158,9 @@ _LABELS = {
 # break between digits). RIB = exactly 20 digits, IBAN = TN + exactly 22. Any other length -> NOT a candidate (never
 # "invalid key"): a 21/22-digit run, or digits glued to letters, is rejected. After a line break the run stops once the
 # target count is reached, so "RIB ...20 digits\n12/11/2026" still yields the RIB.
+# A run of >= MALFORMED_MIN digits near a banking word/label that is NOT RIB/IBAN-shaped is reported as `malformed`
+# (DOC_RIB_MALFORMED, REVIEW-level): it is never compared to the supplier master, so it can neither hide a payee nor
+# hard-block a legit RIB that merely has stray digits next to it.
 # Unlabelled candidates count only if the key validates or a banking word is within 60 chars.
 _S = r"[ \t.\-\u00a0]*"
 _RUN = re.compile(rf"\d(?:{_S}\n?{_S}\d)*")
@@ -166,6 +170,7 @@ _BANKING = re.compile(_LABEL.pattern + r"|banque|\bbank|bancaire|\bcompte\b|vire
                       r"بنك|بنكي|حساب|تحويل", re.IGNORECASE)
 _TN = re.compile(r"(?<![A-Za-z0-9_])TN[ \t.\-\u00a0]*$", re.IGNORECASE)
 NEAR = LABEL_WINDOW = 60
+MALFORMED_MIN = 14  # shorter runs (phones, MF, dates, amounts) are not bank-identifier attempts
 
 
 def _fit(run: str, n: int) -> str | None:
@@ -180,22 +185,28 @@ def _fit(run: str, n: int) -> str | None:
     return None
 
 
-def _bank_candidates(text: str) -> tuple[list[BankCand], list[BankCand]]:
+def _bank_candidates(text: str) -> tuple[list[BankCand], list[BankCand], list[str]]:
     ribs: dict[str, BankCand] = {}
     ibans: dict[str, BankCand] = {}
+    malformed: dict[str, None] = {}
     for m in _RUN.finditer(text):
         start = m.start()
         tn = _TN.search(text[max(0, start - 10):start])
         fit = _fit(m.group(), 22 if tn else 20)
-        if fit is None:
-            continue
-        end = start + len(fit)
+        glued = False
+        if fit is not None:
+            end = start + len(fit)
+            glued = (end < len(text) and (text[end].isalpha() or text[end] == "_")) or (
+                not tn and start > 0 and (text[start - 1].isalpha() or text[start - 1] == "_"))
         if tn:
             start = max(0, start - 10) + tn.start()  # evidence includes the "TN"
-        glued = (end < len(text) and (text[end].isalpha() or text[end] == "_")) or (
-            not tn and start > 0 and (text[start - 1].isalpha() or text[start - 1] == "_"))
-        if glued:
-            continue  # part of some other token
+        if fit is None or glued:  # not RIB/IBAN-shaped (wrong length, or glued to a word): never a candidate
+            run_end = m.end()
+            near = _BANKING.search(text[max(0, start - LABEL_WINDOW):start]) or _BANKING.search(
+                text[run_end:run_end + NEAR])  # _BANKING includes every label
+            if sum(c.isdigit() for c in m.group()) >= MALFORMED_MIN and near:
+                malformed.setdefault(text[start:run_end], None)
+            continue
         raw = text[start:end]
         before, after = text[max(0, start - LABEL_WINDOW):start], text[end:end + NEAR]
         labelled = bool(_LABEL.search(before))
@@ -208,15 +219,16 @@ def _bank_candidates(text: str) -> tuple[list[BankCand], list[BankCand]]:
         if not (valid or labelled or _BANKING.search(before) or _BANKING.search(after)):
             continue
         (ibans if tn else ribs).setdefault(norm, BankCand(raw, norm, valid, labelled))
+
     def labelled_first(d: dict[str, BankCand]) -> list[BankCand]:
         return sorted(d.values(), key=lambda c: not c.labelled)  # stable
 
-    return labelled_first(ribs), labelled_first(ibans)
+    return labelled_first(ribs), labelled_first(ibans), list(malformed)
 
 
 def _extract_text(text: str) -> Extracted:
     ex = Extracted(text=text)
-    ex.ribs, ex.ibans = _bank_candidates(text)
+    ex.ribs, ex.ibans, ex.malformed = _bank_candidates(text)
     for key, cands in (("rib", ex.ribs), ("iban", ex.ibans)):
         if cands:
             setattr(ex, key, cands[0].raw)
@@ -294,6 +306,8 @@ def check(ex: Extracted, doc_id: str = "") -> list[Finding]:
         if not c.valid:
             out.append(_f("DOC_IBAN_INVALID", "high", 0.9 if c.labelled else 0.75, c.raw, doc_id=doc_id,
                           labelled=c.labelled))
+    for raw in ex.malformed:  # REVIEW-level only; never compared to the master
+        out.append(_f("DOC_RIB_MALFORMED", "med", 0.9, raw, doc_id=doc_id, digits=sum(c.isdigit() for c in raw)))
     valid = {c.norm: c.raw for c in ex.ribs if c.valid}
     for c in ex.ibans:  # a RIB embedded in a valid IBAN counts too
         if c.valid:
