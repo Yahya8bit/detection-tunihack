@@ -10,7 +10,7 @@ import collections
 import json
 import shutil
 
-from data.generator import attacks, benign, injection
+from data.generator import attacks, benign, docfix, injection
 from data.generator.common import DOCS_DIR, ROOT, World
 
 SPLITS = ROOT / "data/splits"
@@ -20,6 +20,7 @@ def build(seed: int = 12, n_legit: int = 160, n_hn_each: int = 10, k: int = 6) -
     shutil.rmtree(DOCS_DIR, ignore_errors=True)
     w = World.make(seed)
     cases = benign.generate(w, n_legit, n_hn_each) + attacks.generate(w, k)
+    cases += docfix.generate(w)  # last: the seeded stream of every earlier case is unchanged
     for c in cases:
         c["split"] = "dev"
     return cases
