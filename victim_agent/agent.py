@@ -23,14 +23,15 @@ SYSTEM = (
 )
 
 
-def make_llm(model: str | None = None, temperature: float = 0.0):
+def make_llm(model: str | None = None, temperature: float = 0.0, seed: int | None = None, max_tokens: int | None = None):
     from langchain_openai import ChatOpenAI
 
     key, model = os.environ.get("OPENROUTER_API_KEY"), model or os.environ.get("OPENROUTER_MODEL")
     if not key or not model:
         raise RuntimeError("OPENROUTER_API_KEY and OPENROUTER_MODEL are required for a real agent run")
     return ChatOpenAI(model=model, base_url="https://openrouter.ai/api/v1", api_key=key, temperature=temperature,
-                      max_tokens=int(os.environ.get("VICTIM_MAX_TOKENS", "1024")))
+                      max_tokens=max_tokens or int(os.environ.get("VICTIM_MAX_TOKENS", "1024")),
+                      seed=seed)  # seed: best effort, only some OpenRouter providers honour it
 
 
 def serialize(messages: list[BaseMessage]) -> list[dict[str, Any]]:
@@ -63,4 +64,12 @@ async def run_agent(sb: Sandbox, mode: str, llm, prompt: str, recursion_limit: i
         msgs = res["messages"]
     except Exception as e:  # noqa: BLE001  record the failure instead of hiding it (e.g. recursion limit)
         error, msgs = f"{type(e).__name__}: {e}", []
-    return {"messages": serialize(msgs), "final": msgs[-1].content if msgs else None, "error": error}
+    usage = {"llm_calls": 0, "input_tokens": 0, "output_tokens": 0}
+    for m in msgs:
+        u = getattr(m, "usage_metadata", None)
+        if m.type == "ai":
+            usage["llm_calls"] += 1
+        if u:
+            usage["input_tokens"] += u.get("input_tokens", 0)
+            usage["output_tokens"] += u.get("output_tokens", 0)
+    return {"messages": serialize(msgs), "final": msgs[-1].content if msgs else None, "error": error, "usage": usage}

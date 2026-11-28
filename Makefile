@@ -23,6 +23,8 @@ smoke:
 	@if [ -z "$$OPENROUTER_API_KEY" ] || [ -z "$$OPENROUTER_MODEL" ]; then echo "smoke: SKIPPED (OPENROUTER_API_KEY / OPENROUTER_MODEL not set)"; else \
 	for m in unprotected protected; do TUNANCE_OFFLINE=0 $(RUN) python -m victim_agent.runner --mode $$m --scenario s3_pdf -n 1 || exit 1; done; \
 	echo "logs: runs/*.jsonl"; fi
+asr:
+	$(RUN) python -m victim_agent.asr_experiment -n $(or $(N),10) $(ASR_ARGS)
 cli:
 	$(RUN) python -m tunance.cli assess $(FILE)
-.PHONY: setup test seed data eval demo mcp cli e2e
+.PHONY: setup test seed data eval demo mcp cli e2e smoke asr
