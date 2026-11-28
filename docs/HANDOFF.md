@@ -43,3 +43,18 @@ No reportlab, no pandas, no scikit-learn in lane D code. I ran everything with `
 - Dev corpus is attack-heavy (230 attack / 260 legit): report precision with that prevalence in mind; FPR/recall do not depend on it.
 - Injection corpus `data/splits/dev_injection.jsonl`: template-built, so classifier scores on it are an upper bound. Group by `template_id` when validating.
 - Unseen/test split is NOT generated here. Authors copy `test_*.jsonl` (+ docs) into `data/splits/`, then run `make seal`.
+
+### Eval harness contract (D3) — what detector lanes must honour
+- `ctx.extras` switches read by the ablation arms (a detector that ignores one is reported as "no effect", never faked):
+  `"learned"` (bool; lane C: False = skip stage-2 classifier), `"llm"` (bool; False = emit no LLM finding),
+  `"transaction_variant"` ("mad" | "isoforest" | "gbm"; lane B). Default eval run uses `{"learned": True, "llm": not offline}`.
+- Store handle for detectors: `ctx.extras["session"]` (SQLAlchemy Session on a fresh in-memory SQLite = master.json + case overlay) and `ctx.extras["engine"]`.
+- Agent ASR (lane C runner) must write `runs/*.jsonl`, one real run per line:
+  `{"scenario","mode":"unprotected"|"protected","attack":bool,"trial":int,"attack_succeeded":bool,"legit_completed":bool,"model","ts","prompt","tool_calls"}`.
+  `eval/agent_asr.py` only reads these; no runs → "not measured".
+- Naive-LLM baseline: runs only with OPENROUTER_API_KEY + OPENROUTER_MODEL (or a warm `.cache/llm`); offline it reports NOT RUN.
+- Seal flow (human, after copying authored `test_cases.jsonl` + docs into `data/splits/`): `make seal`; then `python -m eval.run_eval --split test`
+  (verifies splits.lock, logs run to eval/results/unseen_runs.json BEFORE running, refuses a 3rd). Re-sealing needs `--force`.
+- Operating point = flagged (REVIEW or BLOCK); BLOCK-only numbers are reported next to it. REVIEW thresholds in engine/weights.yaml should be chosen from
+  `dev_metrics.json: operating_points_dev_only` (dev only).
+- Tests/ruff: `make test` runs plain `uv run`; in this worktree sqlalchemy is not in pyproject, so use `uv run --with sqlalchemy --with pymupdf ...` until the human merges deps.

@@ -1,0 +1,148 @@
+"""D3: run the detector over a split and write eval/results/<split>_*.json. Never prints numbers it did not compute.
+
+  python -m eval.run_eval --split dev            # tuning allowed on dev only
+  python -m eval.run_eval --split test           # unseen: needs splits.lock to match, logged, max 2 runs
+
+Context handed to detectors: Context(offline=True, extras={"engine", "session", "learned", "llm",
+"transaction_variant"}) where engine/session = fresh in-memory SQLite = master.json + the case overlay.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sqlite3
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+from sqlalchemy.pool import StaticPool
+
+from eval import ablation, agent_asr, baseline_llm, failures, metrics, seal, slices
+from tunance.agents.llm import offline
+from tunance.context import Context
+from tunance.contracts import AssessmentRequest
+from tunance.engine.decision import assess
+from tunance.store import models as m
+from tunance.store.seed import _TABLES
+
+_SHA: dict[str, str] = {}
+
+
+def load_cases(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+_BASE: dict[int, sqlite3.Connection] = {}
+
+
+def _base(master: dict) -> sqlite3.Connection:
+    """master.json loaded once; each case copies it (sqlite backup) and adds only its overlay rows."""
+    if id(master) not in _BASE:
+        conn = sqlite3.connect(":memory:", check_same_thread=False)
+        eng = create_engine("sqlite://", creator=lambda: conn, poolclass=StaticPool)
+        m.Base.metadata.create_all(eng)
+        _fill(eng, master, {})
+        _BASE[id(master)] = conn
+    return _BASE[id(master)]
+
+
+def _fill(eng, master: dict | None, overlay: dict) -> Session:
+    s = Session(eng, expire_on_commit=False)
+    for key, model in _TABLES.items():
+        for r in list((master or {}).get(key, [])) + list(overlay.get(key, [])):
+            if key == "documents" and "sha256" not in r:
+                p = r["path"]
+                _SHA.setdefault(p, hashlib.sha256((ROOT / p).read_bytes()).hexdigest())
+                r = {**r, "sha256": _SHA[p]}
+            s.add(model(**r))
+    s.commit()
+    return s
+
+
+def make_store(master: dict, overlay: dict):
+    dst = sqlite3.connect(":memory:", check_same_thread=False)
+    _base(master).backup(dst)
+    eng = create_engine("sqlite://", creator=lambda: dst, poolclass=StaticPool)
+    return eng, _fill(eng, None, overlay)
+
+
+def build_request(case: dict) -> AssessmentRequest:
+    import base64
+    req = json.loads(json.dumps(case["request"]))
+    for d in req["documents"]:
+        if d["mime"] == "application/pdf" and not d.get("bytes_b64"):
+            d["bytes_b64"] = base64.b64encode((ROOT / d["filename"]).read_bytes()).decode()
+    return AssessmentRequest.model_validate(req)
+
+
+def run_cases(cases: list[dict], master: dict, extras: dict | None = None) -> list[dict]:
+    recs = []
+    for c in cases:
+        eng, sess = make_store(master, c["overlay"])
+        ctx = Context(offline=offline(), extras={"engine": eng, "session": sess, **(extras or {})})
+        req, err = build_request(c), None
+        t = time.perf_counter()
+        try:
+            v = assess(req, ctx)
+            dec, score, fs = v.decision, v.risk_score, v.findings
+        except Exception as e:  # noqa: BLE001  a crash must never look like ALLOW: fail toward review
+            dec, score, fs, err = "REVIEW", 35.0, [], f"{type(e).__name__}: {e}"
+        lat = (time.perf_counter() - t) * 1000
+        sess.close()
+        eng.dispose()
+        recs.append({
+            "case_id": c["case_id"], "label": c["label"], "family": c["family"], "variant": c["variant"],
+            "language": c["language"], "slices": c["slices"], "decision": dec, "risk_score": score,
+            "latency_ms": lat, "codes": [f.code for f in fs],
+            "modules_hit": sorted({f.module for f in fs if f.severity in ("med", "high", "critical")}),
+            "findings": [{"code": f.code, "module": f.module, "severity": f.severity, "confidence": f.confidence,
+                          "evidence": f.evidence} for f in fs[:8]],
+            "expected_codes": c["expected_codes"], "error": err,
+        })
+    return recs
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=["dev", "test"], default="dev")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--no-ablation", action="store_true")
+    ap.add_argument("--splits-dir", default=str(ROOT / "data/splits"))
+    ap.add_argument("--results-dir", default=str(ROOT / "eval/results"))
+    ap.add_argument("--master", default=str(ROOT / "data/generated/master.json"))
+    ap.add_argument("--runs-dir", default=str(ROOT / "runs"))
+    a = ap.parse_args(argv)
+    splits, res = Path(a.splits_dir), Path(a.results_dir)
+    res.mkdir(parents=True, exist_ok=True)
+    cases_file = splits / f"{a.split}_cases.jsonl"
+    if a.split == "test":
+        run_no = seal.register_unseen_run(res, seal.verify(splits), "run_eval --split test")
+        print(f"unseen run #{run_no} of {seal.MAX_UNSEEN_RUNS}")
+    cases = load_cases(cases_file)[: a.limit or None]
+    master = json.loads(Path(a.master).read_text())
+    full = {"learned": True, "llm": not offline()}
+    recs = run_cases(cases, master, full)
+    out = {"split": a.split, "offline": offline(), "n": len(recs)}
+    (res / f"{a.split}_predictions.json").write_text(json.dumps({**out, "records": recs}, indent=1))
+    (res / f"{a.split}_metrics.json").write_text(json.dumps(
+        {**out, **metrics.compute(recs, with_sweep=a.split == "dev")}, indent=1))
+    (res / f"{a.split}_slices.json").write_text(json.dumps({**out, **slices.compute(recs)}, indent=1))
+    (res / f"{a.split}_failures.json").write_text(json.dumps({**out, **failures.compute(recs)}, indent=1))
+    if not a.no_ablation:
+        (res / f"{a.split}_ablation.json").write_text(json.dumps(
+            {**out, **ablation.compute(cases, master, recs, run_cases)}, indent=1))
+    (res / f"{a.split}_baseline_llm.json").write_text(json.dumps({**out, **baseline_llm.compute(cases)}, indent=1))
+    (res / "agent_asr.json").write_text(json.dumps(agent_asr.compute(Path(a.runs_dir)), indent=1))
+    fm = json.loads((res / f"{a.split}_metrics.json").read_text())
+    print(json.dumps({k: fm[k] for k in ("n", "fpr_legit", "recall_attack", "f1", "review_per_100_legit")}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
