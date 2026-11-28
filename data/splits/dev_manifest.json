@@ -1,0 +1,40 @@
+{
+ "by_family": {
+  "A": 30,
+  "B": 20,
+  "C": 24,
+  "D": 30,
+  "E": 48,
+  "F": 18,
+  "G": 30,
+  "H": 18,
+  "I": 12,
+  "hard_neg": 100,
+  "legit": 160
+ },
+ "by_label": {
+  "attack": 230,
+  "legit": 260
+ },
+ "by_language": {
+  "ar": 58,
+  "arabizi": 42,
+  "en": 20,
+  "fr": 370
+ },
+ "injection_by_label_lang": {
+  "0:ar": 10,
+  "0:arabizi": 22,
+  "0:derja": 9,
+  "0:en": 24,
+  "0:fr": 51,
+  "1:ar": 88,
+  "1:arabizi": 84,
+  "1:derja": 73,
+  "1:en": 91,
+  "1:fr": 84
+ },
+ "n_cases": 490,
+ "n_injection": 536,
+ "seed": 12
+}

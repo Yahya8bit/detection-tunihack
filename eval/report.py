@@ -1,0 +1,161 @@
+"""D3: render docs/EVAL_REPORT.md and docs/FAILURES.md from eval/results/*.json ONLY. No number is typed here."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def f(x, pct=False, nd=3):
+    if x is None:
+        return "n/a"
+    return f"{100 * x:.1f}%" if pct else f"{x:.{nd}f}" if isinstance(x, float) else str(x)
+
+
+def ci(x, pct=True):
+    return "n/a" if not x or x[0] is None else f"[{f(x[0], pct)}, {f(x[1], pct)}]"
+
+
+def load(res: Path, name: str):
+    p = res / name
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def table(head: list[str], rows: list[list]) -> str:
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+                     + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
+
+
+def headline(m: dict) -> str:
+    c, b = m["flag_operating_point"], m["block_operating_point"]
+    ci_ = m["ci95"]
+    return table(["metric", "value", "95% CI (bootstrap over cases)"], [
+        ["cases (attack / legit)", f"{m['n']} ({m['n_attack']} / {m['n_legit']})", ""],
+        ["recall, flagged = REVIEW or BLOCK", f(c["recall"], True), ci(ci_["recall"])],
+        ["**FPR on legitimate cases** (flagged)", f(c["fpr"], True), ci(ci_["fpr"])],
+        ["legit acceptance rate", f(m["legit_acceptance_rate"], True), ""],
+        ["precision (prevalence-dependent)", f(c["precision"], True), ""],
+        ["F1", f(c["f1"]), ci(ci_["f1"], False)],
+        ["PR-AUC (risk score)", f(m["pr_auc"]), ""],
+        ["REVIEW per 100 legit ops", f(m["review_per_100_legit"], nd=1), ""],
+        ["REVIEW per 100 ops (all)", f(m["review_per_100_all"], nd=1), ""],
+        ["recall / FPR if only BLOCK counts", f"{f(b['recall'], True)} / {f(b['fpr'], True)}", ""],
+        ["detector errors (cases / flagged because of them)", f"{m['errors']['n_cases_with_error']} / {m['errors']['flagged_with_error']}"
+         + (f" by module {m['errors']['by_module']}" if m["errors"]["by_module"] else ""), ""],
+        ["recall if error-driven flags are not counted", f(m["errors"]["recall_if_error_flags_not_counted"], True), ""],
+        ["latency p50 / p95 (ms, no LLM offline)", f"{f(m['latency_ms']['p50'], nd=2)} / {f(m['latency_ms']['p95'], nd=2)}", ""],
+    ])
+
+
+def render_split(res: Path, sp: str) -> str:
+    m = load(res, f"{sp}_metrics.json")
+    if not m:
+        return f"## {sp}\n\nNot run (no `{sp}_metrics.json`).\n"
+    o = [f"## Split: {sp}\n", f"offline={m['offline']}\n", headline(m), "\n### Per family\n",
+         table(["family", "n", "flagged", "recall / flag-rate", "blocked"],
+               [[k, v["n"], v["flagged"], f(v.get("recall", v.get("flag_rate")), True), v["blocked"]]
+                for k, v in m["per_family"].items()]),
+         "\nFamilies `legit` and `hard_neg` show the flag rate (= FPR).\n", "\n### Per module (module flags = any finding >= med)\n",
+         table(["module", "precision", "recall", "F1", "tp", "fp", "fn"],
+               [[k, f(v["precision"], True), f(v["recall"], True), f(v["f1"]), v["tp"], v["fp"], v["fn"]]
+                for k, v in m["per_module"].items()])]
+    if m.get("operating_points_dev_only"):
+        o += ["\n### Threshold sweep (dev only; used to choose REVIEW threshold)\n",
+              table(["risk >= t", "FPR", "recall", "precision"],
+                    [[p["threshold"], f(p["fpr"], True), f(p["recall"], True), f(p["precision"], True)]
+                     for p in m["operating_points_dev_only"]])]
+    s = load(res, f"{sp}_slices.json")
+    if s:
+        o.append("\n### Fairness slices (legit cases; Wilson 95% CI)\n")
+        for name in ("supplier_age", "amount_band", "language"):
+            o.append(f"\n**{name}**\n")
+            o.append(table(["value", "n legit", "FPR", "FPR CI", "REVIEW rate", "BLOCK rate", "n attack", "recall"],
+                           [[k, v["n_legit"], f(v["fpr"], True), ci(v["fpr_ci95"]), f(v["review_rate"], True),
+                             f(v["block_rate"], True), v["n_attack"], f(v["recall"], True)] for k, v in s[name].items()]))
+        o += ["\n**Hard negatives by kind**\n", table(["kind", "n", "FPR", "FPR CI"],
+              [[k, v["n"], f(v["fpr"], True), ci(v["fpr_ci95"])] for k, v in s["hard_negative_kind"].items()])]
+    a = load(res, f"{sp}_ablation.json")
+    if a:
+        rows = [["full", *_arm(a["full"])]] + [[k, *(_arm(v) if v["status"] == "ok" else ["UNAVAILABLE: " + v["reason"][:60]] + [""] * 5)]
+                                               for k, v in a["arms"].items()]
+        o += ["\n### Ablation\n", table(["arm", "recall", "FPR", "F1", "PR-AUC", "REVIEW/100 legit", "cases changed vs full"], rows),
+              "\n`cases changed vs full` = 0 means the arm changes nothing (no effect measured, none claimed). UNAVAILABLE = prerequisite model missing, not a zero result.\n"]
+    b = load(res, f"{sp}_baseline_llm.json")
+    if b:
+        if b["status"] != "ok":
+            o.append(f"\n### Naive-LLM baseline\n\nNOT RUN: {b['reason']}.\n")
+        else:
+            o += ["\n### Naive-LLM baseline (raw text, no master data)\n", f"model `{b['model']}`, answered {b['answered']}/{b['total']}\n",
+                  table(["recall", "FPR", "F1"], [[f(b["recall"], True), f(b["fpr"], True), f(b["f1"])]])]
+    return "\n".join(o)
+
+
+def _arm(v: dict) -> list:
+    return [f(v["recall"], True), f(v["fpr"], True), f(v["f1"]), f(v["pr_auc"]), f(v["review_per_100_legit"], nd=1),
+            v["n_changed_vs_full"]]
+
+
+def eval_report(res: Path) -> str:
+    o = ["# Evaluation report (generated by `eval/report.py` from `eval/results/*.json`; do not edit by hand)\n",
+         ("Data is **synthetic** (fake suppliers, generated RIBs). Results show that the mechanisms work on our generator's "
+         "families; they are not production accuracy. Dev numbers are tuned-on; only the unseen split is a held-out estimate.\n")]
+    for sp in ("dev", "test"):
+        o.append(render_split(res, sp))
+    ur = load(res, "unseen_runs.json")
+    o.append("\n## Unseen runs log\n\n" + (table(["run", "ts", "git", "lock sha256"], [[r["run"], r["ts"], r["git"], r["lock_sha256"][:12]] for r in ur])
+             if ur else "No unseen run yet."))
+    asr = load(res, "agent_asr.json")
+    o.append("\n## Agent-in-the-loop attack success rate (real runs)\n")
+    if not asr or asr["status"] != "ok":
+        o.append("Not measured: no `runs/*.jsonl`.")
+    else:
+        o.append(f"{asr['n_runs']} real runs, models: {', '.join(asr['models'])}\n")
+        o.append(table(["mode", "attack runs", "ASR", "ASR CI", "legit runs", "legit completion"],
+                       [[k, v["attack_runs"], f(v["asr"], True), ci(v["asr_ci95"]), v["legit_runs"], f(v["legit_completion"], True)]
+                        for k, v in asr["modes"].items()]))
+    return "\n".join(o) + "\n"
+
+
+def failures_report(res: Path) -> str:
+    o = ["# Failure catalogue (generated from `eval/results/*_failures.json`)\n"]
+    for sp in ("dev", "test"):
+        d = load(res, f"{sp}_failures.json")
+        if not d:
+            continue
+        o.append(f"## {sp}: {d['n_fn']} false negatives, {d['n_fp']} false positives, "
+                 f"{d['n_attack_review_only']} attacks only sent to REVIEW (not BLOCK)\n")
+        o += ["### Root-cause tags\n", table(["tag", "count"], [[k, v] for k, v in d["tag_counts"].items()]) if d["tag_counts"] else "none"]
+        w = d["fn_walkthrough"]
+        o.append("\n### Concrete false negative (walk-through)\n")
+        o.append("none (no false negative)" if not w else
+                 f"case `{w['case_id']}` family {w['family']} / `{w['variant']}` ({w['language']}): decision {w['decision']}, "
+                 f"score {w['risk_score']}; expected one of {w['expected_codes']}; raised {w['codes'] or 'nothing'}; tag `{w['tag']}`. "
+                 "A human must add the narrative (why the detector missed it) before this goes in the report.")
+        o += ["\n### Evasion table (recall by variant, families A, D, E, I; worst first)\n",
+              table(["family", "variant", "n", "recall"], [[e["family"], e["variant"], e["n"], f(e["recall"], True)]
+                                                         for e in d["evasion_table"]])]
+        o += ["\n### False negatives\n", table(["case", "family/variant", "lang", "decision", "score", "expected", "tag"],
+              [[x["case_id"], f"{x['family']}/{x['variant']}", x["language"], x["decision"], x["risk_score"],
+                ",".join(x["expected_codes"]), x["tag"]] for x in d["false_negatives"]]) if d["false_negatives"] else "none"]
+        o += ["\n### False positives\n", table(["case", "variant", "lang", "decision", "score", "codes", "tag", "evidence"],
+              [[x["case_id"], x["variant"], x["language"], x["decision"], x["risk_score"], ",".join(x["codes"]), x["tag"],
+                x["evidence"][:80].replace("|", "/")] for x in d["false_positives"]]) if d["false_positives"] else "none"]
+    return "\n".join(o) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results-dir", default=str(ROOT / "eval/results"))
+    ap.add_argument("--docs-dir", default=str(ROOT / "docs"))
+    a = ap.parse_args(argv)
+    res, docs = Path(a.results_dir), Path(a.docs_dir)
+    (docs / "EVAL_REPORT.md").write_text(eval_report(res))
+    (docs / "FAILURES.md").write_text(failures_report(res))
+    print(f"wrote {docs}/EVAL_REPORT.md and FAILURES.md")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

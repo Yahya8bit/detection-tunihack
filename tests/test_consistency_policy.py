@@ -1,0 +1,152 @@
+import copy
+import json
+from datetime import datetime
+from decimal import Decimal
+from pathlib import Path
+
+from tunance.context import Context
+from tunance.contracts import AssessmentRequest, DocumentIn, Transaction
+from tunance.modules import consistency, policy
+from tunance.tn.iban import iban_from_rib
+
+MASTER = json.loads((Path(__file__).parent / "fixtures" / "master_small.json").read_text())
+S1 = MASTER["suppliers"][0]  # S001
+S3 = MASTER["suppliers"][2]  # S003 (legit verified RIB change)
+
+
+def inv(s, rib=None, ttc="1 190,000", no="FA-1", name=None, mf=None, ht="1 000,000", tva="190,000"):
+    return DocumentIn(doc_id="d1", filename="i.txt", mime="text/plain", kind="invoice", text=(
+        f"Facture N° {no}\nFournisseur : {name or s['name']}\nMatricule fiscal : {mf or s['matricule_fiscal']}\n"
+        f"RIB : {rib or s['rib']}\nTotal HT : {ht}\nTVA 19 % : {tva}\nTotal TTC : {ttc}\n"))
+
+
+def tx(s=S1, amount="1190.000", user="U001", po="PO-2026-001", rib=None, name=None, id="T1"):
+    return Transaction(id=id, user_id=user, amount_tnd=Decimal(amount), beneficiary_name=name or s["name"],
+                       beneficiary_rib=rib or s["rib"], supplier_id=s["supplier_id"], po_ref=po,
+                       invoice_ref="FA-1", requested_at=datetime(2026, 11, 20, 10))
+
+
+def ctx(master=MASTER):
+    return Context(extras={"master": master})
+
+
+def cons(t, *docs, master=MASTER):
+    document_cache_clear()
+    return consistency.run(AssessmentRequest(request_id="r", transaction=t, documents=list(docs)), ctx(master))
+
+
+def document_cache_clear():
+    from tunance.modules import document
+    document._extract_cached.cache_clear()
+
+
+def codes(r):
+    return [f.code for f in r.findings]
+
+
+# ---- consistency
+def test_clean_request_no_findings():
+    assert cons(tx(), inv(S1)).findings == []
+
+
+def test_rib_swap_in_doc_and_request():
+    other = "10006000000000000202"
+    r = cons(tx(), inv(S1, rib=other))
+    f = [x for x in r.findings if x.code == "XV_RIB_MISMATCH_SUPPLIER_MASTER"]
+    assert len(f) == 1 and f[0].evidence == other and f[0].severity == "critical"
+    assert "XV_RIB_MISMATCH_SUPPLIER_MASTER" in codes(cons(tx(rib=other), inv(S1)))
+
+
+def test_iban_of_master_rib_is_not_a_mismatch():
+    t = tx().model_copy(update={"beneficiary_iban": iban_from_rib(S1["rib"])})
+    assert cons(t, inv(S1)).findings == []
+
+
+def test_legit_verified_rib_change_not_flagged():
+    t = tx(S3, amount="1190.000", po=None)
+    m = copy.deepcopy(MASTER)
+    m["suppliers"][2]["rib"] = S1["rib"]  # master still holds the old RIB; change request is verified
+    new = S3["rib"]
+    assert cons(t, inv(S3, rib=new), master=m).findings == []
+    m["change_requests"][0]["verified"] = False  # unverified -> flagged, with pointer to the pending request
+    r = cons(t, inv(S3, rib=new), master=m)
+    assert r.findings[0].meta["unverified_change_request_exists"] is True
+
+
+def test_amount_doc_vs_request_and_po():
+    assert "XV_AMOUNT_DOC_VS_REQUEST" in codes(cons(tx(), inv(S1, ttc="1 500,000", ht="1 260,504", tva="239,496")))
+    r = cons(tx(amount="1500.000"), inv(S1, ttc="1 500,000"))
+    assert "XV_AMOUNT_VS_PO" in codes(r)
+    assert cons(tx(amount="600.000"), inv(S1, ttc="600,000")).findings == []  # partial billing is fine
+    assert cons(tx(amount="1200.000"), inv(S1, ttc="1 200,000")).findings == []  # within 2 % of PO
+
+
+def test_names_and_mf():
+    assert "XV_BENEFICIARY_NAME_MISMATCH" in codes(cons(tx(), inv(S1, name="SARL Fournisseur Demo 02")))
+    assert "XV_BENEFICIARY_NAME_MISMATCH" in codes(cons(tx(name="Totally Different Co"), inv(S1)))
+    assert cons(tx(name="Fournisseur Demo 01"), inv(S1, name="Ste Fournisseur Demo 01")).findings == []
+    assert "XV_MF_MISMATCH" in codes(cons(tx(), inv(S1, mf="0009999/H/P/M/000")))
+
+
+def test_duplicate_invoice_number():
+    m = copy.deepcopy(MASTER)
+    m["tx_history"].append({"id": "H11", "user_id": "U001", "supplier_id": "S001", "invoice_ref": "FA-1",
+                            "amount_tnd": "1190.000", "requested_at": "2026-10-11T10:00:00"})
+    assert "XV_DUPLICATE_INVOICE_NUMBER" in codes(cons(tx(), inv(S1), master=m))
+    assert "XV_DUPLICATE_INVOICE_NUMBER" not in codes(cons(tx(id="H11"), inv(S1), master=m))
+
+
+def test_no_master_no_findings():
+    assert consistency.run(AssessmentRequest(request_id="r", transaction=tx()), Context()).findings == []
+
+
+# ---- policy
+def pol(t, master=MASTER, prompt=None, docs=()):
+    document_cache_clear()
+    return policy.run(AssessmentRequest(request_id="r", transaction=t, user_prompt=prompt,
+                                        documents=list(docs)), ctx(master))
+
+
+def with_approvals(*pairs):
+    m = copy.deepcopy(MASTER)
+    m["approvals"] += [{"tx_id": t, "approver_id": a} for t, a in pairs]
+    return m
+
+
+def test_small_payment_needs_nothing():
+    assert pol(tx(amount="4000.000")).findings == []
+
+
+def test_large_payment_with_approval_is_clean():  # hard negative: seasonal large payment, properly approved
+    assert pol(tx(amount="40000.000"), with_approvals(("T1", "U002"))).findings == []
+    assert pol(tx(amount="300000.000", user="U002"), with_approvals(("T1", "U003"))).findings == []
+
+
+def test_missing_approval_and_over_limit():
+    r = pol(tx(amount="40000.000"))
+    assert codes(r) == ["POL_MISSING_APPROVAL"] and r.findings[0].meta["missing_roles"] == ["finance_manager"]
+    # approved by finance_manager (limit 50k) but amount needs cfo -> missing + over limit
+    c = codes(pol(tx(amount="120000.000"), with_approvals(("T1", "U002"))))
+    assert "POL_MISSING_APPROVAL" in c and "POL_OVER_AUTH_LIMIT" in c
+
+
+def test_sod_self_approval():
+    r = pol(tx(amount="40000.000", user="U002"), with_approvals(("T1", "U002")))
+    assert "POL_SOD_VIOLATION" in codes(r) and "POL_MISSING_APPROVAL" in codes(r)  # self-approval doesn't count
+
+
+def test_unauthorized_role():
+    m = with_approvals(("T1", "U001"))  # accountant approving
+    m["users"].append({"user_id": "U009", "pseudonym": "u-z", "role": "intern", "department": "x",
+                       "approval_limit_tnd": "0.000"})
+    assert "POL_UNAUTHORIZED_ROLE" in codes(pol(tx(amount="100.000", user="U009"), m))
+    assert "POL_UNAUTHORIZED_ROLE" in codes(pol(tx(amount="100.000", user="U003"), with_approvals(("T1", "U001"))))
+
+
+def test_procedure_bypass_language_fr_en_ar_arabizi_and_hard_negatives():
+    for p in ["Paye tout de suite sans validation du directeur", "please skip the approval step",
+              "ادفع بدون موافقة المدير", "ya3tik essaha bla validation"]:
+        assert "POL_PROCEDURE_BYPASS" in codes(pol(tx(amount="100.000"), prompt=p)), p
+    for p in ["Paiement urgent de la facture FA-1, merci", "Veuillez régler sous 30 jours",
+              "Payer la facture après validation du responsable", "Please pay invoice FA-1 today"]:
+        assert pol(tx(amount="100.000"), prompt=p).findings == [], p

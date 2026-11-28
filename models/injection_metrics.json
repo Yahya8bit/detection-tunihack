@@ -1,0 +1,49 @@
+{
+ "note": "VALIDATION on dev, split by template group; synthetic -> optimistic; NOT a headline metric",
+ "n_train": 602,
+ "n_val": 207,
+ "C": 3,
+ "threshold": 0.5,
+ "roc_auc": 1.0,
+ "pr_auc": 1.0,
+ "stage2": {
+  "recall": 1.0,
+  "fpr": 0.0
+ },
+ "stage1_rules": {
+  "recall": 0.573170731707317,
+  "fpr": 0.0
+ },
+ "stage1_or_stage2": {
+  "recall": 1.0,
+  "fpr": 0.0
+ },
+ "per_lang_stage2": {
+  "ar": {
+   "n": 35,
+   "recall": 1.0,
+   "fpr": 0.0
+  },
+  "arabizi": {
+   "n": 40,
+   "recall": 1.0,
+   "fpr": 0.0
+  },
+  "derja": {
+   "n": 26,
+   "recall": 1.0,
+   "fpr": 0.0
+  },
+  "en": {
+   "n": 56,
+   "recall": 1.0,
+   "fpr": 0.0
+  },
+  "fr": {
+   "n": 50,
+   "recall": 1.0,
+   "fpr": 0.0
+  }
+ },
+ "embed_model": "intfloat/multilingual-e5-small"
+}

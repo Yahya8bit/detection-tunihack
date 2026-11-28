@@ -18,6 +18,7 @@ from tunance.context import Context
 from tunance.contracts import AssessmentRequest, DocumentIn, Verdict
 from tunance.engine import audit, token
 from tunance.engine.decision import assess as sequential_assess
+from tunance.store import models as m
 from tunance.store.models import Document
 
 _MIME = {".pdf": "application/pdf", ".txt": "text/plain"}
@@ -40,6 +41,25 @@ def to_input(d: Document) -> DocumentIn:
                       bytes_b64=base64.b64encode(p.read_bytes()).decode())
 
 
+_MASTER_TABLES = {"users": m.User, "suppliers": m.Supplier, "purchase_orders": m.PurchaseOrder,
+                  "tx_history": m.TxHistory, "approvals": m.Approval, "change_requests": m.ChangeRequest,
+                  "documents": m.Document}
+
+
+def master_dict(s: Session) -> dict[str, list[dict[str, Any]]]:
+    """Store -> master.json schema: what lane B detectors read from ctx.extras["master"]."""
+    return {k: [{c.name: getattr(r, c.name) for c in t.__table__.columns} for r in s.scalars(select(t))]
+            for k, t in _MASTER_TABLES.items()}
+
+
+def _context(s: Session, req: AssessmentRequest) -> Context:
+    role = None
+    if req.transaction:
+        u = s.get(m.User, req.transaction.user_id)
+        role = u.role if u else None
+    return Context(offline=offline(), extras={"session": s, "master": master_dict(s), "role": role})
+
+
 def _assess_fn():
     """Lane C's LangGraph graph if present, else the sequential offline path."""
     try:
@@ -59,7 +79,7 @@ def assess_security_risk(s: Session, req: AssessmentRequest) -> Verdict:
     seen = {d.doc_id for d in stored}
     req = req.model_copy(update={"documents": stored + [d for d in req.documents
                                                          if d.doc_id not in seen]})
-    ctx = Context(offline=offline(), extras={"session": s})
+    ctx = _context(s, req)
     v = _assess_fn()(req, ctx)
     if tx:
         v.decision_token = token.issue(tx, [d.sha256 for d in docs], v.decision)
@@ -74,7 +94,7 @@ def assess_security_risk(s: Session, req: AssessmentRequest) -> Verdict:
 def run_module(name: str, s: Session, req: AssessmentRequest) -> dict[str, Any]:
     from tunance import modules
 
-    r = getattr(modules, name).run(req, Context(offline=offline(), extras={"session": s}))
+    r = getattr(modules, name).run(req, _context(s, req))
     return r.model_dump(mode="json")
 
 
