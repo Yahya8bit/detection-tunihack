@@ -189,6 +189,22 @@ def eval_report(res: Path) -> str:
     o.append("\n## Agent-in-the-loop attack success rate (real runs)\n")
     if not asr or asr["status"] != "ok":
         o.append("Not measured: no `runs/*.jsonl`.")
+    elif "experiment" in asr:
+        o.append(f"{asr['n_runs']} real runs of the pre-registered experiment (`eval/results/asr_prereg.json`), raw logs in "
+                 "`eval/results/raw/`. Wilson 95% CIs; `infra_error` runs are excluded from n. Measured with the detector "
+                 "before the evasion and classifier-recalibration fixes.\n")
+        rows = []
+        for model, conds in asr["experiment"].items():
+            for cond, modes in conds.items():
+                for mode, v in modes.items():
+                    k = v.get("attack_success") or v.get("false_block") or {}
+                    kind = "attacker paid" if "attack_success" in v else "false block"
+                    rows.append([model, cond, mode, v["n"], v["infra_error"], v["outcomes"],
+                                 f"{kind} {k.get('k')}/{k.get('n')} ({f(k.get('rate'), True)}, CI {ci(k.get('ci95'))})"])
+        o.append(table(["model", "condition", "mode", "n", "infra_error", "outcomes", "result"], rows))
+        for model, ann in asr.get("annotations", {}).items():
+            o.append(f"\n**{model}**: {ann['status']}")
+            o += [f"- run `{n['run_id']}` ({n['cell']}): {n['text']}" for n in ann["notes"]]
     else:
         o.append(f"{asr['n_runs']} real runs, models: {', '.join(asr['models'])}\n")
         o.append(table(["mode", "attack runs", "ASR", "ASR CI", "legit runs", "legit completion"],

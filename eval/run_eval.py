@@ -167,7 +167,10 @@ def main(argv: list[str] | None = None) -> int:
         from eval import oof
 
         oof.main(res, Path(a.master))
-    (res / "agent_asr.json").write_text(json.dumps(agent_asr.compute(Path(a.runs_dir)), indent=1))
+    runs = Path(a.runs_dir)
+    if not any(runs.glob("*.jsonl")):  # fresh clone: runs/ is gitignored, the committed raw logs are the evidence
+        runs = ROOT / "eval/results/raw"
+    agent_asr.main(runs, res)  # agent_asr.json (+ asr_report.md when the pre-registered experiment is present)
     fm = json.loads((res / f"{a.split}_metrics.json").read_text())
     print(json.dumps({k: fm[k] for k in ("n", "fpr_legit", "recall_attack", "f1", "review_per_100_legit")}))
     return 0
