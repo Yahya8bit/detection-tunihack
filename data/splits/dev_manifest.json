@@ -9,18 +9,18 @@
   "G": 36,
   "H": 18,
   "I": 12,
-  "hard_neg": 100,
+  "hard_neg": 106,
   "legit": 160
  },
  "by_label": {
   "attack": 236,
-  "legit": 260
+  "legit": 266
  },
  "by_language": {
   "ar": 59,
   "arabizi": 45,
   "en": 20,
-  "fr": 372
+  "fr": 378
  },
  "injection_by_label_lang": {
   "0:ar": 10,
@@ -34,7 +34,7 @@
   "1:en": 91,
   "1:fr": 84
  },
- "n_cases": 496,
+ "n_cases": 502,
  "n_injection": 536,
  "seed": 12
 }

@@ -130,3 +130,18 @@ def test_roles_are_separated(cases):
         if role == "buyer":
             assert c["family"] == "G" and c["variant"] == "buyer_initiates_payment"
     assert any(c["variant"] == "buyer_initiates_payment" for c in cases)
+
+
+def test_rib_letter_pdf_variants_reproduce_hn031p(cases):
+    """Regression family for the document.py trailing-text RIB bug: valid RIB (== master) followed by punctuation/free text."""
+    hnp = [c for c in cases if c["variant"] == "rib_letter_pdf"]
+    assert len(hnp) >= 5 and all(c["label"] == "legit" and c["split"] == "dev" for c in hnp)
+    assert len({c["notes"] for c in hnp}) == len(hnp)  # distinct label/trailing combinations
+    for c in hnp:
+        rib = c["request"]["transaction"]["beneficiary_rib"]
+        letter = next(d for d in c["request"]["documents"] if d["kind"] == "rib_letter")
+        txt = pymupdf.open(ROOT / letter["filename"])[0].get_text()
+        digits = "".join(ch if ch.isdigit() else " " for ch in txt)
+        assert rib in txt.replace(" ", "") or rib in digits.replace(" ", ""), c["case_id"]
+        after = txt.replace("\n", " ").split("est le" if "est le" in txt else "Chers clients,")[-1]
+        assert any(t in after for t in (")", ".", ";", "-")), c["case_id"]

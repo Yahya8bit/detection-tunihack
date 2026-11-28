@@ -130,3 +130,9 @@ demo:
 - Fixed in integration: `server/service.py` now puts `ctx.extras["master"]` (store dumped to master.json schema) and `["role"]`
   into the detector context — previously consistency/policy/transaction silently returned nothing through the real path.
 - `models/hf` is a gitignored symlink to lane C's embedding cache in this checkout; `make e2e` sets `TUNANCE_HF_CACHE` to it.
+
+- **HN031P is now generated, not patched in.** `data/generator/benign.py` makes 6 `rib_letter_pdf` hard negatives (`HNP01..06`; labels "RIB", "nouveau RIB",
+  "R.I.B.", "RIB n°", "IBAN", "compte bancaire"; trailing `),` `), confirmé par rappel.` `.` `;` `).` ` - confirmé par rappel`; compact/grouped/IBAN number formats),
+  so `python -m data.generator.splits` reproduces them. `scripts/add_rib_letter_pdf_case.py` exists only on branch `lane-B` (not on lane-D/main):
+  lane B should delete it when merging; its HN031P case is superseded by HNP01. Checked with lane B's fixed `document.py` (366e1be): all 6 give zero document findings;
+  with main's current `document.py` HNP01/02/04 -> DOC_RIB_INVALID_KEY (BLOCK) and HNP05 -> XV_RIB_MISMATCH + DOC_IBAN_INVALID.
