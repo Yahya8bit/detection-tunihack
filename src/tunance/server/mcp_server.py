@@ -49,8 +49,24 @@ def detect_prompt_injection(text: str) -> dict[str, Any]:
     return service.run_module("prompt_security", _session(), req)
 
 
+def _warmup() -> None:
+    """Pay model-load costs at startup (stage-2 embedder, LangGraph build), not on the first assess call."""
+    import os
+
+    if os.environ.get("TUNANCE_NO_WARMUP") == "1":  # short-lived test servers
+        return
+    from tunance.agents import graph, injection_clf
+
+    injection_clf.warmup()
+    try:
+        graph._GRAPH = graph._GRAPH or graph.build()
+    except Exception:  # noqa: BLE001, S110  assess falls back to the sequential path
+        pass
+
+
 def main(argv: list[str] | None = None) -> None:
     a = argv if argv is not None else sys.argv[1:]
+    _warmup()
     mcp.run(transport="streamable-http" if "--http" in a else "stdio")
 
 

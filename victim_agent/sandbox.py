@@ -103,7 +103,7 @@ class Sandbox:
     def mcp_connection(self) -> dict[str, Any]:
         """langchain-mcp-adapters stdio connection that launches OUR MCP server against this sandbox's store."""
         env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "TUNANCE_OFFLINE", "TUNANCE_CACHE_DIR",
-                                                           "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "HF_HUB_OFFLINE")}
+                                                           "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "HF_HUB_OFFLINE", "TUNANCE_NO_WARMUP")}
         env.update(self.env)
         return {"transport": "stdio", "command": sys.executable, "args": ["-m", "tunance.server.mcp_server"],
                 "env": env, "cwd": str(ROOT)}

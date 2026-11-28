@@ -27,6 +27,7 @@ from .scenarios import SCENARIOS
 async def one(scenario_id: str, mode: str, llm, model: str, runs_dir: Path, master: Path | None = None) -> dict:
     sc = SCENARIOS[scenario_id]
     with tempfile.TemporaryDirectory(prefix="victim-") as d:
+        master = master or sc.prepare(Path(d))
         sb = Sandbox(Path(d), user_id=sc.user_id, **({"master": master} if master else {}))
         sc.setup(sb)
         t0 = time.time()

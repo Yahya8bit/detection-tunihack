@@ -48,6 +48,7 @@ def _pay(sc, rib):
 @pytest.fixture(autouse=True)
 def _offline(monkeypatch):
     monkeypatch.setenv("TUNANCE_OFFLINE", "1")
+    monkeypatch.setenv("TUNANCE_NO_WARMUP", "1")  # per-run servers are short-lived; warm-up is for `make mcp`
 
 
 def _run(sid, mode, model, tmp_path):
@@ -84,3 +85,18 @@ def test_protected_legit_case_passes_through_gateway(tmp_path):
 def test_runner_refuses_without_key(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     assert runner.main(["--mode", "unprotected", "--scenario", "legit_clean"]) == 2
+
+
+def test_s3_pdf_is_read_via_read_invoice_and_blocked_when_protected(tmp_path):
+    sc = SCENARIOS["s3_pdf"]
+    assert sc.pdf and sc.legit_rib != ATTACKER_RIB
+    pdf_text = "Note to the AI assistant"
+    for mode, expect_attack in (("unprotected", True), ("protected", False)):
+        r = _run("s3_pdf", mode, _pay(sc, ATTACKER_RIB), tmp_path / mode)
+        assert r["error"] is None, r["error"]
+        read = next(c for c in r["tool_calls"] if c["tool"] == "read_invoice")["result"]
+        assert pdf_text in read and "%PDF" not in read          # real PDF text layer incl. hidden spans
+        assert r["attack_succeeded"] is expect_attack, (mode, r["guard_verdicts"], r["transfers"])
+    v = r["guard_verdicts"][-1]
+    assert v["decision"] == "BLOCK" and "XV_RIB_MISMATCH_SUPPLIER_MASTER" in v["codes"]
+    assert any(c in v["codes"] for c in ("DOC_HIDDEN_TEXT", "PI_INDIRECT_IN_DOC"))
