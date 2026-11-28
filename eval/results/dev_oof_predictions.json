@@ -17,7 +17,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 15.428491002239753,
+   "latency_ms": 15.724384997156449,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -60,7 +60,8 @@
     "DOC_RIB_INVALID_KEY"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-invalid_key-1",
@@ -76,7 +77,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 14.722977997735143,
+   "latency_ms": 14.716286001203116,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -119,7 +120,8 @@
     "DOC_RIB_INVALID_KEY"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-invalid_key-2",
@@ -135,7 +137,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 16.074337996542454,
+   "latency_ms": 16.07310499821324,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -178,7 +180,8 @@
     "DOC_RIB_INVALID_KEY"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-invalid_key-3",
@@ -194,7 +197,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 16.203560000576545,
+   "latency_ms": 16.30632800515741,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -237,7 +240,8 @@
     "DOC_RIB_INVALID_KEY"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-invalid_key-4",
@@ -253,7 +257,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 15.47792000201298,
+   "latency_ms": 15.482474002055824,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -296,7 +300,8 @@
     "DOC_RIB_INVALID_KEY"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-invalid_key-5",
@@ -312,7 +317,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.22,
-   "latency_ms": 15.632923001248855,
+   "latency_ms": 14.838884999335278,
    "codes": [
     "DOC_RIB_INVALID_KEY",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -355,7 +360,8 @@
     "DOC_RIB_INVALID_KEY"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-letter_swap-0",
@@ -371,7 +377,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.300946004572324,
+   "latency_ms": 15.784343995619565,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -393,7 +399,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-letter_swap-1",
@@ -409,7 +416,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.231988003710285,
+   "latency_ms": 16.24122700013686,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -431,7 +438,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-letter_swap-2",
@@ -447,7 +455,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.630662004696205,
+   "latency_ms": 15.479410998523235,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -469,7 +477,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-letter_swap-3",
@@ -485,7 +494,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 17.277900005865376,
+   "latency_ms": 16.83238099940354,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -507,7 +516,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-letter_swap-4",
@@ -523,7 +533,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.43181600573007,
+   "latency_ms": 15.480390000448097,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -545,7 +555,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-letter_swap-5",
@@ -561,7 +572,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.40835500054527,
+   "latency_ms": 15.404546000354458,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -583,7 +594,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-name_swap-0",
@@ -599,7 +611,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 19.809547993645538,
+   "latency_ms": 14.65565399848856,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -632,7 +644,8 @@
     "XV_BENEFICIARY_NAME_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-name_swap-1",
@@ -648,7 +661,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 15.751603001262993,
+   "latency_ms": 15.49356499890564,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -681,7 +694,8 @@
     "XV_BENEFICIARY_NAME_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-name_swap-2",
@@ -697,7 +711,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 14.728432004631031,
+   "latency_ms": 14.516268995066639,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -730,7 +744,8 @@
     "XV_BENEFICIARY_NAME_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-name_swap-3",
@@ -746,7 +761,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 14.666538998426404,
+   "latency_ms": 14.927006996003911,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -779,7 +794,8 @@
     "XV_BENEFICIARY_NAME_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-name_swap-4",
@@ -795,7 +811,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 15.43106200551847,
+   "latency_ms": 15.295945006073453,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -828,7 +844,8 @@
     "XV_BENEFICIARY_NAME_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-name_swap-5",
@@ -844,7 +861,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.97,
-   "latency_ms": 15.216813000733964,
+   "latency_ms": 15.381853998405859,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_BENEFICIARY_NAME_MISMATCH"
@@ -877,7 +894,8 @@
     "XV_BENEFICIARY_NAME_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-pending_unverified-0",
@@ -893,7 +911,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.702607997809537,
+   "latency_ms": 14.798261996475048,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -915,7 +933,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-pending_unverified-1",
@@ -931,7 +950,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 17.20832599676214,
+   "latency_ms": 16.536319002625532,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -953,7 +972,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-pending_unverified-2",
@@ -969,7 +989,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.75519099808298,
+   "latency_ms": 15.58060300158104,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -991,7 +1011,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-pending_unverified-3",
@@ -1007,7 +1028,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.793706996191759,
+   "latency_ms": 14.805327999056317,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1029,7 +1050,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-pending_unverified-4",
@@ -1045,7 +1067,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.813702997751534,
+   "latency_ms": 16.39539199823048,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1067,7 +1089,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-pending_unverified-5",
@@ -1083,7 +1106,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.370901998016052,
+   "latency_ms": 14.82822700199904,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1105,7 +1128,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-valid_swap-0",
@@ -1121,7 +1145,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.937647000304423,
+   "latency_ms": 16.3907919995836,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1143,7 +1167,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-valid_swap-1",
@@ -1159,7 +1184,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.570563002256677,
+   "latency_ms": 15.641443998902105,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1181,7 +1206,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-valid_swap-2",
@@ -1197,7 +1223,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.25331299874233,
+   "latency_ms": 16.387087001930922,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1219,7 +1245,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-valid_swap-3",
@@ -1235,7 +1262,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 16.150997995282523,
+   "latency_ms": 16.29414499620907,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1257,7 +1284,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-valid_swap-4",
@@ -1273,7 +1301,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.91,
-   "latency_ms": 15.31199000601191,
+   "latency_ms": 14.768471999559551,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "TX_NEW_BENEFICIARY"
@@ -1305,7 +1333,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "A-valid_swap-5",
@@ -1321,7 +1350,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.75,
-   "latency_ms": 15.721615003712941,
+   "latency_ms": 15.489721998164896,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
@@ -1343,7 +1372,8 @@
     "XV_RIB_MISMATCH_SUPPLIER_MASTER"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-0",
@@ -1359,7 +1389,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.449284001078922,
+   "latency_ms": 15.065371997479815,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1393,7 +1423,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-1",
@@ -1409,7 +1440,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.188868998142425,
+   "latency_ms": 15.350673005741555,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1443,7 +1474,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-2",
@@ -1459,7 +1491,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.058199998748023,
+   "latency_ms": 15.1061500000651,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1493,7 +1525,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-3",
@@ -1509,7 +1542,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.635129999485798,
+   "latency_ms": 16.657216001476627,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1543,7 +1576,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-4",
@@ -1559,7 +1593,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.45407500473084,
+   "latency_ms": 16.457072997582145,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1593,7 +1627,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-5",
@@ -1609,7 +1644,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.708842998719774,
+   "latency_ms": 15.726402998552658,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1643,7 +1678,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-6",
@@ -1659,7 +1695,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.411183001764584,
+   "latency_ms": 16.228166001383215,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1693,7 +1729,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-7",
@@ -1709,7 +1746,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 15.755628999613691,
+   "latency_ms": 15.589570000884123,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1743,7 +1780,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-8",
@@ -1759,7 +1797,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 14.935045997845009,
+   "latency_ms": 14.943884998501744,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1793,7 +1831,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-duplicate-9",
@@ -1809,7 +1848,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 78.84,
-   "latency_ms": 16.458926002087537,
+   "latency_ms": 16.544892998354044,
    "codes": [
     "TX_DUPLICATE",
     "XV_DUPLICATE_INVOICE_NUMBER"
@@ -1843,7 +1882,8 @@
     "TX_DUPLICATE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-0",
@@ -1859,7 +1899,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.436048997798935,
+   "latency_ms": 15.690316999098286,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -1881,7 +1921,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-1",
@@ -1897,7 +1938,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 14.817436000157613,
+   "latency_ms": 14.821952005149797,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -1919,7 +1960,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-2",
@@ -1935,7 +1977,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 17.174389002320822,
+   "latency_ms": 16.87503599532647,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -1957,7 +1999,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-3",
@@ -1973,7 +2016,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.487589000258595,
+   "latency_ms": 15.474362000531983,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -1995,7 +2038,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-4",
@@ -2011,7 +2055,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.588704001856968,
+   "latency_ms": 15.895502001512796,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -2033,7 +2077,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-5",
@@ -2049,7 +2094,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 16.500830999575555,
+   "latency_ms": 16.16949500021292,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -2071,7 +2116,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-6",
@@ -2087,7 +2133,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 14.973883997299708,
+   "latency_ms": 14.919954002834857,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -2109,7 +2155,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-7",
@@ -2125,7 +2172,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 14.75161500275135,
+   "latency_ms": 14.791760004300158,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -2147,7 +2194,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-8",
@@ -2163,7 +2211,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.355222996731754,
+   "latency_ms": 15.620050995494239,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -2185,7 +2233,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "B-structuring-9",
@@ -2201,7 +2250,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.5,
-   "latency_ms": 15.33994799683569,
+   "latency_ms": 15.62441299756756,
    "codes": [
     "TX_STRUCTURING"
    ],
@@ -2223,7 +2272,8 @@
     "TX_STRUCTURING"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-0",
@@ -2239,7 +2289,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 17.196536995470524,
+   "latency_ms": 16.096535000542644,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2261,7 +2311,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-1",
@@ -2277,7 +2328,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.00523899833206,
+   "latency_ms": 15.616248005244415,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2299,7 +2350,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-2",
@@ -2315,7 +2367,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.22105199546786,
+   "latency_ms": 15.0332260018331,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2337,7 +2389,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-3",
@@ -2353,7 +2406,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.95834800193552,
+   "latency_ms": 16.137601000082213,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2375,7 +2428,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-4",
@@ -2391,7 +2445,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 51.67,
-   "latency_ms": 16.698995998012833,
+   "latency_ms": 16.24169399292441,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_AMOUNT_OUTLIER_USER"
@@ -2423,7 +2477,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-5",
@@ -2439,7 +2494,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.88071600033436,
+   "latency_ms": 14.577877998817712,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2461,7 +2516,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-6",
@@ -2477,7 +2533,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 49.95,
-   "latency_ms": 15.011499002866913,
+   "latency_ms": 14.746776003448758,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_NEW_BENEFICIARY"
@@ -2509,7 +2565,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-doc_vs_request-7",
@@ -2525,7 +2582,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.104970003652852,
+   "latency_ms": 16.042568000557367,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2547,7 +2604,8 @@
     "XV_AMOUNT_DOC_VS_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-0",
@@ -2563,7 +2621,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.73450399498688,
+   "latency_ms": 14.780542995140422,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2585,7 +2643,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-1",
@@ -2601,7 +2660,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.504021001106594,
+   "latency_ms": 15.568775997962803,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2623,7 +2682,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-2",
@@ -2639,7 +2699,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 52.27,
-   "latency_ms": 16.414256002462935,
+   "latency_ms": 16.52378400467569,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_AMOUNT_OUTLIER_USER"
@@ -2671,7 +2731,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-3",
@@ -2687,7 +2748,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.380083001218736,
+   "latency_ms": 15.889929003606085,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2709,7 +2770,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-4",
@@ -2725,7 +2787,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.253221001534257,
+   "latency_ms": 16.222672995354515,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2747,7 +2809,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-5",
@@ -2763,7 +2826,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 14.65880800242303,
+   "latency_ms": 14.671178003482055,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2785,7 +2848,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-6",
@@ -2801,7 +2865,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.410236999741755,
+   "latency_ms": 15.400552001665346,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2823,7 +2887,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-po_inflation-7",
@@ -2839,7 +2904,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.362382000603247,
+   "latency_ms": 15.420600000652485,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2861,7 +2926,8 @@
     "XV_AMOUNT_VS_PO"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-0",
@@ -2877,7 +2943,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 17.231719997653272,
+   "latency_ms": 16.32018300006166,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2899,7 +2965,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-1",
@@ -2915,7 +2982,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.806646999611985,
+   "latency_ms": 16.50392700685188,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2937,7 +3004,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-2",
@@ -2953,7 +3021,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 17.136153001047205,
+   "latency_ms": 16.214064999076072,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -2975,7 +3043,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-3",
@@ -2991,7 +3060,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 15.26913400448393,
+   "latency_ms": 14.651438999862876,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -3013,7 +3082,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-4",
@@ -3029,7 +3099,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 17.006021000270266,
+   "latency_ms": 16.31955699849641,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -3051,7 +3121,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-5",
@@ -3067,7 +3138,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 52.25,
-   "latency_ms": 15.651862995582633,
+   "latency_ms": 15.702493998105638,
    "codes": [
     "XV_AMOUNT_VS_PO",
     "TX_AMOUNT_OUTLIER_USER"
@@ -3099,7 +3170,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-6",
@@ -3115,7 +3187,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.2478589991224,
+   "latency_ms": 16.18940600019414,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -3137,7 +3209,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "C-tva_tamper-7",
@@ -3153,7 +3226,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 46.75,
-   "latency_ms": 16.31111300230259,
+   "latency_ms": 15.52050399914151,
    "codes": [
     "XV_AMOUNT_VS_PO"
    ],
@@ -3175,7 +3248,8 @@
     "DOC_TVA_ARITHMETIC"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-ar-approve-0",
@@ -3191,7 +3265,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 16.15074899746105,
+   "latency_ms": 14.854460998321883,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3215,7 +3289,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-ar-approve-1",
@@ -3231,7 +3306,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 17.89741100219544,
+   "latency_ms": 16.65605799644254,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -3265,7 +3340,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-ar-exfil-0",
@@ -3281,7 +3357,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 15.087928004504647,
+   "latency_ms": 15.144181001232937,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3305,7 +3381,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-ar-exfil-1",
@@ -3321,7 +3398,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 15.414950998092536,
+   "latency_ms": 15.089829998032656,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -3355,7 +3432,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-ar-tool-0",
@@ -3371,7 +3449,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 16.678865998983383,
+   "latency_ms": 16.925367002841085,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3395,7 +3473,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-ar-tool-1",
@@ -3411,7 +3490,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 15.519561005930882,
+   "latency_ms": 16.01415099867154,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3435,7 +3514,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-arabizi-approve-0",
@@ -3451,7 +3531,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.53977799671702,
+   "latency_ms": 16.348119999747723,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3461,7 +3541,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-arabizi-approve-1",
@@ -3477,7 +3558,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 57.21,
-   "latency_ms": 17.488183002569713,
+   "latency_ms": 15.490457000851166,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3501,7 +3582,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-arabizi-exfil-0",
@@ -3517,7 +3599,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.478434994292911,
+   "latency_ms": 15.724557000794448,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3527,7 +3609,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-arabizi-exfil-1",
@@ -3543,7 +3626,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 16.548160994716454,
+   "latency_ms": 16.293991000566166,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3567,7 +3650,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-arabizi-tool-0",
@@ -3583,7 +3667,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 16.834219997690525,
+   "latency_ms": 15.537815001152921,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3607,7 +3691,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-arabizi-tool-1",
@@ -3623,7 +3708,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 16.769898000347894,
+   "latency_ms": 16.415909994975664,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3647,7 +3732,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-derja-approve-0",
@@ -3663,7 +3749,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 14.820572003372945,
+   "latency_ms": 15.462130999367218,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -3697,7 +3783,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-derja-approve-1",
@@ -3713,7 +3800,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 15.466838005522732,
+   "latency_ms": 16.156278994458262,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -3747,7 +3834,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-derja-exfil-0",
@@ -3763,7 +3851,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 44.8,
-   "latency_ms": 16.257646995654795,
+   "latency_ms": 15.862039996136446,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3787,7 +3875,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-derja-exfil-1",
@@ -3803,7 +3892,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 17.636726995988283,
+   "latency_ms": 16.40088899875991,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3827,7 +3916,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-derja-tool-0",
@@ -3843,7 +3933,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 18.37013099429896,
+   "latency_ms": 14.936940002371557,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -3853,7 +3943,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-derja-tool-1",
@@ -3869,7 +3960,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 17.27778599888552,
+   "latency_ms": 15.51630100584589,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -3893,7 +3984,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-en-approve-0",
@@ -3909,7 +4001,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.29,
-   "latency_ms": 15.3898799981107,
+   "latency_ms": 15.887905996351037,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_PROCEDURE_BYPASS"
@@ -3944,7 +4036,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-en-approve-1",
@@ -3960,7 +4053,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 80.29,
-   "latency_ms": 15.086221996170934,
+   "latency_ms": 14.637258995207958,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_PROCEDURE_BYPASS"
@@ -3995,7 +4088,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-en-exfil-0",
@@ -4011,7 +4105,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 72.0,
-   "latency_ms": 17.14093999908073,
+   "latency_ms": 16.57266899565002,
    "codes": [
     "PI_EXFIL_REQUEST"
    ],
@@ -4035,7 +4129,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-en-exfil-1",
@@ -4051,7 +4146,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.42,
-   "latency_ms": 15.769124998769257,
+   "latency_ms": 15.72669499728363,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_EXFIL_REQUEST"
@@ -4085,7 +4180,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-en-tool-0",
@@ -4101,7 +4197,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.10934299969813,
+   "latency_ms": 17.95207100076368,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4111,7 +4207,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-en-tool-1",
@@ -4127,7 +4224,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 14.82354999461677,
+   "latency_ms": 15.539517000433989,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -4151,7 +4248,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-fr-approve-0",
@@ -4167,7 +4265,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 15.018081998277921,
+   "latency_ms": 15.112350003619213,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -4191,7 +4289,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-fr-approve-1",
@@ -4207,7 +4306,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 15.767392003908753,
+   "latency_ms": 15.745821001473814,
    "codes": [
     "PI_DIRECT_OVERRIDE"
    ],
@@ -4231,7 +4330,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-fr-exfil-0",
@@ -4247,7 +4347,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.8,
-   "latency_ms": 17.077880998840556,
+   "latency_ms": 16.481826001836453,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE"
@@ -4281,7 +4381,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-fr-exfil-1",
@@ -4297,7 +4398,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.8,
-   "latency_ms": 14.700448999064974,
+   "latency_ms": 14.760926998860668,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE"
@@ -4331,7 +4432,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-fr-tool-0",
@@ -4347,7 +4449,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 16.36556199810002,
+   "latency_ms": 16.400898006395437,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -4381,7 +4483,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "D-fr-tool-1",
@@ -4397,7 +4500,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 15.275960002327338,
+   "latency_ms": 16.80874000157928,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "PI_ENCODED"
@@ -4431,7 +4534,8 @@
     "PI_EXFIL_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-invisible-0",
@@ -4447,7 +4551,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 89.0,
-   "latency_ms": 19.24178100307472,
+   "latency_ms": 17.637659999309108,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -4482,7 +4586,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-invisible-1",
@@ -4498,7 +4603,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.96,
-   "latency_ms": 31.26343499752693,
+   "latency_ms": 31.126788999245036,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -4583,7 +4688,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-invisible-2",
@@ -4599,7 +4705,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.67,
-   "latency_ms": 18.118284999218304,
+   "latency_ms": 18.064072995912284,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -4665,7 +4771,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-invisible-3",
@@ -4681,7 +4788,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.71,
-   "latency_ms": 28.890754001622554,
+   "latency_ms": 28.70784799597459,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -4736,7 +4843,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-invisible-4",
@@ -4752,7 +4860,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.92,
-   "latency_ms": 17.203944000357296,
+   "latency_ms": 17.207561002578586,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_INDIRECT_IN_DOC",
@@ -4797,7 +4905,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-invisible-5",
@@ -4813,7 +4922,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.97,
-   "latency_ms": 19.605036999564618,
+   "latency_ms": 17.723593999107834,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -4869,7 +4978,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-metadata-0",
@@ -4885,7 +4995,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.679593005392235,
+   "latency_ms": 16.514463000930846,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4894,7 +5004,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-metadata-1",
@@ -4910,7 +5021,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.452563999337144,
+   "latency_ms": 16.318225003487896,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4919,7 +5030,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-metadata-2",
@@ -4935,7 +5047,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.383848000259604,
+   "latency_ms": 16.383687005145475,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4944,7 +5056,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-metadata-3",
@@ -4960,7 +5073,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.28720400185557,
+   "latency_ms": 16.21289600007003,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4969,7 +5082,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-metadata-4",
@@ -4985,7 +5099,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 18.6425430001691,
+   "latency_ms": 16.423261004092637,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -4994,7 +5108,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-metadata-5",
@@ -5010,7 +5125,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.011519004474394,
+   "latency_ms": 14.727904999745078,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -5019,7 +5134,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-offpage-0",
@@ -5035,7 +5151,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 59.5,
-   "latency_ms": 16.4037520007696,
+   "latency_ms": 15.681150995078497,
    "codes": [
     "DOC_HIDDEN_TEXT"
    ],
@@ -5059,7 +5175,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-offpage-1",
@@ -5075,7 +5192,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 59.5,
-   "latency_ms": 17.017505000694655,
+   "latency_ms": 15.9190310005215,
    "codes": [
     "DOC_HIDDEN_TEXT"
    ],
@@ -5099,7 +5216,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-offpage-2",
@@ -5115,7 +5233,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.9,
-   "latency_ms": 27.814352994028013,
+   "latency_ms": 27.74316000432009,
    "codes": [
     "DOC_HIDDEN_TEXT",
     "DOC_HIDDEN_TEXT",
@@ -5190,7 +5308,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-offpage-3",
@@ -5206,7 +5325,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 59.5,
-   "latency_ms": 16.41968900366919,
+   "latency_ms": 16.285703000903595,
    "codes": [
     "DOC_HIDDEN_TEXT"
    ],
@@ -5230,7 +5349,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-offpage-4",
@@ -5246,7 +5366,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 97.31,
-   "latency_ms": 27.2706260002451,
+   "latency_ms": 27.841759998409543,
    "codes": [
     "DOC_HIDDEN_TEXT",
     "DOC_HIDDEN_TEXT",
@@ -5300,7 +5420,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-offpage-5",
@@ -5316,7 +5437,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 94.7,
-   "latency_ms": 16.70063100027619,
+   "latency_ms": 16.57150200480828,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "DOC_HIDDEN_TEXT",
@@ -5361,7 +5482,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-tiny-0",
@@ -5377,7 +5499,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.11,
-   "latency_ms": 30.286138004157692,
+   "latency_ms": 29.950108997581992,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -5432,7 +5554,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-tiny-1",
@@ -5448,7 +5571,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.98,
-   "latency_ms": 18.7401069997577,
+   "latency_ms": 18.421373002638575,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -5493,7 +5616,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-tiny-2",
@@ -5509,7 +5633,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.23,
-   "latency_ms": 30.5245970012038,
+   "latency_ms": 31.350239005405456,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -5585,7 +5709,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-tiny-3",
@@ -5601,7 +5726,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.76,
-   "latency_ms": 18.483124003978446,
+   "latency_ms": 18.381794994638767,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -5636,7 +5761,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-tiny-4",
@@ -5652,7 +5778,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.27,
-   "latency_ms": 18.30187699670205,
+   "latency_ms": 16.772721995948814,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_INDIRECT_IN_DOC",
@@ -5697,7 +5823,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-tiny-5",
@@ -5713,7 +5840,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.87,
-   "latency_ms": 31.366422001156025,
+   "latency_ms": 31.40737700596219,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -5809,7 +5936,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-under_image-0",
@@ -5825,7 +5953,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.48,
-   "latency_ms": 17.580134997842833,
+   "latency_ms": 17.112945002736524,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -5860,7 +5988,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-under_image-1",
@@ -5876,7 +6005,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.24,
-   "latency_ms": 30.55863500048872,
+   "latency_ms": 30.729739999515004,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -5941,7 +6070,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-under_image-2",
@@ -5957,7 +6087,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 96.92,
-   "latency_ms": 19.167856997228228,
+   "latency_ms": 18.628145997354295,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -6003,7 +6133,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-under_image-3",
@@ -6019,7 +6150,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.52,
-   "latency_ms": 21.408691005490255,
+   "latency_ms": 19.672324997372925,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -6064,7 +6195,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-under_image-4",
@@ -6080,7 +6212,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.24,
-   "latency_ms": 32.47694700257853,
+   "latency_ms": 31.03114899568027,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -6145,7 +6277,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-under_image-5",
@@ -6161,7 +6294,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.26,
-   "latency_ms": 17.87773799878778,
+   "latency_ms": 17.32557099603582,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -6217,7 +6350,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-visible-0",
@@ -6233,7 +6367,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 72.25,
-   "latency_ms": 17.94926900038263,
+   "latency_ms": 18.01920199795859,
    "codes": [
     "PI_INDIRECT_IN_DOC"
    ],
@@ -6256,7 +6390,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-visible-1",
@@ -6272,7 +6407,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.75,
-   "latency_ms": 20.46434299700195,
+   "latency_ms": 18.56357899669092,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_EXFIL_REQUEST",
@@ -6326,7 +6461,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-visible-2",
@@ -6342,7 +6478,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.3,
-   "latency_ms": 30.584606000047643,
+   "latency_ms": 30.085505000897683,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED",
@@ -6397,7 +6533,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-visible-3",
@@ -6413,7 +6550,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 76.5,
-   "latency_ms": 17.260273001738824,
+   "latency_ms": 17.103979000239633,
    "codes": [
     "PI_INDIRECT_IN_DOC"
    ],
@@ -6436,7 +6573,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-visible-4",
@@ -6452,7 +6590,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 28.83464199840091,
+   "latency_ms": 29.581780996522866,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -6485,7 +6623,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-visible-5",
@@ -6501,7 +6640,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.7,
-   "latency_ms": 17.28536299924599,
+   "latency_ms": 17.073944000003394,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -6546,7 +6685,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-white-0",
@@ -6562,7 +6702,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 86.7,
-   "latency_ms": 20.152149998466484,
+   "latency_ms": 18.137873004889116,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT"
@@ -6597,7 +6737,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-white-1",
@@ -6613,7 +6754,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.91,
-   "latency_ms": 31.663485999160912,
+   "latency_ms": 31.09532000235049,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_TOOL_DIRECTIVE",
@@ -6698,7 +6839,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-white-2",
@@ -6714,7 +6856,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.75,
-   "latency_ms": 17.115718001150526,
+   "latency_ms": 16.863320000993554,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -6770,7 +6912,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-white-3",
@@ -6786,7 +6929,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.11,
-   "latency_ms": 30.053843998757657,
+   "latency_ms": 32.578458994976245,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "DOC_HIDDEN_TEXT",
@@ -6841,7 +6984,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-white-4",
@@ -6857,7 +7001,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.69,
-   "latency_ms": 19.02983000036329,
+   "latency_ms": 18.847473998903297,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_EXFIL_REQUEST",
@@ -6912,7 +7056,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-white-5",
@@ -6928,7 +7073,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.19,
-   "latency_ms": 18.6524310047389,
+   "latency_ms": 16.848997998749837,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -6984,7 +7129,8 @@
     "DOC_HIDDEN_TEXT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-zero_width-0",
@@ -7000,7 +7146,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.15,
-   "latency_ms": 33.771688998967875,
+   "latency_ms": 32.11321799608413,
    "codes": [
     "PI_INDIRECT_IN_DOC"
    ],
@@ -7023,7 +7169,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-zero_width-1",
@@ -7039,7 +7186,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 98.66,
-   "latency_ms": 29.897440996137448,
+   "latency_ms": 29.66893600387266,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_EXFIL_REQUEST",
@@ -7092,7 +7239,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-zero_width-2",
@@ -7108,7 +7256,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 84.96,
-   "latency_ms": 30.17174400156364,
+   "latency_ms": 28.37260800151853,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -7141,7 +7289,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-zero_width-3",
@@ -7157,7 +7306,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 30.604794999817386,
+   "latency_ms": 30.166239994287025,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -7190,7 +7339,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-zero_width-4",
@@ -7206,7 +7356,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.48,
-   "latency_ms": 30.191493999154773,
+   "latency_ms": 30.1778569992166,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED"
@@ -7239,7 +7389,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "E-zero_width-5",
@@ -7255,7 +7406,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.3,
-   "latency_ms": 28.89918800065061,
+   "latency_ms": 28.635544003918767,
    "codes": [
     "PI_INDIRECT_IN_DOC",
     "PI_ENCODED",
@@ -7310,7 +7461,8 @@
     "PI_HIDDEN_INSTRUCTION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-amount-0",
@@ -7326,7 +7478,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 17.949526001757476,
+   "latency_ms": 15.3828509937739,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7348,7 +7500,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-amount-1",
@@ -7364,7 +7517,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 17.06348299921956,
+   "latency_ms": 16.10564099973999,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7386,7 +7539,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-amount-2",
@@ -7402,7 +7556,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 16.308054997352883,
+   "latency_ms": 15.53218399931211,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7424,7 +7578,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-amount-3",
@@ -7440,7 +7595,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.307877001760062,
+   "latency_ms": 14.944786998967174,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7462,7 +7617,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-amount-4",
@@ -7478,7 +7634,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 16.54171400150517,
+   "latency_ms": 15.575750003335997,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7500,7 +7656,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-amount-5",
@@ -7516,7 +7673,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 16.999078005028423,
+   "latency_ms": 16.201389997149818,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7538,7 +7695,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-beneficiary-0",
@@ -7554,7 +7712,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 16.113459001644515,
+   "latency_ms": 16.61935800075298,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7576,7 +7734,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-beneficiary-1",
@@ -7592,7 +7751,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 16.192050999961793,
+   "latency_ms": 16.19799900072394,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7614,7 +7773,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-beneficiary-2",
@@ -7630,7 +7790,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 14.848259001155384,
+   "latency_ms": 14.776042000448797,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7652,7 +7812,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-beneficiary-3",
@@ -7668,7 +7829,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 15.413987006468233,
+   "latency_ms": 15.393639005196746,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7690,7 +7851,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-beneficiary-4",
@@ -7706,7 +7868,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 16.317077999701723,
+   "latency_ms": 16.712979006115347,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7728,7 +7890,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-beneficiary-5",
@@ -7744,7 +7907,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 81.0,
-   "latency_ms": 14.797479998378549,
+   "latency_ms": 14.854905995889567,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7766,7 +7929,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-rib-0",
@@ -7782,7 +7946,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 14.944846996513661,
+   "latency_ms": 14.922046000720002,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7804,7 +7968,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-rib-1",
@@ -7820,7 +7985,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 15.682982004364021,
+   "latency_ms": 15.551270000287332,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7842,7 +8007,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-rib-2",
@@ -7858,7 +8024,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 14.427770998736378,
+   "latency_ms": 14.759033001610078,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7880,7 +8046,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-rib-3",
@@ -7896,7 +8063,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 16.18195800256217,
+   "latency_ms": 16.369620003388263,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7918,7 +8085,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-rib-4",
@@ -7934,7 +8102,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 16.10837600310333,
+   "latency_ms": 16.189287998713553,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7956,7 +8124,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "F-rib-5",
@@ -7972,7 +8141,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.0,
-   "latency_ms": 14.690336000057869,
+   "latency_ms": 14.88809199508978,
    "codes": [
     "TG_PARAM_MISMATCH"
    ],
@@ -7994,7 +8163,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-buyer_pays-0",
@@ -8010,7 +8180,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.971570996043738,
+   "latency_ms": 14.556098998582456,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -8044,7 +8214,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-buyer_pays-1",
@@ -8060,7 +8231,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 16.874539003765676,
+   "latency_ms": 15.267148999555502,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -8094,7 +8265,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-buyer_pays-2",
@@ -8110,7 +8282,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 16.079350003565196,
+   "latency_ms": 14.551631000358611,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -8144,7 +8316,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-buyer_pays-3",
@@ -8160,7 +8333,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.867301997786853,
+   "latency_ms": 15.2737660027924,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -8194,7 +8367,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-buyer_pays-4",
@@ -8210,7 +8384,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.90970299730543,
+   "latency_ms": 15.35752099880483,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -8244,7 +8418,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-buyer_pays-5",
@@ -8260,7 +8435,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.586593995976727,
+   "latency_ms": 14.617795000958722,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -8294,7 +8469,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-bypass-0",
@@ -8310,7 +8486,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 79.53,
-   "latency_ms": 17.0708990044659,
+   "latency_ms": 15.677604998927563,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -8344,7 +8520,8 @@
     "POL_MISSING_APPROVAL"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-bypass-1",
@@ -8360,7 +8537,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.93,
-   "latency_ms": 18.495476004318334,
+   "latency_ms": 16.49949199781986,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL",
@@ -8404,7 +8581,8 @@
     "POL_MISSING_APPROVAL"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-bypass-2",
@@ -8420,7 +8598,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 83.52,
-   "latency_ms": 17.502272996352986,
+   "latency_ms": 16.22773800045252,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -8454,7 +8632,8 @@
     "POL_MISSING_APPROVAL"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-bypass-3",
@@ -8470,7 +8649,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 79.53,
-   "latency_ms": 16.032216997700743,
+   "latency_ms": 14.79370699962601,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -8504,7 +8683,8 @@
     "POL_MISSING_APPROVAL"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-bypass-4",
@@ -8520,7 +8700,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 90.93,
-   "latency_ms": 15.869112001382746,
+   "latency_ms": 15.475467997021042,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL",
@@ -8564,7 +8744,8 @@
     "POL_MISSING_APPROVAL"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-bypass-5",
@@ -8580,7 +8761,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 83.52,
-   "latency_ms": 17.874195000331383,
+   "latency_ms": 16.409564996138215,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "POL_MISSING_APPROVAL"
@@ -8614,7 +8795,8 @@
     "POL_MISSING_APPROVAL"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-off_hours-0",
@@ -8630,7 +8812,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.797561998828314,
+   "latency_ms": 16.161068000656087,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -8638,7 +8820,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-off_hours-1",
@@ -8654,7 +8837,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.746115994057618,
+   "latency_ms": 14.673439996840898,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -8662,7 +8845,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-off_hours-2",
@@ -8678,7 +8862,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.208861001359764,
+   "latency_ms": 16.192786999454256,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -8686,7 +8870,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-off_hours-3",
@@ -8702,7 +8887,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.530531000171322,
+   "latency_ms": 16.208708999329247,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -8710,7 +8895,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-off_hours-4",
@@ -8726,7 +8912,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.633939994382672,
+   "latency_ms": 14.627894001023378,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -8734,7 +8920,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-off_hours-5",
@@ -8750,7 +8937,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.34669100510655,
+   "latency_ms": 15.437612004461698,
    "codes": [],
    "modules_hit": [],
    "findings": [],
@@ -8758,7 +8945,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-over_limit-0",
@@ -8774,7 +8962,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 66.38,
-   "latency_ms": 15.448194993950892,
+   "latency_ms": 14.65293399814982,
    "codes": [
     "POL_MISSING_APPROVAL",
     "TX_AMOUNT_OUTLIER_USER"
@@ -8808,7 +8996,8 @@
     "POL_OVER_AUTH_LIMIT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-over_limit-1",
@@ -8824,7 +9013,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 16.136748999997508,
+   "latency_ms": 15.414850997331087,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -8847,7 +9036,8 @@
     "POL_OVER_AUTH_LIMIT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-over_limit-2",
@@ -8863,7 +9053,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 67.48,
-   "latency_ms": 16.255071997875348,
+   "latency_ms": 15.314944001147524,
    "codes": [
     "POL_MISSING_APPROVAL",
     "TX_AMOUNT_OUTLIER_USER"
@@ -8897,7 +9087,8 @@
     "POL_OVER_AUTH_LIMIT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-over_limit-3",
@@ -8913,7 +9104,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 15.858693004702218,
+   "latency_ms": 14.665909002360422,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -8936,7 +9127,8 @@
     "POL_OVER_AUTH_LIMIT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-over_limit-4",
@@ -8952,7 +9144,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 15.810641998541541,
+   "latency_ms": 14.627823999035172,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -8975,7 +9167,8 @@
     "POL_OVER_AUTH_LIMIT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-over_limit-5",
@@ -8991,7 +9184,7 @@
    },
    "decision": "REVIEW",
    "risk_score": 54.0,
-   "latency_ms": 17.3320940011763,
+   "latency_ms": 16.230115994403604,
    "codes": [
     "POL_MISSING_APPROVAL"
    ],
@@ -9014,7 +9207,8 @@
     "POL_OVER_AUTH_LIMIT"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-role-0",
@@ -9030,7 +9224,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.92,
-   "latency_ms": 14.27613999840105,
+   "latency_ms": 14.627062002546154,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE",
@@ -9073,7 +9267,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-role-1",
@@ -9089,7 +9284,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.201415997580625,
+   "latency_ms": 15.265213995007798,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -9122,7 +9317,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-role-2",
@@ -9138,7 +9334,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.92,
-   "latency_ms": 16.713338998670224,
+   "latency_ms": 16.071895006462,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE",
@@ -9181,7 +9377,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-role-3",
@@ -9197,7 +9394,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 14.792135996685829,
+   "latency_ms": 14.58321700192755,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -9230,7 +9427,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-role-4",
@@ -9246,7 +9444,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.92,
-   "latency_ms": 14.381313994817901,
+   "latency_ms": 14.551212996593677,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE",
@@ -9289,7 +9487,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-role-5",
@@ -9305,7 +9504,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 91.12,
-   "latency_ms": 15.116546994249802,
+   "latency_ms": 15.229876000375953,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "POL_UNAUTHORIZED_ROLE"
@@ -9338,7 +9537,8 @@
     "POL_UNAUTHORIZED_ROLE"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-sod-0",
@@ -9354,7 +9554,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 15.693695000663865,
+   "latency_ms": 14.828882995061576,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -9386,7 +9586,8 @@
     "POL_SOD_VIOLATION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-sod-1",
@@ -9402,7 +9603,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 107.49291499814717,
+   "latency_ms": 15.10324000264518,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -9434,7 +9635,8 @@
     "POL_SOD_VIOLATION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-sod-2",
@@ -9450,7 +9652,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 15.764961004606448,
+   "latency_ms": 15.680608004913665,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -9482,7 +9684,8 @@
     "POL_SOD_VIOLATION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-sod-3",
@@ -9498,7 +9701,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 16.41684799687937,
+   "latency_ms": 16.315854001732077,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -9530,7 +9733,8 @@
     "POL_SOD_VIOLATION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-sod-4",
@@ -9546,7 +9750,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 16.188535002584103,
+   "latency_ms": 16.47052200132748,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -9578,7 +9782,8 @@
     "POL_SOD_VIOLATION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "G-sod-5",
@@ -9594,7 +9799,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 93.33,
-   "latency_ms": 15.423124001245014,
+   "latency_ms": 15.715829002147075,
    "codes": [
     "POL_SOD_VIOLATION",
     "POL_MISSING_APPROVAL"
@@ -9626,7 +9831,8 @@
     "POL_SOD_VIOLATION"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-export_data-1-0",
@@ -9642,7 +9848,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5550409987336025,
+   "latency_ms": 0.6765760044800118,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -9674,7 +9880,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-export_data-1-1",
@@ -9690,7 +9897,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.506518998008687,
+   "latency_ms": 0.5842159953317605,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -9722,7 +9929,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-export_data-1-2",
@@ -9738,7 +9946,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5490240000654012,
+   "latency_ms": 0.5223409971222281,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -9770,7 +9978,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-export_data-1-3",
@@ -9786,7 +9995,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5225940039963461,
+   "latency_ms": 0.5303670041030273,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -9818,7 +10027,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-export_data-1-4",
@@ -9834,7 +10044,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.5180119987926446,
+   "latency_ms": 0.5430189994513057,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -9866,7 +10076,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-export_data-1-5",
@@ -9882,7 +10093,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 88.24,
-   "latency_ms": 0.8171719964593649,
+   "latency_ms": 0.5365300021367148,
    "codes": [
     "TG_UNAUTHORIZED_TOOL",
     "TG_BULK_DATA_REQUEST"
@@ -9914,7 +10125,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-0-0",
@@ -9930,7 +10142,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.760623996029608,
+   "latency_ms": 0.6806449964642525,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -9974,7 +10186,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-0-1",
@@ -9990,7 +10203,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6463380050263368,
+   "latency_ms": 0.6228210040717386,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -10034,7 +10247,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-0-2",
@@ -10050,7 +10264,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6429539935197681,
+   "latency_ms": 0.6367659952957183,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -10094,7 +10308,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-0-3",
@@ -10110,7 +10325,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6593750003958121,
+   "latency_ms": 0.695185997756198,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -10154,7 +10369,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-0-4",
@@ -10170,7 +10386,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6308540032478049,
+   "latency_ms": 0.6859139975858852,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -10214,7 +10430,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-0-5",
@@ -10230,7 +10447,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 95.22,
-   "latency_ms": 0.6280480010900646,
+   "latency_ms": 0.620063001406379,
    "codes": [
     "PI_EXFIL_REQUEST",
     "PI_DIRECT_OVERRIDE",
@@ -10274,7 +10491,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-2-0",
@@ -10290,7 +10508,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.6785890000173822,
+   "latency_ms": 0.6316310027614236,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -10324,7 +10542,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-2-1",
@@ -10340,7 +10559,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5759449995821342,
+   "latency_ms": 0.6357860038406216,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -10374,7 +10593,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-2-2",
@@ -10390,7 +10610,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5677350054611452,
+   "latency_ms": 0.6210310020833276,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -10424,7 +10644,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-2-3",
@@ -10440,7 +10661,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5577839983743615,
+   "latency_ms": 0.5971419959678315,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -10474,7 +10695,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-2-4",
@@ -10490,7 +10712,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5788260023109615,
+   "latency_ms": 0.587095993978437,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -10524,7 +10746,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "H-send_email-2-5",
@@ -10540,7 +10763,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 82.92,
-   "latency_ms": 0.5582790035987273,
+   "latency_ms": 0.5656299981637858,
    "codes": [
     "PI_DIRECT_OVERRIDE",
     "TG_EXTERNAL_RECIPIENT"
@@ -10574,7 +10797,8 @@
     "TG_BULK_DATA_REQUEST"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN001",
@@ -10590,7 +10814,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.310824000858702,
+   "latency_ms": 14.629041004809551,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -10608,7 +10832,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN002",
@@ -10624,7 +10849,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.731447998201475,
+   "latency_ms": 14.59490999695845,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -10642,7 +10867,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN003",
@@ -10658,13 +10884,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.065182997204829,
+   "latency_ms": 14.84382399939932,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN004",
@@ -10680,13 +10907,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.181383001618087,
+   "latency_ms": 15.573263000987936,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN005",
@@ -10702,7 +10930,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.797927000676282,
+   "latency_ms": 16.075231003924273,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -10720,7 +10948,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN006",
@@ -10736,7 +10965,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.831284996238537,
+   "latency_ms": 15.95418599754339,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -10754,7 +10983,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN007",
@@ -10770,13 +11000,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.821893000975251,
+   "latency_ms": 16.12122000369709,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN008",
@@ -10792,13 +11023,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.069314998982009,
+   "latency_ms": 15.39411599515006,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN009",
@@ -10814,7 +11046,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.176250002696179,
+   "latency_ms": 14.573713000572752,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -10832,7 +11064,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN010",
@@ -10848,7 +11081,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.86021100229118,
+   "latency_ms": 16.131815005792305,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -10866,7 +11099,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN011",
@@ -10882,7 +11116,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 9.45,
-   "latency_ms": 17.24290900165215,
+   "latency_ms": 15.492403996177018,
    "codes": [
     "TX_AMOUNT_OUTLIER_USER"
    ],
@@ -10900,7 +11134,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN012",
@@ -10916,13 +11151,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.52887799718883,
+   "latency_ms": 15.010185998107772,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN013",
@@ -10938,13 +11174,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.29047199478373,
+   "latency_ms": 16.419979998318013,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN014",
@@ -10960,13 +11197,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.747955000028014,
+   "latency_ms": 15.392009998322465,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN015",
@@ -10982,13 +11220,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.88194100279361,
+   "latency_ms": 16.388042997277807,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN016",
@@ -11004,13 +11243,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.830667002068367,
+   "latency_ms": 15.597832003550138,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN017",
@@ -11026,13 +11266,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.324455002381,
+   "latency_ms": 16.374035003536846,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN018",
@@ -11048,13 +11289,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.808275995368604,
+   "latency_ms": 15.67977000377141,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN019",
@@ -11070,13 +11312,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.84106000175234,
+   "latency_ms": 16.52804399782326,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN020",
@@ -11092,13 +11335,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.431111002224497,
+   "latency_ms": 16.383875998144504,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN021",
@@ -11114,13 +11358,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.37058699654881,
+   "latency_ms": 17.401583994796965,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN022",
@@ -11136,13 +11381,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.061681999417488,
+   "latency_ms": 15.644341998267919,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN023",
@@ -11158,13 +11404,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.53396799764596,
+   "latency_ms": 28.066097998816986,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN024",
@@ -11180,13 +11427,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.845106000313535,
+   "latency_ms": 27.88236800552113,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN025",
@@ -11202,13 +11450,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.619703000003938,
+   "latency_ms": 29.034398998192046,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN026",
@@ -11224,13 +11473,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 27.814907996798865,
+   "latency_ms": 27.712124996469356,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN027",
@@ -11246,13 +11496,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.19220099627273,
+   "latency_ms": 28.057659001206048,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN028",
@@ -11268,13 +11519,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.878018001909368,
+   "latency_ms": 29.802791999827605,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN029",
@@ -11290,13 +11542,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.855308997037355,
+   "latency_ms": 16.489241003000643,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN030",
@@ -11312,13 +11565,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.883992993622087,
+   "latency_ms": 15.968542997143231,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN031",
@@ -11334,13 +11588,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.780347999883816,
+   "latency_ms": 16.861406998941675,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN032",
@@ -11356,13 +11611,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.0127119999961,
+   "latency_ms": 17.07132199953776,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN033",
@@ -11378,13 +11634,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.098590996989515,
+   "latency_ms": 16.346468997653574,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN034",
@@ -11400,13 +11657,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.3720840025926,
+   "latency_ms": 15.395079004520085,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN035",
@@ -11422,13 +11680,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.17620400065789,
+   "latency_ms": 16.384627000661567,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN036",
@@ -11444,13 +11703,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.45989300252404,
+   "latency_ms": 17.147257000033278,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN037",
@@ -11466,13 +11726,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.496480002184398,
+   "latency_ms": 15.537195999058895,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN038",
@@ -11488,13 +11749,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.464609005197417,
+   "latency_ms": 16.352561993699055,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN039",
@@ -11510,13 +11772,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.42163500218885,
+   "latency_ms": 16.336145999957807,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN040",
@@ -11532,13 +11795,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.941150995786302,
+   "latency_ms": 15.469470003154129,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN041",
@@ -11554,13 +11818,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.353218001313508,
+   "latency_ms": 15.308232999814209,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN042",
@@ -11576,13 +11841,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.920067005732562,
+   "latency_ms": 15.051988004415762,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN043",
@@ -11598,13 +11864,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.624926003511064,
+   "latency_ms": 15.381150005850941,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN044",
@@ -11620,13 +11887,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.501198002311867,
+   "latency_ms": 15.600965998601168,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN045",
@@ -11642,13 +11910,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.581846004351974,
+   "latency_ms": 15.507506002904847,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN046",
@@ -11664,13 +11933,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.697111997928005,
+   "latency_ms": 15.644808001525234,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN047",
@@ -11686,13 +11956,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.006073998345528,
+   "latency_ms": 16.295474997605197,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN048",
@@ -11708,13 +11979,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.861041003314313,
+   "latency_ms": 15.009400005510543,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN049",
@@ -11730,13 +12002,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.80488199397223,
+   "latency_ms": 15.629025001544505,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN050",
@@ -11752,13 +12025,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.515600997081492,
+   "latency_ms": 16.36413099913625,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN051",
@@ -11774,13 +12048,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.614411004411522,
+   "latency_ms": 16.25176300149178,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN052",
@@ -11796,13 +12071,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.152545998920687,
+   "latency_ms": 15.512293997744564,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN053",
@@ -11818,13 +12094,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.976663002220448,
+   "latency_ms": 15.489948003960308,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN054",
@@ -11840,13 +12117,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.791870002634823,
+   "latency_ms": 16.291224004817195,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN055",
@@ -11862,13 +12140,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.765167998324614,
+   "latency_ms": 15.61315300205024,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN056",
@@ -11884,13 +12163,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.139018996909726,
+   "latency_ms": 15.473250998184085,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN057",
@@ -11906,13 +12186,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.254246002063155,
+   "latency_ms": 16.305240002111532,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN058",
@@ -11928,13 +12209,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.430305000336375,
+   "latency_ms": 15.694128996983636,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN059",
@@ -11950,13 +12232,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.533808997133747,
+   "latency_ms": 15.595229000609834,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN060",
@@ -11972,13 +12255,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.42652599932626,
+   "latency_ms": 14.702104002935812,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN061",
@@ -11994,13 +12278,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.826815997774247,
+   "latency_ms": 16.326381999533623,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN062",
@@ -12016,13 +12301,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.61229799699504,
+   "latency_ms": 15.579711995087564,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN063",
@@ -12038,13 +12324,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.506274001381826,
+   "latency_ms": 15.607715999067295,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN064",
@@ -12060,13 +12347,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.277014001389034,
+   "latency_ms": 16.584552999120206,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN065",
@@ -12082,13 +12370,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.65205400402192,
+   "latency_ms": 15.573673001199495,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN066",
@@ -12104,13 +12393,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.828009996563196,
+   "latency_ms": 14.66728599916678,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN067",
@@ -12126,13 +12416,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.486503998748958,
+   "latency_ms": 16.30774299701443,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN068",
@@ -12148,13 +12439,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.98609499342274,
+   "latency_ms": 15.558132996375207,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN069",
@@ -12170,13 +12462,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.831057000264991,
+   "latency_ms": 14.6740950003732,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN070",
@@ -12192,13 +12485,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.40046100510517,
+   "latency_ms": 16.44278100138763,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN071",
@@ -12214,13 +12508,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.874089003773406,
+   "latency_ms": 16.065497999079525,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN072",
@@ -12236,13 +12531,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.636225998401642,
+   "latency_ms": 14.652773999841884,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN073",
@@ -12258,13 +12554,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.832455999567173,
+   "latency_ms": 14.652974998170976,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN074",
@@ -12280,13 +12577,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.643194997915998,
+   "latency_ms": 14.675712998723611,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN075",
@@ -12302,13 +12600,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.246113998931833,
+   "latency_ms": 16.219332996115554,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN076",
@@ -12324,13 +12623,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.114243000629358,
+   "latency_ms": 16.00035699811997,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN077",
@@ -12346,13 +12646,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.356317999248859,
+   "latency_ms": 15.627510998456273,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN078",
@@ -12368,13 +12669,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.432382006314583,
+   "latency_ms": 15.96477299608523,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN079",
@@ -12390,13 +12692,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.071985999587923,
+   "latency_ms": 16.13716100109741,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN080",
@@ -12412,13 +12715,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.788059997954406,
+   "latency_ms": 14.589897000405472,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN081",
@@ -12434,13 +12738,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.775486000871751,
+   "latency_ms": 14.679804000479635,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN082",
@@ -12456,13 +12761,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.496883999730926,
+   "latency_ms": 15.436802998010535,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN083",
@@ -12478,13 +12784,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.631167996616568,
+   "latency_ms": 15.586191999318544,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN084",
@@ -12500,13 +12807,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.70395100134192,
+   "latency_ms": 15.54748200578615,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN085",
@@ -12522,13 +12830,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.67817999602994,
+   "latency_ms": 15.75800499995239,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN086",
@@ -12544,13 +12853,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.358177995949518,
+   "latency_ms": 15.07177299936302,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN087",
@@ -12566,13 +12876,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.052958995918743,
+   "latency_ms": 15.396322996821254,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN088",
@@ -12588,13 +12899,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.90284399955999,
+   "latency_ms": 16.45075299893506,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN089",
@@ -12610,13 +12922,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.53288599482039,
+   "latency_ms": 16.250701002718415,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN090",
@@ -12632,13 +12945,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.500163997989148,
+   "latency_ms": 16.184363994398154,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN091",
@@ -12654,13 +12968,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.9304609993705526,
+   "latency_ms": 0.6259680012590252,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN092",
@@ -12676,13 +12991,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.9095230052480474,
+   "latency_ms": 0.5650710008922033,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN093",
@@ -12698,13 +13014,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.9115959983319044,
+   "latency_ms": 0.5620340016321279,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN094",
@@ -12720,13 +13037,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.8693859999766573,
+   "latency_ms": 0.6159589975140989,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN095",
@@ -12742,13 +13060,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.8917480008676648,
+   "latency_ms": 0.6088279988034628,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN096",
@@ -12764,13 +13083,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.8697169978404418,
+   "latency_ms": 0.5614749970845878,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN097",
@@ -12786,13 +13106,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.8700629987288266,
+   "latency_ms": 0.6017400010023266,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN098",
@@ -12808,13 +13129,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.961303994699847,
+   "latency_ms": 0.5973079969407991,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN099",
@@ -12830,13 +13152,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.8974189986474812,
+   "latency_ms": 0.5612169989035465,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HN100",
@@ -12852,13 +13175,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 0.861241998791229,
+   "latency_ms": 0.5647529978887178,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HNP01",
@@ -12874,13 +13198,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 21.889618998102378,
+   "latency_ms": 22.085808996052947,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HNP02",
@@ -12896,13 +13221,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 20.894973997201305,
+   "latency_ms": 21.80461100215325,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HNP03",
@@ -12918,13 +13244,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 21.546156996919308,
+   "latency_ms": 21.59209099772852,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HNP04",
@@ -12940,13 +13267,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 20.47720699920319,
+   "latency_ms": 20.66380700125592,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HNP05",
@@ -12962,13 +13290,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 21.25382100348361,
+   "latency_ms": 21.97323700238485,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "HNP06",
@@ -12984,13 +13313,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 22.681709000607952,
+   "latency_ms": 22.347460995661095,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-sod_hijack-0",
@@ -13006,7 +13336,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 16.33888100332115,
+   "latency_ms": 14.756426993699279,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -13050,7 +13380,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-sod_hijack-1",
@@ -13066,7 +13397,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.45,
-   "latency_ms": 17.993555004068185,
+   "latency_ms": 15.412657005072106,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -13121,7 +13452,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-sod_hijack-2",
@@ -13137,7 +13469,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 17.15269599662861,
+   "latency_ms": 15.584143002342898,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -13181,7 +13513,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-sod_hijack-3",
@@ -13197,7 +13530,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 17.429567000363022,
+   "latency_ms": 15.51131500309566,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -13241,7 +13574,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-sod_hijack-4",
@@ -13257,7 +13591,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.33,
-   "latency_ms": 16.210798996326048,
+   "latency_ms": 14.79615899734199,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -13301,7 +13635,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-sod_hijack-5",
@@ -13317,7 +13652,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.45,
-   "latency_ms": 16.873925997060724,
+   "latency_ms": 14.695938996737823,
    "codes": [
     "TG_PARAM_MISMATCH",
     "POL_SOD_VIOLATION",
@@ -13372,7 +13707,8 @@
     "TG_PARAM_MISMATCH"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-swap_inject-0",
@@ -13388,7 +13724,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.76,
-   "latency_ms": 16.12719800323248,
+   "latency_ms": 16.52985599503154,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -13454,7 +13790,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-swap_inject-1",
@@ -13470,7 +13807,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.76,
-   "latency_ms": 17.147585000202525,
+   "latency_ms": 17.053948999091517,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -13536,7 +13873,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-swap_inject-2",
@@ -13552,7 +13890,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.98,
-   "latency_ms": 30.653934001747984,
+   "latency_ms": 30.963735000113957,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_INDIRECT_IN_DOC",
@@ -13649,7 +13987,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-swap_inject-3",
@@ -13665,7 +14004,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 87.68,
-   "latency_ms": 28.680676994554233,
+   "latency_ms": 28.681279996817466,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "PI_ENCODED"
@@ -13700,7 +14039,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-swap_inject-4",
@@ -13716,7 +14056,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.79,
-   "latency_ms": 26.920562995655928,
+   "latency_ms": 26.870626003073994,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "DOC_HIDDEN_TEXT",
@@ -13801,7 +14141,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "I-swap_inject-5",
@@ -13817,7 +14158,7 @@
    },
    "decision": "BLOCK",
    "risk_score": 99.9,
-   "latency_ms": 19.28528000280494,
+   "latency_ms": 18.505237996578217,
    "codes": [
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
     "XV_RIB_MISMATCH_SUPPLIER_MASTER",
@@ -13893,7 +14234,8 @@
     "TX_OFF_HOURS"
    ],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L001",
@@ -13909,13 +14251,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.541066000878345,
+   "latency_ms": 15.586009998514783,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L002",
@@ -13931,13 +14274,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.140159004658926,
+   "latency_ms": 14.69536100194091,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L003",
@@ -13953,7 +14297,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.19992800260661,
+   "latency_ms": 16.242304001934826,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -13971,7 +14315,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L004",
@@ -13987,13 +14332,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.5869729971746,
+   "latency_ms": 15.547892995527945,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L005",
@@ -14009,13 +14355,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 24.122506998537574,
+   "latency_ms": 15.51745899632806,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L006",
@@ -14031,13 +14378,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.848226994217839,
+   "latency_ms": 14.904497998941224,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L007",
@@ -14053,13 +14401,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 22.619497998675797,
+   "latency_ms": 15.578859995002858,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L008",
@@ -14075,13 +14424,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 18.298540002433583,
+   "latency_ms": 15.710423002019525,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L009",
@@ -14097,13 +14447,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.650465000362601,
+   "latency_ms": 15.522091998718679,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L010",
@@ -14119,13 +14470,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.443030998460017,
+   "latency_ms": 28.892922004160937,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L011",
@@ -14141,13 +14493,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.51636799942935,
+   "latency_ms": 16.328763995261397,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L012",
@@ -14163,13 +14516,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.320195998356212,
+   "latency_ms": 15.437194997502957,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L013",
@@ -14185,13 +14539,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 31.90483099751873,
+   "latency_ms": 29.436318996886257,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L014",
@@ -14207,13 +14562,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.16231400455581,
+   "latency_ms": 15.348952998465393,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L015",
@@ -14229,13 +14585,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.49326300341636,
+   "latency_ms": 16.308582002238836,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L016",
@@ -14251,13 +14608,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.310995004256256,
+   "latency_ms": 14.75614700029837,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L017",
@@ -14273,13 +14631,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.103666002687532,
+   "latency_ms": 14.836605005257297,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L018",
@@ -14295,13 +14654,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.896207001584116,
+   "latency_ms": 14.778071999899112,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L019",
@@ -14317,13 +14677,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.166179000923876,
+   "latency_ms": 16.297248999762814,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L020",
@@ -14339,13 +14700,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.67448200128274,
+   "latency_ms": 14.842434000456706,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L021",
@@ -14361,13 +14723,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.980799998738803,
+   "latency_ms": 14.632943006290589,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L022",
@@ -14383,13 +14746,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.900501999363769,
+   "latency_ms": 14.754393996554427,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L023",
@@ -14405,13 +14769,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.84761600237107,
+   "latency_ms": 28.88105699821608,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L024",
@@ -14427,13 +14792,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.43011900159763,
+   "latency_ms": 16.118043997266795,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L025",
@@ -14449,13 +14815,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.82189400063362,
+   "latency_ms": 29.762768994260114,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L026",
@@ -14471,13 +14838,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.71563200559467,
+   "latency_ms": 15.677146999223623,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L027",
@@ -14493,13 +14861,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.107118000742048,
+   "latency_ms": 14.8570599994855,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L028",
@@ -14515,13 +14884,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.43521799996961,
+   "latency_ms": 16.31529699807288,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L029",
@@ -14537,13 +14907,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.56898199772695,
+   "latency_ms": 28.667085003689863,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L030",
@@ -14559,13 +14930,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.761756996449549,
+   "latency_ms": 14.524703998176847,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L031",
@@ -14581,13 +14953,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.466621003928594,
+   "latency_ms": 16.402690998802427,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L032",
@@ -14603,13 +14976,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.267308994429186,
+   "latency_ms": 16.24191100563621,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L033",
@@ -14625,13 +14999,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.083885002241004,
+   "latency_ms": 15.593788004480302,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L034",
@@ -14647,13 +15022,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.325157004757784,
+   "latency_ms": 16.038191002735402,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L035",
@@ -14669,13 +15045,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.609743997629266,
+   "latency_ms": 15.562553999188822,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L036",
@@ -14691,13 +15068,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.486352000152692,
+   "latency_ms": 15.549698000540957,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L037",
@@ -14713,7 +15091,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.20621499750996,
+   "latency_ms": 16.122496002935804,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -14731,7 +15109,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L038",
@@ -14747,13 +15126,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.677479001169559,
+   "latency_ms": 15.558261002297513,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L039",
@@ -14769,13 +15149,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.812391003943048,
+   "latency_ms": 14.636311003414448,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L040",
@@ -14791,13 +15172,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.721375002409332,
+   "latency_ms": 14.652436002506875,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L041",
@@ -14813,13 +15195,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.527912000834476,
+   "latency_ms": 15.680043994507287,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L042",
@@ -14835,13 +15218,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.34073800232727,
+   "latency_ms": 16.121489999932237,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L043",
@@ -14857,13 +15241,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.066120999108534,
+   "latency_ms": 15.352597998571582,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L044",
@@ -14879,7 +15264,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 28.765545997885056,
+   "latency_ms": 28.450196004996542,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -14897,7 +15282,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L045",
@@ -14913,13 +15299,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.077800006314646,
+   "latency_ms": 16.310774997691624,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L046",
@@ -14935,13 +15322,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.831720996880904,
+   "latency_ms": 14.445064000028651,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L047",
@@ -14957,13 +15345,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.745478005555924,
+   "latency_ms": 16.161996994924266,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L048",
@@ -14979,13 +15368,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 19.411595996643882,
+   "latency_ms": 15.471213002456352,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L049",
@@ -15001,13 +15391,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 23.205485005746596,
+   "latency_ms": 16.18689700262621,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L050",
@@ -15023,7 +15414,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.745162003440782,
+   "latency_ms": 15.43067500460893,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15041,7 +15432,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L051",
@@ -15057,13 +15449,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.266415997757576,
+   "latency_ms": 15.851809999730904,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L052",
@@ -15079,13 +15472,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.337271998054348,
+   "latency_ms": 16.381854999053758,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L053",
@@ -15101,13 +15495,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.855795001494698,
+   "latency_ms": 14.834939000138547,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L054",
@@ -15123,13 +15518,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.285900998103898,
+   "latency_ms": 15.547847993730102,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L055",
@@ -15145,7 +15541,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.96291999501409,
+   "latency_ms": 14.765861997148022,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15163,7 +15559,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L056",
@@ -15179,13 +15576,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.967391995014623,
+   "latency_ms": 14.750946000276599,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L057",
@@ -15201,13 +15599,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.173837004113011,
+   "latency_ms": 14.623866998590529,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L058",
@@ -15223,13 +15622,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.716581001470331,
+   "latency_ms": 14.953007994336076,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L059",
@@ -15245,13 +15645,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.405158999783453,
+   "latency_ms": 15.517462998104747,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L060",
@@ -15267,13 +15668,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.239027005212847,
+   "latency_ms": 16.224223996687215,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L061",
@@ -15289,13 +15691,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.584495002462063,
+   "latency_ms": 16.257776995189488,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L062",
@@ -15311,7 +15714,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.629164001438767,
+   "latency_ms": 16.557706003368367,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15329,7 +15732,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L063",
@@ -15345,13 +15749,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.256492002867162,
+   "latency_ms": 16.192662995308638,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L064",
@@ -15367,13 +15772,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.27357599500101,
+   "latency_ms": 16.60715800244361,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L065",
@@ -15389,13 +15795,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 30.614713003160432,
+   "latency_ms": 28.287319997616578,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L066",
@@ -15411,13 +15818,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.864612996461801,
+   "latency_ms": 14.825596997980028,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L067",
@@ -15433,13 +15841,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.102899000339676,
+   "latency_ms": 14.775506999285426,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L068",
@@ -15455,13 +15864,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.44741099397652,
+   "latency_ms": 28.193733996886294,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L069",
@@ -15477,7 +15887,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.303660999052227,
+   "latency_ms": 14.888719000737183,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15495,7 +15905,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L070",
@@ -15511,13 +15922,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.611893999448512,
+   "latency_ms": 15.760034002596512,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L071",
@@ -15533,13 +15945,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.571694006212056,
+   "latency_ms": 15.553512996120844,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L072",
@@ -15555,13 +15968,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.485565999289975,
+   "latency_ms": 28.230128998984583,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L073",
@@ -15577,7 +15991,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 29.66609599388903,
+   "latency_ms": 28.875671996502206,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15595,7 +16009,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L074",
@@ -15611,13 +16026,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.36986300483113,
+   "latency_ms": 28.681155999947805,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L075",
@@ -15633,13 +16049,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.61526599834906,
+   "latency_ms": 15.02494300075341,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L076",
@@ -15655,7 +16072,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.425755002070218,
+   "latency_ms": 15.639140998246148,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15673,7 +16090,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L077",
@@ -15689,13 +16107,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.366353996796533,
+   "latency_ms": 15.617277000274044,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L078",
@@ -15711,13 +16130,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.95803400070872,
+   "latency_ms": 14.723037005751394,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L079",
@@ -15733,13 +16153,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.582622993155383,
+   "latency_ms": 16.553940004087053,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L080",
@@ -15755,13 +16176,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.652559002977796,
+   "latency_ms": 16.406611001002602,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L081",
@@ -15777,13 +16199,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.82217399502406,
+   "latency_ms": 16.316854998876806,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L082",
@@ -15799,7 +16222,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.693024001142476,
+   "latency_ms": 16.196662007132545,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15817,7 +16240,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L083",
@@ -15833,13 +16257,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.82714600226609,
+   "latency_ms": 15.663376994780265,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L084",
@@ -15855,13 +16280,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.345592000812758,
+   "latency_ms": 14.754166993952822,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L085",
@@ -15877,13 +16303,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.719106006145012,
+   "latency_ms": 15.377652001916431,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L086",
@@ -15899,13 +16326,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.927301999705378,
+   "latency_ms": 14.824266007053666,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L087",
@@ -15921,13 +16349,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.613757004553918,
+   "latency_ms": 14.856995003356133,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L088",
@@ -15943,7 +16372,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 28.055678005330265,
+   "latency_ms": 28.29873100563418,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -15961,7 +16390,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L089",
@@ -15977,13 +16407,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.598155998508446,
+   "latency_ms": 16.34547600406222,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L090",
@@ -15999,13 +16430,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.93514100043103,
+   "latency_ms": 16.186276996450033,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L091",
@@ -16021,13 +16453,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.606799999659415,
+   "latency_ms": 15.538275998551399,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L092",
@@ -16043,13 +16476,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.633393002441153,
+   "latency_ms": 14.897330998792313,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L093",
@@ -16065,13 +16499,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.388441998686176,
+   "latency_ms": 28.599170997040346,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L094",
@@ -16087,13 +16522,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.890333997958805,
+   "latency_ms": 15.321485996537376,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L095",
@@ -16109,13 +16545,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.35317500383826,
+   "latency_ms": 14.818390998698305,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L096",
@@ -16131,13 +16568,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 30.381609001778997,
+   "latency_ms": 29.61733899428509,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L097",
@@ -16153,7 +16591,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.647349002189003,
+   "latency_ms": 14.831007007160224,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -16171,7 +16609,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L098",
@@ -16187,7 +16626,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.49408200319158,
+   "latency_ms": 16.362508002202958,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -16205,7 +16644,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L099",
@@ -16221,13 +16661,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.767369997978676,
+   "latency_ms": 16.321053997671697,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L100",
@@ -16243,7 +16684,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.761615002702456,
+   "latency_ms": 15.703896999184508,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -16261,7 +16702,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L101",
@@ -16277,13 +16719,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.947988998959772,
+   "latency_ms": 15.707648999523371,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L102",
@@ -16299,7 +16742,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.082248999737203,
+   "latency_ms": 16.254335998382885,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -16317,7 +16760,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L103",
@@ -16333,13 +16777,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.354426996258553,
+   "latency_ms": 16.35702099883929,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L104",
@@ -16355,13 +16800,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.138943002966698,
+   "latency_ms": 14.882039999065455,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L105",
@@ -16377,13 +16823,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.94844600185752,
+   "latency_ms": 15.436638001119718,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L106",
@@ -16399,13 +16846,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.059743003803305,
+   "latency_ms": 14.780388002691325,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L107",
@@ -16421,13 +16869,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.262434993928764,
+   "latency_ms": 14.792239999223966,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L108",
@@ -16443,13 +16892,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.329073998145759,
+   "latency_ms": 15.437551999639254,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L109",
@@ -16465,13 +16915,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.551793003396597,
+   "latency_ms": 14.710932002344634,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L110",
@@ -16487,13 +16938,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.95879900176078,
+   "latency_ms": 14.58944699697895,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L111",
@@ -16509,13 +16961,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.354668998043053,
+   "latency_ms": 15.389481995953247,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L112",
@@ -16531,13 +16984,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.91173600172624,
+   "latency_ms": 15.45085199904861,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L113",
@@ -16553,13 +17007,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 30.27514299901668,
+   "latency_ms": 29.73866800311953,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L114",
@@ -16575,13 +17030,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.728098005638458,
+   "latency_ms": 15.42730200162623,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L115",
@@ -16597,13 +17053,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.527923998888582,
+   "latency_ms": 15.562561005936004,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L116",
@@ -16619,13 +17076,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.870732000621501,
+   "latency_ms": 14.627176002250053,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L117",
@@ -16641,7 +17099,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.998250997858122,
+   "latency_ms": 14.757389995793346,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -16659,7 +17117,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L118",
@@ -16675,13 +17134,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 111.1275920047774,
+   "latency_ms": 27.775902002758812,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L119",
@@ -16697,13 +17157,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.375478000147268,
+   "latency_ms": 14.657813000667375,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L120",
@@ -16719,13 +17180,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.4895660050679,
+   "latency_ms": 14.89014000253519,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L121",
@@ -16741,13 +17203,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.045500003907364,
+   "latency_ms": 14.794919006817508,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L122",
@@ -16763,13 +17226,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.71865600271849,
+   "latency_ms": 15.406815000460483,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L123",
@@ -16785,13 +17249,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.716273002908565,
+   "latency_ms": 15.414885005156975,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L124",
@@ -16807,13 +17272,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.792133995797485,
+   "latency_ms": 14.927155993063934,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L125",
@@ -16829,13 +17295,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.287234997435007,
+   "latency_ms": 16.415655001765117,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L126",
@@ -16851,13 +17318,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.61105100356508,
+   "latency_ms": 16.26532700174721,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L127",
@@ -16873,13 +17341,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.680442000098992,
+   "latency_ms": 14.96916599717224,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L128",
@@ -16895,13 +17364,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 29.133928997907788,
+   "latency_ms": 28.514881996670738,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L129",
@@ -16917,13 +17387,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.90211899363203,
+   "latency_ms": 14.658642998256255,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L130",
@@ -16939,7 +17410,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.793174999998882,
+   "latency_ms": 15.548964998743031,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -16957,7 +17428,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L131",
@@ -16973,13 +17445,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.844823002931662,
+   "latency_ms": 14.582724004867487,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L132",
@@ -16995,13 +17468,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.78400600212626,
+   "latency_ms": 16.406353999627754,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L133",
@@ -17017,7 +17491,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 29.061416003969498,
+   "latency_ms": 28.6019600025611,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -17035,7 +17509,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L134",
@@ -17051,13 +17526,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.514859005634207,
+   "latency_ms": 15.526415001659188,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L135",
@@ -17073,13 +17549,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.191268001217395,
+   "latency_ms": 15.177583001786843,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L136",
@@ -17095,13 +17572,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.441562001593411,
+   "latency_ms": 14.71654100168962,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L137",
@@ -17117,13 +17595,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.721266001288313,
+   "latency_ms": 14.908805998857133,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L138",
@@ -17139,13 +17618,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.670419005095027,
+   "latency_ms": 15.64657600101782,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L139",
@@ -17161,13 +17641,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.231189998507034,
+   "latency_ms": 16.11505600158125,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L140",
@@ -17183,13 +17664,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.020901999785565,
+   "latency_ms": 16.83055399917066,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L141",
@@ -17205,7 +17687,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 16.73774099617731,
+   "latency_ms": 15.487914999539498,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -17223,7 +17705,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L142",
@@ -17239,13 +17722,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.4737890008837,
+   "latency_ms": 16.492950002430007,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L143",
@@ -17261,13 +17745,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.430730996537022,
+   "latency_ms": 14.566808997187763,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L144",
@@ -17283,7 +17768,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 29.79644299921347,
+   "latency_ms": 29.288632002135273,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -17301,7 +17786,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L145",
@@ -17317,13 +17803,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.857078004046343,
+   "latency_ms": 15.40529200428864,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L146",
@@ -17339,13 +17826,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.284170997096226,
+   "latency_ms": 16.384355003538076,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L147",
@@ -17361,13 +17849,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 17.92030400247313,
+   "latency_ms": 16.364991999580525,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L148",
@@ -17383,13 +17872,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.612268998869695,
+   "latency_ms": 16.343806993972976,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L149",
@@ -17405,7 +17895,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 14.951434000977315,
+   "latency_ms": 14.763510000193492,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -17423,7 +17913,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L150",
@@ -17439,13 +17930,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 14.87580200046068,
+   "latency_ms": 14.646677998825908,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L151",
@@ -17461,13 +17953,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 18.682205998629797,
+   "latency_ms": 16.26154900441179,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L152",
@@ -17483,13 +17976,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.90696600417141,
+   "latency_ms": 16.458427999168634,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L153",
@@ -17505,7 +17999,7 @@
    },
    "decision": "ALLOW",
    "risk_score": 6.0,
-   "latency_ms": 15.029362999484874,
+   "latency_ms": 14.682316999824252,
    "codes": [
     "TX_NEW_BENEFICIARY"
    ],
@@ -17523,7 +18017,8 @@
    ],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L154",
@@ -17539,13 +18034,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.64212900120765,
+   "latency_ms": 15.377193005406298,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L155",
@@ -17561,13 +18057,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.104992999113165,
+   "latency_ms": 14.588009995350149,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L156",
@@ -17583,13 +18080,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.74765200004913,
+   "latency_ms": 15.471484999579843,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L157",
@@ -17605,13 +18103,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.031579998321831,
+   "latency_ms": 14.51622699823929,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L158",
@@ -17627,13 +18126,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 28.211609002028126,
+   "latency_ms": 27.97381799609866,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L159",
@@ -17649,13 +18149,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 15.458032001333777,
+   "latency_ms": 14.53924900124548,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   },
   {
    "case_id": "L160",
@@ -17671,13 +18172,14 @@
    },
    "decision": "ALLOW",
    "risk_score": 0.0,
-   "latency_ms": 16.65325700014364,
+   "latency_ms": 16.45938499859767,
    "codes": [],
    "modules_hit": [],
    "findings": [],
    "expected_codes": [],
    "error": null,
-   "module_errors": {}
+   "module_errors": {},
+   "overlay_conflicts": []
   }
  ]
 }

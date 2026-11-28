@@ -14,5 +14,15 @@
   "lock_sha256": "6634ec2c3deb98afc56c507f15c0b159e1aca4e81be4af70cb5c265f779195db",
   "note": "amendment before any unseen run: added test_master.json (supplier master missing at first seal); no evaluation had been run",
   "git": "2a7494a"
+ },
+ {
+  "event": "rule-change",
+  "ts": "2026-11-28T22:37:23+00:00",
+  "rule": "max 2 SCORED unseen runs; a run that aborts before producing any prediction does not count (register_unseen_run records status started/aborted/scored)",
+  "reason": "run 1 aborted during store seeding before any case was assessed; no detector output was produced or observed",
+  "applies_to": "unseen run 1 is marked aborted (0 predictions, IntegrityError, see eval/results/unseen_run1_incident.md); its log entry was not deleted or rewritten, only given a status",
+  "sealed_data_changed": false,
+  "lock_sha256": "6634ec2c3deb98afc56c507f15c0b159e1aca4e81be4af70cb5c265f779195db",
+  "git": "3c29381 (parent); the change itself is committed as 'eval: overlay merge in seeding; scored-run cap; dry-run validation'"
  }
 ]
