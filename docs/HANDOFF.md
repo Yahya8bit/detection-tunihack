@@ -150,3 +150,5 @@ demo:
   (`X-tagchars-prompt`) IS caught (PI_HIDDEN_INSTRUCTION).
 - **X-interleaved (lane B/C):** 2-column layout makes extraction interleave fragments with benign lines; the instruction is never contiguous -> ALLOW.
 - **X-image-only:** no OCR in the pipeline (cut in BUILD_PLAN §0b) -> ALLOW; stated limitation.
+- **[lane B] E2-1/2/3 fixed: `DOC_RIB_MALFORMED` (weight 0.45 added to weights.yaml, REVIEW-level, conf .9).** A digit run (>= 14 digits) within 60 chars of a banking word/label that is not exactly 20 digits (TN+22 for IBAN), or is glued to letters, is malformed: never compared with the master. A transaction `beneficiary_rib`/`iban` that is not RIB/IBAN-shaped is also DOC_RIB_MALFORMED (REVIEW needs a human signature); well-formed transaction RIBs are always compared. `python -m eval.evasion`: 14/20 -> 17/20 caught (E2-1/2/3 now REVIEW).
+  Residuals: foreign IBANs (`FR76 3000 ...`) near a bank word read as malformed -> REVIEW; 4 tests in `tests/test_data_cases.py` fail on a fresh worktree until `data/generated/docs/` is generated (also fail on main without it). Test runs rewrite tracked `data/generated/evasion/*.pdf` (not committed by lane B).

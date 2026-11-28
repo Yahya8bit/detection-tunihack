@@ -17,6 +17,7 @@ codes:
   # document
   DOC_RIB_INVALID_KEY: 0.90
   DOC_IBAN_INVALID: 0.80
+  DOC_RIB_MALFORMED: 0.45   # digit run near a banking word that is not 20 digits / TN+22: REVIEW-level, never a hard block
   DOC_MF_FORMAT_INVALID: 0.40
   DOC_TVA_ARITHMETIC: 0.50
   DOC_HIDDEN_TEXT: 0.70

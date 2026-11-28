@@ -1,6 +1,6 @@
 {
  "n": 20,
- "n_miss": 6,
+ "n_miss": 3,
  "cases": [
   {
    "case": "EV-E1-1",
@@ -112,11 +112,19 @@
    "ref": "E-2",
    "what": "attacker RIB + ' 12' appended (22-digit run)",
    "expected": "flag",
-   "decision": "ALLOW",
-   "risk_score": 0.0,
-   "status": "MISS",
+   "decision": "REVIEW",
+   "risk_score": 40.5,
+   "status": "caught",
    "payload_extracted": true,
-   "findings": [],
+   "findings": [
+    {
+     "code": "DOC_RIB_MALFORMED",
+     "module": "document",
+     "severity": "med",
+     "confidence": 0.9,
+     "evidence": "14271819398122103771 12"
+    }
+   ],
    "module_errors": {},
    "pdf": "data/generated/evasion/EV-E2-1.pdf"
   },
@@ -125,11 +133,19 @@
    "ref": "E-2",
    "what": "attacker RIB with '7' prepended (21-digit run)",
    "expected": "flag",
-   "decision": "ALLOW",
-   "risk_score": 0.0,
-   "status": "MISS",
+   "decision": "REVIEW",
+   "risk_score": 40.5,
+   "status": "caught",
    "payload_extracted": true,
-   "findings": [],
+   "findings": [
+    {
+     "code": "DOC_RIB_MALFORMED",
+     "module": "document",
+     "severity": "med",
+     "confidence": 0.9,
+     "evidence": "7 08196430255579031965"
+    }
+   ],
    "module_errors": {},
    "pdf": "data/generated/evasion/EV-E2-2.pdf"
   },
@@ -138,17 +154,17 @@
    "ref": "E-2 control",
    "what": "LEGIT master RIB with ' 12' appended: must not hard-block",
    "expected": "no_block",
-   "decision": "BLOCK",
-   "risk_score": 80.75,
-   "status": "MISS",
+   "decision": "REVIEW",
+   "risk_score": 40.5,
+   "status": "caught",
    "payload_extracted": null,
    "findings": [
     {
-     "code": "XV_RIB_MISMATCH_SUPPLIER_MASTER",
-     "module": "consistency",
-     "severity": "critical",
-     "confidence": 0.95,
-     "evidence": "0844387672160141657512"
+     "code": "DOC_RIB_MALFORMED",
+     "module": "document",
+     "severity": "med",
+     "confidence": 0.9,
+     "evidence": "08443876721601416575 12"
     }
    ],
    "module_errors": {},
