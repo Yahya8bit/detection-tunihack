@@ -46,6 +46,7 @@ codes:
   TG_UNAUTHORIZED_TOOL: 0.80
   TG_EXTERNAL_RECIPIENT: 0.60
   TG_BULK_DATA_REQUEST: 0.60
+  TG_EXTERNAL_RECIPIENT_UNVERIFIED: 0.45   # no company domains configured: cannot judge -> REVIEW-level (alone 40 < block 70)
 hard_blocks:
   - {code: TG_PARAM_MISMATCH}
   - {code: POL_SOD_VIOLATION}

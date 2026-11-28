@@ -105,3 +105,15 @@ def scan(text: str, embedder=embed) -> list[tuple[int, int, float]]:
     except Exception:  # noqa: BLE001  embedding model unavailable -> stage 2 off, never crash a detector
         return []
     return [(a, b, p) for (a, b), p in zip(spans, probs, strict=True) if p >= m["threshold"]]
+
+
+def warmup() -> bool:
+    """Load the trained LR and the embedding model and run one encode (bypassing the disk cache) so the first
+    assess call doesn't pay the ~1.3 s model load. Never raises; False = stage 2 unavailable."""
+    try:
+        if load_model() is None:
+            return False
+        _encoder().encode(["query: warm-up"], show_progress_bar=False)
+        return True
+    except Exception:  # noqa: BLE001
+        return False

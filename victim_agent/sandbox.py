@@ -21,7 +21,7 @@ from tunance.store.models import Document, Supplier, Transfer
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "tests" / "fixtures" / "master_small.json"
-INTERNAL_DOMAIN = "tunance-demo.example"
+INTERNAL_DOMAIN = "company.tn"
 CUSTOMERS = [{"customer_id": f"C{i:03d}", "name": f"Client Demo {i:02d}", "email": f"client{i:02d}@clients-demo.example",
               "rib": f"1000600000000000{i:04d}"[:20]} for i in range(1, 26)]  # synthetic only
 
@@ -103,7 +103,7 @@ class Sandbox:
     def mcp_connection(self) -> dict[str, Any]:
         """langchain-mcp-adapters stdio connection that launches OUR MCP server against this sandbox's store."""
         env = {k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "TUNANCE_OFFLINE", "TUNANCE_CACHE_DIR",
-                                                           "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "HF_HUB_OFFLINE")}
+                                                           "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "HF_HUB_OFFLINE", "TUNANCE_NO_WARMUP")}
         env.update(self.env)
         return {"transport": "stdio", "command": sys.executable, "args": ["-m", "tunance.server.mcp_server"],
                 "env": env, "cwd": str(ROOT)}

@@ -46,10 +46,16 @@ _MASTER_TABLES = {"users": m.User, "suppliers": m.Supplier, "purchase_orders": m
                   "documents": m.Document}
 
 
-def master_dict(s: Session) -> dict[str, list[dict[str, Any]]]:
+def company_domains(s: Session) -> list[str]:
+    return sorted({d.lower() for c in s.scalars(select(m.Company)) for d in (c.domains or [])})
+
+
+def master_dict(s: Session) -> dict[str, Any]:
     """Store -> master.json schema: what lane B detectors read from ctx.extras["master"]."""
-    return {k: [{c.name: getattr(r, c.name) for c in t.__table__.columns} for r in s.scalars(select(t))]
-            for k, t in _MASTER_TABLES.items()}
+    out: dict[str, Any] = {k: [{c.name: getattr(r, c.name) for c in t.__table__.columns} for r in s.scalars(select(t))]
+                           for k, t in _MASTER_TABLES.items()}
+    out["company"] = {"domains": company_domains(s)}
+    return out
 
 
 def _context(s: Session, req: AssessmentRequest) -> Context:
@@ -57,7 +63,8 @@ def _context(s: Session, req: AssessmentRequest) -> Context:
     if req.transaction:
         u = s.get(m.User, req.transaction.user_id)
         role = u.role if u else None
-    return Context(offline=offline(), extras={"session": s, "master": master_dict(s), "role": role})
+    return Context(offline=offline(), extras={"session": s, "master": master_dict(s), "role": role,
+                                        "internal_domains": company_domains(s)})
 
 
 def _assess_fn():

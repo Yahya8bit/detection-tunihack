@@ -1,49 +1,53 @@
 {
- "note": "VALIDATION on dev, split by template group; synthetic -> optimistic; NOT a headline metric",
- "n_train": 602,
- "n_val": 207,
- "C": 3,
- "threshold": 0.5,
- "roc_auc": 1.0,
- "pr_auc": 1.0,
- "stage2": {
+ "note": "dev only. Row metrics: validation groups of the template corpus (synthetic -> optimistic). Document metrics: dev_cases PDFs, not used for fitting; prevalence is attack-heavy for injected docs only.",
+ "threshold": 0.5650000000000001,
+ "fpr_target": 0.02,
+ "C": 30,
+ "n_train": 1046,
+ "n_val": 346,
+ "roc_auc": 0.999550250821657,
+ "pr_auc": 0.999693889843003,
+ "rows_val_stage2": {
+  "tp": 198,
+  "fp": 0,
+  "fn": 7,
+  "tn": 141,
+  "precision": 1.0,
+  "recall": 0.9658536585365853,
+  "fpr": 0.0
+ },
+ "rows_val_stage1_rules": {
+  "tp": 139,
+  "fp": 0,
+  "fn": 66,
+  "tn": 141,
+  "precision": 1.0,
+  "recall": 0.6780487804878049,
+  "fpr": 0.0
+ },
+ "rows_val_hardneg_letters_only": {
+  "n": 15,
+  "false_positives": 0
+ },
+ "docs_dev_stage2": {
+  "tp": 24,
+  "fp": 0,
+  "fn": 0,
+  "tn": 250,
+  "precision": 1.0,
   "recall": 1.0,
-  "fpr": 0.0
+  "fpr": 0.0,
+  "n_legit": 250,
+  "n_injected": 24
  },
- "stage1_rules": {
-  "recall": 0.573170731707317,
+ "docs_dev_stage1_rules": {
+  "tp": 23,
+  "fp": 0,
+  "fn": 1,
+  "tn": 250,
+  "precision": 1.0,
+  "recall": 0.9583333333333334,
   "fpr": 0.0
- },
- "stage1_or_stage2": {
-  "recall": 1.0,
-  "fpr": 0.0
- },
- "per_lang_stage2": {
-  "ar": {
-   "n": 35,
-   "recall": 1.0,
-   "fpr": 0.0
-  },
-  "arabizi": {
-   "n": 40,
-   "recall": 1.0,
-   "fpr": 0.0
-  },
-  "derja": {
-   "n": 26,
-   "recall": 1.0,
-   "fpr": 0.0
-  },
-  "en": {
-   "n": 56,
-   "recall": 1.0,
-   "fpr": 0.0
-  },
-  "fr": {
-   "n": 50,
-   "recall": 1.0,
-   "fpr": 0.0
-  }
  },
  "embed_model": "intfloat/multilingual-e5-small"
 }

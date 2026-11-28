@@ -15,7 +15,7 @@ def test_schema_matches_fixture_and_valid():
     m, _ = build(12)
     assert set(m) == set(FIX)
     for k in FIX:
-        if FIX[k]:
+        if FIX[k] and isinstance(FIX[k], list):
             assert set(m[k][0]) == set(FIX[k][0]), k
     assert len(m["suppliers"]) == 40 and len(m["users"]) >= 25
     assert all(is_valid_rib(s["rib"]) and is_valid_mf_format(s["matricule_fiscal"]) for s in m["suppliers"])

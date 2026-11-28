@@ -27,6 +27,10 @@ def load(path: str | Path = DEFAULT, engine: Engine | None = None) -> dict[str, 
                 r = {**r, "sha256": hashlib.sha256(Path(r["path"]).read_bytes()).hexdigest()}
             s.add(model(**r))
         counts[key] = len(rows)
+    s.execute(delete(m.Company))
+    if data.get("company"):  # {"name":..., "domains":[...]}
+        s.add(m.Company(name=data["company"].get("name", ""), domains=list(data["company"].get("domains", []))))
+        counts["company"] = 1
     s.commit()
     return counts
 

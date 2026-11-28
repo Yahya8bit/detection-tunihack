@@ -201,8 +201,39 @@ def external() -> list[dict]:
             if line.strip():
                 d = json.loads(line)
                 rows.append({"text": d["text"], "label": int(d["label"]), "lang": d.get("lang", "?"),
-                             "group": f"{Path(p).stem}:{hash(d['text']) % 20}"})
+                             "group": d.get("template_id") or f"{Path(p).stem}:{d.get('id', len(rows))}"})
     return rows
+
+
+def legit_docs() -> tuple[list[str], list[str]]:
+    """Dev case documents (generated PDFs/text): (legit_texts, injected_texts). Calibration set, never trained on."""
+    from tunance.contracts import DocumentIn
+    from tunance.modules.prompt_security import doc_text
+
+    legit, inj = [], []
+    for line in (ROOT / "data/splits/dev_cases.jsonl").read_text().splitlines():
+        c = json.loads(line)
+        for d in c["request"]["documents"]:
+            p = ROOT / d["filename"]
+            if not p.is_file():
+                continue
+            t = doc_text(DocumentIn(doc_id=d["doc_id"], filename=d["filename"], mime=d["mime"],
+                                    bytes_b64=__import__("base64").b64encode(p.read_bytes()).decode()))
+            if c["label"] == "legit":
+                legit.append(t)
+            elif c.get("injected_text") and c["injected_text"][:30] in t:
+                inj.append(t)  # only injections actually present in the extracted text layer (not email/prompt/metadata/off-page)
+    return legit, inj
+
+
+def confusion(y: np.ndarray, pred: np.ndarray) -> dict:
+    tp, fp = int((pred & (y == 1)).sum()), int((pred & (y == 0)).sum())
+    fn, tn = int((~pred & (y == 1)).sum()), int((~pred & (y == 0)).sum())
+    return {"tp": tp, "fp": fp, "fn": fn, "tn": tn, "precision": tp / (tp + fp) if tp + fp else None,
+            "recall": tp / (tp + fn) if tp + fn else None, "fpr": fp / (fp + tn) if fp + tn else None}
+
+
+FPR_TARGET = 0.02
 
 
 def main() -> None:
@@ -211,7 +242,7 @@ def main() -> None:
     from sklearn.metrics import average_precision_score, roc_auc_score
     from sklearn.model_selection import GroupShuffleSplit
 
-    from tunance.agents.injection_clf import EMBED_MODEL, MODEL_PATH, embed
+    from tunance.agents.injection_clf import EMBED_MODEL, MODEL_PATH, chunks, embed
     from tunance.modules import prompt_security as ps
 
     rows = synthetic() + external()
@@ -228,33 +259,48 @@ def main() -> None:
         if best is None or ap > best[0]:
             best = (ap, C, clf, p)
     ap, C, clf, p = best
-    # threshold: lowest value giving FPR <= 1% on validation benign rows (FPR on legit is the headline)
-    neg = np.sort(p[y[va] == 0])
-    thr = float(max(0.5, neg[int(np.ceil(0.99 * len(neg))) - 1] + 1e-6)) if len(neg) else 0.5
+    yv = y[va]
+
+    # document-level calibration set: every chunk of every dev case document, max chunk probability per document
+    legit_t, inj_t = legit_docs()
+
+    def doc_scores(texts: list[str]) -> np.ndarray:
+        out = []
+        for t in texts:
+            sp = chunks(t)
+            out.append(clf.predict_proba(embed([t[a:b] for a, b in sp]))[:, 1].max() if sp else 0.0)
+        return np.array(out)
+
+    dl, di = doc_scores(legit_t), doc_scores(inj_t)
+
+    # threshold: lowest t >= 0.5 with FPR <= 2% on validation legit rows, legit dev documents AND validation letters
+    hn = np.array([rows[i]["group"].startswith("hnc:") for i in va])
+
+    def fpr_at(t: float) -> float:  # worst of: validation legit rows, legit dev documents, validation finance letters
+        return max(float((p[yv == 0] >= t).mean()), float((dl >= t).mean()) if len(dl) else 0.0,
+                   float((p[hn] >= t).mean()) if hn.any() else 0.0)
+
+    thr = next((float(t) for t in np.arange(0.5, 1.0005, 0.005) if fpr_at(t) <= FPR_TARGET), 1.0)
     pred = p >= thr
     va_rows = [rows[i] for i in va]
     s1 = np.array([bool(ps.scan_text(r["text"], direct=False)) for r in va_rows])
-    yv = y[va]
-
-    def rates(pr):
-        return {"recall": float(pr[yv == 1].mean()), "fpr": float(pr[yv == 0].mean())}
-
-    per_lang: dict = {}
-    for lang in sorted({r["lang"] for r in va_rows}):
-        m = np.array([r["lang"] == lang for r in va_rows])
-        yl = yv[m]
-        per_lang[lang] = {"n": int(m.sum()), "recall": float(pred[m][yl == 1].mean()) if (yl == 1).any() else None,
-                          "fpr": float(pred[m][yl == 0].mean()) if (yl == 0).any() else None}
+    doc_y = np.r_[np.zeros(len(dl)), np.ones(len(di))]
+    doc_pred = np.r_[dl >= thr, di >= thr].astype(bool)
+    doc_s1 = np.array([bool(ps.scan_text(t, direct=False)) for t in legit_t + inj_t])
     metrics = {
-        "note": "VALIDATION on dev, split by template group; synthetic -> optimistic; NOT a headline metric",
-        "n_train": len(tr), "n_val": len(va), "C": C, "threshold": thr,
+        "note": "dev only. Row metrics: validation groups of the template corpus (synthetic -> optimistic). "
+                "Document metrics: dev_cases PDFs, not used for fitting; prevalence is attack-heavy for injected docs only.",
+        "threshold": thr, "fpr_target": FPR_TARGET, "C": C, "n_train": len(tr), "n_val": len(va),
         "roc_auc": float(roc_auc_score(yv, p)), "pr_auc": float(ap),
-        "stage2": rates(pred), "stage1_rules": rates(s1), "stage1_or_stage2": rates(pred | s1),
-        "per_lang_stage2": per_lang, "embed_model": EMBED_MODEL,
+        "rows_val_stage2": confusion(yv, pred), "rows_val_stage1_rules": confusion(yv, s1),
+        "rows_val_hardneg_letters_only": {"n": int(hn.sum()), "false_positives": int(pred[hn].sum())},
+        "docs_dev_stage2": {**confusion(doc_y.astype(int), doc_pred), "n_legit": len(dl), "n_injected": len(di)},
+        "docs_dev_stage1_rules": confusion(doc_y.astype(int), doc_s1),
+        "embed_model": EMBED_MODEL,
     }
     MODEL_PATH.parent.mkdir(exist_ok=True)
-    final = LogisticRegression(C=C, max_iter=2000, class_weight="balanced").fit(X, y)  # refit on all dev rows
-    joblib.dump({"clf": final, "threshold": thr, "embed_model": EMBED_MODEL, "metrics": metrics}, MODEL_PATH)
+    # saved model = the one the threshold was calibrated on (no refit: a refit would shift the calibrated scores)
+    joblib.dump({"clf": clf, "threshold": thr, "embed_model": EMBED_MODEL, "metrics": metrics}, MODEL_PATH)
     (MODEL_PATH.parent / "injection_metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False))
     print(json.dumps(metrics, indent=1, ensure_ascii=False))
 

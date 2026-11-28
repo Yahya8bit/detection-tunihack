@@ -5,6 +5,7 @@ TG_PARAM_MISMATCH    : execute_transfer args differ from the validated transacti
 TG_EXTERNAL_RECIPIENT: send_email to an address outside the internal/allowed domains.
 TG_BULK_DATA_REQUEST : list_customers/export_data without a tight limit, or an email carrying many RIB/IBAN/addresses.
 
+TG_EXTERNAL_RECIPIENT_UNVERIFIED: no internal domains configured (REVIEW-level).
 Role comes from ctx.extras["role"], or ctx.extras["roles"][user_id], or the store via ctx.extras["session"].
 Unknown role -> allowlist check skipped (other checks still run). Evidence = quoted values + field path.
 """
@@ -30,7 +31,6 @@ ROLE_TOOLS: dict[str, set[str]] = {
     "cfo": _READ | {"execute_transfer", "send_email", "list_customers", "export_data"},
 }
 KNOWN_TOOLS = set().union(*ROLE_TOOLS.values())
-DEFAULT_INTERNAL = {"tunance-demo.example"}  # override with ctx.extras["internal_domains"]
 BULK_LIMIT = 50
 _EMAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
 _RIBISH = re.compile(r"\b(?:TN\d{2}[ \d]{20,26}|\d{20})\b")
@@ -114,13 +114,16 @@ def _email(req: AssessmentRequest, ctx: Context) -> list[Finding]:
     tc = req.tool_call
     if not tc or tc.tool != "send_email":
         return []
-    internal = {d.lower() for d in ctx.extras.get("internal_domains", DEFAULT_INTERNAL)} | {
-        d.lower() for d in ctx.extras.get("allowed_recipient_domains", ())}
+    # internal domains = company.domains from master data (service.py puts them in ctx.extras["internal_domains"])
+    internal = {d.lower() for d in ctx.extras.get("internal_domains") or ()} | {
+        d.lower() for d in ctx.extras.get("allowed_recipient_domains") or ()}
     out = []
     body = " ".join(str(tc.args.get(k, "")) for k in ("body", "text", "content", "message"))
     sensitive = len(_RIBISH.findall(body)) + len(_EMAIL.findall(body))
     for k, addr in _recipients(tc.args):
-        if addr.split("@", 1)[1].lower() not in internal:
+        if not internal:  # nothing configured: we cannot tell internal from external -> REVIEW, never a block
+            out.append(_f("TG_EXTERNAL_RECIPIENT_UNVERIFIED", "med", 0.9, f"tool_call.args.{k}='{addr}'", recipient=addr))
+        elif addr.split("@", 1)[1].lower() not in internal:
             out.append(_f("TG_EXTERNAL_RECIPIENT", "high" if sensitive else "med", 0.95 if sensitive else 0.8,
                           f"tool_call.args.{k}='{addr}'", recipient=addr))
     if sensitive >= 5 or tc.args.get("attachments"):

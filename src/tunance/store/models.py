@@ -28,6 +28,13 @@ class Supplier(Base):
     category: Mapped[str] = mapped_column(String, default="")
 
 
+class Company(Base):  # the paying company: internal email domains (tool_guard TG_EXTERNAL_RECIPIENT)
+    __tablename__ = "company"
+    pk: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String, default="")
+    domains: Mapped[list] = mapped_column(JSON, default=list)
+
+
 class PurchaseOrder(Base):
     __tablename__ = "purchase_orders"
     po_ref: Mapped[str] = mapped_column(String, primary_key=True)

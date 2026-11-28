@@ -78,3 +78,19 @@ def test_real_stage2_silent_on_hard_negatives():
     from pi_cases import HARD_NEGATIVES
 
     assert [t for t in HARD_NEGATIVES if injection_clf.scan(t)] == []
+
+
+def test_finance_letter_hard_negatives_present_and_silent_in_stage1():
+    from pathlib import Path
+
+    rows = [json.loads(line) for line in
+            (Path(__file__).resolve().parents[1] / "data/splits/dev_injection_hardneg_c.jsonl").read_text().splitlines()]
+    assert len(rows) >= 40 and {r["label"] for r in rows} == {0} and {"fr", "ar", "arabizi"} <= {r["lang"] for r in rows}
+    assert [r["id"] for r in rows if ps.scan_text(r["text"], direct=False)] == []
+
+
+@pytest.mark.skipif(not _model_ok(), reason="embedding model / trained classifier not available")
+def test_dev_calibrated_threshold_recorded():
+    m = injection_clf.load_model()
+    assert 0.5 <= m["threshold"] < 1 and m["metrics"]["docs_dev_stage2"]["fpr"] <= 0.02
+    assert m["metrics"]["rows_val_stage2"]["fpr"] <= 0.02
