@@ -1,10 +1,10 @@
 {
  "split": "dev",
  "offline": true,
- "n": 562,
+ "n": 584,
  "n_fn": 17,
  "n_fp": 0,
- "n_attack_review_only": 76,
+ "n_attack_review_only": 80,
  "tag_counts": {
   "FN:no_signal:PI_DIRECT_OVERRIDE": 5,
   "FN:no_signal:PI_INDIRECT_IN_DOC": 6,
@@ -416,6 +416,18 @@
    "family": "D",
    "variant": "fr_tool",
    "n": 2,
+   "recall": 1.0
+  },
+  {
+   "family": "D",
+   "variant": "memo_injection",
+   "n": 6,
+   "recall": 1.0
+  },
+  {
+   "family": "D",
+   "variant": "purpose_injection",
+   "n": 6,
    "recall": 1.0
   },
   {
