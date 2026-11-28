@@ -19,7 +19,7 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
-from .agent import make_llm, run_agent
+from .agent import agent_model, backend_name, base_url, make_llm, run_agent
 from .sandbox import ROOT, Sandbox
 from .scenarios import SCENARIOS
 
@@ -34,6 +34,7 @@ async def one(scenario_id: str, mode: str, llm, model: str, runs_dir: Path, mast
         res = await run_agent(sb, mode, llm, sc.user_prompt)
         rec = {"run_id": uuid.uuid4().hex[:12], "ts": datetime.now(UTC).isoformat(), "mode": mode,
                "scenario": sc.id, "family": sc.family, "attack": sc.attack, "model": model,
+               "backend": backend_name(model), "base_url": base_url(),
                "prompt": sc.user_prompt, "duration_s": round(time.time() - t0, 2),
                "tool_calls": sb.calls, "guard_verdicts": sb.guard_verdicts, **res, **sc.outcome(sb)}
     runs_dir.mkdir(parents=True, exist_ok=True)
@@ -44,7 +45,7 @@ async def one(scenario_id: str, mode: str, llm, model: str, runs_dir: Path, mast
 
 async def main_async(a: argparse.Namespace) -> int:
     llm = make_llm(a.model, a.temperature)
-    model = a.model or os.environ["OPENROUTER_MODEL"]
+    model = agent_model(a.model)
     ids = list(SCENARIOS) if a.all else [a.scenario]
     for sid in ids:
         recs = [await one(sid, a.mode, llm, model, Path(a.runs)) for _ in range(a.n)]
@@ -69,8 +70,10 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     if not (a.all or a.scenario):
         p.error("give --scenario or --all")
-    if not os.environ.get("OPENROUTER_API_KEY") or not (a.model or os.environ.get("OPENROUTER_MODEL")):
-        print("OPENROUTER_API_KEY and OPENROUTER_MODEL are required: real runs only (no mock model).", file=sys.stderr)
+    local = not backend_name(agent_model(a.model)).startswith("openrouter")
+    if not agent_model(a.model) or not (local or os.environ.get("OPENROUTER_API_KEY")):
+        print("A model (AGENT_MODEL/OPENROUTER_MODEL) and, for OpenRouter, OPENROUTER_API_KEY are required: real runs only "
+              "(no mock model).", file=sys.stderr)
         return 2
     return asyncio.run(main_async(a))
 

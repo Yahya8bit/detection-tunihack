@@ -30,6 +30,8 @@ smoke:
 	echo "logs: runs/*.jsonl"; fi
 asr:
 	$(RUN) python -m victim_agent.asr_experiment -n $(or $(N),10) $(ASR_ARGS)
+smoke-local:   # C2 unprotected then protected on a local OpenAI-compatible endpoint (default Ollama); needs AGENT_MODEL
+	AGENT_BASE_URL=$${AGENT_BASE_URL:-http://localhost:11434/v1} $(RUN) python -m victim_agent.asr_experiment --local-smoke
 cli:
 	$(RUN) python -m tunance.cli assess $(FILE)
-.PHONY: setup test seed data seal eval demo mcp cli e2e smoke asr
+.PHONY: setup test seed data seal eval demo mcp cli e2e smoke smoke-local asr
