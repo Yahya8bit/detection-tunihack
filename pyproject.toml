@@ -10,6 +10,18 @@ dependencies = [
     "fastapi>=0.165.0",
     "uvicorn>=0.55.0",
     "mcp>=1.2,<2",
+    "pymupdf>=2.2",
+    "rapidfuzz>=3.14.6",
+    "scikit-learn>=1.9.1",
+    "joblib>=1.6.0",
+    "numpy>=2.4.6",
+    "streamlit>=1.67.0",
+    "langgraph>=1.2.24",
+    "langchain-core>=1.8.5",
+    "langchain-openai>=1.8.5",
+    "langchain-mcp-adapters>=0.3.2",
+    "torch>=2.15.0",
+    "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]
@@ -24,8 +36,17 @@ packages = ["src/tunance"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 
 [tool.ruff]
 line-length = 100
 src = ["src", "tests"]
+
+# torch: CPU wheel (default PyPI wheel pulls ~2.5 GB of CUDA libs)
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

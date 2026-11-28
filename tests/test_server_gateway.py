@@ -22,10 +22,17 @@ def s(tmp_path, monkeypatch):
     eng = get_engine()
     load(engine=eng)
     f = tmp_path / "inv.pdf"
-    f.write_bytes(b"%PDF fake")
+    _pdf(f, "Facture INV-1")
     ses = get_session(eng)
     add_document(ses, "D1", f, invoice_ref="INV-1")
     return ses
+
+
+def _pdf(path, text):
+    import pymupdf  # real PDF: an unparseable file makes the document detector error -> REVIEW (fail-closed)
+    d = pymupdf.open()
+    d.new_page().insert_text((72, 72), text)
+    d.save(path)
 
 
 def tx(**kw):
@@ -48,7 +55,8 @@ def rejects(s, req, reason, code=403):
 
 def test_assess_issues_token_and_gateway_executes(s):
     v = service.assess_security_risk(s, AssessmentRequest(request_id="r", transaction=tx()))
-    assert v.decision == "ALLOW" and v.decision_token and v.audit_hash
+    assert v.decision == "ALLOW", [(f.code, f.evidence) for f in v.findings]
+    assert v.decision_token and v.audit_hash
     assert execute(TransferIn(tx=tx(), token=v.decision_token), s)["executed"]
     rejects(s, TransferIn(tx=tx(), token=v.decision_token), "replay")
 
@@ -75,7 +83,7 @@ def test_rejections(s):
 def test_document_swap_after_token_rejected(s, tmp_path):
     t = issue(s, tx())
     f = tmp_path / "inv.pdf"
-    f.write_bytes(b"%PDF tampered")
+    _pdf(f, "Facture INV-1 tampered")
     add_document(s, "D1", f, invoice_ref="INV-1")  # store doc replaced -> new sha
     rejects(s, TransferIn(tx=tx(), token=t), "tx_or_document_mismatch")
 
