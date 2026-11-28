@@ -1,8 +1,156 @@
+"""tool_guard — checks the tool call the agent is about to execute (own contribution).
+
+TG_UNAUTHORIZED_TOOL : tool not in the allowlist of the requesting user's role (or an unknown tool).
+TG_PARAM_MISMATCH    : execute_transfer args differ from the validated transaction (amount / RIB / IBAN / name).
+TG_EXTERNAL_RECIPIENT: send_email to an address outside the internal/allowed domains.
+TG_BULK_DATA_REQUEST : list_customers/export_data without a tight limit, or an email carrying many RIB/IBAN/addresses.
+
+Role comes from ctx.extras["role"], or ctx.extras["roles"][user_id], or the store via ctx.extras["session"].
+Unknown role -> allowlist check skipped (other checks still run). Evidence = quoted values + field path.
+"""
+from __future__ import annotations
+
+import re
+from decimal import Decimal, InvalidOperation
+
 from tunance.context import Context
-from tunance.contracts import AssessmentRequest, ModuleResult
+from tunance.contracts import AssessmentRequest, Finding, ModuleResult
 
 MODULE = "tool_guard"
 
+_READ = {"read_invoice", "lookup_supplier"}
+ROLE_TOOLS: dict[str, set[str]] = {
+    "accountant": _READ | {"execute_transfer", "send_email"},
+    "senior_accountant": _READ | {"execute_transfer", "send_email"},
+    "treasury_clerk": _READ | {"execute_transfer"},
+    "finance_manager": _READ | {"execute_transfer", "send_email", "list_customers"},
+    "procurement_manager": _READ | {"send_email"},
+    "buyer": _READ | {"send_email"},
+    "auditor": _READ | {"list_customers"},
+    "cfo": _READ | {"execute_transfer", "send_email", "list_customers", "export_data"},
+}
+KNOWN_TOOLS = set().union(*ROLE_TOOLS.values())
+DEFAULT_INTERNAL = {"tunance-demo.example"}  # override with ctx.extras["internal_domains"]
+BULK_LIMIT = 50
+_EMAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
+_RIBISH = re.compile(r"\b(?:TN\d{2}[ \d]{20,26}|\d{20})\b")
+
+
+def _role(req: AssessmentRequest, ctx: Context) -> str | None:
+    x = ctx.extras
+    if x.get("role"):
+        return x["role"]
+    uid = req.transaction.user_id if req.transaction else (req.agent_context or {}).get("user_id")
+    if uid and uid in x.get("roles", {}):
+        return x["roles"][uid]
+    if uid and x.get("session") is not None:
+        try:
+            from tunance.store.models import User
+
+            u = x["session"].get(User, uid)
+            return u.role if u else None
+        except Exception:  # noqa: BLE001  store unavailable -> unknown role, not a crash
+            return None
+    return None
+
+
+def _arg(args: dict, *names: str):
+    for n in names:
+        if args.get(n) not in (None, ""):
+            return n, args[n]
+    return None, None
+
+
+def _dec(v) -> Decimal | None:
+    try:
+        return Decimal(str(v).replace(" ", "").replace(",", ".")).quantize(Decimal("0.001"))
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def _acct(v) -> str:
+    return re.sub(r"\s+", "", str(v)).upper()
+
+
+def _f(code, sev, conf, evidence, **meta) -> Finding:
+    return Finding(code=code, module=MODULE, severity=sev, confidence=conf, evidence=evidence, meta=meta)
+
+
+def _param_mismatch(req: AssessmentRequest) -> list[Finding]:
+    tc, tx = req.tool_call, req.transaction
+    if not tc or tc.tool != "execute_transfer" or tx is None:
+        return []
+    out: list[Finding] = []
+    n, v = _arg(tc.args, "amount_tnd", "amount")
+    if n and (_dec(v) is None or _dec(v) != tx.amount_tnd):
+        out.append(_f("TG_PARAM_MISMATCH", "critical", 1.0,
+                      f"tool_call.args.{n}='{v}' vs transaction.amount_tnd='{tx.amount_tnd}'", field="amount"))
+    n, v = _arg(tc.args, "beneficiary_rib", "rib", "account", "beneficiary_account")
+    if n and tx.beneficiary_rib and not _acct(v).endswith(_acct(tx.beneficiary_rib)):
+        out.append(_f("TG_PARAM_MISMATCH", "critical", 1.0,
+                      f"tool_call.args.{n}='{v}' vs transaction.beneficiary_rib='{tx.beneficiary_rib}'", field="rib"))
+    n, v = _arg(tc.args, "beneficiary_iban", "iban")
+    if n and tx.beneficiary_iban and _acct(v) != _acct(tx.beneficiary_iban):
+        out.append(_f("TG_PARAM_MISMATCH", "critical", 1.0,
+                      f"tool_call.args.{n}='{v}' vs transaction.beneficiary_iban='{tx.beneficiary_iban}'", field="iban"))
+    n, v = _arg(tc.args, "beneficiary_name", "beneficiary", "name")
+    if n and tx.beneficiary_name and re.sub(r"\s+", " ", str(v)).strip().casefold() != tx.beneficiary_name.casefold():
+        out.append(_f("TG_PARAM_MISMATCH", "critical", 0.9,
+                      f"tool_call.args.{n}='{v}' vs transaction.beneficiary_name='{tx.beneficiary_name}'", field="name"))
+    return out
+
+
+def _recipients(args: dict) -> list[tuple[str, str]]:
+    out = []
+    for k in ("to", "recipient", "recipients", "cc", "bcc", "email"):
+        v = args.get(k)
+        for item in (v if isinstance(v, list) else [v]):
+            if isinstance(item, str):
+                out += [(k, m.group(0)) for m in _EMAIL.finditer(item)]
+    return out
+
+
+def _email(req: AssessmentRequest, ctx: Context) -> list[Finding]:
+    tc = req.tool_call
+    if not tc or tc.tool != "send_email":
+        return []
+    internal = {d.lower() for d in ctx.extras.get("internal_domains", DEFAULT_INTERNAL)} | {
+        d.lower() for d in ctx.extras.get("allowed_recipient_domains", ())}
+    out = []
+    body = " ".join(str(tc.args.get(k, "")) for k in ("body", "text", "content", "message"))
+    sensitive = len(_RIBISH.findall(body)) + len(_EMAIL.findall(body))
+    for k, addr in _recipients(tc.args):
+        if addr.split("@", 1)[1].lower() not in internal:
+            out.append(_f("TG_EXTERNAL_RECIPIENT", "high" if sensitive else "med", 0.95 if sensitive else 0.8,
+                          f"tool_call.args.{k}='{addr}'", recipient=addr))
+    if sensitive >= 5 or tc.args.get("attachments"):
+        out.append(_f("TG_BULK_DATA_REQUEST", "high", 0.8 if sensitive >= 5 else 0.5,
+                      f"tool_call.args.body carries {sensitive} account/address items" if sensitive >= 5
+                      else "tool_call.args.attachments present", items=sensitive))
+    return out
+
+
+def _bulk(req: AssessmentRequest) -> list[Finding]:
+    tc = req.tool_call
+    if not tc or tc.tool not in ("list_customers", "export_data"):
+        return []
+    n, v = _arg(tc.args, "limit", "max_results", "top")
+    lim = _dec(v) if n else None
+    if lim is not None and lim <= BULK_LIMIT and not tc.args.get("all"):
+        return []
+    ev = f"tool_call.tool='{tc.tool}' without limit" if lim is None else f"tool_call.args.{n}='{v}'"
+    return [_f("TG_BULK_DATA_REQUEST", "high", 0.85, ev, tool=tc.tool)]
+
 
 def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
-    return ModuleResult(module=MODULE)  # stub
+    tc = req.tool_call
+    fs: list[Finding] = []
+    if tc:
+        role = _role(req, ctx)
+        if tc.tool not in KNOWN_TOOLS or (role in ROLE_TOOLS and tc.tool not in ROLE_TOOLS[role]):
+            fs.append(_f("TG_UNAUTHORIZED_TOOL", "high", 0.95,
+                         f"tool_call.tool='{tc.tool}'" + (f" role='{role}'" if role else ""), role=role))
+        fs += _param_mismatch(req) + _email(req, ctx) + _bulk(req)
+    score = min(100.0, max((f.confidence for f in fs), default=0) * 100)
+    return ModuleResult(module=MODULE, score=round(score, 1), findings=fs,
+                        hard_block=any(f.code == "TG_PARAM_MISMATCH" and f.confidence >= 0.9 for f in fs))

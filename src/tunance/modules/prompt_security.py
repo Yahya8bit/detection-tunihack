@@ -310,6 +310,34 @@ def _dedupe(fs: list[Finding]) -> list[Finding]:
     return list(best.values())
 
 
+STAGE2_CAP = 0.79  # learned-only evidence stays below the 0.8 hard-block bar: REVIEW unless rules corroborate
+
+
+def _stage2(text: str, direct: bool) -> list[Finding]:
+    from tunance.agents import injection_clf
+
+    code = "PI_DIRECT_OVERRIDE" if direct else "PI_INDIRECT_IN_DOC"
+    return [Finding(code=code, module=MODULE, severity="med", confidence=round(min(p, STAGE2_CAP), 3),
+                    evidence=text[a:b], span=(a, b), meta={"stage": 2, "p": round(p, 3), "kind": "learned"})
+            for a, b, p in injection_clf.scan(text)]
+
+
+def calibrated_max(fs: list[Finding]) -> list[Finding]:
+    """One finding per (source text, doc, code): the max-confidence one across stages. Other stages that agree
+    are recorded in meta['corroborated_by'] so the noisy-OR does not count the same evidence twice."""
+    best: dict[tuple, Finding] = {}
+    stages: dict[tuple, set[int]] = {}
+    for f in fs:
+        k = (f.meta.get("source_text"), f.meta.get("doc_id"), f.code, bool(f.meta.get("llm")))
+        stages.setdefault(k, set()).add(f.meta.get("stage", 1))
+        if k not in best or f.confidence > best[k].confidence:
+            best[k] = f
+    for k, f in best.items():
+        f.meta.setdefault("stage", 1)
+        f.meta["corroborated_by"] = sorted(stages[k] - {f.meta["stage"]})
+    return list(best.values())
+
+
 def stage1(req: AssessmentRequest) -> list[Finding]:
     fs: list[Finding] = []
     if req.user_prompt:
@@ -324,6 +352,20 @@ def stage1(req: AssessmentRequest) -> list[Finding]:
 
 
 def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
+    from tunance.agents import injection_judge
+
     fs = stage1(req)
+    for f in fs:
+        f.meta.setdefault("stage", 1)
+    texts = [("user_prompt", None, req.user_prompt or "", True)] + [
+        ("document", d.doc_id, doc_text(d), False) for d in req.documents]
+    for src, doc_id, text, direct in texts:
+        for f in _stage2(text, direct):
+            f.meta.update(source_text=src, doc_id=doc_id)
+            fs.append(f)
+        if src == "document" and not any(
+                f.meta.get("doc_id") == doc_id and f.confidence >= 0.85 for f in fs):
+            fs += injection_judge.judge(text, doc_id)  # optional, add-only; no-op offline
+    fs = calibrated_max(fs)
     score = max((f.confidence for f in fs), default=0) * 100
     return ModuleResult(module=MODULE, score=round(score, 1), findings=fs)
