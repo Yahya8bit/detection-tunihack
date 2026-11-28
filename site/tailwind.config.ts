@@ -8,7 +8,7 @@ export default {
         teal: { DEFAULT: "#2dd4bf", dim: "#14b8a6" },
         block: "#f87171", review: "#fbbf24", allow: "#4ade80",
       },
-      fontFamily: { sans: ["var(--font-inter)", "system-ui", "sans-serif"], mono: ["ui-monospace", "SFMono-Regular", "monospace"] },
+      fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"], mono: ["ui-monospace", "SFMono-Regular", "monospace"] },
     },
   },
   plugins: [],
