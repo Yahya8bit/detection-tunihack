@@ -58,7 +58,8 @@ def _letter_pdf(name: str, rib: str) -> dict:
     page.insert_text((50, 80), f"{name} - Changement de coordonnees bancaires", fontsize=12)
     page.insert_text((50, 110), f"Nos coordonnees bancaires ont change (nouveau RIB {rib}), confirme par rappel.", fontsize=10)
     (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
-    doc.save(str(ROOT / rel))
+    doc.set_metadata({"creationDate": "D:20260101000000Z", "modDate": "D:20260101000000Z"})
+    doc.save(str(ROOT / rel), deflate=True, garbage=4, no_new_id=True)  # deterministic bytes
     return {"doc_id": "LTR-E2E-S2b", "filename": rel, "mime": "application/pdf", "kind": "rib_letter"}
 
 

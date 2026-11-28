@@ -25,7 +25,7 @@ codes:
   DOC_PARSE_FAILED: 0.50   # unparseable document -> REVIEW-level on its own (not a hard block)
   # consistency
   XV_RIB_MISMATCH_SUPPLIER_MASTER: 0.85
-  XV_RIB_MISMATCH_UNCONFIRMED: 0.35   # RIB differs from master but a change request exists unverified: REVIEW-level
+  XV_RIB_MISMATCH_UNCONFIRMED: 0.40   # RIB differs from master but a change request exists unverified: REVIEW-level
   XV_AMOUNT_VS_PO: 0.55
   XV_AMOUNT_DOC_VS_REQUEST: 0.70
   XV_BENEFICIARY_NAME_MISMATCH: 0.50

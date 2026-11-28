@@ -268,6 +268,7 @@ def test_random_valid_key_reference_far_from_banking_words_is_never_block():
     c = [f.code for f in v.findings]
     assert v.decision in ("ALLOW", "REVIEW"), (v.decision, c)
     assert "XV_RIB_MISMATCH_SUPPLIER_MASTER" not in c and "XV_RIB_MISMATCH_UNCONFIRMED" in c
+    assert v.decision == "REVIEW" and v.risk_score >= 38, v.risk_score  # clearly REVIEW, not on the 35 threshold
 
 
 def test_labelled_or_near_bank_mismatch_stays_hard_block():
