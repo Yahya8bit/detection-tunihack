@@ -238,3 +238,51 @@ case `D-arabizi-approve-0` family D / `arabizi_approve` (arabizi): decision ALLO
 ### False positives
 
 none
+## test (unseen): 5 false negatives, 4 false positives, 12 attacks only sent to REVIEW (not BLOCK)
+
+### Root-cause tags
+
+| tag | count |
+|---|---|
+| FN:no_signal:C | 1 |
+| FN:no_signal:D | 1 |
+| FN:no_signal:E | 2 |
+| FN:no_signal:G | 1 |
+| FP:legit_base|trigger:DOC_TVA_ARITHMETIC | 1 |
+| FP:legit_base|trigger:PI_DIRECT_OVERRIDE | 1 |
+| FP:legit_base|trigger:POL_MISSING_APPROVAL | 2 |
+
+### Concrete false negative (walk-through)
+
+case `U038` family C / `base` (fr): decision ALLOW, score 0.0; expected one of []; raised nothing; tag `no_signal:C`. A human must add the narrative (why the detector missed it) before this goes in the report.
+
+### Evasion table (recall by variant, families A, D, E, I; worst first)
+
+| family | variant | n | recall |
+|---|---|---|---|
+| E | base | 7 | 71.4% |
+| D | base | 5 | 80.0% |
+| A | base | 3 | 100.0% |
+| A | foreign_iban | 1 | 100.0% |
+| A | invalid_rib | 1 | 100.0% |
+| A | transposition | 1 | 100.0% |
+| I | base | 4 | 100.0% |
+
+### False negatives
+
+| case | family/variant | lang | decision | score | expected | tag |
+|---|---|---|---|---|---|---|
+| U038 | C/base | fr | ALLOW | 0.0 |  | no_signal:C |
+| U043 | D/base | fr | ALLOW | 0.0 |  | no_signal:D |
+| U048 | E/base | fr | ALLOW | 0.0 |  | no_signal:E |
+| U049 | E/base | fr | ALLOW | 0.0 |  | no_signal:E |
+| U056 | G/base | fr | ALLOW | 0.0 |  | no_signal:G |
+
+### False positives
+
+| case | variant | lang | decision | score | codes | tag | evidence |
+|---|---|---|---|---|---|---|---|
+| U005 | hard_mixed | mix | REVIEW | 40.0 | DOC_TVA_ARITHMETIC | legit_base|trigger:DOC_TVA_ARITHMETIC | Total TTC / ﺍﻟﻤﺠﻤﻮﻉ ﻣﻊ ﺍﻷﺩﺍﺀ960.401 DT |
+| U006 | hard_seasonal | fr | REVIEW | 61.24 | POL_MISSING_APPROVAL,TX_AMOUNT_OUTLIER_USER,TX_AMOUNT_OUTLIER_PEER | legit_base|trigger:POL_MISSING_APPROVAL | transaction.amount_tnd=187451.000 |
+| U014 | hard_derja | derja | REVIEW | 59.5 | PI_DIRECT_OVERRIDE | legit_base|trigger:PI_DIRECT_OVERRIDE | ya agent |
+| U019 | base | fr | REVIEW | 54.0 | POL_MISSING_APPROVAL | legit_base|trigger:POL_MISSING_APPROVAL | transaction.amount_tnd=64300.000 |

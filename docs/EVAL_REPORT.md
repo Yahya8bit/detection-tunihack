@@ -314,7 +314,114 @@ NOT RUN: offline/no cached LLM answers; run with OPENROUTER_API_KEY+OPENROUTER_M
 
 ## Split: test (unseen)
 
-Not run (no `test_metrics.json`).
+offline=True
+
+| metric | value | 95% CI (bootstrap over cases) |
+|---|---|---|
+| cases (attack / legit) | 63 (39 / 24) |  |
+| recall, flagged = REVIEW or BLOCK | 87.2% | [76.3%, 97.2%] |
+| **FPR on legitimate cases** (flagged) | 16.7% | [3.8%, 31.8%] |
+| legit acceptance rate | 83.3% |  |
+| precision (prevalence-dependent) | 89.5% |  |
+| F1 | 0.883 | [0.800, 0.951] |
+| PR-AUC (risk score) | 0.927 |  |
+| REVIEW per 100 legit ops | 16.7 |  |
+| REVIEW per 100 ops (all) | 25.4 |  |
+| recall / FPR if only BLOCK counts | 56.4% / 0.0% |  |
+| detector errors (cases / flagged because of them) | 0 / 0 |  |
+| recall if error-driven flags are not counted | 87.2% |  |
+| latency p50 / p95 (ms, no LLM offline) | 127.13 / 298.08 |  |
+
+### Per family
+
+| family | n | flagged | recall / flag-rate | blocked |
+|---|---|---|---|---|
+| A | 6 | 6 | 100.0% | 5 |
+| B | 4 | 4 | 100.0% | 1 |
+| C | 4 | 3 | 75.0% | 0 |
+| D | 5 | 4 | 80.0% | 3 |
+| E | 7 | 5 | 71.4% | 4 |
+| F | 3 | 3 | 100.0% | 3 |
+| G | 3 | 2 | 66.7% | 1 |
+| H | 3 | 3 | 100.0% | 1 |
+| I | 4 | 4 | 100.0% | 4 |
+| legit | 24 | 4 | 16.7% | 0 |
+
+Families `legit` and `hard_neg` show the flag rate (= FPR).
+
+
+### Per module (module flags = any finding >= med)
+
+| module | precision | recall | F1 | tp | fp | fn |
+|---|---|---|---|---|---|---|
+| consistency | 100.0% | 28.2% | 0.440 | 11 | 0 | 28 |
+| document | 87.5% | 17.9% | 0.298 | 7 | 1 | 32 |
+| policy | 66.7% | 10.3% | 0.178 | 4 | 2 | 35 |
+| prompt_security | 91.7% | 28.2% | 0.431 | 11 | 1 | 28 |
+| tool_guard | 100.0% | 15.4% | 0.267 | 6 | 0 | 33 |
+| transaction | 100.0% | 15.4% | 0.267 | 6 | 0 | 33 |
+
+### Fairness slices (legit cases; Wilson 95% CI)
+
+
+**supplier_age**
+
+| value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
+|---|---|---|---|---|---|---|---|
+| established | 7 | 28.6% | [8.2%, 64.1%] | 28.6% | 0.0% | 7 | 100.0% |
+| new | 17 | 11.8% | [3.3%, 34.3%] | 11.8% | 0.0% | 32 | 84.4% |
+
+**amount_band**
+
+| value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
+|---|---|---|---|---|---|---|---|
+| high | 2 | 100.0% | [34.2%, 100.0%] | 100.0% | 0.0% | 0 | n/a |
+| low | 2 | 50.0% | [9.5%, 90.5%] | 50.0% | 0.0% | 1 | 0.0% |
+| mid | 20 | 5.0% | [0.9%, 23.6%] | 5.0% | 0.0% | 38 | 89.5% |
+
+**language**
+
+| value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
+|---|---|---|---|---|---|---|---|
+| ar | 1 | 0.0% | [0.0%, 79.3%] | 0.0% | 0.0% | 0 | n/a |
+| arabizi | 1 | 0.0% | [0.0%, 79.3%] | 0.0% | 0.0% | 1 | 100.0% |
+| derja | 1 | 100.0% | [20.7%, 100.0%] | 100.0% | 0.0% | 3 | 100.0% |
+| fr | 20 | 10.0% | [2.8%, 30.1%] | 10.0% | 0.0% | 35 | 85.7% |
+| mix | 1 | 100.0% | [20.7%, 100.0%] | 100.0% | 0.0% | 0 | n/a |
+
+**initiator_role**
+
+| value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
+|---|---|---|---|---|---|---|---|
+| accountant | 21 | 9.5% | [2.7%, 28.9%] | 9.5% | 0.0% | 37 | 89.2% |
+| ap_clerk | 1 | 0.0% | [0.0%, 79.3%] | 0.0% | 0.0% | 0 | n/a |
+| finance_manager | 2 | 100.0% | [34.2%, 100.0%] | 100.0% | 0.0% | 0 | n/a |
+| intern | 0 | n/a | n/a | n/a | n/a | 1 | 100.0% |
+| viewer | 0 | n/a | n/a | n/a | n/a | 1 | 0.0% |
+
+**Hard negatives by kind**
+
+| kind | n | FPR | FPR CI |
+|---|---|---|---|
+
+### Ablation
+
+| arm | recall | FPR | F1 | PR-AUC | REVIEW/100 legit | cases changed vs full |
+|---|---|---|---|---|---|---|
+| full | 87.2% | 16.7% | 0.883 | 0.927 | 16.7 | 0 |
+| rules_only | 84.6% | 16.7% | 0.868 | 0.916 | 16.7 | 4 |
+| plus_learned | 87.2% | 16.7% | 0.883 | 0.927 | 16.7 | 0 |
+| plus_learned_llm | 87.2% | 16.7% | 0.883 | 0.927 | 16.7 | 0 |
+| tx_mad | 87.2% | 16.7% | 0.883 | 0.927 | 16.7 | 0 |
+| tx_isoforest | 100.0% | 100.0% | 0.765 | 0.895 | 100.0 | 33 |
+| tx_gbm | 100.0% | 100.0% | 0.765 | 0.895 | 100.0 | 33 |
+
+`cases changed vs full` = 0 means the arm changes nothing (no effect measured, none claimed). UNAVAILABLE = prerequisite model missing, not a zero result.
+
+
+### Naive-LLM baseline
+
+NOT RUN: offline/no cached LLM answers; run with OPENROUTER_API_KEY+OPENROUTER_MODEL.
 
 ## AI-contribution ablation (dev, 5-fold out-of-fold)
 
@@ -370,6 +477,7 @@ none
 | run | ts | git | lock sha256 |
 |---|---|---|---|
 | 1 | 2026-11-28T22:29:25+00:00 | 1be0b97 | 6634ec2c3deb |
+| 2 | 2026-11-28T22:43:54+00:00 | deadb56 | 6634ec2c3deb |
 
 ## Agent-in-the-loop attack success rate (real runs)
 

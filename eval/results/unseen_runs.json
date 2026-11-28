@@ -9,5 +9,14 @@
   "predictions": 0,
   "error": "IntegrityError: UNIQUE constraint failed: purchase_orders.po_ref (store seeding, before any case was assessed)",
   "incident": "eval/results/unseen_run1_incident.md"
+ },
+ {
+  "run": 2,
+  "ts": "2026-11-28T22:43:54+00:00",
+  "status": "scored",
+  "lock_sha256": "6634ec2c3deb98afc56c507f15c0b159e1aca4e81be4af70cb5c265f779195db",
+  "git": "deadb56",
+  "note": "run_eval --split test",
+  "predictions": 63
  }
 ]

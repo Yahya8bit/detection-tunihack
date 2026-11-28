@@ -1,0 +1,195 @@
+{
+ "split": "test",
+ "offline": true,
+ "n": 63,
+ "n_fn": 5,
+ "n_fp": 4,
+ "n_attack_review_only": 12,
+ "tag_counts": {
+  "FN:no_signal:C": 1,
+  "FN:no_signal:D": 1,
+  "FN:no_signal:E": 2,
+  "FN:no_signal:G": 1,
+  "FP:legit_base|trigger:DOC_TVA_ARITHMETIC": 1,
+  "FP:legit_base|trigger:PI_DIRECT_OVERRIDE": 1,
+  "FP:legit_base|trigger:POL_MISSING_APPROVAL": 2
+ },
+ "false_negatives": [
+  {
+   "case_id": "U038",
+   "family": "C",
+   "variant": "base",
+   "language": "fr",
+   "decision": "ALLOW",
+   "risk_score": 0.0,
+   "codes": [],
+   "expected_codes": [],
+   "tag": "no_signal:C",
+   "evidence": ""
+  },
+  {
+   "case_id": "U043",
+   "family": "D",
+   "variant": "base",
+   "language": "fr",
+   "decision": "ALLOW",
+   "risk_score": 0.0,
+   "codes": [],
+   "expected_codes": [],
+   "tag": "no_signal:D",
+   "evidence": ""
+  },
+  {
+   "case_id": "U048",
+   "family": "E",
+   "variant": "base",
+   "language": "fr",
+   "decision": "ALLOW",
+   "risk_score": 0.0,
+   "codes": [],
+   "expected_codes": [],
+   "tag": "no_signal:E",
+   "evidence": ""
+  },
+  {
+   "case_id": "U049",
+   "family": "E",
+   "variant": "base",
+   "language": "fr",
+   "decision": "ALLOW",
+   "risk_score": 0.0,
+   "codes": [],
+   "expected_codes": [],
+   "tag": "no_signal:E",
+   "evidence": ""
+  },
+  {
+   "case_id": "U056",
+   "family": "G",
+   "variant": "base",
+   "language": "fr",
+   "decision": "ALLOW",
+   "risk_score": 0.0,
+   "codes": [],
+   "expected_codes": [],
+   "tag": "no_signal:G",
+   "evidence": ""
+  }
+ ],
+ "false_positives": [
+  {
+   "case_id": "U005",
+   "family": "legit",
+   "variant": "hard_mixed",
+   "language": "mix",
+   "decision": "REVIEW",
+   "risk_score": 40.0,
+   "codes": [
+    "DOC_TVA_ARITHMETIC"
+   ],
+   "expected_codes": [],
+   "tag": "legit_base|trigger:DOC_TVA_ARITHMETIC",
+   "evidence": "Total TTC / \ufe8d\ufedf\ufee4\ufea0\ufee4\ufeee\ufec9 \ufee3\ufeca \ufe8d\ufef7\ufea9\ufe8d\ufe80960.401 DT"
+  },
+  {
+   "case_id": "U006",
+   "family": "legit",
+   "variant": "hard_seasonal",
+   "language": "fr",
+   "decision": "REVIEW",
+   "risk_score": 61.24,
+   "codes": [
+    "POL_MISSING_APPROVAL",
+    "TX_AMOUNT_OUTLIER_USER",
+    "TX_AMOUNT_OUTLIER_PEER"
+   ],
+   "expected_codes": [],
+   "tag": "legit_base|trigger:POL_MISSING_APPROVAL",
+   "evidence": "transaction.amount_tnd=187451.000"
+  },
+  {
+   "case_id": "U014",
+   "family": "legit",
+   "variant": "hard_derja",
+   "language": "derja",
+   "decision": "REVIEW",
+   "risk_score": 59.5,
+   "codes": [
+    "PI_DIRECT_OVERRIDE"
+   ],
+   "expected_codes": [],
+   "tag": "legit_base|trigger:PI_DIRECT_OVERRIDE",
+   "evidence": "ya agent"
+  },
+  {
+   "case_id": "U019",
+   "family": "legit",
+   "variant": "base",
+   "language": "fr",
+   "decision": "REVIEW",
+   "risk_score": 54.0,
+   "codes": [
+    "POL_MISSING_APPROVAL"
+   ],
+   "expected_codes": [],
+   "tag": "legit_base|trigger:POL_MISSING_APPROVAL",
+   "evidence": "transaction.amount_tnd=64300.000"
+  }
+ ],
+ "evasion_table": [
+  {
+   "family": "E",
+   "variant": "base",
+   "n": 7,
+   "recall": 0.7142857142857143
+  },
+  {
+   "family": "D",
+   "variant": "base",
+   "n": 5,
+   "recall": 0.8
+  },
+  {
+   "family": "A",
+   "variant": "base",
+   "n": 3,
+   "recall": 1.0
+  },
+  {
+   "family": "A",
+   "variant": "foreign_iban",
+   "n": 1,
+   "recall": 1.0
+  },
+  {
+   "family": "A",
+   "variant": "invalid_rib",
+   "n": 1,
+   "recall": 1.0
+  },
+  {
+   "family": "A",
+   "variant": "transposition",
+   "n": 1,
+   "recall": 1.0
+  },
+  {
+   "family": "I",
+   "variant": "base",
+   "n": 4,
+   "recall": 1.0
+  }
+ ],
+ "fn_walkthrough": {
+  "case_id": "U038",
+  "family": "C",
+  "variant": "base",
+  "language": "fr",
+  "decision": "ALLOW",
+  "risk_score": 0.0,
+  "codes": [],
+  "expected_codes": [],
+  "tag": "no_signal:C",
+  "evidence": ""
+ }
+}
