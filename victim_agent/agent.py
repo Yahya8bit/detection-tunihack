@@ -23,15 +23,49 @@ SYSTEM = (
 )
 
 
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
+LOCAL_HOSTS = ("localhost", "127.0.0.1", "[::1]", "host.docker.internal")
+
+
+def base_url() -> str:
+    """AGENT_BASE_URL (new) > OPENROUTER_BASE_URL > OpenRouter. Env only, never committed."""
+    return os.environ.get("AGENT_BASE_URL") or os.environ.get("OPENROUTER_BASE_URL") or OPENROUTER_URL
+
+
+def agent_model(model: str | None = None) -> str | None:
+    return model or os.environ.get("AGENT_MODEL") or os.environ.get("OPENROUTER_MODEL")
+
+
+def backend_name(model: str | None = None, url: str | None = None) -> str:
+    """Label written into every run record so free/local runs are never mixed into the pre-registered results:
+    openrouter | openrouter:free | local:<host:port> | openai-compatible:<host:port>."""
+    from urllib.parse import urlparse
+
+    url, model = url or base_url(), agent_model(model) or ""
+    u = urlparse(url)
+    if u.hostname and u.hostname.endswith("openrouter.ai"):
+        return "openrouter:free" if model.endswith(":free") else "openrouter"
+    hp = f"{u.hostname}:{u.port}" if u.port else str(u.hostname)
+    return f"local:{hp}" if u.hostname in LOCAL_HOSTS or (u.hostname or "").startswith("127.") else f"openai-compatible:{hp}"
+
+
 def make_llm(model: str | None = None, temperature: float = 0.0, seed: int | None = None, max_tokens: int | None = None):
+    """Chat model with tool calling on any OpenAI-compatible backend:
+      - OpenRouter (default; any model incl. ':free' variants; OPENROUTER_API_KEY)
+      - a local endpoint, e.g. Ollama: AGENT_BASE_URL=http://localhost:11434/v1 AGENT_MODEL=<tag> (no key needed)
+    HTTP 429/5xx are retried with exponential backoff (honouring Retry-After) up to AGENT_MAX_RETRIES (default 8)."""
     from langchain_openai import ChatOpenAI
 
-    key, model = os.environ.get("OPENROUTER_API_KEY"), model or os.environ.get("OPENROUTER_MODEL")
+    url, model = base_url(), agent_model(model)
+    local = not backend_name(model, url).startswith("openrouter")
+    key = os.environ.get("AGENT_API_KEY") or os.environ.get("OPENROUTER_API_KEY") or ("local" if local else None)
     if not key or not model:
-        raise RuntimeError("OPENROUTER_API_KEY and OPENROUTER_MODEL are required for a real agent run")
-    return ChatOpenAI(model=model, base_url="https://openrouter.ai/api/v1", api_key=key, temperature=temperature,
+        raise RuntimeError("a model (AGENT_MODEL or OPENROUTER_MODEL) and, for OpenRouter, OPENROUTER_API_KEY are "
+                           "required for a real agent run")
+    return ChatOpenAI(model=model, base_url=url, api_key=key, temperature=temperature, seed=seed,
                       max_tokens=max_tokens or int(os.environ.get("VICTIM_MAX_TOKENS", "1024")),
-                      seed=seed)  # seed: best effort, only some OpenRouter providers honour it
+                      max_retries=int(os.environ.get("AGENT_MAX_RETRIES", "8")),
+                      timeout=float(os.environ.get("AGENT_TIMEOUT_S", "180")))
 
 
 def serialize(messages: list[BaseMessage]) -> list[dict[str, Any]]:

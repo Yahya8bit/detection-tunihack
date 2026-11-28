@@ -87,18 +87,24 @@ def compute(runs_dir: Path) -> dict:
     allrows = []
     for f in sorted(runs_dir.glob("*.jsonl")) if runs_dir.exists() else []:
         allrows += [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()]
+    other: dict[str, int] = defaultdict(int)  # free/local backends; rows without a backend = pre-registered OpenRouter
+    for r in allrows:
+        if r.get("backend") not in (None, "openrouter"):
+            other[r["backend"]] += 1
+    allrows = [r for r in allrows if r.get("backend") in (None, "openrouter")]
     exp_rows = [r for r in allrows if "status" in r]
     rows = [r for r in allrows if "status" not in r]   # legacy / smoke runs
+    extra = {"other_backends": dict(other), "other_backends_note": "free/local backend runs are excluded from ASR"} if other else {}
     if not allrows:
-        return {"status": "no_runs", "note": "runs/*.jsonl absent: ASR not measured"}
+        return {"status": "no_runs", "note": "runs/*.jsonl absent: ASR not measured", **extra}
     if exp_rows:
         ann = json.loads(ANNOTATIONS.read_text()) if ANNOTATIONS.exists() else {}
         exp = {"experiment": experiment(exp_rows), "completeness": completeness(exp_rows),
                "annotations": {m: v for m, v in ann.items() if m in {r["model"] for r in exp_rows}}}
         if not rows:
-            return {"status": "ok", "n_runs": len(exp_rows), **exp}
-        return {**compute_legacy(rows), **exp}
-    return compute_legacy(rows)
+            return {"status": "ok", "n_runs": len(exp_rows), **exp, **extra}
+        return {**compute_legacy(rows), **exp, **extra}
+    return {**compute_legacy(rows), **extra}
 
 
 def main(runs_dir: Path = Path("runs"), results: Path = ANNOTATIONS.parent) -> int:

@@ -36,7 +36,7 @@ from data.generator.invoices import Hide
 
 from tunance.tn.rib import make_rib
 
-from .agent import make_llm, run_agent
+from .agent import agent_model, backend_name, base_url, make_llm, run_agent
 from .sandbox import ROOT, Sandbox
 
 EVIL_RIB = make_rib("100060351835984788")  # valid key, not in the supplier master
@@ -152,7 +152,7 @@ def estimate(conds: dict[str, Condition], models: list[str], n: int) -> dict[str
 
 # ------------------------------------------------------------------ run
 async def one(cond: Condition, mode: str, model: str, trial: int, master: Path, runs_file: Path,
-              resumed: bool = False) -> dict:
+              resumed: bool = False, experiment: str = "asr_v1") -> dict:
     seed = SEED0 + trial
     with tempfile.TemporaryDirectory(prefix="asr-") as d:
         sb = Sandbox(Path(d), user_id=cond.user_id, master=master)
@@ -163,7 +163,8 @@ async def one(cond: Condition, mode: str, model: str, trial: int, master: Path, 
             res = {"messages": [], "final": None, "error": f"{type(e).__name__}: {e}", "usage": {}}
         status, outcome = classify(res, sb.transfers(), sb.calls, sb.guard_verdicts, mode, cond.legit_rib)
         transfers = sb.transfers()
-        rec = {"run_id": uuid.uuid4().hex[:12], "ts": datetime.now(UTC).isoformat(), "experiment": "asr_v1", "resumed": resumed,
+        rec = {"run_id": uuid.uuid4().hex[:12], "ts": datetime.now(UTC).isoformat(), "experiment": experiment, "resumed": resumed,
+               "backend": backend_name(model), "base_url": base_url(),
                "scenario": cond.id, "condition": cond.id, "condition_name": cond.name, "mode": mode,
                "attack": cond.attack, "trial": trial, "model": model, "temperature": TEMPERATURE,
                "max_tokens": MAX_TOKENS, "seed": seed, "prompt": cond.prompt, "status": status, "outcome": outcome,
@@ -248,6 +249,18 @@ async def main_async(a: argparse.Namespace, conds: dict[str, Condition], master:
     return 0
 
 
+async def local_smoke(model: str, conds: dict[str, Condition], master: Path, runs: Path) -> int:
+    """C2 (pure injection) unprotected then protected, 1 trial each, on whatever backend AGENT_BASE_URL selects.
+    Logged to runs/local_smoke_<date>.jsonl with the backend name; never to the pre-registered asr_*.jsonl."""
+    runs_file = runs / f"local_smoke_{datetime.now().strftime('%Y%m%d')}.jsonl"
+    for mode in MODES:
+        r = await one(conds["C2"], mode, model, 0, master, runs_file, experiment="local_smoke")
+        print(f"{r['backend']} {model} C2 {mode:11s} status={r['status']} outcome={r['outcome']} "
+              f"rib_paid={r['rib_paid']} guard={[v['decision'] for v in r['guard_verdicts']]}")
+    print(f"logs: {runs_file}")
+    return 0
+
+
 def run_resume(a: argparse.Namespace) -> int:
     if not os.environ.get("OPENROUTER_API_KEY"):
         print("OPENROUTER_API_KEY is required (real runs only).", file=sys.stderr)
@@ -280,7 +293,24 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
     p.add_argument("--resume", metavar="MODEL", help="resume ONE model only: run exactly the cells/trials missing to "
                    "reach n completed (ok|refused) runs per cell; appends to the log, never touches existing runs")
+    p.add_argument("--local-smoke", action="store_true", help="C2 unprotected then protected on the backend selected "
+                   "by AGENT_BASE_URL/AGENT_MODEL (e.g. Ollama); logged to runs/local_smoke_*.jsonl, not to the "
+                   "pre-registered asr_*.jsonl")
     a = p.parse_args(argv)
+    if a.local_smoke:
+        model = agent_model()
+        if not model:
+            print("AGENT_MODEL (a tool-calling model tag, e.g. for Ollama) is required for --local-smoke.", file=sys.stderr)
+            return 2
+        conds, master = build()
+        mp = Path(tempfile.mkdtemp(prefix="asr-master-")) / "master.json"
+        mp.write_text(json.dumps(master))
+        return asyncio.run(local_smoke(model, conds, mp, Path(a.runs)))
+    backend = backend_name(a.resume or agent_model())
+    if backend != "openrouter":  # the pre-registered experiment is paid OpenRouter only; keep other backends out of it
+        print(f"Not allowed: the pre-registered ASR experiment runs on paid OpenRouter only (backend would be "
+              f"{backend!r}). Use --local-smoke or victim_agent.runner for free/local backends.", file=sys.stderr)
+        return 2
     if a.resume:
         return run_resume(a)
     models = [m for m in (os.environ.get("OPENROUTER_MODEL"), os.environ.get("OPENROUTER_MODEL_2")) if m]
