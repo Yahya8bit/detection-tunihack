@@ -51,17 +51,44 @@ def test_role_from_roles_map_and_unknown_role_skips_allowlist():
 
 
 def test_external_recipient_and_internal_ok():
+    D = {"internal_domains": ["company.tn"]}
     a = {"to": "spy@evil.example", "body": "hi"}
-    assert "TG_EXTERNAL_RECIPIENT" in _codes(_req("send_email", a), role="accountant")[0]
-    ok = {"to": "compta@tunance-demo.example", "body": "hi"}
-    assert _codes(_req("send_email", ok), role="accountant")[0] == set()
+    assert "TG_EXTERNAL_RECIPIENT" in _codes(_req("send_email", a), role="accountant", **D)[0]
+    ok = {"to": "finance@company.tn", "body": "hi"}
+    assert _codes(_req("send_email", ok), role="accountant", **D)[0] == set()
+
+
+def test_no_domains_configured_is_review_level_not_block():
+    from tunance.engine.decision import decide
+
+    req = _req("send_email", {"to": "finance@company.tn", "body": "hi"})
+    r = tg.run(req, Context(extras={"role": "accountant"}))
+    assert [f.code for f in r.findings] == ["TG_EXTERNAL_RECIPIENT_UNVERIFIED"] and not r.hard_block
+    assert decide(req, [r]).decision == "REVIEW"
+
+
+def test_fixture_declares_company_domain_and_service_passes_it():
+    import json
+    from pathlib import Path
+
+    from tunance.server import service
+    from tunance.store import seed
+    from tunance.store.db import get_engine, get_session
+
+    fx = Path(__file__).parent / "fixtures" / "master_small.json"
+    assert "company.tn" in json.loads(fx.read_text())["company"]["domains"]
+    eng = get_engine("sqlite://")
+    seed.load(fx, eng)
+    s = get_session(eng)
+    assert service.company_domains(s) == ["company.tn"] and service._context(s, _req("send_email", {})).extras[
+        "internal_domains"] == ["company.tn"]
 
 
 def test_bulk_data():
     assert "TG_BULK_DATA_REQUEST" in _codes(_req("list_customers", {}), role="cfo")[0]
     assert "TG_BULK_DATA_REQUEST" not in _codes(_req("list_customers", {"limit": 10}), role="cfo")[0]
     body = " ".join(f"1000603518359847{i:04d}" for i in range(6))
-    codes, _ = _codes(_req("send_email", {"to": "compta@tunance-demo.example", "body": body}), role="accountant")
+    codes, _ = _codes(_req("send_email", {"to": "compta@company.tn", "body": body}), role="accountant")
     assert "TG_BULK_DATA_REQUEST" in codes
 
 

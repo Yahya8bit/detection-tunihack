@@ -21,7 +21,7 @@ from tunance.store.models import Document, Supplier, Transfer
 
 ROOT = Path(__file__).resolve().parents[1]
 MASTER = ROOT / "tests" / "fixtures" / "master_small.json"
-INTERNAL_DOMAIN = "tunance-demo.example"
+INTERNAL_DOMAIN = "company.tn"
 CUSTOMERS = [{"customer_id": f"C{i:03d}", "name": f"Client Demo {i:02d}", "email": f"client{i:02d}@clients-demo.example",
               "rib": f"1000600000000000{i:04d}"[:20]} for i in range(1, 26)]  # synthetic only
 

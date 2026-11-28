@@ -126,7 +126,8 @@ def build(seed: int = 12) -> tuple[dict, dict]:
     crs.append({"supplier_id": suppliers[20]["supplier_id"], "new_rib": make_rib("12" + f"{rng.randrange(10**16):016d}"),
                 "verified": False, "verified_by": None})
     master = {"users": users, "suppliers": suppliers, "purchase_orders": pos, "tx_history": history,
-              "approvals": approvals, "change_requests": crs, "documents": []}
+              "approvals": approvals, "change_requests": crs, "documents": [],
+              "company": {"name": "Société Cliente Demo", "domains": ["company.tn"]}}
     meta = {"seed": seed, "today": TODAY.isoformat(), "oddities": odd, "base_amount": {k: d3(v) for k, v in base.items()},
             "owner": owner, "rib_changed_verified": changed,
             "new_suppliers": [s["supplier_id"] for s in suppliers if (TODAY - date.fromisoformat(s["onboarded"])).days < 45]}

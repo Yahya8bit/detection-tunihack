@@ -9,7 +9,7 @@ Dependencies (installed locally only via `uv pip`/`uv add`; NOT committed):
 - optional `pymupdf` (already lane B) — prompt_security reads PDF text through it when installed
 Other:
 - `.gitignore`: add `models/hf/` (471 MB e5-small cache; downloaded by `HF_HOME=models/hf/.. ` — see scripts/train_injection.py docstring). `models/injection_lr.joblib` + `models/injection_metrics.json` ARE committed (our trained artifact, 384-dim LR).
-- Lane A: set `ctx.extras["session"]` (SQLAlchemy Session) or `ctx.extras["roles"]={user_id: role}` so `tool_guard` can apply the role tool allowlist; set `ctx.extras["internal_domains"]` (default `tunance-demo.example`) for TG_EXTERNAL_RECIPIENT.
+- Lane A: set `ctx.extras["session"]` (SQLAlchemy Session) or `ctx.extras["roles"]={user_id: role}` so `tool_guard` can apply the role tool allowlist; `ctx.extras["internal_domains"]` now comes from master data `company.domains` (store table `company`, set by service.py); no hard-coded default — none configured => `TG_EXTERNAL_RECIPIENT_UNVERIFIED` (REVIEW-level).
 - Lane D: stage-2 retraining reads `data/splits/dev_injection*.jsonl` (`{"text","label"(0/1),"lang"}`) and `data/external/*.jsonl` same schema; it refuses any `test_*` file. Then run `uv run python scripts/train_injection.py`.
 
 ## Lane A -> all lanes (contracts of the core)

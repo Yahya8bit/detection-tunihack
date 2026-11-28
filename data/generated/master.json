@@ -475,6 +475,12 @@
    "verified_by": null
   }
  ],
+ "company": {
+  "domains": [
+   "company.tn"
+  ],
+  "name": "Société Cliente Demo"
+ },
  "documents": [],
  "purchase_orders": [
   {
