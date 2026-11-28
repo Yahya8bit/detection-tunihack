@@ -112,7 +112,7 @@ demo:
 - I added tests under `tests/` (test_data_*.py, test_eval.py, test_ui.py): outside the literal lane list but they test lane-D code only.
 
 ## Integration (G1) findings — for lane owners (not tuned here)
-- **[lane B, document.py] RIB extraction swallows trailing text in free-text docs.** `document.extract` on a RIB letter
+- **[FIXED lane B: exactly-20-digit RIB / TN+22-digit IBAN extraction; regression tests + dev case HN031P (PDF RIB letter, ALLOW). `scripts/add_rib_letter_pdf_case.py` must be re-run after `data.generator.splits` regenerates dev.] [lane B, document.py] RIB extraction swallows trailing text in free-text docs.** `document.extract` on a RIB letter
   such as `"... (nouveau RIB 25689200278578159953), confirmé par rappel."` returns `rib='25689200278578159953), confirmé par rappel.'`,
   so `DOC_RIB_INVALID_KEY` (a HARD BLOCK) fires on a *valid* RIB in a legit, verified RIB-change letter. Found in an early
   e2e run (S2 variant with a rib_letter attached); the shipped S2 has no letter, so it does not cover this. Fix the capture to the 20 digits.

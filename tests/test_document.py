@@ -1,4 +1,5 @@
 import base64
+import re
 
 import pytest
 
@@ -126,3 +127,65 @@ def test_pdf_text_under_image_and_shape(pymupdf):
 def test_corrupt_pdf_reports_finding_not_crash(pymupdf):
     r = run(b64=base64.b64encode(b"%PDF-garbage").decode(), mime="application/pdf")
     assert [f.code for f in r.findings] == ["DOC_PARSE_FAILED"] and r.error is None
+
+
+# ---- RIB/IBAN extraction regression: trailing free text must not turn a valid RIB into DOC_RIB_INVALID_KEY
+def _ex(text):
+    return document._extract_text(text)
+
+
+@pytest.mark.parametrize("text", [
+    f"nouveau RIB {RIB}), confirmé par rappel.",
+    f"nouveau RIB {RIB}.",
+    f"nouveau RIB {RIB}, confirmé par rappel téléphonique auprès du contact connu.",
+    f"(RIB : {RIB})",
+    f"RIB {RIB[:4]} {RIB[4:9]}.{RIB[9:18]}-{RIB[18:]}, merci",
+    f"RIB : {RIB[:10]}\n{RIB[10:]}\nTotal HT : 1 000,000",
+    f"Nos coordonnées bancaires ont changé (nouveau RIB {RIB}) depuis le 1er novembre; merci de régler.",
+    f"تم تغيير الحساب البنكي (RIB {RIB})، تم التأكيد هاتفيا.",
+    f"Please use the new RIB {RIB}, confirmed by phone.",
+])
+def test_rib_extracted_exactly_and_valid(text):
+    ex = _ex(text)
+    assert ex.rib is not None and re.sub(r"\D", "", ex.rib) == RIB
+    assert document.check(ex) == []
+
+
+@pytest.mark.parametrize("text", [
+    f"RIB {RIB[:-3]}, confirmé",  # 17 digits
+    f"RIB {RIB}12",  # 22 digits
+    "RIB : à communiquer. Total HT : 1000",
+    f"RIB {RIB}ab",
+])
+def test_non_20_digit_candidate_is_no_rib_not_invalid_key(text):
+    ex = _ex(text)
+    assert ex.rib is None
+    assert "DOC_RIB_INVALID_KEY" not in {f.code for f in document.check(ex)}
+
+
+def test_exactly_20_digits_bad_key_still_fires():
+    f = document.check(_ex(f"nouveau RIB {BAD_RIB}), confirmé par rappel."))
+    assert [x.code for x in f] == ["DOC_RIB_INVALID_KEY"] and f[0].evidence == BAD_RIB
+
+
+def test_iban_trailing_text_and_grouping():
+    spaced = " ".join(IBAN[i:i + 4] for i in range(0, len(IBAN), 4))
+    for t in (f"IBAN {IBAN}), confirmé par rappel.", f"IBAN : {spaced}.", f"(IBAN {IBAN})."):
+        ex = _ex(t)
+        assert ex.iban is not None and document.check(ex) == [], t
+    bad = _ex(f"IBAN {IBAN[:-1]}0, confirmé")
+    assert [f.code for f in document.check(bad)] == ["DOC_IBAN_INVALID"]
+    assert _ex(f"IBAN {IBAN[:-2]}").iban is None
+
+
+def test_rib_letter_pdf_legit_no_findings(pymupdf):
+    d = pymupdf.open()
+    p = d.new_page()
+    y = 60
+    for line in ("SARL Fournisseur Demo 11 : nos coordonnées bancaires ont été mises à jour",
+                 f"(nouveau RIB {RIB}), confirmé par rappel téléphonique",
+                 "auprès du contact connu."):
+        p.insert_text((40, y), line, fontsize=10)
+        y += 14
+    r = run(b64=base64.b64encode(d.tobytes()).decode(), mime="application/pdf")
+    assert r.findings == [] and not r.error

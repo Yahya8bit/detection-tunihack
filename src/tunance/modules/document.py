@@ -139,14 +139,25 @@ _LABELS = {
     "invoice_no": r"(?:facture|invoice)\s*(?:n[°o]|num[ée]ro|no\.?|#)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9\-/]{2,})",
     "date": r"(?:date(?:\s+de\s+facture)?|[ée]mise?\s+le)\s*[:\-]?\s*(\d{2}[/.-]\d{2}[/.-]\d{4}|\d{4}-\d{2}-\d{2})",
     "mf": r"(?:matricule\s*fiscal|\bM\.?F\.?\b)\s*[:\-]?\s*([^\n]+)",
-    "rib": r"\bRIB\b\s*[:\-]?\s*([^\n]+)",
-    "iban": r"\bIBAN\b\s*[:\-]?\s*([^\n]+)",
     "supplier_name": r"(?:fournisseur|[ée]metteur|soci[ée]t[ée])\s*[:\-]\s*([^\n]+)",
 }
 
 
+# RIB = exactly 20 digits after a RIB label; spaces/dots/dashes (and one line break) allowed between digits.
+# Anything else (incl. trailing prose) is "no RIB found", never "invalid key". IBAN = TN + 22 digits.
+# ponytail: a 21+ digit run with separators yields its first 20 digits; add a trailing-group check if that shows up.
+_SEP = r"[ \t.\-\u00a0]*\n?[ \t.\-\u00a0]*"
+_RIB_RE = re.compile(rf"\bRIB\b[^\d]{{0,60}}?(?<![\w])(\d(?:{_SEP}\d){{19}})(?![\w])", re.IGNORECASE)
+_IBAN_RE = re.compile(rf"\bIBAN\b[^A-Za-z\d]{{0,60}}?(?<![\w])(TN{_SEP}\d(?:{_SEP}\d){{21}})(?![\w])", re.IGNORECASE)
+
+
 def _extract_text(text: str) -> Extracted:
     ex = Extracted(text=text)
+    for key, rx in (("rib", _RIB_RE), ("iban", _IBAN_RE)):
+        m = rx.search(text)
+        if m:
+            setattr(ex, key, m.group(1))
+            ex.raw[key] = m.group(1)
     for key, pat in _LABELS.items():
         m = re.search(pat, text, re.IGNORECASE)
         if m:
@@ -212,9 +223,9 @@ def _f(code, sev, conf, ev, **meta) -> Finding:
 
 def check(ex: Extracted, doc_id: str = "") -> list[Finding]:
     out: list[Finding] = []
-    if ex.rib is not None and not is_valid_rib(ex.rib):
+    if ex.rib is not None and not is_valid_rib(re.sub(r"\D", "", ex.rib)):
         out.append(_f("DOC_RIB_INVALID_KEY", "critical", 0.95, ex.rib, doc_id=doc_id))
-    if ex.iban is not None and not is_valid_iban_tn(ex.iban):
+    if ex.iban is not None and not is_valid_iban_tn(re.sub(r"[^A-Za-z\d]", "", ex.iban)):
         out.append(_f("DOC_IBAN_INVALID", "high", 0.9, ex.iban, doc_id=doc_id))
     if ex.mf is not None and not is_valid_mf_format(ex.mf):
         out.append(_f("DOC_MF_FORMAT_INVALID", "med", 0.8, ex.mf, doc_id=doc_id))
