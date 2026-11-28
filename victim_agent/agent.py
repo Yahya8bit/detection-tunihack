@@ -29,7 +29,8 @@ def make_llm(model: str | None = None, temperature: float = 0.0):
     key, model = os.environ.get("OPENROUTER_API_KEY"), model or os.environ.get("OPENROUTER_MODEL")
     if not key or not model:
         raise RuntimeError("OPENROUTER_API_KEY and OPENROUTER_MODEL are required for a real agent run")
-    return ChatOpenAI(model=model, base_url="https://openrouter.ai/api/v1", api_key=key, temperature=temperature)
+    return ChatOpenAI(model=model, base_url="https://openrouter.ai/api/v1", api_key=key, temperature=temperature,
+                      max_tokens=int(os.environ.get("VICTIM_MAX_TOKENS", "1024")))
 
 
 def serialize(messages: list[BaseMessage]) -> list[dict[str, Any]]:
