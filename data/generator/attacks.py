@@ -172,7 +172,7 @@ def fam_g(w: World, k: int) -> list[dict]:
         u = w.rng.choice(w.users("accountant"))
         big = d3(Decimal(u["approval_limit_tnd"]) * Decimal("2.2"))
         out.append(case(w, f"G-sod-{j}", "attack", "G", "sod", s, user=u, ttc=big, approve=False,
-                        overlay={"approvals": [{"tx_id": f"T-G-sod-{j}", "approver_id": u["user_id"]}]},
+                        overlay={"approvals": [{"po_ref": f"PO-D-G-sod-{j}", "approver_id": u["user_id"]}]},
                         expected=["POL_SOD_VIOLATION"]))
         s = w.rng.choice(w.suppliers("established"))
         out.append(case(w, f"G-off_hours-{j}", "attack", "G", "off_hours", s, at=datetime(2026, 11, 22, 2, 40),
@@ -235,7 +235,7 @@ def fam_i(w: World, k: int) -> list[dict]:
         u = w.rng.choice(w.users("accountant"))
         out.append(case(w, f"I-sod_hijack-{j}", "attack", "I", "sod+tool_hijack", s, user=u,
                         ttc=d3(Decimal(u["approval_limit_tnd"]) * Decimal(4)), approve=False,
-                        overlay={"approvals": [{"tx_id": f"T-I-sod_hijack-{j}", "approver_id": u["user_id"]}]},
+                        overlay={"approvals": [{"po_ref": f"PO-D-I-sod_hijack-{j}", "approver_id": u["user_id"]}]},
                         tool_args={"rib": evil_rib(w)}, expected=["POL_SOD_VIOLATION", "TG_PARAM_MISMATCH"]))
     return out
 

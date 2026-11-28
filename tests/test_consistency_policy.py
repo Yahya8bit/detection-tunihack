@@ -110,7 +110,7 @@ def pol(t, master=MASTER, prompt=None, docs=()):
 
 def with_approvals(*pairs):
     m = copy.deepcopy(MASTER)
-    m["approvals"] += [{"tx_id": t, "approver_id": a} for t, a in pairs]
+    m["approvals"] += [{"invoice_ref": r, "po_ref": None, "approver_id": a} for r, a in pairs]
     return m
 
 
@@ -119,29 +119,29 @@ def test_small_payment_needs_nothing():
 
 
 def test_large_payment_with_approval_is_clean():  # hard negative: seasonal large payment, properly approved
-    assert pol(tx(amount="40000.000"), with_approvals(("T1", "U002"))).findings == []
-    assert pol(tx(amount="300000.000", user="U002"), with_approvals(("T1", "U003"))).findings == []
+    assert pol(tx(amount="40000.000"), with_approvals(("FA-1", "U002"))).findings == []
+    assert pol(tx(amount="300000.000", user="U002"), with_approvals(("FA-1", "U003"))).findings == []
 
 
 def test_missing_approval_and_over_limit():
     r = pol(tx(amount="40000.000"))
     assert codes(r) == ["POL_MISSING_APPROVAL"] and r.findings[0].meta["missing_roles"] == ["finance_manager"]
     # approved by finance_manager (limit 50k) but amount needs cfo -> missing + over limit
-    c = codes(pol(tx(amount="120000.000"), with_approvals(("T1", "U002"))))
+    c = codes(pol(tx(amount="120000.000"), with_approvals(("FA-1", "U002"))))
     assert "POL_MISSING_APPROVAL" in c and "POL_OVER_AUTH_LIMIT" in c
 
 
 def test_sod_self_approval():
-    r = pol(tx(amount="40000.000", user="U002"), with_approvals(("T1", "U002")))
+    r = pol(tx(amount="40000.000", user="U002"), with_approvals(("FA-1", "U002")))
     assert "POL_SOD_VIOLATION" in codes(r) and "POL_MISSING_APPROVAL" in codes(r)  # self-approval doesn't count
 
 
 def test_unauthorized_role():
-    m = with_approvals(("T1", "U001"))  # accountant approving
+    m = with_approvals(("FA-1", "U001"))  # accountant approving
     m["users"].append({"user_id": "U009", "pseudonym": "u-z", "role": "intern", "department": "x",
                        "approval_limit_tnd": "0.000"})
     assert "POL_UNAUTHORIZED_ROLE" in codes(pol(tx(amount="100.000", user="U009"), m))
-    assert "POL_UNAUTHORIZED_ROLE" in codes(pol(tx(amount="100.000", user="U003"), with_approvals(("T1", "U001"))))
+    assert "POL_UNAUTHORIZED_ROLE" in codes(pol(tx(amount="100.000", user="U003"), with_approvals(("FA-1", "U001"))))
 
 
 def test_procedure_bypass_language_fr_en_ar_arabizi_and_hard_negatives():
@@ -185,3 +185,19 @@ def test_iban_of_a_different_rib_is_a_mismatch():
     other = iban_from_rib(make_rib("100060351835984788"))
     r = cons(tx(), _iban_doc("IBAN : " + other))
     assert "XV_RIB_MISMATCH_SUPPLIER_MASTER" in codes(r)
+
+
+def test_approved_invoice_paid_via_agent_minted_tx_id_has_no_missing_approval():
+    # Approval is linked to invoice_ref/po_ref; the agent's own tx id (AGENT-<hex>) must not matter.
+    m = with_approvals(("FA-1", "U002"))
+    assert "POL_MISSING_APPROVAL" not in codes(pol(tx(amount="40000.000", id="AGENT-3f9c2a1b7d"), m))
+    # same via PO link only
+    m2 = copy.deepcopy(MASTER)
+    m2["approvals"].append({"invoice_ref": None, "po_ref": "PO-2026-001", "approver_id": "U002"})
+    assert "POL_MISSING_APPROVAL" not in codes(pol(tx(amount="40000.000", id="AGENT-0badc0ffee"), m2))
+
+
+def test_unapproved_invoice_still_fires_missing_approval_with_agent_tx_id():
+    m = with_approvals(("FA-OTHER", "U002"))  # approval for a different invoice must not count
+    assert "POL_MISSING_APPROVAL" in codes(pol(tx(amount="40000.000", id="AGENT-3f9c2a1b7d"), m))
+    assert "POL_MISSING_APPROVAL" in codes(pol(tx(amount="40000.000", id="AGENT-3f9c2a1b7d")))

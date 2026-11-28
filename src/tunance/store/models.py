@@ -55,7 +55,9 @@ class TxHistory(Base):
 class Approval(Base):
     __tablename__ = "approvals"
     pk: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    tx_id: Mapped[str] = mapped_column(String)
+    # Linked to the business documents, never to the transaction id: agents mint their own tx ids (AGENT-<hex>).
+    invoice_ref: Mapped[str | None] = mapped_column(String, nullable=True, index=True)
+    po_ref: Mapped[str | None] = mapped_column(String, nullable=True, index=True)
     approver_id: Mapped[str] = mapped_column(String)
 
 

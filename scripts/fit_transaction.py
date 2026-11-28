@@ -20,8 +20,8 @@ import joblib
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from tunance.contracts import AssessmentRequest  # noqa: E402
-from tunance.modules.transaction import FEATURES, features  # noqa: E402
+from tunance.contracts import AssessmentRequest
+from tunance.modules.transaction import FEATURES, features
 
 
 def load_rows(master: dict, paths: list[str], positive: set[str]):

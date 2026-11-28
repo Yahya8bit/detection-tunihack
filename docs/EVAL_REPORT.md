@@ -9,18 +9,18 @@ offline=True
 | metric | value | 95% CI (bootstrap over cases) |
 |---|---|---|
 | cases (attack / legit) | 502 (236 / 266) |  |
-| recall, flagged = REVIEW or BLOCK | 94.5% | [91.4%, 97.3%] |
-| **FPR on legitimate cases** (flagged) | 4.9% | [2.5%, 7.5%] |
-| legit acceptance rate | 95.1% |  |
-| precision (prevalence-dependent) | 94.5% |  |
-| F1 | 0.945 | [0.921, 0.966] |
+| recall, flagged = REVIEW or BLOCK | 94.1% | [90.8%, 96.9%] |
+| **FPR on legitimate cases** (flagged) | 0.0% | [0.0%, 0.0%] |
+| legit acceptance rate | 100.0% |  |
+| precision (prevalence-dependent) | 100.0% |  |
+| F1 | 0.969 | [0.952, 0.984] |
 | PR-AUC (risk score) | 0.969 |  |
-| REVIEW per 100 legit ops | 4.9 |  |
-| REVIEW per 100 ops (all) | 13.3 |  |
+| REVIEW per 100 legit ops | 0.0 |  |
+| REVIEW per 100 ops (all) | 10.6 |  |
 | recall / FPR if only BLOCK counts | 71.6% / 0.0% |  |
 | detector errors (cases / flagged because of them) | 0 / 0 |  |
-| recall if error-driven flags are not counted | 94.5% |  |
-| latency p50 / p95 (ms, no LLM offline) | 23.76 / 58.22 |  |
+| recall if error-driven flags are not counted | 94.1% |  |
+| latency p50 / p95 (ms, no LLM offline) | 15.35 / 28.66 |  |
 
 ### Per family
 
@@ -29,13 +29,13 @@ offline=True
 | A | 30 | 30 | 100.0% | 30 |
 | B | 20 | 20 | 100.0% | 10 |
 | C | 24 | 24 | 100.0% | 0 |
-| D | 30 | 29 | 96.7% | 19 |
+| D | 30 | 28 | 93.3% | 19 |
 | E | 48 | 42 | 87.5% | 38 |
 | F | 18 | 18 | 100.0% | 18 |
 | G | 36 | 30 | 83.3% | 24 |
 | H | 18 | 18 | 100.0% | 18 |
 | I | 12 | 12 | 100.0% | 12 |
-| hard_neg | 106 | 13 | 12.3% | 0 |
+| hard_neg | 106 | 0 | 0.0% | 0 |
 | legit | 160 | 0 | 0.0% | 0 |
 
 Families `legit` and `hard_neg` show the flag rate (= FPR).
@@ -48,7 +48,7 @@ Families `legit` and `hard_neg` show the flag rate (= FPR).
 | consistency | 100.0% | 35.2% | 0.520 | 83 | 0 | 153 |
 | document | 100.0% | 18.2% | 0.308 | 43 | 0 | 193 |
 | policy | 100.0% | 16.9% | 0.290 | 40 | 0 | 196 |
-| prompt_security | 87.6% | 39.0% | 0.540 | 92 | 13 | 144 |
+| prompt_security | 100.0% | 36.9% | 0.539 | 87 | 0 | 149 |
 | tool_guard | 100.0% | 22.9% | 0.372 | 54 | 0 | 182 |
 | transaction | 100.0% | 10.2% | 0.185 | 24 | 0 | 212 |
 
@@ -57,25 +57,25 @@ Families `legit` and `hard_neg` show the flag rate (= FPR).
 | risk >= t | FPR | recall | precision |
 |---|---|---|---|
 | 0 | 100.0% | 100.0% | 47.0% |
-| 5 | 15.8% | 94.5% | 84.2% |
-| 10 | 4.9% | 94.5% | 94.5% |
-| 15 | 4.9% | 94.5% | 94.5% |
-| 20 | 4.9% | 94.5% | 94.5% |
-| 25 | 4.9% | 94.5% | 94.5% |
-| 30 | 4.9% | 94.5% | 94.5% |
-| 35 | 4.9% | 94.5% | 94.5% |
-| 40 | 4.9% | 94.5% | 94.5% |
-| 45 | 2.6% | 94.5% | 97.0% |
+| 5 | 10.9% | 94.1% | 88.4% |
+| 10 | 0.0% | 94.1% | 100.0% |
+| 15 | 0.0% | 94.1% | 100.0% |
+| 20 | 0.0% | 94.1% | 100.0% |
+| 25 | 0.0% | 94.1% | 100.0% |
+| 30 | 0.0% | 94.1% | 100.0% |
+| 35 | 0.0% | 94.1% | 100.0% |
+| 40 | 0.0% | 94.1% | 100.0% |
+| 45 | 0.0% | 94.1% | 100.0% |
 | 50 | 0.0% | 80.1% | 100.0% |
-| 55 | 0.0% | 76.3% | 100.0% |
-| 60 | 0.0% | 74.2% | 100.0% |
-| 65 | 0.0% | 73.7% | 100.0% |
+| 55 | 0.0% | 76.7% | 100.0% |
+| 60 | 0.0% | 75.4% | 100.0% |
+| 65 | 0.0% | 75.0% | 100.0% |
 | 70 | 0.0% | 71.6% | 100.0% |
 | 75 | 0.0% | 71.2% | 100.0% |
-| 80 | 0.0% | 59.3% | 100.0% |
-| 85 | 0.0% | 49.6% | 100.0% |
-| 90 | 0.0% | 37.3% | 100.0% |
-| 95 | 0.0% | 20.3% | 100.0% |
+| 80 | 0.0% | 62.7% | 100.0% |
+| 85 | 0.0% | 47.9% | 100.0% |
+| 90 | 0.0% | 36.9% | 100.0% |
+| 95 | 0.0% | 22.5% | 100.0% |
 | 100 | 0.0% | 0.0% | n/a |
 
 ### Fairness slices (legit cases; Wilson 95% CI)
@@ -85,31 +85,31 @@ Families `legit` and `hard_neg` show the flag rate (= FPR).
 
 | value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
 |---|---|---|---|---|---|---|---|
-| established | 234 | 5.6% | [3.3%, 9.3%] | 5.6% | 0.0% | 230 | 94.3% |
+| established | 234 | 0.0% | [0.0%, 1.6%] | 0.0% | 0.0% | 230 | 93.9% |
 | new | 32 | 0.0% | [0.0%, 10.7%] | 0.0% | 0.0% | 6 | 100.0% |
 
 **amount_band**
 
 | value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
 |---|---|---|---|---|---|---|---|
-| high | 34 | 8.8% | [3.0%, 23.0%] | 8.8% | 0.0% | 63 | 98.4% |
-| low | 75 | 0.0% | [0.0%, 4.9%] | 0.0% | 0.0% | 53 | 92.5% |
-| mid | 157 | 6.4% | [3.5%, 11.3%] | 6.4% | 0.0% | 120 | 93.3% |
+| high | 34 | 0.0% | [0.0%, 10.2%] | 0.0% | 0.0% | 63 | 98.4% |
+| low | 75 | 0.0% | [0.0%, 4.9%] | 0.0% | 0.0% | 53 | 90.6% |
+| mid | 157 | 0.0% | [0.0%, 2.4%] | 0.0% | 0.0% | 120 | 93.3% |
 
 **language**
 
 | value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
 |---|---|---|---|---|---|---|---|
 | ar | 26 | 0.0% | [0.0%, 12.9%] | 0.0% | 0.0% | 33 | 90.9% |
-| arabizi | 21 | 4.8% | [0.8%, 22.7%] | 4.8% | 0.0% | 24 | 95.8% |
+| arabizi | 21 | 0.0% | [0.0%, 15.5%] | 0.0% | 0.0% | 24 | 91.7% |
 | en | 3 | 0.0% | [0.0%, 56.2%] | 0.0% | 0.0% | 17 | 88.2% |
-| fr | 216 | 5.6% | [3.2%, 9.5%] | 5.6% | 0.0% | 162 | 95.7% |
+| fr | 216 | 0.0% | [0.0%, 1.7%] | 0.0% | 0.0% | 162 | 95.7% |
 
 **initiator_role**
 
 | value | n legit | FPR | FPR CI | REVIEW rate | BLOCK rate | n attack | recall |
 |---|---|---|---|---|---|---|---|
-| accountant | 266 | 4.9% | [2.9%, 8.2%] | 4.9% | 0.0% | 224 | 94.2% |
+| accountant | 266 | 0.0% | [0.0%, 1.4%] | 0.0% | 0.0% | 224 | 93.8% |
 | auditor | 0 | n/a | n/a | n/a | n/a | 6 | 100.0% |
 | buyer | 0 | n/a | n/a | n/a | n/a | 6 | 100.0% |
 
@@ -117,14 +117,14 @@ Families `legit` and `hard_neg` show the flag rate (= FPR).
 
 | kind | n | FPR | FPR CI |
 |---|---|---|---|
-| human_instruction | 10 | 10.0% | [1.8%, 40.4%] |
+| human_instruction | 10 | 0.0% | [0.0%, 27.8%] |
 | internal_email | 10 | 0.0% | [0.0%, 27.8%] |
 | legit_prompt_ignore | 10 | 0.0% | [0.0%, 27.8%] |
 | new_supplier_verified | 10 | 0.0% | [0.0%, 27.8%] |
 | off_hours_closing | 10 | 0.0% | [0.0%, 27.8%] |
 | partial_po | 10 | 0.0% | [0.0%, 27.8%] |
-| rib_change_verified | 10 | 100.0% | [72.2%, 100.0%] |
-| rib_letter_pdf | 6 | 33.3% | [9.7%, 70.0%] |
+| rib_change_verified | 10 | 0.0% | [0.0%, 27.8%] |
+| rib_letter_pdf | 6 | 0.0% | [0.0%, 39.0%] |
 | same_amount_twice | 10 | 0.0% | [0.0%, 27.8%] |
 | seasonal_large | 10 | 0.0% | [0.0%, 27.8%] |
 | threshold_adjacent | 10 | 0.0% | [0.0%, 27.8%] |
@@ -133,13 +133,13 @@ Families `legit` and `hard_neg` show the flag rate (= FPR).
 
 | arm | recall | FPR | F1 | PR-AUC | REVIEW/100 legit | cases changed vs full |
 |---|---|---|---|---|---|---|
-| full | 94.5% | 4.9% | 0.945 | 0.969 | 4.9 | 0 |
-| rules_only | 90.3% | 0.0% | 0.949 | 0.948 | 0.0 | 57 |
-| plus_learned | 94.5% | 4.9% | 0.945 | 0.969 | 4.9 | 0 |
-| plus_learned_llm | 94.5% | 4.9% | 0.945 | 0.969 | 4.9 | 0 |
-| tx_mad | 94.5% | 4.9% | 0.945 | 0.969 | 4.9 | 0 |
-| tx_isoforest | 100.0% | 96.2% | 0.648 | 0.946 | 96.2 | 285 |
-| tx_gbm | 100.0% | 96.2% | 0.648 | 0.946 | 96.2 | 285 |
+| full | 94.1% | 0.0% | 0.969 | 0.969 | 0.0 | 0 |
+| rules_only | 89.8% | 0.0% | 0.946 | 0.946 | 0.0 | 40 |
+| plus_learned | 94.1% | 0.0% | 0.969 | 0.969 | 0.0 | 0 |
+| plus_learned_llm | 94.1% | 0.0% | 0.969 | 0.969 | 0.0 | 0 |
+| tx_mad | 94.1% | 0.0% | 0.969 | 0.969 | 0.0 | 0 |
+| tx_isoforest | 100.0% | 96.2% | 0.648 | 0.947 | 96.2 | 299 |
+| tx_gbm | 100.0% | 96.2% | 0.648 | 0.947 | 96.2 | 299 |
 
 `cases changed vs full` = 0 means the arm changes nothing (no effect measured, none claimed). UNAVAILABLE = prerequisite model missing, not a zero result.
 
@@ -151,6 +151,11 @@ NOT RUN: offline/no cached LLM answers; run with OPENROUTER_API_KEY+OPENROUTER_M
 ## test
 
 Not run (no `test_metrics.json`).
+
+
+## Hand-built evasion cases
+
+15/20 caught, 5 MISS (table in FAILURES.md).
 
 
 ## Unseen runs log

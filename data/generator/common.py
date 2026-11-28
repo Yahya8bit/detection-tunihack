@@ -57,13 +57,13 @@ class World:
         new = set(self.meta["new_suppliers"])
         return [s for s in self.master["suppliers"] if (s["supplier_id"] in new) == (kind == "new")]
 
-    def approvals_for(self, tx_id: str, uid: str, amount: Decimal) -> list[dict]:
+    def approvals_for(self, invoice_ref: str, po_ref: str, uid: str, amount: Decimal) -> list[dict]:
         """One approval per role approval_matrix.yaml requires for this amount (never the initiator)."""
         out = []
         for role in required_roles(amount):
             pool = [u for u in self.users(role) if u["user_id"] != uid]
             if pool:
-                out.append({"tx_id": tx_id, "approver_id": self.rng.choice(pool)["user_id"]})
+                out.append({"invoice_ref": invoice_ref, "po_ref": po_ref, "approver_id": self.rng.choice(pool)["user_id"]})
         return out
 
     def approver_for(self, uid: str, role: str = "finance_manager") -> str:
@@ -124,7 +124,7 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
     ov["purchase_orders"].append({"po_ref": po_ref, "supplier_id": s["supplier_id"],
                                   "amount_tnd": str(po_amount if po_amount is not None else total), "status": "open"})
     if approve:  # True/"auto": exactly what the matrix requires for this amount (none for small ones)
-        ov["approvals"] += w.approvals_for(tid, user["user_id"], amount)
+        ov["approvals"] += w.approvals_for(inv.number, po_ref, user["user_id"], amount)
     docs, rel = [], f"data/generated/{docs_dir}/{cid}.pdf"
     if not no_invoice:
         render(inv, ROOT / rel, hide)

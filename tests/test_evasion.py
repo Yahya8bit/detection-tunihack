@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from eval import evasion, report  # noqa: E402
+from eval import evasion, report
 
 
 def test_cases_are_real_pdfs_and_cover_the_manual():
@@ -28,7 +28,7 @@ def test_verdict_rule():
 
 
 def test_report_keeps_misses_in_the_table(tmp_path):
-    row = lambda cid, st: {"case": cid, "ref": "E-2", "what": "w", "expected": "flag", "decision": "ALLOW", "risk_score": 0.0,  # noqa: E731
+    row = lambda cid, st: {"case": cid, "ref": "E-2", "what": "w", "expected": "flag", "decision": "ALLOW", "risk_score": 0.0,
                            "status": st, "payload_extracted": True, "findings": [], "module_errors": {}, "pdf": "x"}
     (tmp_path / "evasion.json").write_text(json.dumps({"n": 2, "n_miss": 1, "cases": [row("A", "MISS"), row("B", "caught")]}))
     md = report.failures_report(tmp_path)

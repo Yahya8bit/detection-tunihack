@@ -8,7 +8,7 @@ RUN = $(UV) run
 setup:
 	$(UV) sync
 test:
-	$(RUN) ruff check src tests gateway && $(RUN) pytest -q
+	$(RUN) ruff check . && $(RUN) pytest -q
 seed:
 	$(RUN) python -m tunance.store.seed $(MASTER)
 data:

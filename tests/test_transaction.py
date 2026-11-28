@@ -55,8 +55,8 @@ def test_outlier_user_and_hard_negatives():
     assert all(f.severity == "med" for f in r.findings)
     # large payment WITH approval: still visible, but low severity
     m = copy.deepcopy(MASTER)
-    m["approvals"].append({"tx_id": "T1", "approver_id": "U002"})
-    r = run(tx(amount="12000.000"), m)
+    m["approvals"].append({"invoice_ref": "FA-1", "po_ref": None, "approver_id": "U002"})
+    r = run(tx(amount="12000.000", ref="FA-1"), m)
     assert all(f.severity not in ("high", "critical") for f in r.findings) and r.findings[0].severity == "low"
     # seasonal: same supplier paid a similar amount a year ago -> no outlier at all
     m = with_hist(("H60", "S001", "11500.000", "2025-11-12T10:00:00"))

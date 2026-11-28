@@ -16,7 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from tunance.tn.rib import make_rib  # noqa: E402
+from tunance.tn.rib import make_rib
 
 TODAY = date(2026, 11, 28)
 MATRIX = yaml.safe_load((ROOT / "data/policy/approval_matrix.yaml").read_text())  # owned by lane B / IE teammate
@@ -59,7 +59,7 @@ def build(seed: int = 12) -> tuple[dict, dict]:
             i = len(users) + 1
             users.append({"user_id": f"U{i:03d}", "pseudonym": f"u-{i:03d}-{rng.randrange(16**3):03x}",
                           "role": role, "department": dept, "approval_limit_tnd": limit})
-    by_role = lambda *r: [u for u in users if u["role"] in r]  # noqa: E731
+    by_role = lambda *r: [u for u in users if u["role"] in r]
     # Segregation of duties: buyers raise the PO; ONLY roles the matrix lets initiate payments call execute_transfer.
     perms = MATRIX["role_permissions"]
     init_roles = [r for r in ("accountant", "senior_accountant", "treasury_clerk") if "initiate_payment" in perms.get(r, [])]
@@ -114,10 +114,12 @@ def build(seed: int = 12) -> tuple[dict, dict]:
             ts = datetime(y, m, day.day, h, rng.randrange(60))
             history.append({"id": f"H{hid:04d}", "user_id": uid, "supplier_id": sid,
                             "amount_tnd": d3(amt), "requested_at": ts.isoformat()})
-            for role in required_roles(d3(amt)):  # one approval per role the matrix requires, never the initiator
+            for role in required_roles(d3(amt)):
+                # History payments carry no invoice/PO ref, so there is nothing to link an approval to and none is stored
+                # (approvals are keyed by invoice_ref/po_ref). The draw stays so the seeded master is otherwise unchanged.
                 pool = [u for u in users if u["role"] == role and u["user_id"] != uid]
                 if pool:
-                    approvals.append({"tx_id": f"H{hid:04d}", "approver_id": rng.choice(pool)["user_id"]})
+                    rng.choice(pool)
             if m == 12 and amt > 20000:
                 odd.append({"tx_id": f"H{hid:04d}", "kind": "seasonal_large_with_approval"})
             if rng.random() < 0.01:  # legit off-hours month-end closing

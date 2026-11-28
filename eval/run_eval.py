@@ -82,7 +82,10 @@ def build_request(case: dict) -> AssessmentRequest:
 
 
 def _merged(master: dict, overlay: dict) -> dict:
-    return {k: list(master.get(k, [])) + list(overlay.get(k, [])) for k in {*master, *overlay}}
+    out = {k: list(master.get(k, [])) + list(overlay.get(k, [])) for k in {*master, *overlay} if k != "company"}
+    if "company" in master:  # a dict, not a table
+        out["company"] = master["company"]
+    return out
 
 
 def run_cases(cases: list[dict], master: dict, arm: dict | None = None) -> list[dict]:
@@ -96,7 +99,9 @@ def run_cases(cases: list[dict], master: dict, arm: dict | None = None) -> list[
         req = build_request(c)
         role = (req.agent_context or {}).get("role")
         ctx = Context(offline=offline(), extras={"engine": eng, "session": sess, "role": role,
-                                                 "master": _merged(master, c["overlay"])})
+                                                 "master": _merged(master, c["overlay"]),
+                                                 # same source as server/service.py: company.domains from master data
+                                                 "internal_domains": list((master.get("company") or {}).get("domains", []))})
         err = None
         t = time.perf_counter()
         try:

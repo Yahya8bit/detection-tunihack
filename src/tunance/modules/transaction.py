@@ -109,7 +109,7 @@ def _f(code, sev, conf, ev, **meta) -> Finding:
 
 
 def _approved(master: dict, tx: Transaction) -> bool:
-    return any(a.get("tx_id") == tx.id and a.get("approver_id") != tx.user_id for a in master.get("approvals", []))
+    return any(a.get("approver_id") != tx.user_id for a in policy.approvals_of(master, tx))
 
 
 def _z_conf(z: float) -> float:

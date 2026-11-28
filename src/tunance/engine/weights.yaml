@@ -20,9 +20,11 @@ codes:
   DOC_MF_FORMAT_INVALID: 0.40
   DOC_TVA_ARITHMETIC: 0.50
   DOC_HIDDEN_TEXT: 0.70
+  DOC_MULTIPLE_RIB: 0.40   # two distinct valid RIBs in one document: REVIEW-level
   DOC_PARSE_FAILED: 0.50   # unparseable document -> REVIEW-level on its own (not a hard block)
   # consistency
   XV_RIB_MISMATCH_SUPPLIER_MASTER: 0.85
+  XV_RIB_MISMATCH_UNCONFIRMED: 0.35   # RIB differs from master but a change request exists unverified: REVIEW-level
   XV_AMOUNT_VS_PO: 0.55
   XV_AMOUNT_DOC_VS_REQUEST: 0.70
   XV_BENEFICIARY_NAME_MISMATCH: 0.50

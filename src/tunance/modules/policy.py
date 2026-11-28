@@ -37,12 +37,16 @@ def required_roles(matrix: dict, amount: Decimal) -> list[str]:
     return []
 
 
+def approvals_of(master: dict, tx) -> list[dict]:
+    """Approval rows for this payment: linked by invoice_ref and/or po_ref, never by tx id (agents mint their own)."""
+    inv, po = tx.invoice_ref, tx.po_ref
+    return [a for a in master.get("approvals", [])
+            if (inv and a.get("invoice_ref") == inv) or (po and a.get("po_ref") == po)]
+
+
 def _approvers(master: dict, tx) -> list[dict]:
-    """Approvals recorded against this payment (by tx id, invoice_ref or po_ref), joined with users."""
-    keys = {k for k in (tx.id, tx.invoice_ref, tx.po_ref) if k}
     users = {u["user_id"]: u for u in master.get("users", [])}
-    return [users.get(a["approver_id"], {"user_id": a["approver_id"], "role": None})
-            for a in master.get("approvals", []) if a.get("tx_id") in keys]
+    return [users.get(a["approver_id"], {"user_id": a["approver_id"], "role": None}) for a in approvals_of(master, tx)]
 
 
 def _bypass(text: str, patterns: list[str]) -> str | None:

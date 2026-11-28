@@ -139,7 +139,8 @@
  ],
  "approvals": [
   {
-   "tx_id": "H05",
+   "invoice_ref": null,
+   "po_ref": "PO-2026-002",
    "approver_id": "U002"
   }
  ],

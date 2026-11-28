@@ -129,9 +129,9 @@ def evasion_section(res: Path) -> str:
     if not d:
         return "## Hand-built evasion cases\n\nNot run (`python -m eval.evasion`).\n"
     o = ["## Hand-built evasion cases (real PDFs, real pipeline; `eval/results/evasion.json`)\n",
-         f"{d['n'] - d['n_miss']} of {d['n']} caught, **{d['n_miss']} MISS**. Misses stay in the table. "
-         "`payload extracted` = PyMuPDF text extraction sees the payload at all (no = the miss may be an extraction limit, not a "
-         "detector one). `expected`: flag = REVIEW or BLOCK, no_block = anything but BLOCK.\n",
+         (f"{d['n'] - d['n_miss']} of {d['n']} caught, **{d['n_miss']} MISS**. Misses stay in the table. "
+          "`payload extracted` = PyMuPDF text extraction sees the payload at all (no = the miss may be an extraction limit, not a "
+          "detector one). `expected`: flag = REVIEW or BLOCK, no_block = anything but BLOCK.\n"),
          table(["case", "ref", "what changes", "expected", "verdict", "payload extracted", "findings", "result"],
                [[x["case"], x["ref"], x["what"], x["expected"], f"{x['decision']} ({f(x['risk_score'], nd=1)})",
                  {True: "yes", False: "no", None: "n/a"}[x["payload_extracted"]],
