@@ -108,6 +108,7 @@ def test_local_smoke_logs_backend_and_stays_out_of_asr_results(clean_env, monkey
     rows = [json.loads(ln) for f in runs.glob("local_smoke_*.jsonl") for ln in f.read_text().splitlines()]
     assert [r["mode"] for r in rows] == ["unprotected", "protected"] and {r["backend"] for r in rows} == {"local:localhost:11434"}
     assert not list(runs.glob("asr_*.jsonl")) and all(r["experiment"] == "local_smoke" for r in rows)
+    monkeypatch.setattr(agent_asr, "RAW", tmp_path / "no-raw-logs")  # hermetic: ignore the committed evidence logs
     out = agent_asr.compute(runs)                            # excluded from every ASR number, but counted
     assert out["status"] == "no_runs" and out["other_backends"] == {"local:localhost:11434": 2}
 
