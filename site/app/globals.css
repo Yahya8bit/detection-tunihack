@@ -5,7 +5,14 @@
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { @apply bg-paper text-ink antialiased font-sans; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.card { @apply rounded-[20px] border border-line bg-white shadow-card; }
+.card { @apply rounded-[24px] bg-white; box-shadow: 0 0 0 1px rgba(17,24,39,.06), 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04); }
+.lift { @apply transition duration-200; }
+.feature { @apply card lift flex h-full flex-col overflow-hidden; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(17,24,39,.08), 0 2px 4px rgba(0,0,0,.05), 0 16px 36px rgba(0,0,0,.08); }
+/* adjacent sections give a 72px (mobile) / 120px (desktop) gap */
+.section { @apply px-5 py-9 md:py-[60px]; }
+.band { @apply px-5 py-[72px] md:py-[120px]; }
+@media (prefers-reduced-motion: reduce) { .lift { transition: none; } .lift:hover { transform: none; } }
 .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-brand; }
 .h2 { @apply mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.6rem] sm:leading-[1.1] text-balance; }
 .lead { @apply mt-4 max-w-2xl text-lg text-muted; }

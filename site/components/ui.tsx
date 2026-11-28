@@ -20,12 +20,6 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-// Card with hover lift.
-export function Lift({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  if (!useAnimate()) return <div className={`card ${className}`}>{children}</div>;
-  return <motion.div className={`card ${className}`} whileHover={{ y: -4, boxShadow: "0 2px 4px rgba(17,24,39,.05), 0 18px 40px -12px rgba(15,61,39,.22)" }} transition={{ duration: 0.2 }}>{children}</motion.div>;
-}
-
 export function Marquee({ items }: { items: string[] }) {
   const animate = useAnimate();
   const row = (k: string) => (
