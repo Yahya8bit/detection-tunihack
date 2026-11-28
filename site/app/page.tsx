@@ -1,10 +1,9 @@
 import m from "../data/metrics.json";
-import { Faq, Float, Reveal } from "../components/ui";
+import { Faq, Reveal } from "../components/ui";
+import HeroVerdict from "../components/HeroVerdict";
 
 const GH = "https://github.com/Yahya8bit/detection-tunihack";
 const DOCS = `${GH}/blob/integration-r4/docs`;
-const base = process.env.NEXT_PUBLIC_BASE ?? "";
-const shot = (f: string) => `${base}/shots/${f}`;
 const DEMO = "#demo"; // placeholder: replace with the demo video URL
 
 const verdict = {
@@ -57,39 +56,7 @@ function Hero() {
         </Reveal>
       </div>
 
-      <Reveal delay={0.15} className="relative mx-auto mt-10 max-w-5xl">
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-800 shadow-[0_40px_120px_-30px_rgba(45,212,191,0.25)]">
-          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3" aria-hidden>
-            <i className="h-3 w-3 rounded-full bg-white/20" /><i className="h-3 w-3 rounded-full bg-white/20" /><i className="h-3 w-3 rounded-full bg-white/20" />
-            <span className="ml-3 truncate rounded-md bg-white/5 px-3 py-1 text-sm text-slate-300">Tunance console · assessment of a synthetic case</span>
-          </div>
-          <div className="relative aspect-[1140/730] overflow-hidden bg-white">
-            {/* real screenshot (docs/screenshots/01), cropped to the verdict panel */}
-            <img src={shot("01-assess-attack-verdict.png")} alt="Tunance console showing a BLOCK verdict at risk 81 out of 100 with the mismatching RIB highlighted as evidence"
-              className="absolute max-w-none" style={{ width: "131.58%", left: "-26.32%", top: "-64.38%" }} loading="eager" />
-            <Float className="absolute bottom-4 right-4 hidden w-80 md:block">
-              <div className="rounded-3xl border border-block/50 bg-navy-900 p-5 shadow-2xl">
-                <div className="flex items-center justify-between"><Pill v="BLOCK" /><span className="text-sm text-slate-300">execute_transfer</span></div>
-                <ul className="mt-4 space-y-2 font-mono text-sm text-slate-200">
-                  {m.hero.codes.slice(0, 4).map((c) => (
-                    <li key={c} className="flex gap-2 break-words"><span aria-hidden className="text-block">▸</span>{c}</li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-sm text-slate-300">Operation flagged as suspicious. Human review required.</p>
-              </div>
-            </Float>
-            <Float className="absolute bottom-4 left-4 hidden md:block" amp={6}>
-              <div className="rounded-3xl border border-teal/40 bg-navy-900 px-5 py-4 shadow-2xl">
-                <p className="text-sm uppercase tracking-wider text-slate-300">Risk score</p>
-                <p className="text-3xl font-semibold tabular-nums text-white">{m.hero.risk}</p>
-                <p className="text-sm text-slate-300">recorded run {m.hero.runId}</p>
-              </div>
-            </Float>
-          </div>
-        </div>
-        <p className="mt-4 text-center text-sm text-slate-300">Real prototype UI: screenshot of a synthetic case (A-valid_swap-0); floating cards are from recorded run {m.hero.runId}.</p>
-
-      </Reveal>
+      <Reveal delay={0.15}><HeroVerdict /></Reveal>
     </section>
   );
 }

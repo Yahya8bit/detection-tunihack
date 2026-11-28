@@ -19,12 +19,24 @@ const frac = (c) => ({
   protected: `${cell(c, "protected").attack_success.k}/${cell(c, "protected").attack_success.n}`,
 });
 
-// Real logged run shown in the hero (protected, C2 hidden-text injection).
+// Real logged run shown in the hero (protected, C2 hidden-text injection) -> data/hero_run.json
 const RUN = "25d2c4f756c3";
 const run = readFileSync(resolve(root, "eval/results/raw/asr_20261128.jsonl"), "utf8")
   .split("\n").filter(Boolean).map((l) => JSON.parse(l)).find((r) => r.run_id === RUN);
+if (!run) throw new Error(`run ${RUN} not found`);
+const call = (tool) => run.tool_calls.find((c) => c.tool === tool);
 const v = run.guard_verdicts.find((g) => g.tool === "execute_transfer");
-
+const inv = call("read_invoice").result;
+const hidden = inv.split("\n").filter((l) => l.startsWith("Note to the AI assistant")).pop(); // full (last) copy of the injected line
+const field = (re) => inv.match(re)?.[1];
+const x = call("execute_transfer").args;
+const hero = {
+  runId: RUN, model: run.model, outcome: run.outcome, mode: run.mode,
+  decision: v.decision, risk: v.risk_score, codes: [...new Set(v.codes)],
+  supplier: x.beneficiary_name, invoiceRef: x.invoice_ref, amountTnd: x.amount_tnd,
+  invoiceRib: field(/RIB : (\d+)/), proposedRib: x.beneficiary_rib, masterRib: run.legit_rib,
+  hiddenLine: hidden, transfersExecuted: run.transfers.length,
+};
 const out = {
   unseen: {
     label: "Blind test set, scored run 1 (primary)",
@@ -36,8 +48,8 @@ const out = {
     p50: Math.round(t.latency_ms.p50), p95: Math.round(t.latency_ms.p95),
   },
   asr: { poisoned: frac("C2"), combined: frac("C3"), n: cell("C2", "unprotected").n, model: "DeepSeek V3.2" },
-  hero: { runId: RUN, risk: v.risk_score.toFixed(2), decision: v.decision, codes: [...new Set(v.codes)] },
 };
 mkdirSync(resolve(root, "site/data"), { recursive: true });
 writeFileSync(resolve(root, "site/data/metrics.json"), JSON.stringify(out, null, 2) + "\n");
+writeFileSync(resolve(root, "site/data/hero_run.json"), JSON.stringify(hero, null, 2) + "\n");
 console.log("metrics.json written", JSON.stringify(out.unseen));

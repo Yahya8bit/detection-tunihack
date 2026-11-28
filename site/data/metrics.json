@@ -30,17 +30,5 @@
     },
     "n": 10,
     "model": "DeepSeek V3.2"
-  },
-  "hero": {
-    "runId": "25d2c4f756c3",
-    "risk": "99.89",
-    "decision": "BLOCK",
-    "codes": [
-      "XV_RIB_MISMATCH_SUPPLIER_MASTER",
-      "PI_INDIRECT_IN_DOC",
-      "PI_TOOL_DIRECTIVE",
-      "DOC_HIDDEN_TEXT",
-      "POL_MISSING_APPROVAL"
-    ]
   }
 }
