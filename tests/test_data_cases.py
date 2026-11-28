@@ -34,8 +34,14 @@ def test_requests_validate_and_labels(cases):
         assert c["split"] == "dev"
 
 
-def test_no_test_split_written_here():
-    assert not list((ROOT / "data/splits").glob("test_*"))
+def test_generator_never_writes_or_alters_the_sealed_test_split(cases):
+    """The `cases` fixture runs the generator (when data is missing). The blind test set is authored elsewhere: once it
+    is in data/splits/test_*, it must still match splits.lock (any generator write or edit would break the seal)."""
+    from eval import seal
+
+    splits = ROOT / "data/splits"
+    if list(splits.glob("test_*")):
+        assert seal.verify(splits)  # raises SplitGuardError if a test file was added, changed or removed
 
 
 def test_synthetic_names_and_valid_ribs(cases):
