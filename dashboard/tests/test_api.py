@@ -193,6 +193,8 @@ def test_security_headers_and_frontend(client):
     assert client.get("/static/favicon.svg").status_code == 200
     assert client.get("/static/theme.js").status_code == 200
     assert client.get("/static/icons.js").status_code == 200
+    assert client.get("/static/charts.js").status_code == 200
+    assert client.get("/static/logo-mark.svg").status_code == 200
     assert client.get("/api/health").json()["mode"] == "synthetic_fixture"
 
 
@@ -215,3 +217,22 @@ def test_stats_report_amounts_in_millimes(client, fixture_request):
     after = client.get("/api/stats").json()["amount_millimes_by_review_status"]
     assert after["rejected"] == expected["changed_rib"]
     assert after["pending"] == expected["prompt_attack"]
+
+
+def test_trends_are_zero_filled_and_match_stats(client):
+    service.seed_samples()
+    days = client.get("/api/trends?days=14").json()
+    assert len(days) == 14
+    assert [d["date"] for d in days] == sorted(d["date"] for d in days)
+    stats = client.get("/api/stats").json()
+    for decision in ("ACCEPT", "REVIEW", "REJECT", "NO_VERDICT"):
+        assert sum(d[decision] for d in days) == stats["amount_millimes_by_decision"][decision]
+    assert sum(d["count"] for d in days) == stats["total"]
+    assert any(d["count"] == 0 for d in days)           # gaps are present as zeros, not skipped
+
+
+def test_trends_only_count_the_requested_window(client):
+    service.seed_samples()
+    assert sum(d["count"] for d in client.get("/api/trends?days=1").json()) < 9
+    assert client.get("/api/trends?days=0").status_code == 422
+    assert client.get("/api/trends?days=91").status_code == 422

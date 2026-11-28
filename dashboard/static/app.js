@@ -150,8 +150,8 @@ async function refreshPending() {
 
 /* ---------- overview ---------- */
 
-function kpi({ fill, iconName, label, value, sub }) {
-  return el("div", { class: "surface-card kpi", "data-fill": fill },
+function kpi({ tone, iconName, label, value, sub }) {
+  return el("div", { class: "surface-card kpi", "data-tone": tone },
     el("div", { class: "kpi-top" },
       el("span", { class: "kpi-label" }, label),
       el("span", { class: "kpi-chip" }, icon(iconName, 22))),
@@ -166,9 +166,18 @@ function barRow(label, valueText, pct, cls) {
     el("div", null, label), el("div", { class: "bar" }, fill), el("div", { class: "bar-val" }, valueText));
 }
 
+function chartLegend() {
+  return el("div", { class: "legend" }, DECISION_KEYS.map((k) =>
+    el("span", { class: "legend-item" }, el("span", { class: `swatch sw-${k}` }), DECISION_NAMES[k])));
+}
+
+const prettyCategory = (c) => c.replace(/_/g, " ").replace(/^./, (m) => m.toUpperCase());
+
 async function renderOverview(token) {
-  const [stats, pending] = await Promise.all([
+  const [stats, trend, all, pending] = await Promise.all([
     api("/api/stats"),
+    api("/api/trends?days=14"),
+    api("/api/inspections?limit=200"),
     api("/api/inspections?view=pending&limit=5"),
   ]);
   if (token !== renderToken) return;
@@ -177,37 +186,66 @@ async function renderOverview(token) {
   const byReview = stats.amount_millimes_by_review_status;
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+  /* charts first */
+  const totalValue = DECISION_KEYS.reduce((sum, k) => sum + money[k], 0);
+  const hero = el("div", { class: "grid-hero" },
+    el("div", { class: "surface-card" },
+      el("div", { class: "card-head" },
+        el("div", null, el("h2", null, "Value inspected per day"), el("p", { class: "card-subtext" }, "Last 14 days · TND, by engine decision")),
+        chartLegend()),
+      stackedColumns(trend)),
+    el("div", { class: "surface-card" },
+      el("h2", null, "Decision mix"),
+      el("p", { class: "card-subtext" }, "Share of value inspected"),
+      donutChart(
+        DECISION_KEYS.map((k) => ({ key: k, label: DECISION_NAMES[k], value: money[k], tip: `${fmtTnd(money[k])} · ${dec[k]}` })),
+        compactTnd(totalValue), "TND inspected"),
+      el("div", { class: "legend-list" }, DECISION_KEYS.map((k) =>
+        el("div", { class: "legend-row" },
+          el("span", { class: `swatch sw-${k}` }), DECISION_NAMES[k],
+          el("span", { class: "num" }, `${fmtTnd(money[k])} · ${dec[k]}`))))));
+
   const tiles = el("div", { class: "kpi-grid" },
-    kpi({ fill: "deep", iconName: "wallet", label: "Value under review", value: fmtTnd(byReview.pending),
+    kpi({ tone: "gold", iconName: "wallet", label: "Value under review", value: fmtTnd(byReview.pending),
       sub: `${plural(stats.by_review_status.pending, "operation")} waiting for a human` }),
-    kpi({ fill: dec.REJECT > 0 ? "danger" : "muted", iconName: "shield-alert", label: "Value flagged REJECT", value: fmtTnd(money.REJECT),
+    kpi({ tone: "red", iconName: "shield-alert", label: "Value flagged REJECT", value: fmtTnd(money.REJECT),
       sub: `${plural(dec.REJECT, "operation")} broke a mandatory policy` }),
-    kpi({ fill: "soft", iconName: "banknote", label: "Value accepted", value: fmtTnd(money.ACCEPT),
+    kpi({ tone: "green", iconName: "banknote", label: "Value accepted", value: fmtTnd(money.ACCEPT),
       sub: `${plural(dec.ACCEPT, "operation")} passed the synthetic replay` }),
-    kpi({ fill: "mid", iconName: "coins", label: "Stopped by reviewers", value: fmtTnd(byReview.rejected),
+    kpi({ tone: "slate", iconName: "coins", label: "Stopped by reviewers", value: fmtTnd(byReview.rejected),
       sub: `${stats.by_review_status.rejected} rejected · ${stats.by_review_status.approved} approved by humans` }));
 
-  const maxMoney = Math.max(1, ...Object.values(money));
-  const decisionBars = el("div", { class: "surface-card" },
-    el("h2", null, "Value by engine decision"),
-    ["ACCEPT", "REVIEW", "REJECT", "NO_VERDICT"].map((d) =>
-      barRow(d === "NO_VERDICT" ? "NO VERDICT" : d, `${fmtTnd(money[d])} · ${dec[d]}`, (money[d] / maxMoney) * 100, `f-${d}`)),
-    el("p", { class: "card-subtext mt-2" }, "Amounts are taken from the payment each request asks to make. Requests without an amount count as 0."));
+  /* findings by category, counted across every stored inspection */
+  const counts = {};
+  for (const rec of all) {
+    for (const w of (rec.diagnostic && rec.diagnostic.workers) || []) {
+      for (const f of w.findings || []) counts[f.category] = (counts[f.category] || 0) + 1;
+    }
+  }
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const topMax = top.length ? top[0][1] : 1;
+  const categories = el("div", { class: "surface-card" },
+    el("h2", null, "Findings by category"),
+    el("p", { class: "card-subtext" }, "What the workers flagged most often"),
+    top.length
+      ? top.map(([name, n]) => barRow(prettyCategory(name), String(n), (n / topMax) * 100))
+      : el("p", { class: "muted" }, "No findings yet."));
 
   const maxSource = Math.max(1, stats.by_source.agent, stats.by_source.manual_upload);
   const sourceBars = el("div", { class: "surface-card" },
     el("h2", null, "Where requests come from"),
+    el("p", { class: "card-subtext" }, "Both paths produce the same report and land in one review queue"),
     barRow("AI agent", String(stats.by_source.agent), (stats.by_source.agent / maxSource) * 100),
-    barRow("Manual upload", String(stats.by_source.manual_upload), (stats.by_source.manual_upload / maxSource) * 100),
-    el("p", { class: "card-subtext mt-2" }, "Both paths produce the same security report and land in the same review queue."));
+    barRow("Manual upload", String(stats.by_source.manual_upload), (stats.by_source.manual_upload / maxSource) * 100));
 
   const latest = pending.length
     ? el("div", { class: "surface-card table-card" }, el("div", { class: "table-wrap" }, requestTable(pending)))
     : el("div", { class: "empty" }, "Nothing is waiting for review.");
 
   show(
+    hero,
     tiles,
-    el("div", { class: "grid2" }, decisionBars, sourceBars),
+    el("div", { class: "grid2" }, categories, sourceBars),
     el("h2", { class: "mt-3" }, "Latest operations awaiting review"),
     latest,
     pending.length ? el("p", null, el("a", { href: "#/queue" }, "Open the full review queue →")) : null);

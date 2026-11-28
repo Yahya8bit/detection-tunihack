@@ -9,6 +9,7 @@ import hashlib
 import logging
 import re
 import uuid
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -56,12 +57,12 @@ def run_inspection(req: Request):
         return "NO_VERDICT", None, NO_VERDICT_GENERIC
 
 
-def record_inspection(req: Request, source: str, upload_name: str | None = None) -> dict:
+def record_inspection(req: Request, source: str, upload_name: str | None = None, created_at: str | None = None) -> dict:
     decision, diagnostic, error = run_inspection(req)
     return db.insert(
         request_id=req.request_id, source=source, decision=decision, error=error,
         request=req.model_dump(mode="json"), diagnostic=diagnostic,
-        review_status=review_status_for(decision), upload_name=upload_name,
+        review_status=review_status_for(decision), upload_name=upload_name, created_at=created_at,
     )
 
 
@@ -181,17 +182,28 @@ def resolve_document(record: dict, index: int):
 # ---------------------------------------------------------------- seeding
 
 SEED_MANUAL = ("normal_payment", "changed_rib")
+# Demo only: the seeded cases are dated across the last two weeks so the trend charts have a shape.
+SEED_DAYS_AGO = [12, 10, 9, 7, 6, 4, 3, 1, 0]
 
 
 def seed_samples() -> int:
     """Load the fixture cases once (idempotent). Returns how many records were added."""
     added = 0
+    now = datetime.now(timezone.utc)
+    slot = 0
+
+    def when():
+        nonlocal slot
+        days_ago = SEED_DAYS_AGO[slot % len(SEED_DAYS_AGO)]
+        slot += 1
+        return (now - timedelta(days=days_ago, minutes=slot * 7)).isoformat(timespec="seconds")
+
     for sample in list_samples():
         rid = sample["request_id"]
         if not db.exists(rid, "agent"):
-            record_inspection(load_sample(rid), "agent")
+            record_inspection(load_sample(rid), "agent", created_at=when())
             added += 1
         if rid in SEED_MANUAL and not db.exists(rid, "manual_upload"):
-            record_inspection(load_sample(rid), "manual_upload", upload_name=f"sample:{rid}")
+            record_inspection(load_sample(rid), "manual_upload", upload_name=f"sample:{rid}", created_at=when())
             added += 1
     return added

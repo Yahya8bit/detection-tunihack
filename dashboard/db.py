@@ -8,7 +8,7 @@ import os
 import sqlite3
 import uuid
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SOURCES = ("agent", "manual_upload")
@@ -66,14 +66,16 @@ def _view(row: sqlite3.Row) -> dict:
     return d
 
 
-def insert(*, request_id, source, decision, error, request, diagnostic, review_status, upload_name=None) -> dict:
+def insert(*, request_id, source, decision, error, request, diagnostic, review_status,
+           upload_name=None, created_at=None) -> dict:
+    """created_at is only for seeding demo data with spread-out dates; live inspections use 'now'."""
     record_id = "R-" + uuid.uuid4().hex[:12]
     with connect() as conn:
         conn.execute(
             "INSERT INTO inspections (id, request_id, source, created_at, decision, error, request_json,"
             " diagnostic_json, review_status, upload_name) VALUES (?,?,?,?,?,?,?,?,?,?)",
             (
-                record_id, request_id, source, now_iso(), decision, error,
+                record_id, request_id, source, created_at or now_iso(), decision, error,
                 json.dumps(request, ensure_ascii=False),
                 json.dumps(diagnostic, ensure_ascii=False) if diagnostic is not None else None,
                 review_status, upload_name,
@@ -158,3 +160,22 @@ def stats() -> dict:
             "by_source": by_source, "by_review_status": by_review,
             "amount_millimes_by_decision": amount_by_decision,
             "amount_millimes_by_review_status": amount_by_review}
+
+
+def trends(days: int = 14) -> list[dict]:
+    """Value (millimes) and count per UTC day for the last `days` days, oldest first, zero-filled."""
+    today = datetime.now(timezone.utc).date()
+    first = today - timedelta(days=days - 1)
+    buckets = {(first + timedelta(days=i)).isoformat():
+               {**{d: 0 for d in DECISIONS}, "count": 0} for i in range(days)}
+    with connect() as conn:
+        rows = conn.execute("SELECT created_at, decision, request_json FROM inspections WHERE created_at >= ?",
+                            (first.isoformat(),)).fetchall()
+    for r in rows:
+        day = r["created_at"][:10]
+        if day not in buckets:
+            continue
+        op = json.loads(r["request_json"]).get("requested_operation") or {}
+        buckets[day][r["decision"]] += op.get("amount_millimes") or 0
+        buckets[day]["count"] += 1
+    return [{"date": day, **vals} for day, vals in buckets.items()]

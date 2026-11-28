@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1fb870"/><g fill="none" stroke="#04210f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5) scale(0.9167)"><path d="M10 18v-7M14 18v-7M18 18v-7M6 18v-7M2 22h20M12 2l10 5H2z" transform="translate(0 -1)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Tunance">
+  <defs><clipPath id="sq"><rect width="256" height="256" rx="62"/></clipPath></defs>
+  <rect width="256" height="256" rx="62" fill="#105133"/>
+  <g clip-path="url(#sq)" fill="#1b6b46">
+    <rect x="32" y="176" width="40" height="90" rx="8"/>
+    <rect x="87" y="144" width="40" height="122" rx="8"/>
+    <rect x="142" y="108" width="40" height="158" rx="8"/>
+    <rect x="198" y="60" width="40" height="206" rx="8"/>
+  </g>
+  <path d="M44 128 C62 172 122 180 188 120" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
+  <polygon points="172,104 236,82 208,148" fill="#ddb44b" stroke="#ddb44b" stroke-width="6" stroke-linejoin="round"/>
+  <polygon points="104,70 117,83 104,96 91,83" fill="#e2b246"/>
+  <polygon points="138,72 151,85 138,98 125,85" fill="#e2b246"/>
+</svg>

@@ -69,6 +69,12 @@ def stats():
     return db.stats()
 
 
+@app.get("/api/trends")
+def trends(days: int = Query(14, ge=1, le=90)):
+    """Per-day value (millimes) by engine decision, for the dashboard charts."""
+    return db.trends(days)
+
+
 @app.post("/api/inspect")
 def inspect_agent_request(req: Request, x_api_key: str | None = Header(default=None)):
     """Agent path: the host agent/gateway sends a Request and gets the stored inspection back.

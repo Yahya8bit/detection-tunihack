@@ -1,6 +1,6 @@
-/* Runs before first paint so the saved theme is applied without a flash. Dark is the default. */
+/* Runs before first paint so the saved theme is applied without a flash. Light is the default. */
 (function () {
-  var theme = "dark";
+  var theme = "light";
   try {
     var saved = localStorage.getItem("tunance_theme");
     if (saved === "light" || saved === "dark") theme = saved;

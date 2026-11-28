@@ -89,3 +89,11 @@ payment credentials.
 - No shadow mode yet: every inspection is shown and, if flagged, queued. A "score and log only" mode is future work.
 - Detection quality is not evaluated here; the evidence (unseen cases, false positives and negatives) belongs to the
   engine branches.
+
+
+## Look and feel (v2)
+
+- Light theme by default, palette taken from the Tunance logo (deep green, gold accent). A neutral charcoal dark theme is available from the toggle in the top bar.
+- The overview opens with two finance charts: value inspected per day (stacked columns by engine decision) and a decision-mix donut. Both are hand-built SVG, no chart library.
+- `GET /api/trends?days=14` (1-90) returns the zero-filled per-day series used by the chart.
+- With `DASHBOARD_SEED=1` the demo records are spread over the last two weeks so the charts have something to show.
