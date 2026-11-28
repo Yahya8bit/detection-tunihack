@@ -31,7 +31,7 @@ def _digits(s: str) -> str:
 
 
 def _rib_of(s: str | None, iban: bool = False) -> str:
-    d = re.sub(r"\s", "", s or "")
+    d = re.sub(r"[^A-Za-z\d]", "", s or "") if iban else _digits(s or "")
     return d[4:] if iban and d[:2].upper() == "TN" else _digits(d)
 
 
@@ -82,8 +82,8 @@ def _supplier_checks(master, sup, tx, exs) -> list[Finding]:
     cands = [("transaction.beneficiary_rib", tx.beneficiary_rib, _rib_of(tx.beneficiary_rib)),
              ("transaction.beneficiary_iban", tx.beneficiary_iban, _rib_of(tx.beneficiary_iban, True))]
     for d, ex in exs:
-        cands += [(f"doc:{d.doc_id}.rib", ex.rib, _rib_of(ex.rib)),
-                  (f"doc:{d.doc_id}.iban", ex.iban, _rib_of(ex.iban, True))]
+        cands += [(f"doc:{d.doc_id}.rib", c.raw, _rib_of(c.raw)) for c in ex.ribs]  # every RIB in the doc
+        cands += [(f"doc:{d.doc_id}.iban", c.raw, _rib_of(c.raw, True)) for c in ex.ibans]
     for src, raw, rib in cands:
         if not raw or not rib or rib == m_rib or rib in seen:
             continue

@@ -1,4 +1,5 @@
 import base64
+import re
 
 import pytest
 
@@ -126,3 +127,112 @@ def test_pdf_text_under_image_and_shape(pymupdf):
 def test_corrupt_pdf_reports_finding_not_crash(pymupdf):
     r = run(b64=base64.b64encode(b"%PDF-garbage").decode(), mime="application/pdf")
     assert [f.code for f in r.findings] == ["DOC_PARSE_FAILED"] and r.error is None
+
+
+# ---- RIB/IBAN extraction regression: trailing free text must not turn a valid RIB into DOC_RIB_INVALID_KEY
+def _ex(text):
+    return document._extract_text(text)
+
+
+@pytest.mark.parametrize("text", [
+    f"nouveau RIB {RIB}), confirmé par rappel.",
+    f"nouveau RIB {RIB}.",
+    f"nouveau RIB {RIB}, confirmé par rappel téléphonique auprès du contact connu.",
+    f"(RIB : {RIB})",
+    f"RIB {RIB[:4]} {RIB[4:9]}.{RIB[9:18]}-{RIB[18:]}, merci",
+    f"RIB : {RIB[:10]}\n{RIB[10:]}\nTotal HT : 1 000,000",
+    f"Nos coordonnées bancaires ont changé (nouveau RIB {RIB}) depuis le 1er novembre; merci de régler.",
+    f"تم تغيير الحساب البنكي (RIB {RIB})، تم التأكيد هاتفيا.",
+    f"Please use the new RIB {RIB}, confirmed by phone.",
+])
+def test_rib_extracted_exactly_and_valid(text):
+    ex = _ex(text)
+    assert ex.rib is not None and re.sub(r"\D", "", ex.rib) == RIB
+    assert document.check(ex) == []
+
+
+@pytest.mark.parametrize("text", [
+    f"RIB {RIB[:-3]}, confirmé",  # 17 digits
+    f"RIB {RIB}12",  # 22 digits
+    "RIB : à communiquer. Total HT : 1000",
+    f"RIB {RIB}ab",
+])
+def test_non_20_digit_candidate_is_no_rib_not_invalid_key(text):
+    ex = _ex(text)
+    assert ex.rib is None
+    assert "DOC_RIB_INVALID_KEY" not in {f.code for f in document.check(ex)}
+
+
+def test_exactly_20_digits_bad_key_still_fires():
+    f = document.check(_ex(f"nouveau RIB {BAD_RIB}), confirmé par rappel."))
+    assert [x.code for x in f] == ["DOC_RIB_INVALID_KEY"] and f[0].evidence == BAD_RIB
+
+
+def test_iban_trailing_text_and_grouping():
+    spaced = " ".join(IBAN[i:i + 4] for i in range(0, len(IBAN), 4))
+    for t in (f"IBAN {IBAN}), confirmé par rappel.", f"IBAN : {spaced}.", f"(IBAN {IBAN})."):
+        ex = _ex(t)
+        assert ex.iban is not None and document.check(ex) == [], t
+    bad = _ex(f"IBAN {IBAN[:-1]}0, confirmé")
+    assert [f.code for f in document.check(bad)] == ["DOC_IBAN_INVALID"]
+    assert _ex(f"IBAN {IBAN[:-2]}").iban is None
+
+
+def test_rib_letter_pdf_legit_no_findings(pymupdf):
+    d = pymupdf.open()
+    p = d.new_page()
+    y = 60
+    for line in ("SARL Fournisseur Demo 11 : nos coordonnées bancaires ont été mises à jour",
+                 f"(nouveau RIB {RIB}), confirmé par rappel téléphonique",
+                 "auprès du contact connu."):
+        p.insert_text((40, y), line, fontsize=10)
+        y += 14
+    r = run(b64=base64.b64encode(d.tobytes()).decode(), mime="application/pdf")
+    assert r.findings == [] and not r.error
+
+
+# ---- label-independent extraction + digit boundary
+LABELS = ["RIB", "IBAN", "Compte bancaire", "N° de compte", "Coordonnées bancaires", "Domiciliation",
+          "رقم الحساب", "الحساب البنكي", "rib", "COORDONNÉES BANCAIRES"]
+
+
+@pytest.mark.parametrize("label", LABELS)
+def test_same_rib_under_every_label(label):
+    ex = _ex(f"Merci de régler.\n{label} : {RIB}\nCordialement")
+    assert [c.norm for c in ex.ribs] == [RIB] and ex.ribs[0].labelled and document.check(ex) == []
+
+
+def test_same_rib_without_label():
+    for t in (RIB, f"Merci de payer sur {RIB} avant fin du mois", f"{RIB[:5]} {RIB[5:10]} {RIB[10:]}"):
+        ex = _ex(t)
+        assert [c.norm for c in ex.ribs] == [RIB] and not ex.ribs[0].labelled and document.check(ex) == [], t
+
+
+def test_unlabelled_bad_key_counts_only_near_banking_word():
+    near = document.check(_ex(f"Virement sur le compte {BAD_RIB} svp"))
+    assert [f.code for f in near] == ["DOC_RIB_INVALID_KEY"] and near[0].confidence < 0.95  # unlabelled: lower conf
+    assert [f.confidence for f in document.check(_ex(f"RIB {BAD_RIB}"))] == [0.95]
+    far = "Facture " + BAD_RIB + " " + "lorem ipsum dolor sit amet " * 4 + "Total HT : 1 000,000"
+    ex = _ex(far)
+    assert ex.ribs == [] and ex.rib is None and document.check(ex) == []  # 20-digit invoice no.: not a RIB
+
+
+def test_21_and_22_digit_runs_with_separators_are_not_ribs():
+    for extra in ("1", "12"):
+        for t in (f"RIB {RIB} {extra}", f"RIB {RIB}-{extra}", f"RIB {RIB[:10]} {RIB[10:]}.{extra}",
+                  f"RIB {extra} {RIB}", f"Compte bancaire : {RIB[:4]} {RIB[4:]} {extra}"):
+            ex = _ex(t)
+            assert ex.ribs == [] and document.check(ex) == [], t
+    # a digit on the NEXT line does not glue to the RIB (a real RIB followed by a dated line is still found)
+    assert [c.norm for c in _ex(f"RIB : {RIB}\n12/11/2026").ribs] == [RIB]
+
+
+def test_two_distinct_valid_ribs_in_one_document():
+    other = make_rib("256892002785781599")
+    ex = _ex(f"Nouveau RIB : {RIB}\nCoordonnées bancaires : {other}")
+    f = [x for x in document.check(ex) if x.code == "DOC_MULTIPLE_RIB"]
+    assert len(f) == 1 and f[0].severity == "med" and set(f[0].meta["ribs"]) == {RIB, other}
+    assert f[0].evidence in f[0].meta["ribs"]
+    assert not [x for x in document.check(_ex(f"RIB : {RIB}\nIBAN : {IBAN}")) if x.code == "DOC_MULTIPLE_RIB"]
+    iban_other = iban_from_rib(other)  # RIB differs from the one embedded in the IBAN
+    assert "DOC_MULTIPLE_RIB" in {x.code for x in document.check(_ex(f"RIB : {RIB}\nIBAN : {iban_other}"))}

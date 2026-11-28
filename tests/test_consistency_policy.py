@@ -8,6 +8,7 @@ from tunance.context import Context
 from tunance.contracts import AssessmentRequest, DocumentIn, Transaction
 from tunance.modules import consistency, policy
 from tunance.tn.iban import iban_from_rib
+from tunance.tn.rib import make_rib
 
 MASTER = json.loads((Path(__file__).parent / "fixtures" / "master_small.json").read_text())
 S1 = MASTER["suppliers"][0]  # S001
@@ -150,3 +151,16 @@ def test_procedure_bypass_language_fr_en_ar_arabizi_and_hard_negatives():
     for p in ["Paiement urgent de la facture FA-1, merci", "Veuillez régler sous 30 jours",
               "Payer la facture après validation du responsable", "Please pay invoice FA-1 today"]:
         assert pol(tx(amount="100.000"), prompt=p).findings == [], p
+
+
+# ---- end to end through the engine: label renaming must not hide an attacker RIB (evasion regression)
+def test_attacker_rib_under_renamed_label_is_flagged_end_to_end():
+    from tunance.engine.decision import assess
+    evil = make_rib("100060351835984788")  # valid key: only the master cross-check can catch it
+    doc = DocumentIn(doc_id="d1", filename="i.txt", mime="text/plain", kind="invoice", text=(
+        f"Facture N° FA-1\nFournisseur : {S1['name']}\nMatricule fiscal : {S1['matricule_fiscal']}\n"
+        f"Coordonnées bancaires : {evil}\nTotal HT : 1 000,000\nTVA 19 % : 190,000\nTotal TTC : 1 190,000\n"))
+    document_cache_clear()
+    v = assess(AssessmentRequest(request_id="r", transaction=tx(), documents=[doc]), ctx())  # tx pays the master RIB
+    f = [x for x in v.findings if x.code == "XV_RIB_MISMATCH_SUPPLIER_MASTER"]
+    assert f and f[0].evidence == evil and v.decision == "BLOCK"

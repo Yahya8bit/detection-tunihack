@@ -112,7 +112,7 @@ demo:
 - I added tests under `tests/` (test_data_*.py, test_eval.py, test_ui.py): outside the literal lane list but they test lane-D code only.
 
 ## Integration (G1) findings — for lane owners (not tuned here)
-- **[lane B, document.py] RIB extraction swallows trailing text in free-text docs.** `document.extract` on a RIB letter
+- **[FIXED lane B: exactly-20-digit RIB / TN+22-digit IBAN extraction; regression tests + dev case HN031P (PDF RIB letter, ALLOW). `scripts/add_rib_letter_pdf_case.py` must be re-run after `data.generator.splits` regenerates dev.] [lane B, document.py] RIB extraction swallows trailing text in free-text docs.** `document.extract` on a RIB letter
   such as `"... (nouveau RIB 25689200278578159953), confirmé par rappel."` returns `rib='25689200278578159953), confirmé par rappel.'`,
   so `DOC_RIB_INVALID_KEY` (a HARD BLOCK) fires on a *valid* RIB in a legit, verified RIB-change letter. Found in an early
   e2e run (S2 variant with a rib_letter attached); the shipped S2 has no letter, so it does not cover this. Fix the capture to the 20 digits.
@@ -124,3 +124,6 @@ demo:
 - Fixed in integration: `server/service.py` now puts `ctx.extras["master"]` (store dumped to master.json schema) and `["role"]`
   into the detector context — previously consistency/policy/transaction silently returned nothing through the real path.
 - `models/hf` is a gitignored symlink to lane C's embedding cache in this checkout; `make e2e` sets `TUNANCE_HF_CACHE` to it.
+- **[lane B → lane A] new code `DOC_MULTIPLE_RIB` (med, conf .8) is not in `engine/weights.yaml`** (unknown codes get 0.5). Suggest `DOC_MULTIPLE_RIB: 0.40`.
+  `document.extract()` now returns `ribs` / `ibans` (all accepted candidates; `rib`/`iban` = first, labelled preferred) and `consistency` compares every one against the master.
+  Evidence for `DOC_MULTIPLE_RIB` is the first quote; all of them are in `meta["ribs"]` (the e2e evidence check needs a literal single quote).

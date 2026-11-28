@@ -34,6 +34,14 @@ class HiddenSpan:
     page: int
 
 
+@dataclass(frozen=True)
+class BankCand:
+    raw: str  # literal text as written (evidence)
+    norm: str  # digits (RIB) / TN+digits (IBAN)
+    valid: bool
+    labelled: bool  # a bank label (RIB, IBAN, Coordonnées bancaires, ...) within LABEL_WINDOW chars before it
+
+
 @dataclass
 class Extracted:
     text: str = ""
@@ -41,8 +49,10 @@ class Extracted:
     date: str | None = None
     supplier_name: str | None = None
     mf: str | None = None
-    rib: str | None = None  # raw string as written
+    rib: str | None = None  # first RIB candidate, raw string as written (labelled one preferred)
     iban: str | None = None
+    ribs: list[BankCand] = field(default_factory=list)  # every accepted RIB candidate (distinct)
+    ibans: list[BankCand] = field(default_factory=list)
     ht: Decimal | None = None
     tva_lines: list[tuple[Decimal | None, Decimal, str]] = field(default_factory=list)  # (rate, amount, raw)
     timbre: Decimal | None = None
@@ -139,14 +149,78 @@ _LABELS = {
     "invoice_no": r"(?:facture|invoice)\s*(?:n[°o]|num[ée]ro|no\.?|#)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9\-/]{2,})",
     "date": r"(?:date(?:\s+de\s+facture)?|[ée]mise?\s+le)\s*[:\-]?\s*(\d{2}[/.-]\d{2}[/.-]\d{4}|\d{4}-\d{2}-\d{2})",
     "mf": r"(?:matricule\s*fiscal|\bM\.?F\.?\b)\s*[:\-]?\s*([^\n]+)",
-    "rib": r"\bRIB\b\s*[:\-]?\s*([^\n]+)",
-    "iban": r"\bIBAN\b\s*[:\-]?\s*([^\n]+)",
     "supplier_name": r"(?:fournisseur|[ée]metteur|soci[ée]t[ée])\s*[:\-]\s*([^\n]+)",
 }
 
 
+# ---- bank identifiers: label-independent. A candidate is a maximal digit run (separators: space . - nbsp, plus one line
+# break between digits). RIB = exactly 20 digits, IBAN = TN + exactly 22. Any other length -> NOT a candidate (never
+# "invalid key"): a 21/22-digit run, or digits glued to letters, is rejected. After a line break the run stops once the
+# target count is reached, so "RIB ...20 digits\n12/11/2026" still yields the RIB.
+# Unlabelled candidates count only if the key validates or a banking word is within 60 chars.
+_S = r"[ \t.\-\u00a0]*"
+_RUN = re.compile(rf"\d(?:{_S}\n?{_S}\d)*")
+_LABEL = re.compile(r"\bRIB\b|\bIBAN\b|compte\s+bancaire|n\W{0,2}\s*de\s+compte|num[ée]ro\s+de\s+compte|"
+                    r"coordonn[ée]es\s+bancaires|domiciliation|رقم\s+الحساب|الحساب\s+البنكي", re.IGNORECASE)
+_BANKING = re.compile(_LABEL.pattern + r"|banque|\bbank|bancaire|\bcompte\b|virement|agence|\bBIC\b|\bSWIFT\b|"
+                      r"بنك|بنكي|حساب|تحويل", re.IGNORECASE)
+_TN = re.compile(r"(?<![A-Za-z0-9_])TN[ \t.\-\u00a0]*$", re.IGNORECASE)
+NEAR = LABEL_WINDOW = 60
+
+
+def _fit(run: str, n: int) -> str | None:
+    """The run itself if it has exactly n digits; else its longest line-prefix with exactly n; else None."""
+    if sum(c.isdigit() for c in run) == n:
+        return run
+    acc = ""
+    for line in run.split("\n"):
+        acc = f"{acc}\n{line}" if acc else line
+        if sum(c.isdigit() for c in acc) == n:
+            return acc.rstrip(" \t.-\u00a0")
+    return None
+
+
+def _bank_candidates(text: str) -> tuple[list[BankCand], list[BankCand]]:
+    ribs: dict[str, BankCand] = {}
+    ibans: dict[str, BankCand] = {}
+    for m in _RUN.finditer(text):
+        start = m.start()
+        tn = _TN.search(text[max(0, start - 10):start])
+        fit = _fit(m.group(), 22 if tn else 20)
+        if fit is None:
+            continue
+        end = start + len(fit)
+        if tn:
+            start = max(0, start - 10) + tn.start()  # evidence includes the "TN"
+        glued = (end < len(text) and (text[end].isalpha() or text[end] == "_")) or (
+            not tn and start > 0 and (text[start - 1].isalpha() or text[start - 1] == "_"))
+        if glued:
+            continue  # part of some other token
+        raw = text[start:end]
+        before, after = text[max(0, start - LABEL_WINDOW):start], text[end:end + NEAR]
+        labelled = bool(_LABEL.search(before))
+        digits = re.sub(r"\D", "", fit)
+        if tn:
+            norm = "TN" + digits
+            valid = is_valid_iban_tn(norm)
+        else:
+            norm, valid = digits, is_valid_rib(digits)
+        if not (valid or labelled or _BANKING.search(before) or _BANKING.search(after)):
+            continue
+        (ibans if tn else ribs).setdefault(norm, BankCand(raw, norm, valid, labelled))
+    def labelled_first(d: dict[str, BankCand]) -> list[BankCand]:
+        return sorted(d.values(), key=lambda c: not c.labelled)  # stable
+
+    return labelled_first(ribs), labelled_first(ibans)
+
+
 def _extract_text(text: str) -> Extracted:
     ex = Extracted(text=text)
+    ex.ribs, ex.ibans = _bank_candidates(text)
+    for key, cands in (("rib", ex.ribs), ("iban", ex.ibans)):
+        if cands:
+            setattr(ex, key, cands[0].raw)
+            ex.raw[key] = cands[0].raw
     for key, pat in _LABELS.items():
         m = re.search(pat, text, re.IGNORECASE)
         if m:
@@ -171,7 +245,7 @@ def _extract_text(text: str) -> Extracted:
     return ex
 
 
-_LLM_FIELDS = ("invoice_no", "date", "supplier_name", "mf", "rib", "iban")
+_LLM_FIELDS = ("invoice_no", "date", "supplier_name", "mf")  # RIB/IBAN: regex only (an LLM-"found" non-20-digit value must stay "no RIB")
 
 
 def _llm_fill(ex: Extracted) -> None:
@@ -212,10 +286,21 @@ def _f(code, sev, conf, ev, **meta) -> Finding:
 
 def check(ex: Extracted, doc_id: str = "") -> list[Finding]:
     out: list[Finding] = []
-    if ex.rib is not None and not is_valid_rib(ex.rib):
-        out.append(_f("DOC_RIB_INVALID_KEY", "critical", 0.95, ex.rib, doc_id=doc_id))
-    if ex.iban is not None and not is_valid_iban_tn(ex.iban):
-        out.append(_f("DOC_IBAN_INVALID", "high", 0.9, ex.iban, doc_id=doc_id))
+    for c in ex.ribs:
+        if not c.valid:  # exactly 20 digits were extracted and the key fails
+            out.append(_f("DOC_RIB_INVALID_KEY", "critical", 0.95 if c.labelled else 0.8, c.raw, doc_id=doc_id,
+                          labelled=c.labelled))
+    for c in ex.ibans:
+        if not c.valid:
+            out.append(_f("DOC_IBAN_INVALID", "high", 0.9 if c.labelled else 0.75, c.raw, doc_id=doc_id,
+                          labelled=c.labelled))
+    valid = {c.norm: c.raw for c in ex.ribs if c.valid}
+    for c in ex.ibans:  # a RIB embedded in a valid IBAN counts too
+        if c.valid:
+            valid.setdefault(c.norm[4:], c.raw)
+    if len(valid) > 1:  # evidence = first quote; all of them are in meta (evidence must be one literal quote)
+        out.append(_f("DOC_MULTIPLE_RIB", "med", 0.8, next(iter(valid.values())), doc_id=doc_id,
+                      ribs=list(valid.values())))
     if ex.mf is not None and not is_valid_mf_format(ex.mf):
         out.append(_f("DOC_MF_FORMAT_INVALID", "med", 0.8, ex.mf, doc_id=doc_id))
     out += _check_arithmetic(ex, doc_id)
