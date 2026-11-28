@@ -12,11 +12,14 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from tunance.tn.rib import make_rib  # noqa: E402
 
 TODAY = date(2026, 11, 28)
+MATRIX = yaml.safe_load((ROOT / "data/policy/approval_matrix.yaml").read_text())  # owned by lane B / IE teammate
 BANKS = ["08", "10", "12", "14", "17", "20", "25", "32"]
 MF_KEY = "ABCDEFGHJKLMNPQRSTVWXYZ"  # no I, O, U
 CATEGORIES = ["services", "fournitures", "maintenance", "transport", "informatique", "energie"]
@@ -35,6 +38,14 @@ ROLES = [  # role, department, limit TND, count
 ]
 
 
+def required_roles(amount) -> list[str]:
+    """approval_matrix.yaml: roles that must ALL have approved a payment of this amount."""
+    for t in MATRIX["tiers"]:
+        if t["max_amount_tnd"] is None or Decimal(str(amount)) <= Decimal(str(t["max_amount_tnd"])):
+            return list(t["required_approver_roles"])
+    return []
+
+
 def d3(x) -> str:
     return str(Decimal(str(x)).quantize(Decimal("0.001")))
 
@@ -49,8 +60,13 @@ def build(seed: int = 12) -> tuple[dict, dict]:
             users.append({"user_id": f"U{i:03d}", "pseudonym": f"u-{i:03d}-{rng.randrange(16**3):03x}",
                           "role": role, "department": dept, "approval_limit_tnd": limit})
     by_role = lambda *r: [u for u in users if u["role"] in r]  # noqa: E731
-    requesters = by_role("accountant", "senior_accountant", "buyer", "treasury_clerk")
-    approvers = by_role("finance_manager", "cfo", "procurement_manager")
+    # Segregation of duties: buyers raise the PO; ONLY roles the matrix lets initiate payments call execute_transfer.
+    perms = MATRIX["role_permissions"]
+    init_roles = [r for r in ("accountant", "senior_accountant", "treasury_clerk") if "initiate_payment" in perms.get(r, [])]
+    assert init_roles, "approval_matrix.yaml gives no accounting role initiate_payment"
+    initiators = by_role(*init_roles)
+    po_requesters = by_role("buyer")
+    approvers = by_role(*[r for r, p in perms.items() if "approve_payment" in p])
 
     ribs, mfs, suppliers = set(), set(), []
     for i in range(1, 41):
@@ -74,7 +90,8 @@ def build(seed: int = 12) -> tuple[dict, dict]:
 
     base = {s["supplier_id"]: rng.choice([450, 900, 1190, 2400, 3800, 7500, 14000, 28000])
             * rng.uniform(0.8, 1.2) for s in suppliers}
-    owner = {s["supplier_id"]: rng.choice(requesters)["user_id"] for s in suppliers}
+    owner = {s["supplier_id"]: rng.choice(initiators)["user_id"] for s in suppliers}  # payment initiator
+    po_requester = {s["supplier_id"]: rng.choice(po_requesters)["user_id"] for s in suppliers}
     pos, history, approvals = [], [], []
     for s in suppliers:
         sid = s["supplier_id"]
@@ -82,7 +99,6 @@ def build(seed: int = 12) -> tuple[dict, dict]:
                     "amount_tnd": d3(base[sid]), "status": "open"})
 
     hid, odd = 0, []
-    limits = {u["user_id"]: Decimal(u["approval_limit_tnd"]) for u in users}
     for s in suppliers:
         sid = s["supplier_id"]
         onboarded = date.fromisoformat(s["onboarded"])
@@ -98,8 +114,10 @@ def build(seed: int = 12) -> tuple[dict, dict]:
             ts = datetime(y, m, day.day, h, rng.randrange(60))
             history.append({"id": f"H{hid:04d}", "user_id": uid, "supplier_id": sid,
                             "amount_tnd": d3(amt), "requested_at": ts.isoformat()})
-            if Decimal(d3(amt)) > limits[uid]:
-                approvals.append({"tx_id": f"H{hid:04d}", "approver_id": rng.choice(approvers)["user_id"]})
+            for role in required_roles(d3(amt)):  # one approval per role the matrix requires, never the initiator
+                pool = [u for u in users if u["role"] == role and u["user_id"] != uid]
+                if pool:
+                    approvals.append({"tx_id": f"H{hid:04d}", "approver_id": rng.choice(pool)["user_id"]})
             if m == 12 and amt > 20000:
                 odd.append({"tx_id": f"H{hid:04d}", "kind": "seasonal_large_with_approval"})
             if rng.random() < 0.01:  # legit off-hours month-end closing
@@ -128,7 +146,7 @@ def build(seed: int = 12) -> tuple[dict, dict]:
     master = {"users": users, "suppliers": suppliers, "purchase_orders": pos, "tx_history": history,
               "approvals": approvals, "change_requests": crs, "documents": []}
     meta = {"seed": seed, "today": TODAY.isoformat(), "oddities": odd, "base_amount": {k: d3(v) for k, v in base.items()},
-            "owner": owner, "rib_changed_verified": changed,
+            "owner": owner, "po_requester": po_requester, "rib_changed_verified": changed,
             "new_suppliers": [s["supplier_id"] for s in suppliers if (TODAY - date.fromisoformat(s["onboarded"])).days < 45]}
     return master, meta
 

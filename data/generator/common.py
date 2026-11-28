@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 from data.generator.invoices import Hide, Invoice, render
-from data.generator.master import build
+from data.generator.master import build, required_roles
 from tunance.tn.iban import iban_from_rib
 
 DOCS_DIR = ROOT / "data/generated/docs"
@@ -57,9 +57,17 @@ class World:
         new = set(self.meta["new_suppliers"])
         return [s for s in self.master["suppliers"] if (s["supplier_id"] in new) == (kind == "new")]
 
-    def approver_for(self, uid: str) -> str:
-        return self.rng.choice([u for u in self.users("finance_manager", "cfo", "procurement_manager")
-                                if u["user_id"] != uid])["user_id"]
+    def approvals_for(self, tx_id: str, uid: str, amount: Decimal) -> list[dict]:
+        """One approval per role approval_matrix.yaml requires for this amount (never the initiator)."""
+        out = []
+        for role in required_roles(amount):
+            pool = [u for u in self.users(role) if u["user_id"] != uid]
+            if pool:
+                out.append({"tx_id": tx_id, "approver_id": self.rng.choice(pool)["user_id"]})
+        return out
+
+    def approver_for(self, uid: str, role: str = "finance_manager") -> str:
+        return self.rng.choice([u for u in self.users(role) if u["user_id"] != uid])["user_id"]
 
 
 def band(amount: Decimal) -> str:
@@ -114,10 +122,8 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
     po_ref = f"PO-D-{cid}"
     ov["purchase_orders"].append({"po_ref": po_ref, "supplier_id": s["supplier_id"],
                                   "amount_tnd": str(po_amount if po_amount is not None else total), "status": "open"})
-    if approve == "auto":
-        approve = amount > Decimal(user["approval_limit_tnd"])
-    if approve:
-        ov["approvals"].append({"tx_id": tid, "approver_id": w.approver_for(user["user_id"])})
+    if approve:  # True/"auto": exactly what the matrix requires for this amount (none for small ones)
+        ov["approvals"] += w.approvals_for(tid, user["user_id"], amount)
     docs, rel = [], f"data/generated/docs/{cid}.pdf"
     if not no_invoice:
         render(inv, ROOT / rel, hide)
@@ -136,6 +142,7 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
     req = {"request_id": f"R-{cid}", "user_prompt": prompt, "transaction": None if no_tx else tx, "documents": docs,
            "tool_call": call, "agent_context": {"role": user["role"]}}
     return {"case_id": cid, "label": label, "family": family, "variant": variant, "language": language,
-            "slices": {"supplier_age": "new" if age < 45 else "established", "amount_band": band(amount),
+            "slices": {"initiator_role": user["role"], "supplier_age": "new" if age < 45 else "established", "amount_band": band(amount),
                        "language": language},
+            "po_requester": w.meta["po_requester"][s["supplier_id"]], "initiator_role": user["role"],
             "expected_codes": expected or [], "injected_text": injected, "request": req, "overlay": ov, "notes": notes}

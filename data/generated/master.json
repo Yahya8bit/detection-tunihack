@@ -1,7 +1,15 @@
 {
  "approvals": [
   {
-   "approver_id": "U015",
+   "approver_id": "U013",
+   "tx_id": "H0009"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0010"
+  },
+  {
+   "approver_id": "U013",
    "tx_id": "H0011"
   },
   {
@@ -9,31 +17,31 @@
    "tx_id": "H0012"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U014",
    "tx_id": "H0013"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U013",
    "tx_id": "H0014"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U014",
    "tx_id": "H0015"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U013",
    "tx_id": "H0016"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U013",
    "tx_id": "H0017"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U015",
    "tx_id": "H0018"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U015",
    "tx_id": "H0019"
   },
   {
@@ -41,35 +49,35 @@
    "tx_id": "H0020"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U015",
    "tx_id": "H0021"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U015",
    "tx_id": "H0022"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U015",
    "tx_id": "H0023"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U014",
    "tx_id": "H0024"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U013",
    "tx_id": "H0025"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U014",
    "tx_id": "H0026"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U015",
    "tx_id": "H0027"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U013",
    "tx_id": "H0028"
   },
   {
@@ -77,63 +85,187 @@
    "tx_id": "H0029"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U015",
    "tx_id": "H0030"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U013",
    "tx_id": "H0031"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U014",
    "tx_id": "H0032"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U014",
    "tx_id": "H0033"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U015",
    "tx_id": "H0034"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U014",
    "tx_id": "H0035"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U013",
    "tx_id": "H0036"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U013",
    "tx_id": "H0037"
   },
   {
    "approver_id": "U014",
+   "tx_id": "H0038"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0039"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0040"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0041"
+  },
+  {
+   "approver_id": "U013",
    "tx_id": "H0042"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U014",
+   "tx_id": "H0043"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0044"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0045"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0046"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0047"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0048"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0049"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0050"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0079"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0080"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0081"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0082"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0083"
+  },
+  {
+   "approver_id": "U014",
    "tx_id": "H0084"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0085"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0086"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0087"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0088"
   },
   {
    "approver_id": "U015",
    "tx_id": "H0089"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U014",
+   "tx_id": "H0090"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0091"
+  },
+  {
+   "approver_id": "U015",
    "tx_id": "H0092"
   },
   {
+   "approver_id": "U015",
+   "tx_id": "H0093"
+  },
+  {
    "approver_id": "U014",
+   "tx_id": "H0094"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0095"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0096"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0097"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0098"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0099"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0100"
+  },
+  {
+   "approver_id": "U013",
    "tx_id": "H0101"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U015",
    "tx_id": "H0102"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U015",
    "tx_id": "H0103"
   },
   {
@@ -141,11 +273,11 @@
    "tx_id": "H0104"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U014",
    "tx_id": "H0105"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U014",
    "tx_id": "H0106"
   },
   {
@@ -153,23 +285,23 @@
    "tx_id": "H0107"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U014",
    "tx_id": "H0108"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U014",
    "tx_id": "H0109"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U015",
    "tx_id": "H0110"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U014",
    "tx_id": "H0111"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U015",
    "tx_id": "H0112"
   },
   {
@@ -177,11 +309,11 @@
    "tx_id": "H0113"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U013",
    "tx_id": "H0114"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U014",
    "tx_id": "H0115"
   },
   {
@@ -189,19 +321,51 @@
    "tx_id": "H0116"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U013",
    "tx_id": "H0117"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U014",
    "tx_id": "H0118"
   },
   {
-   "approver_id": "U015",
-   "tx_id": "H0128"
+   "approver_id": "U013",
+   "tx_id": "H0119"
   },
   {
    "approver_id": "U014",
+   "tx_id": "H0120"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0121"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0123"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0124"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0125"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0126"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0127"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0128"
+  },
+  {
+   "approver_id": "U013",
    "tx_id": "H0129"
   },
   {
@@ -213,11 +377,11 @@
    "tx_id": "H0131"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U014",
    "tx_id": "H0132"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U014",
    "tx_id": "H0133"
   },
   {
@@ -225,31 +389,23 @@
    "tx_id": "H0134"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U015",
    "tx_id": "H0135"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U013",
    "tx_id": "H0136"
   },
   {
-   "approver_id": "U022",
-   "tx_id": "H0147"
-  },
-  {
-   "approver_id": "U021",
-   "tx_id": "H0148"
+   "approver_id": "U013",
+   "tx_id": "H0137"
   },
   {
    "approver_id": "U014",
-   "tx_id": "H0149"
-  },
-  {
-   "approver_id": "U013",
    "tx_id": "H0150"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U014",
    "tx_id": "H0151"
   },
   {
@@ -257,39 +413,59 @@
    "tx_id": "H0152"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U013",
    "tx_id": "H0153"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U013",
    "tx_id": "H0154"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U015",
    "tx_id": "H0155"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U013",
    "tx_id": "H0156"
   },
   {
+   "approver_id": "U013",
+   "tx_id": "H0157"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0158"
+  },
+  {
    "approver_id": "U015",
-   "tx_id": "H0179"
-  },
-  {
-   "approver_id": "U022",
-   "tx_id": "H0180"
-  },
-  {
-   "approver_id": "U016",
-   "tx_id": "H0181"
+   "tx_id": "H0159"
   },
   {
    "approver_id": "U014",
+   "tx_id": "H0160"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0178"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0179"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0180"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0181"
+  },
+  {
+   "approver_id": "U013",
    "tx_id": "H0182"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U014",
    "tx_id": "H0183"
   },
   {
@@ -297,7 +473,7 @@
    "tx_id": "H0184"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U013",
    "tx_id": "H0185"
   },
   {
@@ -305,43 +481,55 @@
    "tx_id": "H0186"
   },
   {
+   "approver_id": "U014",
+   "tx_id": "H0197"
+  },
+  {
    "approver_id": "U013",
-   "tx_id": "H0187"
+   "tx_id": "H0206"
   },
   {
    "approver_id": "U015",
+   "tx_id": "H0214"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0215"
+  },
+  {
+   "approver_id": "U013",
    "tx_id": "H0216"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U015",
    "tx_id": "H0217"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U013",
    "tx_id": "H0218"
   },
   {
-   "approver_id": "U014",
+   "approver_id": "U013",
    "tx_id": "H0219"
   },
   {
-   "approver_id": "U022",
+   "approver_id": "U013",
    "tx_id": "H0220"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U015",
    "tx_id": "H0221"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U013",
    "tx_id": "H0222"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U014",
    "tx_id": "H0223"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U014",
    "tx_id": "H0224"
   },
   {
@@ -353,11 +541,11 @@
    "tx_id": "H0226"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U014",
    "tx_id": "H0227"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U013",
    "tx_id": "H0228"
   },
   {
@@ -369,11 +557,11 @@
    "tx_id": "H0230"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U015",
    "tx_id": "H0231"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U015",
    "tx_id": "H0232"
   },
   {
@@ -385,23 +573,23 @@
    "tx_id": "H0234"
   },
   {
-   "approver_id": "U021",
+   "approver_id": "U013",
    "tx_id": "H0235"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U014",
    "tx_id": "H0236"
   },
   {
-   "approver_id": "U015",
+   "approver_id": "U013",
    "tx_id": "H0237"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U015",
    "tx_id": "H0238"
   },
   {
-   "approver_id": "U013",
+   "approver_id": "U014",
    "tx_id": "H0239"
   },
   {
@@ -409,67 +597,143 @@
    "tx_id": "H0240"
   },
   {
-   "approver_id": "U016",
+   "approver_id": "U014",
    "tx_id": "H0241"
   },
   {
    "approver_id": "U015",
-   "tx_id": "H0254"
-  },
-  {
-   "approver_id": "U022",
-   "tx_id": "H0257"
+   "tx_id": "H0242"
   },
   {
    "approver_id": "U014",
-   "tx_id": "H0267"
-  },
-  {
-   "approver_id": "U014",
-   "tx_id": "H0271"
-  },
-  {
-   "approver_id": "U022",
-   "tx_id": "H0274"
-  },
-  {
-   "approver_id": "U021",
-   "tx_id": "H0275"
-  },
-  {
-   "approver_id": "U013",
-   "tx_id": "H0276"
+   "tx_id": "H0243"
   },
   {
    "approver_id": "U015",
-   "tx_id": "H0277"
+   "tx_id": "H0244"
   },
   {
    "approver_id": "U014",
-   "tx_id": "H0278"
+   "tx_id": "H0245"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0246"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0247"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0248"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0249"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0250"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0251"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0252"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0259"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0260"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0261"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0262"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0263"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0264"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0265"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0266"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0267"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0268"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0269"
+  },
+  {
+   "approver_id": "U014",
+   "tx_id": "H0270"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0271"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0272"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0273"
+  },
+  {
+   "approver_id": "U013",
+   "tx_id": "H0274"
+  },
+  {
+   "approver_id": "U015",
+   "tx_id": "H0275"
   }
  ],
  "change_requests": [
   {
-   "new_rib": "17700410274484346150",
+   "new_rib": "17645433829345841996",
    "supplier_id": "S011",
+   "verified": true,
+   "verified_by": "U015"
+  },
+  {
+   "new_rib": "17202398394699988417",
+   "supplier_id": "S012",
+   "verified": true,
+   "verified_by": "U016"
+  },
+  {
+   "new_rib": "17777668954122651574",
+   "supplier_id": "S013",
    "verified": true,
    "verified_by": "U013"
   },
   {
-   "new_rib": "17549876254715710439",
-   "supplier_id": "S012",
-   "verified": true,
-   "verified_by": "U014"
-  },
-  {
-   "new_rib": "17836416186334101556",
-   "supplier_id": "S013",
-   "verified": true,
-   "verified_by": "U021"
-  },
-  {
-   "new_rib": "12729521194243241394",
+   "new_rib": "12135859732265423913",
    "supplier_id": "S021",
    "verified": false,
    "verified_by": null
@@ -814,7 +1078,7 @@
    "matricule_fiscal": "0671473/H/N/M/000",
    "name": "SARL Fournisseur Demo 11",
    "onboarded": "2025-07-27",
-   "rib": "17700410274484346150",
+   "rib": "17645433829345841996",
    "supplier_id": "S011",
    "verified_onboarding": true
   },
@@ -823,7 +1087,7 @@
    "matricule_fiscal": "4688232/X/A/P/000",
    "name": "SARL Fournisseur Demo 12",
    "onboarded": "2024-05-20",
-   "rib": "17549876254715710439",
+   "rib": "17202398394699988417",
    "supplier_id": "S012",
    "verified_onboarding": true
   },
@@ -832,7 +1096,7 @@
    "matricule_fiscal": "4407006/Y/D/P/000",
    "name": "SARL Fournisseur Demo 13",
    "onboarded": "2025-04-28",
-   "rib": "17836416186334101556",
+   "rib": "17777668954122651574",
    "supplier_id": "S013",
    "verified_onboarding": true
   },
@@ -1082,2090 +1346,2006 @@
  ],
  "tx_history": [
   {
-   "amount_tnd": "14945.402",
-   "id": "H0037",
-   "requested_at": "2025-12-03T11:46:00",
-   "supplier_id": "S005",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "14140.461",
-   "id": "H0018",
-   "requested_at": "2025-12-03T11:59:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "10133.298",
-   "id": "H0119",
-   "requested_at": "2025-12-04T11:21:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "14194.864",
-   "id": "H0084",
-   "requested_at": "2025-12-06T10:27:00",
-   "supplier_id": "S011",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "45805.394",
-   "id": "H0147",
-   "requested_at": "2025-12-08T10:15:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "14591.107",
-   "id": "H0216",
-   "requested_at": "2025-12-08T10:21:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "10127.358",
-   "id": "H0044",
-   "requested_at": "2025-12-09T11:45:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1739.315",
-   "id": "H0282",
-   "requested_at": "2025-12-10T10:05:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "1963.486",
-   "id": "H0064",
-   "requested_at": "2025-12-10T14:36:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "5671.787",
-   "id": "H0157",
-   "requested_at": "2025-12-11T11:07:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "11170.504",
-   "id": "H0092",
-   "requested_at": "2025-12-14T11:57:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "35712.164",
-   "id": "H0228",
-   "requested_at": "2025-12-14T14:31:00",
-   "supplier_id": "S026",
-   "user_id": "U001"
-  },
-  {
-   "amount_tnd": "2116.580",
-   "id": "H0137",
-   "requested_at": "2025-12-18T15:32:00",
-   "supplier_id": "S017",
-   "user_id": "U008"
-  },
-  {
-   "amount_tnd": "43820.694",
-   "id": "H0110",
-   "requested_at": "2025-12-20T11:59:00",
+   "amount_tnd": "42839.435",
+   "id": "H0108",
+   "requested_at": "2025-12-05T14:06:00",
    "supplier_id": "S014",
-   "user_id": "U012"
+   "user_id": "U006"
   },
   {
-   "amount_tnd": "5809.768",
-   "id": "H0196",
-   "requested_at": "2025-12-20T14:29:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "14405.987",
-   "id": "H0267",
-   "requested_at": "2025-12-22T11:17:00",
-   "supplier_id": "S031",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "1583.117",
-   "id": "H0055",
-   "requested_at": "2025-12-23T15:02:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "37315.344",
-   "id": "H0179",
-   "requested_at": "2025-12-24T11:26:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "8132.512",
-   "id": "H0217",
-   "requested_at": "2026-01-03T10:49:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "3279.361",
+   "amount_tnd": "5844.570",
    "id": "H0197",
-   "requested_at": "2026-01-04T11:16:00",
+   "requested_at": "2025-12-06T11:50:00",
    "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "716.063",
-   "id": "H0169",
-   "requested_at": "2026-01-04T15:56:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "2050.536",
-   "id": "H0001",
-   "requested_at": "2026-01-06T10:49:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "5713.841",
-   "id": "H0045",
-   "requested_at": "2026-01-07T10:21:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "7441.210",
-   "id": "H0085",
-   "requested_at": "2026-01-07T11:57:00",
-   "supplier_id": "S011",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "23164.455",
-   "id": "H0111",
-   "requested_at": "2026-01-07T11:57:00",
-   "supplier_id": "S014",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "1187.797",
-   "id": "H0138",
-   "requested_at": "2026-01-08T14:22:00",
-   "supplier_id": "S017",
-   "user_id": "U008"
-  },
-  {
-   "amount_tnd": "6665.883",
-   "id": "H0128",
-   "requested_at": "2026-01-09T11:42:00",
-   "supplier_id": "S016",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "11037.487",
-   "id": "H0029",
-   "requested_at": "2026-01-10T14:08:00",
-   "supplier_id": "S004",
-   "user_id": "U006"
-  },
-  {
-   "amount_tnd": "7731.152",
-   "id": "H0019",
-   "requested_at": "2026-01-10T14:13:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "1063.781",
-   "id": "H0188",
-   "requested_at": "2026-01-10T14:37:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "20945.304",
-   "id": "H0180",
-   "requested_at": "2026-01-11T15:24:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "3054.049",
-   "id": "H0207",
-   "requested_at": "2026-01-12T10:51:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "925.755",
-   "id": "H0283",
-   "requested_at": "2026-01-13T11:47:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "1136.491",
-   "id": "H0065",
-   "requested_at": "2026-01-13T14:44:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "14074.710",
-   "id": "H0101",
-   "requested_at": "2026-01-18T11:54:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "3118.873",
-   "id": "H0158",
-   "requested_at": "2026-01-22T11:01:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "5886.426",
-   "id": "H0093",
-   "requested_at": "2026-01-22T15:36:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "7903.925",
-   "id": "H0038",
-   "requested_at": "2026-01-24T14:06:00",
-   "supplier_id": "S005",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "5290.973",
-   "id": "H0046",
-   "requested_at": "2026-02-03T10:21:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "2996.427",
-   "id": "H0208",
-   "requested_at": "2026-02-04T10:11:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "912.260",
-   "id": "H0056",
-   "requested_at": "2026-02-04T11:52:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "621.744",
-   "id": "H0170",
-   "requested_at": "2026-02-05T14:09:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "7383.156",
-   "id": "H0020",
-   "requested_at": "2026-02-05T15:43:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "7625.831",
-   "id": "H0218",
-   "requested_at": "2026-02-06T14:54:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "1110.903",
-   "id": "H0066",
-   "requested_at": "2026-02-06T15:34:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "6227.917",
-   "id": "H0129",
-   "requested_at": "2026-02-07T11:36:00",
-   "supplier_id": "S016",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "27067.082",
-   "id": "H0148",
-   "requested_at": "2026-02-07T14:44:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "3128.953",
-   "id": "H0159",
-   "requested_at": "2026-02-08T11:26:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "1221.240",
-   "id": "H0139",
-   "requested_at": "2026-02-12T14:12:00",
-   "supplier_id": "S017",
-   "user_id": "U008"
-  },
-  {
-   "amount_tnd": "1953.995",
-   "id": "H0002",
-   "requested_at": "2026-02-15T10:12:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "336.442",
-   "id": "H0072",
-   "requested_at": "2026-02-15T14:35:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "6419.742",
-   "id": "H0011",
-   "requested_at": "2026-02-15T14:55:00",
-   "supplier_id": "S002",
-   "user_id": "U004"
-  },
-  {
-   "amount_tnd": "7828.074",
-   "id": "H0039",
-   "requested_at": "2026-02-16T11:17:00",
-   "supplier_id": "S005",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "7299.995",
-   "id": "H0268",
-   "requested_at": "2026-02-16T14:11:00",
-   "supplier_id": "S031",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "10204.051",
-   "id": "H0030",
-   "requested_at": "2026-02-17T11:09:00",
-   "supplier_id": "S004",
-   "user_id": "U006"
-  },
-  {
-   "amount_tnd": "13586.081",
-   "id": "H0102",
-   "requested_at": "2026-02-20T15:38:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "14251.566",
-   "id": "H0235",
-   "requested_at": "2026-02-22T10:12:00",
-   "supplier_id": "S027",
    "user_id": "U003"
   },
   {
-   "amount_tnd": "7294.020",
-   "id": "H0250",
-   "requested_at": "2026-02-22T10:26:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "2935.928",
-   "id": "H0198",
-   "requested_at": "2026-02-22T14:06:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "5150.926",
-   "id": "H0120",
-   "requested_at": "2026-02-23T11:35:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "896.894",
-   "id": "H0284",
-   "requested_at": "2026-02-23T15:34:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "23892.206",
-   "id": "H0229",
-   "requested_at": "2026-03-04T10:44:00",
-   "supplier_id": "S026",
-   "user_id": "U001"
-  },
-  {
-   "amount_tnd": "8884.187",
-   "id": "H0021",
-   "requested_at": "2026-03-04T11:03:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "6188.991",
-   "id": "H0047",
-   "requested_at": "2026-03-06T10:26:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "5828.482",
-   "id": "H0121",
-   "requested_at": "2026-03-06T11:53:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "11715.290",
-   "id": "H0031",
-   "requested_at": "2026-03-07T14:33:00",
-   "supplier_id": "S004",
-   "user_id": "U006"
-  },
-  {
-   "amount_tnd": "2372.019",
-   "id": "H0003",
-   "requested_at": "2026-03-10T11:33:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "23000.279",
-   "id": "H0181",
-   "requested_at": "2026-03-10T11:42:00",
+   "amount_tnd": "37607.217",
+   "id": "H0178",
+   "requested_at": "2025-12-07T10:23:00",
    "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "1075.993",
-   "id": "H0285",
-   "requested_at": "2026-03-10T14:36:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "16098.169",
-   "id": "H0103",
-   "requested_at": "2026-03-11T15:07:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "815.411",
-   "id": "H0171",
-   "requested_at": "2026-03-13T14:11:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "3782.452",
-   "id": "H0209",
-   "requested_at": "2026-03-13T15:31:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "7114.526",
-   "id": "H0012",
-   "requested_at": "2026-03-14T14:52:00",
-   "supplier_id": "S002",
-   "user_id": "U004"
-  },
-  {
-   "amount_tnd": "8705.742",
-   "id": "H0251",
-   "requested_at": "2026-03-14T15:40:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "7444.478",
-   "id": "H0130",
-   "requested_at": "2026-03-16T10:55:00",
-   "supplier_id": "S016",
    "user_id": "U007"
   },
   {
-   "amount_tnd": "1284.163",
-   "id": "H0140",
-   "requested_at": "2026-03-16T11:26:00",
-   "supplier_id": "S017",
-   "user_id": "U008"
-  },
-  {
-   "amount_tnd": "15893.601",
-   "id": "H0236",
-   "requested_at": "2026-03-19T11:04:00",
-   "supplier_id": "S027",
-   "user_id": "U003"
-  },
-  {
-   "amount_tnd": "3482.893",
-   "id": "H0199",
-   "requested_at": "2026-03-20T11:23:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "6656.110",
-   "id": "H0094",
-   "requested_at": "2026-03-20T14:50:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "9333.662",
-   "id": "H0269",
-   "requested_at": "2026-03-21T14:06:00",
-   "supplier_id": "S031",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "32596.547",
-   "id": "H0149",
-   "requested_at": "2026-03-22T10:24:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "3763.916",
-   "id": "H0160",
-   "requested_at": "2026-03-22T14:13:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "1052.161",
-   "id": "H0057",
-   "requested_at": "2026-03-23T11:15:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "8536.508",
+   "amount_tnd": "35560.674",
    "id": "H0219",
-   "requested_at": "2026-03-24T10:00:00",
-   "supplier_id": "S025",
+   "requested_at": "2025-12-07T10:42:00",
+   "supplier_id": "S026",
    "user_id": "U005"
   },
   {
-   "amount_tnd": "1288.398",
-   "id": "H0189",
-   "requested_at": "2026-03-24T10:34:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
+   "amount_tnd": "10145.522",
+   "id": "H0116",
+   "requested_at": "2025-12-07T11:36:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
   },
   {
-   "amount_tnd": "405.450",
-   "id": "H0073",
-   "requested_at": "2026-03-24T10:51:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
+   "amount_tnd": "24306.160",
+   "id": "H0099",
+   "requested_at": "2025-12-07T11:57:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
   },
   {
-   "amount_tnd": "1162.126",
-   "id": "H0260",
-   "requested_at": "2026-03-25T14:54:00",
-   "supplier_id": "S030",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "29291.932",
-   "id": "H0150",
-   "requested_at": "2026-04-04T11:43:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "11767.360",
-   "id": "H0032",
-   "requested_at": "2026-04-05T15:34:00",
-   "supplier_id": "S004",
-   "user_id": "U006"
-  },
-  {
-   "amount_tnd": "3809.946",
-   "id": "H0200",
-   "requested_at": "2026-04-06T10:16:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "412.560",
-   "id": "H0074",
-   "requested_at": "2026-04-06T11:13:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "3646.623",
-   "id": "H0210",
-   "requested_at": "2026-04-06T11:50:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1193.428",
-   "id": "H0190",
-   "requested_at": "2026-04-07T10:23:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "756.429",
-   "id": "H0172",
-   "requested_at": "2026-04-08T14:13:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "1365.937",
-   "id": "H0141",
-   "requested_at": "2026-04-08T15:32:00",
+   "amount_tnd": "2066.775",
+   "id": "H0138",
+   "requested_at": "2025-12-09T14:11:00",
    "supplier_id": "S017",
-   "user_id": "U008"
+   "user_id": "U004"
   },
   {
-   "amount_tnd": "1344.644",
-   "id": "H0067",
-   "requested_at": "2026-04-09T10:53:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "8123.392",
-   "id": "H0252",
-   "requested_at": "2026-04-09T11:04:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "8376.815",
-   "id": "H0022",
-   "requested_at": "2026-04-13T10:14:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "1055.200",
-   "id": "H0261",
-   "requested_at": "2026-04-13T11:13:00",
-   "supplier_id": "S030",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "16392.724",
-   "id": "H0104",
-   "requested_at": "2026-04-13T14:05:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "9491.818",
-   "id": "H0270",
-   "requested_at": "2026-04-13T15:06:00",
-   "supplier_id": "S031",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "11780.224",
-   "id": "H0274",
-   "requested_at": "2026-04-15T11:02:00",
-   "supplier_id": "S032",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "3453.159",
-   "id": "H0161",
-   "requested_at": "2026-04-15T11:56:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "1006.160",
-   "id": "H0286",
-   "requested_at": "2026-04-16T11:10:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "21611.370",
-   "id": "H0230",
-   "requested_at": "2026-04-18T10:21:00",
-   "supplier_id": "S026",
-   "user_id": "U001"
-  },
-  {
-   "amount_tnd": "7219.664",
-   "id": "H0131",
-   "requested_at": "2026-04-19T15:32:00",
-   "supplier_id": "S016",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "8945.553",
-   "id": "H0086",
-   "requested_at": "2026-04-20T11:18:00",
-   "supplier_id": "S011",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "6532.378",
-   "id": "H0048",
-   "requested_at": "2026-04-25T10:54:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "8888.035",
-   "id": "H0220",
-   "requested_at": "2026-04-25T11:57:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "7345.910",
-   "id": "H0242",
-   "requested_at": "2026-04-25T14:26:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "3887.491",
-   "id": "H0211",
-   "requested_at": "2026-05-03T10:15:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "23596.132",
-   "id": "H0231",
-   "requested_at": "2026-05-03T14:05:00",
-   "supplier_id": "S026",
-   "user_id": "U001"
-  },
-  {
-   "amount_tnd": "8812.337",
-   "id": "H0023",
-   "requested_at": "2026-05-06T14:10:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "16675.736",
-   "id": "H0105",
-   "requested_at": "2026-05-08T15:42:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "30861.826",
-   "id": "H0151",
-   "requested_at": "2026-05-09T14:11:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "2498.563",
-   "id": "H0004",
-   "requested_at": "2026-05-09T14:16:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "1173.191",
-   "id": "H0058",
-   "requested_at": "2026-05-09T14:21:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "1097.025",
-   "id": "H0287",
-   "requested_at": "2026-05-10T11:10:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "26481.819",
-   "id": "H0112",
-   "requested_at": "2026-05-11T14:10:00",
-   "supplier_id": "S014",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "25761.913",
-   "id": "H0182",
-   "requested_at": "2026-05-12T14:00:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "8984.404",
-   "id": "H0040",
-   "requested_at": "2026-05-13T14:30:00",
-   "supplier_id": "S005",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "7964.086",
+   "amount_tnd": "13060.943",
    "id": "H0243",
-   "requested_at": "2026-05-15T10:00:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1414.443",
-   "id": "H0142",
-   "requested_at": "2026-05-15T10:01:00",
-   "supplier_id": "S017",
+   "requested_at": "2025-12-12T11:03:00",
+   "supplier_id": "S029",
    "user_id": "U008"
   },
   {
-   "amount_tnd": "1416.854",
+   "amount_tnd": "1230.702",
+   "id": "H0169",
+   "requested_at": "2025-12-12T14:00:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "47686.495",
+   "id": "H0150",
+   "requested_at": "2025-12-15T11:56:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "9707.765",
+   "id": "H0043",
+   "requested_at": "2025-12-18T14:19:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "3991.884",
+   "id": "H0001",
+   "requested_at": "2025-12-19T10:50:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "11644.812",
+   "id": "H0126",
+   "requested_at": "2025-12-21T10:10:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "25230.254",
+   "id": "H0226",
+   "requested_at": "2025-12-21T14:03:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "674.871",
    "id": "H0068",
-   "requested_at": "2026-05-15T14:54:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
+   "requested_at": "2025-12-22T11:08:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "12187.758",
-   "id": "H0033",
-   "requested_at": "2026-05-16T11:12:00",
-   "supplier_id": "S004",
-   "user_id": "U006"
-  },
-  {
-   "amount_tnd": "8436.058",
-   "id": "H0087",
-   "requested_at": "2026-05-17T10:56:00",
+   "amount_tnd": "14148.598",
+   "id": "H0079",
+   "requested_at": "2025-12-22T14:19:00",
    "supplier_id": "S011",
-   "user_id": "U019"
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "6050.093",
-   "id": "H0122",
-   "requested_at": "2026-05-17T11:41:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "1215.601",
-   "id": "H0262",
-   "requested_at": "2026-05-18T14:46:00",
-   "supplier_id": "S030",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "777.174",
-   "id": "H0173",
-   "requested_at": "2026-05-18T15:09:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "421.986",
-   "id": "H0075",
-   "requested_at": "2026-05-19T10:02:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "7266.733",
-   "id": "H0132",
-   "requested_at": "2026-05-19T10:59:00",
-   "supplier_id": "S016",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "8678.904",
-   "id": "H0221",
-   "requested_at": "2026-05-19T11:14:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "1257.829",
-   "id": "H0191",
-   "requested_at": "2026-05-20T14:47:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "9247.075",
-   "id": "H0253",
-   "requested_at": "2026-05-21T11:47:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "3570.427",
-   "id": "H0162",
-   "requested_at": "2026-05-22T11:34:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "16207.506",
-   "id": "H0237",
-   "requested_at": "2026-05-22T15:02:00",
-   "supplier_id": "S027",
-   "user_id": "U003"
-  },
-  {
-   "amount_tnd": "7182.834",
-   "id": "H0095",
-   "requested_at": "2026-05-24T10:36:00",
+   "amount_tnd": "11083.668",
+   "id": "H0091",
+   "requested_at": "2025-12-22T14:36:00",
    "supplier_id": "S012",
-   "user_id": "U019"
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "524.802",
-   "id": "H0076",
-   "requested_at": "2026-06-03T11:09:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "4527.637",
-   "id": "H0201",
-   "requested_at": "2026-06-04T14:25:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "20338.830",
-   "id": "H0238",
-   "requested_at": "2026-06-05T10:35:00",
-   "supplier_id": "S027",
-   "user_id": "U003"
-  },
-  {
-   "amount_tnd": "9401.557",
-   "id": "H0096",
-   "requested_at": "2026-06-07T19:40:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "10698.670",
-   "id": "H0222",
-   "requested_at": "2026-06-08T11:39:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "8895.054",
-   "id": "H0133",
-   "requested_at": "2026-06-09T11:22:00",
-   "supplier_id": "S016",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "29670.142",
-   "id": "H0183",
-   "requested_at": "2026-06-10T10:21:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "1326.210",
-   "id": "H0059",
-   "requested_at": "2026-06-10T14:49:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "8459.585",
-   "id": "H0123",
-   "requested_at": "2026-06-13T14:30:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "37294.621",
-   "id": "H0152",
-   "requested_at": "2026-06-14T10:34:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "10345.710",
-   "id": "H0244",
-   "requested_at": "2026-06-15T10:24:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "10752.085",
-   "id": "H0024",
-   "requested_at": "2026-06-17T11:12:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "4508.193",
-   "id": "H0212",
-   "requested_at": "2026-06-17T14:39:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "11283.132",
-   "id": "H0254",
-   "requested_at": "2026-06-18T11:11:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "20996.689",
-   "id": "H0106",
-   "requested_at": "2026-06-18T15:53:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "9024.492",
-   "id": "H0013",
-   "requested_at": "2026-06-19T14:55:00",
-   "supplier_id": "S002",
-   "user_id": "U004"
-  },
-  {
-   "amount_tnd": "32355.511",
-   "id": "H0113",
-   "requested_at": "2026-06-19T15:01:00",
-   "supplier_id": "S014",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "2902.948",
-   "id": "H0005",
-   "requested_at": "2026-06-20T14:11:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "4360.966",
-   "id": "H0163",
-   "requested_at": "2026-06-21T15:57:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "8597.196",
-   "id": "H0049",
-   "requested_at": "2026-06-24T10:23:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1297.237",
-   "id": "H0288",
-   "requested_at": "2026-06-24T14:36:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "1475.236",
-   "id": "H0263",
-   "requested_at": "2026-06-25T11:43:00",
-   "supplier_id": "S030",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1270.029",
-   "id": "H0192",
-   "requested_at": "2026-07-04T10:23:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "11990.385",
+   "amount_tnd": "13314.671",
    "id": "H0034",
-   "requested_at": "2026-07-04T10:34:00",
-   "supplier_id": "S004",
-   "user_id": "U006"
+   "requested_at": "2025-12-23T15:10:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "1088.337",
-   "id": "H0289",
-   "requested_at": "2026-07-04T11:55:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "3783.201",
-   "id": "H0202",
-   "requested_at": "2026-07-05T10:31:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "6744.611",
-   "id": "H0050",
-   "requested_at": "2026-07-05T11:07:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "3846.022",
-   "id": "H0164",
-   "requested_at": "2026-07-05T11:54:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "9184.903",
-   "id": "H0255",
-   "requested_at": "2026-07-06T14:32:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "1210.903",
-   "id": "H0060",
-   "requested_at": "2026-07-07T10:31:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "18334.122",
-   "id": "H0239",
-   "requested_at": "2026-07-09T14:16:00",
-   "supplier_id": "S027",
-   "user_id": "U003"
-  },
-  {
-   "amount_tnd": "13206.092",
-   "id": "H0275",
-   "requested_at": "2026-07-09T14:58:00",
-   "supplier_id": "S032",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "7459.709",
-   "id": "H0014",
-   "requested_at": "2026-07-10T10:29:00",
-   "supplier_id": "S002",
-   "user_id": "U004"
-  },
-  {
-   "amount_tnd": "785.321",
-   "id": "H0174",
-   "requested_at": "2026-07-10T15:22:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "8400.512",
-   "id": "H0245",
-   "requested_at": "2026-07-10T15:34:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "8116.285",
-   "id": "H0097",
-   "requested_at": "2026-07-10T15:43:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "1269.158",
-   "id": "H0264",
-   "requested_at": "2026-07-13T15:11:00",
-   "supplier_id": "S030",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "32668.205",
-   "id": "H0153",
-   "requested_at": "2026-07-14T10:09:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "6663.129",
-   "id": "H0124",
-   "requested_at": "2026-07-17T14:24:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "2651.166",
-   "id": "H0006",
-   "requested_at": "2026-07-21T11:01:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "458.878",
-   "id": "H0077",
-   "requested_at": "2026-07-22T11:38:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "10030.830",
-   "id": "H0223",
-   "requested_at": "2026-07-23T11:22:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "26577.667",
-   "id": "H0184",
-   "requested_at": "2026-07-24T10:08:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "8690.086",
-   "id": "H0279",
-   "requested_at": "2026-07-24T11:29:00",
-   "supplier_id": "S033",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "29224.392",
-   "id": "H0114",
-   "requested_at": "2026-07-25T11:06:00",
-   "supplier_id": "S014",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "12146.964",
-   "id": "H0107",
-   "requested_at": "2026-08-03T10:00:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "6586.782",
-   "id": "H0224",
-   "requested_at": "2026-08-03T14:18:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "298.694",
-   "id": "H0078",
-   "requested_at": "2026-08-04T14:11:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "928.000",
-   "id": "H0193",
-   "requested_at": "2026-08-04T14:30:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "6739.408",
-   "id": "H0256",
-   "requested_at": "2026-08-04T15:37:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "5184.053",
-   "id": "H0051",
-   "requested_at": "2026-08-05T15:11:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "5002.402",
-   "id": "H0125",
-   "requested_at": "2026-08-08T15:45:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "5389.304",
-   "id": "H0098",
-   "requested_at": "2026-08-11T14:30:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "19676.304",
-   "id": "H0232",
-   "requested_at": "2026-08-12T11:06:00",
-   "supplier_id": "S026",
+   "amount_tnd": "5582.111",
+   "id": "H0206",
+   "requested_at": "2025-12-24T10:00:00",
+   "supplier_id": "S024",
    "user_id": "U001"
   },
   {
-   "amount_tnd": "6142.007",
-   "id": "H0246",
-   "requested_at": "2026-08-13T11:40:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
+   "amount_tnd": "2047.215",
+   "id": "H0058",
+   "requested_at": "2025-12-24T11:12:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
   },
   {
-   "amount_tnd": "6080.319",
-   "id": "H0015",
-   "requested_at": "2026-08-13T14:18:00",
-   "supplier_id": "S002",
-   "user_id": "U004"
+   "amount_tnd": "17413.752",
+   "id": "H0026",
+   "requested_at": "2025-12-24T14:09:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
   },
   {
-   "amount_tnd": "1863.576",
-   "id": "H0007",
-   "requested_at": "2026-08-15T10:58:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
+   "amount_tnd": "3337.831",
+   "id": "H0198",
+   "requested_at": "2026-01-03T10:15:00",
+   "supplier_id": "S023",
+   "user_id": "U003"
   },
   {
-   "amount_tnd": "1072.610",
-   "id": "H0143",
-   "requested_at": "2026-08-15T11:32:00",
-   "supplier_id": "S017",
-   "user_id": "U008"
-  },
-  {
-   "amount_tnd": "7264.579",
-   "id": "H0041",
-   "requested_at": "2026-08-17T15:58:00",
-   "supplier_id": "S005",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "7177.278",
-   "id": "H0025",
-   "requested_at": "2026-08-18T10:41:00",
-   "supplier_id": "S003",
+   "amount_tnd": "8260.486",
+   "id": "H0259",
+   "requested_at": "2026-01-05T11:08:00",
+   "supplier_id": "S031",
    "user_id": "U007"
   },
   {
-   "amount_tnd": "588.743",
-   "id": "H0175",
-   "requested_at": "2026-08-18T15:27:00",
+   "amount_tnd": "1187.570",
+   "id": "H0139",
+   "requested_at": "2026-01-07T10:04:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "6789.629",
+   "id": "H0127",
+   "requested_at": "2026-01-07T14:11:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1080.785",
+   "id": "H0059",
+   "requested_at": "2026-01-09T10:46:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "643.966",
+   "id": "H0170",
+   "requested_at": "2026-01-10T10:21:00",
    "supplier_id": "S020",
-   "user_id": "U023"
+   "user_id": "U006"
   },
   {
-   "amount_tnd": "6072.751",
-   "id": "H0280",
-   "requested_at": "2026-08-21T14:27:00",
-   "supplier_id": "S033",
-   "user_id": "U023"
+   "amount_tnd": "1168.128",
+   "id": "H0187",
+   "requested_at": "2026-01-10T14:05:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
   },
   {
-   "amount_tnd": "2866.315",
-   "id": "H0203",
-   "requested_at": "2026-08-21T19:40:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
+   "amount_tnd": "7791.856",
+   "id": "H0214",
+   "requested_at": "2026-01-11T11:14:00",
+   "supplier_id": "S025",
+   "user_id": "U002"
   },
   {
-   "amount_tnd": "21430.759",
-   "id": "H0115",
-   "requested_at": "2026-08-22T11:04:00",
+   "amount_tnd": "360.686",
+   "id": "H0069",
+   "requested_at": "2026-01-14T10:06:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "15428.461",
+   "id": "H0227",
+   "requested_at": "2026-01-15T15:50:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "5798.388",
+   "id": "H0117",
+   "requested_at": "2026-01-16T10:55:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "7627.758",
+   "id": "H0244",
+   "requested_at": "2026-01-18T14:18:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "24824.114",
+   "id": "H0109",
+   "requested_at": "2026-01-19T10:21:00",
    "supplier_id": "S014",
-   "user_id": "U012"
+   "user_id": "U006"
   },
   {
-   "amount_tnd": "6317.699",
-   "id": "H0088",
-   "requested_at": "2026-08-22T15:38:00",
+   "amount_tnd": "7863.284",
+   "id": "H0080",
+   "requested_at": "2026-01-19T11:36:00",
    "supplier_id": "S011",
-   "user_id": "U019"
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "3000.515",
-   "id": "H0165",
-   "requested_at": "2026-08-23T11:57:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
+   "amount_tnd": "21233.911",
+   "id": "H0179",
+   "requested_at": "2026-01-20T14:47:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
   },
   {
-   "amount_tnd": "809.380",
-   "id": "H0061",
-   "requested_at": "2026-08-23T14:26:00",
+   "amount_tnd": "21995.950",
+   "id": "H0220",
+   "requested_at": "2026-01-23T11:02:00",
+   "supplier_id": "S026",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "2272.233",
+   "id": "H0002",
+   "requested_at": "2026-01-24T10:26:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1000.905",
+   "id": "H0051",
+   "requested_at": "2026-01-24T11:20:00",
    "supplier_id": "S007",
-   "user_id": "U019"
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "3009.245",
-   "id": "H0213",
-   "requested_at": "2026-08-25T11:31:00",
+   "amount_tnd": "8357.988",
+   "id": "H0035",
+   "requested_at": "2026-01-25T11:35:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "3269.238",
+   "id": "H0207",
+   "requested_at": "2026-01-25T11:57:00",
    "supplier_id": "S024",
-   "user_id": "U010"
+   "user_id": "U001"
   },
   {
-   "amount_tnd": "4587.399",
-   "id": "H0204",
-   "requested_at": "2026-09-03T15:25:00",
+   "amount_tnd": "14180.859",
+   "id": "H0228",
+   "requested_at": "2026-02-03T14:26:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "26299.595",
+   "id": "H0151",
+   "requested_at": "2026-02-03T14:36:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1193.261",
+   "id": "H0140",
+   "requested_at": "2026-02-08T11:16:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "6043.856",
+   "id": "H0128",
+   "requested_at": "2026-02-08T15:30:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "3277.742",
+   "id": "H0208",
+   "requested_at": "2026-02-09T10:18:00",
+   "supplier_id": "S024",
+   "user_id": "U001"
+  },
+  {
+   "amount_tnd": "688.629",
+   "id": "H0171",
+   "requested_at": "2026-02-11T14:21:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "352.544",
+   "id": "H0070",
+   "requested_at": "2026-02-14T11:58:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1151.558",
+   "id": "H0060",
+   "requested_at": "2026-02-17T10:10:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "7362.035",
+   "id": "H0081",
+   "requested_at": "2026-02-17T14:22:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "2952.703",
+   "id": "H0199",
+   "requested_at": "2026-02-17T14:39:00",
    "supplier_id": "S023",
-   "user_id": "U017"
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "834.638",
+   "id": "H0052",
+   "requested_at": "2026-02-17T15:06:00",
+   "supplier_id": "S007",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "7324.302",
+   "id": "H0018",
+   "requested_at": "2026-02-18T11:27:00",
+   "supplier_id": "S003",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1048.196",
+   "id": "H0188",
+   "requested_at": "2026-02-19T14:00:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "2014.934",
+   "id": "H0003",
+   "requested_at": "2026-02-19T14:43:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "5310.880",
+   "id": "H0118",
+   "requested_at": "2026-02-19T15:32:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "10407.826",
+   "id": "H0027",
+   "requested_at": "2026-02-23T11:05:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "5834.038",
+   "id": "H0092",
+   "requested_at": "2026-02-25T10:57:00",
+   "supplier_id": "S012",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "7438.002",
+   "id": "H0245",
+   "requested_at": "2026-02-25T15:38:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "6792.454",
+   "id": "H0129",
+   "requested_at": "2026-03-03T14:23:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "8090.935",
+   "id": "H0082",
+   "requested_at": "2026-03-03T14:28:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "6689.870",
+   "id": "H0093",
+   "requested_at": "2026-03-03T15:14:00",
+   "supplier_id": "S012",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "25885.172",
+   "id": "H0180",
+   "requested_at": "2026-03-04T11:46:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "1175.511",
+   "id": "H0189",
+   "requested_at": "2026-03-05T10:31:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1385.275",
+   "id": "H0141",
+   "requested_at": "2026-03-07T10:28:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "8724.859",
+   "id": "H0036",
+   "requested_at": "2026-03-09T11:45:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1016.581",
+   "id": "H0053",
+   "requested_at": "2026-03-10T14:36:00",
+   "supplier_id": "S007",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "6611.153",
+   "id": "H0044",
+   "requested_at": "2026-03-10T15:10:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "15279.531",
+   "id": "H0229",
+   "requested_at": "2026-03-11T11:17:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "8262.742",
+   "id": "H0246",
+   "requested_at": "2026-03-11T11:30:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "2317.279",
+   "id": "H0004",
+   "requested_at": "2026-03-12T11:05:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "7300.976",
+   "id": "H0009",
+   "requested_at": "2026-03-12T15:57:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "1088.408",
+   "id": "H0276",
+   "requested_at": "2026-03-15T11:51:00",
+   "supplier_id": "S034",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "24410.387",
+   "id": "H0110",
+   "requested_at": "2026-03-17T11:41:00",
+   "supplier_id": "S014",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "5989.360",
+   "id": "H0119",
+   "requested_at": "2026-03-19T10:59:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "3474.203",
+   "id": "H0161",
+   "requested_at": "2026-03-19T11:11:00",
+   "supplier_id": "S019",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "8227.365",
+   "id": "H0236",
+   "requested_at": "2026-03-19T15:54:00",
+   "supplier_id": "S028",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "31882.886",
+   "id": "H0152",
+   "requested_at": "2026-03-20T11:23:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "410.126",
+   "id": "H0071",
+   "requested_at": "2026-03-21T14:07:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "770.662",
+   "id": "H0172",
+   "requested_at": "2026-04-05T11:23:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "8336.071",
+   "id": "H0037",
+   "requested_at": "2026-04-05T11:24:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "24767.756",
+   "id": "H0181",
+   "requested_at": "2026-04-05T11:41:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "1309.114",
+   "id": "H0142",
+   "requested_at": "2026-04-07T11:51:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "10911.695",
+   "id": "H0028",
+   "requested_at": "2026-04-08T11:00:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "5921.555",
+   "id": "H0120",
+   "requested_at": "2026-04-09T11:22:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "9418.960",
+   "id": "H0260",
+   "requested_at": "2026-04-09T14:58:00",
+   "supplier_id": "S031",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "3644.929",
+   "id": "H0162",
+   "requested_at": "2026-04-10T14:17:00",
+   "supplier_id": "S019",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "14885.907",
+   "id": "H0100",
+   "requested_at": "2026-04-11T14:10:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "1046.063",
+   "id": "H0054",
+   "requested_at": "2026-04-13T14:44:00",
+   "supplier_id": "S007",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "3603.052",
+   "id": "H0209",
+   "requested_at": "2026-04-15T10:18:00",
+   "supplier_id": "S024",
+   "user_id": "U001"
+  },
+  {
+   "amount_tnd": "7101.210",
+   "id": "H0130",
+   "requested_at": "2026-04-15T11:32:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "6271.801",
+   "id": "H0045",
+   "requested_at": "2026-04-16T10:31:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "8379.293",
+   "id": "H0083",
+   "requested_at": "2026-04-19T11:23:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "7715.467",
+   "id": "H0010",
+   "requested_at": "2026-04-20T10:20:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "8576.836",
+   "id": "H0019",
+   "requested_at": "2026-04-21T10:34:00",
+   "supplier_id": "S003",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "31239.532",
+   "id": "H0153",
+   "requested_at": "2026-04-21T15:24:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1224.599",
+   "id": "H0190",
+   "requested_at": "2026-04-21T19:40:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "24037.576",
+   "id": "H0221",
+   "requested_at": "2026-04-22T10:12:00",
+   "supplier_id": "S026",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "11771.562",
+   "id": "H0266",
+   "requested_at": "2026-04-22T11:32:00",
+   "supplier_id": "S032",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "7890.863",
+   "id": "H0237",
+   "requested_at": "2026-04-22T14:53:00",
+   "supplier_id": "S028",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "8848.767",
+   "id": "H0247",
+   "requested_at": "2026-04-24T10:15:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1123.951",
+   "id": "H0253",
+   "requested_at": "2026-04-24T14:33:00",
+   "supplier_id": "S030",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "3767.987",
+   "id": "H0200",
+   "requested_at": "2026-04-25T11:31:00",
+   "supplier_id": "S023",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "12941.258",
+   "id": "H0029",
+   "requested_at": "2026-05-03T11:46:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "1317.060",
+   "id": "H0191",
+   "requested_at": "2026-05-03T15:25:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "9549.900",
+   "id": "H0215",
+   "requested_at": "2026-05-04T10:44:00",
+   "supplier_id": "S025",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "6880.938",
+   "id": "H0046",
+   "requested_at": "2026-05-04T11:52:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1136.792",
+   "id": "H0055",
+   "requested_at": "2026-05-06T15:34:00",
+   "supplier_id": "S007",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "26232.792",
+   "id": "H0111",
+   "requested_at": "2026-05-07T15:21:00",
+   "supplier_id": "S014",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "33047.083",
+   "id": "H0154",
+   "requested_at": "2026-05-09T11:40:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "9053.708",
+   "id": "H0038",
+   "requested_at": "2026-05-11T11:06:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1134.798",
+   "id": "H0254",
+   "requested_at": "2026-05-11T11:38:00",
+   "supplier_id": "S030",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "6988.993",
+   "id": "H0131",
+   "requested_at": "2026-05-12T10:19:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "16745.198",
+   "id": "H0230",
+   "requested_at": "2026-05-12T14:08:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "9021.450",
+   "id": "H0020",
+   "requested_at": "2026-05-13T10:30:00",
+   "supplier_id": "S003",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1334.917",
+   "id": "H0061",
+   "requested_at": "2026-05-15T14:35:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "422.753",
+   "id": "H0072",
+   "requested_at": "2026-05-15T15:09:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "3609.229",
+   "id": "H0163",
+   "requested_at": "2026-05-16T10:45:00",
+   "supplier_id": "S019",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "25727.550",
+   "id": "H0182",
+   "requested_at": "2026-05-18T15:38:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "7686.969",
+   "id": "H0094",
+   "requested_at": "2026-05-18T15:53:00",
+   "supplier_id": "S012",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "23925.368",
+   "id": "H0222",
+   "requested_at": "2026-05-19T11:04:00",
+   "supplier_id": "S026",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "15424.496",
+   "id": "H0101",
+   "requested_at": "2026-05-19T15:01:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "1459.604",
+   "id": "H0143",
+   "requested_at": "2026-05-20T11:35:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "3689.031",
+   "id": "H0210",
+   "requested_at": "2026-05-22T14:46:00",
+   "supplier_id": "S024",
+   "user_id": "U001"
+  },
+  {
+   "amount_tnd": "8675.180",
+   "id": "H0084",
+   "requested_at": "2026-05-24T10:36:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "9573.408",
+   "id": "H0248",
+   "requested_at": "2026-05-24T11:57:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "8054.585",
+   "id": "H0011",
+   "requested_at": "2026-05-24T15:05:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "3584.646",
+   "id": "H0201",
+   "requested_at": "2026-05-25T14:10:00",
+   "supplier_id": "S023",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "1818.396",
+   "id": "H0144",
+   "requested_at": "2026-06-03T14:47:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "4607.208",
+   "id": "H0164",
+   "requested_at": "2026-06-04T11:48:00",
+   "supplier_id": "S019",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "1343.474",
+   "id": "H0255",
+   "requested_at": "2026-06-04T15:07:00",
+   "supplier_id": "S030",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "11170.487",
+   "id": "H0261",
+   "requested_at": "2026-06-05T10:03:00",
+   "supplier_id": "S031",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "9298.710",
+   "id": "H0132",
+   "requested_at": "2026-06-06T11:09:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1605.025",
+   "id": "H0192",
+   "requested_at": "2026-06-07T11:55:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "10795.600",
+   "id": "H0249",
+   "requested_at": "2026-06-08T10:56:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "21633.921",
+   "id": "H0231",
+   "requested_at": "2026-06-08T11:54:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "15840.741",
+   "id": "H0267",
+   "requested_at": "2026-06-10T10:05:00",
+   "supplier_id": "S032",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "10676.186",
+   "id": "H0085",
+   "requested_at": "2026-06-12T11:05:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "32543.691",
+   "id": "H0112",
+   "requested_at": "2026-06-15T10:10:00",
+   "supplier_id": "S014",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "1040.028",
+   "id": "H0173",
+   "requested_at": "2026-06-15T10:53:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "10095.919",
+   "id": "H0012",
+   "requested_at": "2026-06-16T11:17:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "4376.903",
+   "id": "H0211",
+   "requested_at": "2026-06-16T14:32:00",
+   "supplier_id": "S024",
+   "user_id": "U001"
+  },
+  {
+   "amount_tnd": "10694.954",
+   "id": "H0216",
+   "requested_at": "2026-06-18T10:21:00",
+   "supplier_id": "S025",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "8767.366",
+   "id": "H0047",
+   "requested_at": "2026-06-19T11:35:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "30138.750",
+   "id": "H0183",
+   "requested_at": "2026-06-22T11:04:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "1244.323",
+   "id": "H0277",
+   "requested_at": "2026-06-23T11:20:00",
+   "supplier_id": "S034",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1692.987",
+   "id": "H0062",
+   "requested_at": "2026-06-24T10:51:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "15064.102",
+   "id": "H0030",
+   "requested_at": "2026-06-24T14:06:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "38042.544",
+   "id": "H0155",
+   "requested_at": "2026-06-25T10:04:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "20385.104",
+   "id": "H0102",
+   "requested_at": "2026-06-25T11:06:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "7570.574",
+   "id": "H0095",
+   "requested_at": "2026-07-03T10:00:00",
+   "supplier_id": "S012",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "9410.170",
+   "id": "H0217",
+   "requested_at": "2026-07-03T14:05:00",
+   "supplier_id": "S025",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "9189.066",
+   "id": "H0021",
+   "requested_at": "2026-07-05T15:35:00",
+   "supplier_id": "S003",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1457.648",
+   "id": "H0063",
+   "requested_at": "2026-07-06T11:13:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "3848.921",
+   "id": "H0212",
+   "requested_at": "2026-07-07T11:10:00",
+   "supplier_id": "S024",
+   "user_id": "U001"
+  },
+  {
+   "amount_tnd": "1225.278",
+   "id": "H0056",
+   "requested_at": "2026-07-09T10:53:00",
+   "supplier_id": "S007",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "451.457",
+   "id": "H0073",
+   "requested_at": "2026-07-09T11:07:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "3876.286",
+   "id": "H0202",
+   "requested_at": "2026-07-09T11:30:00",
+   "supplier_id": "S023",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "8193.459",
+   "id": "H0273",
+   "requested_at": "2026-07-09T14:09:00",
+   "supplier_id": "S033",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "3948.436",
+   "id": "H0165",
+   "requested_at": "2026-07-11T10:16:00",
+   "supplier_id": "S019",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "10455.533",
+   "id": "H0262",
+   "requested_at": "2026-07-13T14:01:00",
+   "supplier_id": "S031",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "6760.265",
+   "id": "H0121",
+   "requested_at": "2026-07-14T11:25:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "7495.531",
+   "id": "H0013",
+   "requested_at": "2026-07-14T15:56:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "1155.628",
+   "id": "H0278",
+   "requested_at": "2026-07-16T10:47:00",
+   "supplier_id": "S034",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "12461.142",
+   "id": "H0031",
+   "requested_at": "2026-07-16T11:06:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "9322.523",
+   "id": "H0086",
+   "requested_at": "2026-07-16T14:13:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "16711.494",
+   "id": "H0232",
+   "requested_at": "2026-07-16T15:18:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "882.461",
+   "id": "H0174",
+   "requested_at": "2026-07-17T14:35:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "12267.081",
+   "id": "H0268",
+   "requested_at": "2026-07-18T10:22:00",
+   "supplier_id": "S032",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "7885.643",
+   "id": "H0133",
+   "requested_at": "2026-07-19T11:00:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "2481.250",
+   "id": "H0005",
+   "requested_at": "2026-07-19T14:55:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1419.085",
+   "id": "H0193",
+   "requested_at": "2026-07-20T10:06:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1460.336",
+   "id": "H0145",
+   "requested_at": "2026-07-20T10:58:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "26887.254",
+   "id": "H0184",
+   "requested_at": "2026-07-20T14:29:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "8881.344",
+   "id": "H0238",
+   "requested_at": "2026-07-21T11:47:00",
+   "supplier_id": "S028",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "17392.301",
+   "id": "H0103",
+   "requested_at": "2026-07-22T11:04:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "24342.579",
+   "id": "H0223",
+   "requested_at": "2026-07-22T15:02:00",
+   "supplier_id": "S026",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "34340.629",
+   "id": "H0156",
+   "requested_at": "2026-07-25T10:33:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "5337.510",
+   "id": "H0048",
+   "requested_at": "2026-08-03T11:46:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "17944.015",
+   "id": "H0224",
+   "requested_at": "2026-08-05T10:35:00",
+   "supplier_id": "S026",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "816.844",
+   "id": "H0256",
+   "requested_at": "2026-08-06T10:05:00",
+   "supplier_id": "S030",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "331.159",
+   "id": "H0074",
+   "requested_at": "2026-08-06T10:27:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "7567.065",
+   "id": "H0263",
+   "requested_at": "2026-08-06T11:11:00",
+   "supplier_id": "S031",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "2986.746",
+   "id": "H0203",
+   "requested_at": "2026-08-08T10:21:00",
+   "supplier_id": "S023",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "1762.859",
+   "id": "H0006",
+   "requested_at": "2026-08-10T10:29:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "9855.126",
+   "id": "H0032",
+   "requested_at": "2026-08-10T11:49:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "5480.183",
+   "id": "H0134",
+   "requested_at": "2026-08-10T14:54:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "844.975",
+   "id": "H0279",
+   "requested_at": "2026-08-10T15:58:00",
+   "supplier_id": "S034",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "6643.978",
+   "id": "H0087",
+   "requested_at": "2026-08-11T14:33:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "18740.166",
+   "id": "H0185",
+   "requested_at": "2026-08-12T14:06:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "1051.740",
+   "id": "H0146",
+   "requested_at": "2026-08-14T10:18:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "2752.138",
+   "id": "H0166",
+   "requested_at": "2026-08-14T11:27:00",
+   "supplier_id": "S019",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "11812.601",
+   "id": "H0104",
+   "requested_at": "2026-08-14T15:24:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "648.077",
+   "id": "H0175",
+   "requested_at": "2026-08-15T10:08:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "19792.318",
+   "id": "H0113",
+   "requested_at": "2026-08-15T11:28:00",
+   "supplier_id": "S014",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "894.252",
+   "id": "H0057",
+   "requested_at": "2026-08-15T14:54:00",
+   "supplier_id": "S007",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "6207.113",
+   "id": "H0274",
+   "requested_at": "2026-08-16T11:58:00",
+   "supplier_id": "S033",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "6365.716",
+   "id": "H0239",
+   "requested_at": "2026-08-18T11:11:00",
+   "supplier_id": "S028",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "4926.998",
+   "id": "H0122",
+   "requested_at": "2026-08-18T14:44:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "6109.904",
+   "id": "H0014",
+   "requested_at": "2026-08-18T14:52:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "7163.190",
+   "id": "H0022",
+   "requested_at": "2026-08-18T15:33:00",
+   "supplier_id": "S003",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1032.694",
+   "id": "H0064",
+   "requested_at": "2026-08-19T10:02:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "8827.157",
+   "id": "H0269",
+   "requested_at": "2026-08-20T15:22:00",
+   "supplier_id": "S032",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "6443.139",
+   "id": "H0250",
+   "requested_at": "2026-08-22T10:54:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "26153.803",
+   "id": "H0157",
+   "requested_at": "2026-08-22T15:55:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "12208.231",
+   "id": "H0233",
+   "requested_at": "2026-08-24T14:32:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "7203.500",
+   "id": "H0039",
+   "requested_at": "2026-08-25T10:54:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1620.823",
+   "id": "H0065",
+   "requested_at": "2026-09-03T11:09:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "9116.503",
+   "id": "H0096",
+   "requested_at": "2026-09-03T11:31:00",
+   "supplier_id": "S012",
+   "user_id": "U008"
   },
   {
    "amount_tnd": "11688.184",
-   "id": "H0297",
+   "id": "H0285",
    "requested_at": "2026-09-04T10:05:00",
    "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "11358.833",
+   "id": "H0040",
+   "requested_at": "2026-09-04T14:09:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "32174.522",
+   "id": "H0114",
+   "requested_at": "2026-09-06T11:54:00",
+   "supplier_id": "S014",
    "user_id": "U006"
   },
   {
-   "amount_tnd": "13690.441",
-   "id": "H0276",
-   "requested_at": "2026-09-05T10:03:00",
-   "supplier_id": "S032",
+   "amount_tnd": "9568.918",
+   "id": "H0240",
+   "requested_at": "2026-09-06T14:32:00",
+   "supplier_id": "S028",
    "user_id": "U005"
   },
   {
-   "amount_tnd": "7949.141",
-   "id": "H0126",
-   "requested_at": "2026-09-05T10:29:00",
-   "supplier_id": "S015",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "10477.548",
-   "id": "H0271",
-   "requested_at": "2026-09-06T10:05:00",
-   "supplier_id": "S031",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "37234.587",
-   "id": "H0154",
-   "requested_at": "2026-09-07T11:51:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "7850.046",
-   "id": "H0052",
-   "requested_at": "2026-09-08T10:47:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1310.048",
-   "id": "H0265",
-   "requested_at": "2026-09-08T11:07:00",
-   "supplier_id": "S030",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1196.379",
-   "id": "H0290",
-   "requested_at": "2026-09-09T14:09:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "10247.578",
-   "id": "H0026",
-   "requested_at": "2026-09-11T15:43:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "923.244",
-   "id": "H0176",
-   "requested_at": "2026-09-12T11:27:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "8876.679",
-   "id": "H0134",
-   "requested_at": "2026-09-14T11:25:00",
+   "amount_tnd": "9265.185",
+   "id": "H0135",
+   "requested_at": "2026-09-07T14:44:00",
    "supplier_id": "S016",
-   "user_id": "U007"
+   "user_id": "U004"
   },
   {
-   "amount_tnd": "31271.504",
-   "id": "H0116",
-   "requested_at": "2026-09-14T15:24:00",
-   "supplier_id": "S014",
-   "user_id": "U012"
+   "amount_tnd": "37288.843",
+   "id": "H0158",
+   "requested_at": "2026-09-09T10:21:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "11655.896",
+   "amount_tnd": "29869.260",
    "id": "H0225",
-   "requested_at": "2026-09-15T10:44:00",
-   "supplier_id": "S025",
+   "requested_at": "2026-09-09T14:16:00",
+   "supplier_id": "S026",
    "user_id": "U005"
   },
   {
-   "amount_tnd": "1137.067",
-   "id": "H0082",
-   "requested_at": "2026-09-15T15:09:00",
-   "supplier_id": "S010",
-   "user_id": "U017"
+   "amount_tnd": "8288.168",
+   "id": "H0049",
+   "requested_at": "2026-09-11T10:09:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
   },
   {
-   "amount_tnd": "4350.643",
-   "id": "H0166",
-   "requested_at": "2026-09-16T14:58:00",
+   "amount_tnd": "1452.263",
+   "id": "H0194",
+   "requested_at": "2026-09-12T10:51:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "21574.466",
+   "id": "H0234",
+   "requested_at": "2026-09-14T10:47:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "4339.773",
+   "id": "H0167",
+   "requested_at": "2026-09-15T10:15:00",
    "supplier_id": "S019",
-   "user_id": "U020"
+   "user_id": "U006"
   },
   {
-   "amount_tnd": "9020.994",
-   "id": "H0099",
-   "requested_at": "2026-09-17T11:37:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "3094.646",
-   "id": "H0008",
-   "requested_at": "2026-09-17T15:35:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "15037.664",
-   "id": "H0035",
-   "requested_at": "2026-09-17T15:52:00",
-   "supplier_id": "S004",
+   "amount_tnd": "14097.780",
+   "id": "H0270",
+   "requested_at": "2026-09-16T11:10:00",
+   "supplier_id": "S032",
    "user_id": "U006"
   },
   {
    "amount_tnd": "11688.184",
-   "id": "H0298",
+   "id": "H0286",
    "requested_at": "2026-09-18T10:05:00",
    "supplier_id": "S004",
-   "user_id": "U006"
+   "user_id": "U003"
   },
   {
-   "amount_tnd": "1727.224",
-   "id": "H0144",
-   "requested_at": "2026-09-21T10:10:00",
-   "supplier_id": "S017",
-   "user_id": "U008"
-  },
-  {
-   "amount_tnd": "29863.887",
-   "id": "H0185",
-   "requested_at": "2026-09-21T10:55:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "10402.176",
-   "id": "H0257",
-   "requested_at": "2026-09-21T11:07:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "527.243",
-   "id": "H0079",
-   "requested_at": "2026-09-22T11:08:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "1492.715",
-   "id": "H0194",
-   "requested_at": "2026-09-23T14:35:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "10536.725",
-   "id": "H0089",
-   "requested_at": "2026-09-23T15:11:00",
-   "supplier_id": "S011",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "1599.387",
-   "id": "H0069",
-   "requested_at": "2026-09-24T11:12:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "9559.985",
-   "id": "H0281",
-   "requested_at": "2026-09-24T11:54:00",
-   "supplier_id": "S033",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "9268.228",
-   "id": "H0247",
-   "requested_at": "2026-09-24T14:32:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "10897.072",
-   "id": "H0042",
-   "requested_at": "2026-09-25T10:56:00",
-   "supplier_id": "S005",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "4260.153",
-   "id": "H0214",
-   "requested_at": "2026-09-25T14:10:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "16090.141",
-   "id": "H0108",
-   "requested_at": "2026-10-03T11:31:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "7123.047",
-   "id": "H0016",
-   "requested_at": "2026-10-03T11:39:00",
+   "amount_tnd": "9638.286",
+   "id": "H0015",
+   "requested_at": "2026-09-18T11:43:00",
    "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "10148.629",
+   "id": "H0023",
+   "requested_at": "2026-09-19T10:10:00",
+   "supplier_id": "S003",
    "user_id": "U004"
   },
   {
-   "amount_tnd": "2320.342",
-   "id": "H0009",
-   "requested_at": "2026-10-03T15:01:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
+   "amount_tnd": "1747.427",
+   "id": "H0147",
+   "requested_at": "2026-09-23T10:17:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
   },
   {
-   "amount_tnd": "8291.210",
-   "id": "H0248",
-   "requested_at": "2026-10-05T15:00:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
+   "amount_tnd": "10483.854",
+   "id": "H0251",
+   "requested_at": "2026-09-23T11:33:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "22225.422",
-   "id": "H0233",
-   "requested_at": "2026-10-07T10:42:00",
-   "supplier_id": "S026",
-   "user_id": "U001"
+   "amount_tnd": "9981.411",
+   "id": "H0088",
+   "requested_at": "2026-09-24T11:07:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "3612.256",
-   "id": "H0205",
-   "requested_at": "2026-10-07T11:55:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
+   "amount_tnd": "19442.351",
+   "id": "H0105",
+   "requested_at": "2026-09-24T11:49:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
   },
   {
-   "amount_tnd": "9525.622",
-   "id": "H0272",
-   "requested_at": "2026-10-07T11:56:00",
-   "supplier_id": "S031",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "9161.624",
-   "id": "H0043",
-   "requested_at": "2026-10-08T14:19:00",
-   "supplier_id": "S005",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "1200.872",
-   "id": "H0070",
-   "requested_at": "2026-10-09T10:46:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "5856.782",
-   "id": "H0127",
-   "requested_at": "2026-10-10T11:16:00",
+   "amount_tnd": "7534.274",
+   "id": "H0123",
+   "requested_at": "2026-09-25T10:06:00",
    "supplier_id": "S015",
-   "user_id": "U009"
+   "user_id": "U005"
   },
   {
-   "amount_tnd": "802.044",
-   "id": "H0177",
-   "requested_at": "2026-10-11T14:03:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
+   "amount_tnd": "2815.774",
+   "id": "H0007",
+   "requested_at": "2026-09-25T11:00:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
   },
   {
-   "amount_tnd": "1009.988",
-   "id": "H0291",
-   "requested_at": "2026-10-11T14:07:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
+   "amount_tnd": "14615.606",
+   "id": "H0106",
+   "requested_at": "2026-10-03T14:19:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
   },
   {
-   "amount_tnd": "1353.694",
-   "id": "H0145",
-   "requested_at": "2026-10-12T10:50:00",
-   "supplier_id": "S017",
+   "amount_tnd": "1206.942",
+   "id": "H0195",
+   "requested_at": "2026-10-04T10:11:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "8042.680",
+   "id": "H0089",
+   "requested_at": "2026-10-04T11:27:00",
+   "supplier_id": "S011",
    "user_id": "U008"
   },
   {
-   "amount_tnd": "12115.244",
-   "id": "H0277",
-   "requested_at": "2026-10-13T14:01:00",
-   "supplier_id": "S032",
+   "amount_tnd": "7723.296",
+   "id": "H0241",
+   "requested_at": "2026-10-04T15:37:00",
+   "supplier_id": "S028",
    "user_id": "U005"
   },
   {
-   "amount_tnd": "400.762",
-   "id": "H0080",
-   "requested_at": "2026-10-14T10:06:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "25518.645",
-   "id": "H0186",
-   "requested_at": "2026-10-15T10:53:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "8880.333",
-   "id": "H0027",
-   "requested_at": "2026-10-16T10:54:00",
-   "supplier_id": "S003",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "6802.372",
-   "id": "H0053",
-   "requested_at": "2026-10-17T10:03:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "7116.425",
-   "id": "H0135",
-   "requested_at": "2026-10-18T14:44:00",
-   "supplier_id": "S016",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "9032.733",
-   "id": "H0226",
-   "requested_at": "2026-10-18T15:30:00",
-   "supplier_id": "S025",
+   "amount_tnd": "979.314",
+   "id": "H0280",
+   "requested_at": "2026-10-06T11:08:00",
+   "supplier_id": "S034",
    "user_id": "U005"
   },
   {
-   "amount_tnd": "15768.909",
-   "id": "H0240",
-   "requested_at": "2026-10-21T14:03:00",
-   "supplier_id": "S027",
-   "user_id": "U003"
-  },
-  {
-   "amount_tnd": "8842.874",
-   "id": "H0090",
-   "requested_at": "2026-10-22T14:19:00",
-   "supplier_id": "S011",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "31548.262",
-   "id": "H0155",
-   "requested_at": "2026-10-23T14:59:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "6611.489",
-   "id": "H0100",
-   "requested_at": "2026-10-24T11:07:00",
-   "supplier_id": "S012",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "1112.116",
-   "id": "H0062",
-   "requested_at": "2026-10-24T11:20:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "26352.510",
-   "id": "H0117",
-   "requested_at": "2026-10-24T11:49:00",
-   "supplier_id": "S014",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "3390.529",
-   "id": "H0167",
-   "requested_at": "2026-10-25T10:04:00",
-   "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "8314.288",
-   "id": "H0258",
-   "requested_at": "2026-10-25T14:37:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "26000.957",
-   "id": "H0118",
-   "requested_at": "2026-11-03T14:19:00",
-   "supplier_id": "S014",
-   "user_id": "U012"
-  },
-  {
-   "amount_tnd": "9107.284",
-   "id": "H0273",
-   "requested_at": "2026-11-04T11:50:00",
-   "supplier_id": "S031",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "8800.838",
-   "id": "H0259",
-   "requested_at": "2026-11-04T15:26:00",
-   "supplier_id": "S029",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "1024.441",
-   "id": "H0293",
-   "requested_at": "2026-11-05T11:17:00",
-   "supplier_id": "S035",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "2523.129",
-   "id": "H0010",
-   "requested_at": "2026-11-05T15:14:00",
-   "supplier_id": "S001",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "12659.177",
-   "id": "H0278",
-   "requested_at": "2026-11-06T11:11:00",
-   "supplier_id": "S032",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "8802.720",
-   "id": "H0227",
-   "requested_at": "2026-11-06T11:16:00",
-   "supplier_id": "S025",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "3845.005",
+   "amount_tnd": "3346.802",
    "id": "H0168",
-   "requested_at": "2026-11-07T14:08:00",
+   "requested_at": "2026-10-06T15:05:00",
    "supplier_id": "S019",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "8810.470",
-   "id": "H0091",
-   "requested_at": "2026-11-07T14:26:00",
-   "supplier_id": "S011",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "11457.280",
-   "id": "H0036",
-   "requested_at": "2026-11-08T11:00:00",
-   "supplier_id": "S004",
    "user_id": "U006"
   },
   {
-   "amount_tnd": "1117.410",
-   "id": "H0292",
-   "requested_at": "2026-11-09T10:47:00",
-   "supplier_id": "S034",
-   "user_id": "U018"
+   "amount_tnd": "29322.911",
+   "id": "H0159",
+   "requested_at": "2026-10-08T10:24:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
   },
   {
-   "amount_tnd": "973.627",
-   "id": "H0083",
-   "requested_at": "2026-11-09T11:07:00",
-   "supplier_id": "S010",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "3693.777",
-   "id": "H0215",
-   "requested_at": "2026-11-09T11:30:00",
-   "supplier_id": "S024",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "1124.986",
-   "id": "H0266",
-   "requested_at": "2026-11-09T14:22:00",
-   "supplier_id": "S030",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "6941.710",
-   "id": "H0054",
-   "requested_at": "2026-11-10T15:10:00",
-   "supplier_id": "S006",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "8193.424",
-   "id": "H0249",
-   "requested_at": "2026-11-11T11:57:00",
-   "supplier_id": "S028",
-   "user_id": "U010"
-  },
-  {
-   "amount_tnd": "7099.941",
-   "id": "H0136",
-   "requested_at": "2026-11-13T15:34:00",
-   "supplier_id": "S016",
-   "user_id": "U007"
-  },
-  {
-   "amount_tnd": "7704.980",
-   "id": "H0017",
-   "requested_at": "2026-11-14T11:33:00",
-   "supplier_id": "S002",
+   "amount_tnd": "1396.304",
+   "id": "H0148",
+   "requested_at": "2026-10-08T11:26:00",
+   "supplier_id": "S017",
    "user_id": "U004"
   },
   {
-   "amount_tnd": "435.495",
-   "id": "H0081",
-   "requested_at": "2026-11-14T11:58:00",
-   "supplier_id": "S009",
-   "user_id": "U020"
-  },
-  {
-   "amount_tnd": "1373.227",
-   "id": "H0146",
-   "requested_at": "2026-11-15T10:19:00",
-   "supplier_id": "S017",
-   "user_id": "U008"
-  },
-  {
-   "amount_tnd": "17999.871",
-   "id": "H0241",
-   "requested_at": "2026-11-15T15:50:00",
-   "supplier_id": "S027",
-   "user_id": "U003"
-  },
-  {
-   "amount_tnd": "16784.601",
-   "id": "H0109",
-   "requested_at": "2026-11-16T11:01:00",
-   "supplier_id": "S013",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "2437.202",
-   "id": "H0296",
-   "requested_at": "2026-11-16T15:01:00",
-   "supplier_id": "S039",
-   "user_id": "U018"
-  },
-  {
-   "amount_tnd": "1003.626",
-   "id": "H0295",
-   "requested_at": "2026-11-17T10:07:00",
-   "supplier_id": "S037",
-   "user_id": "U009"
-  },
-  {
-   "amount_tnd": "1422.512",
-   "id": "H0071",
-   "requested_at": "2026-11-17T10:10:00",
-   "supplier_id": "S008",
-   "user_id": "U005"
-  },
-  {
-   "amount_tnd": "855.340",
-   "id": "H0178",
-   "requested_at": "2026-11-17T10:59:00",
-   "supplier_id": "S020",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "1031.023",
-   "id": "H0063",
-   "requested_at": "2026-11-17T15:06:00",
-   "supplier_id": "S007",
-   "user_id": "U019"
-  },
-  {
-   "amount_tnd": "30324.650",
-   "id": "H0156",
-   "requested_at": "2026-11-19T14:24:00",
-   "supplier_id": "S018",
-   "user_id": "U023"
-  },
-  {
-   "amount_tnd": "3963.192",
-   "id": "H0206",
-   "requested_at": "2026-11-20T10:06:00",
-   "supplier_id": "S023",
-   "user_id": "U017"
-  },
-  {
-   "amount_tnd": "25111.196",
-   "id": "H0187",
-   "requested_at": "2026-11-20T14:46:00",
-   "supplier_id": "S021",
-   "user_id": "U011"
-  },
-  {
-   "amount_tnd": "25661.941",
-   "id": "H0234",
-   "requested_at": "2026-11-23T11:02:00",
-   "supplier_id": "S026",
-   "user_id": "U001"
-  },
-  {
-   "amount_tnd": "1317.070",
-   "id": "H0294",
-   "requested_at": "2026-11-23T11:20:00",
-   "supplier_id": "S036",
+   "amount_tnd": "11711.194",
+   "id": "H0271",
+   "requested_at": "2026-10-10T11:10:00",
+   "supplier_id": "S032",
    "user_id": "U006"
   },
   {
-   "amount_tnd": "1336.215",
-   "id": "H0195",
-   "requested_at": "2026-11-23T11:27:00",
-   "supplier_id": "S022",
-   "user_id": "U012"
+   "amount_tnd": "9546.821",
+   "id": "H0264",
+   "requested_at": "2026-10-10T14:43:00",
+   "supplier_id": "S031",
+   "user_id": "U007"
   },
   {
-   "amount_tnd": "8306.817",
-   "id": "H0028",
-   "requested_at": "2026-11-23T14:46:00",
+   "amount_tnd": "390.917",
+   "id": "H0075",
+   "requested_at": "2026-10-10T15:45:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "9362.823",
+   "id": "H0218",
+   "requested_at": "2026-10-12T11:06:00",
+   "supplier_id": "S025",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "3444.476",
+   "id": "H0204",
+   "requested_at": "2026-10-14T14:06:00",
+   "supplier_id": "S023",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "1069.953",
+   "id": "H0257",
+   "requested_at": "2026-10-15T15:30:00",
+   "supplier_id": "S030",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "7764.175",
+   "id": "H0016",
+   "requested_at": "2026-10-15T15:43:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "7245.696",
+   "id": "H0097",
+   "requested_at": "2026-10-16T11:01:00",
+   "supplier_id": "S012",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "3850.947",
+   "id": "H0213",
+   "requested_at": "2026-10-18T10:40:00",
+   "supplier_id": "S024",
+   "user_id": "U001"
+  },
+  {
+   "amount_tnd": "7391.805",
+   "id": "H0275",
+   "requested_at": "2026-10-18T11:21:00",
+   "supplier_id": "S033",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "8694.220",
+   "id": "H0041",
+   "requested_at": "2026-10-20T10:27:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "8599.818",
+   "id": "H0024",
+   "requested_at": "2026-10-20T11:02:00",
    "supplier_id": "S003",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "771.595",
+   "id": "H0176",
+   "requested_at": "2026-10-21T15:53:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "7587.404",
+   "id": "H0136",
+   "requested_at": "2026-10-22T10:24:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1339.915",
+   "id": "H0066",
+   "requested_at": "2026-10-22T11:38:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "1073.556",
+   "id": "H0282",
+   "requested_at": "2026-10-22T15:16:00",
+   "supplier_id": "S035",
    "user_id": "U007"
+  },
+  {
+   "amount_tnd": "832.499",
+   "id": "H0077",
+   "requested_at": "2026-10-22T15:38:00",
+   "supplier_id": "S010",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "6173.235",
+   "id": "H0124",
+   "requested_at": "2026-10-25T10:43:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "9467.855",
+   "id": "H0252",
+   "requested_at": "2026-11-03T10:26:00",
+   "supplier_id": "S029",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "2430.265",
+   "id": "H0008",
+   "requested_at": "2026-11-03T11:39:00",
+   "supplier_id": "S001",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "16627.954",
+   "id": "H0107",
+   "requested_at": "2026-11-04T11:21:00",
+   "supplier_id": "S013",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "7159.108",
+   "id": "H0137",
+   "requested_at": "2026-11-04T11:43:00",
+   "supplier_id": "S016",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "1259.211",
+   "id": "H0067",
+   "requested_at": "2026-11-04T14:11:00",
+   "supplier_id": "S008",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "9378.879",
+   "id": "H0042",
+   "requested_at": "2026-11-05T15:11:00",
+   "supplier_id": "S005",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "8981.148",
+   "id": "H0025",
+   "requested_at": "2026-11-07T14:35:00",
+   "supplier_id": "S003",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "26075.504",
+   "id": "H0186",
+   "requested_at": "2026-11-07T14:58:00",
+   "supplier_id": "S021",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "6351.850",
+   "id": "H0125",
+   "requested_at": "2026-11-08T14:22:00",
+   "supplier_id": "S015",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1069.320",
+   "id": "H0281",
+   "requested_at": "2026-11-08T14:24:00",
+   "supplier_id": "S034",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "7866.333",
+   "id": "H0017",
+   "requested_at": "2026-11-08T15:07:00",
+   "supplier_id": "S002",
+   "user_id": "U002"
+  },
+  {
+   "amount_tnd": "28512.609",
+   "id": "H0115",
+   "requested_at": "2026-11-09T11:42:00",
+   "supplier_id": "S014",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "1423.083",
+   "id": "H0284",
+   "requested_at": "2026-11-09T11:59:00",
+   "supplier_id": "S036",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "12270.680",
+   "id": "H0033",
+   "requested_at": "2026-11-10T11:54:00",
+   "supplier_id": "S004",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "9432.049",
+   "id": "H0090",
+   "requested_at": "2026-11-10T14:29:00",
+   "supplier_id": "S011",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1075.613",
+   "id": "H0283",
+   "requested_at": "2026-11-11T11:12:00",
+   "supplier_id": "S035",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "8019.515",
+   "id": "H0242",
+   "requested_at": "2026-11-12T10:18:00",
+   "supplier_id": "S028",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "12217.262",
+   "id": "H0272",
+   "requested_at": "2026-11-13T15:14:00",
+   "supplier_id": "S032",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "1359.767",
+   "id": "H0196",
+   "requested_at": "2026-11-13T15:31:00",
+   "supplier_id": "S022",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "16130.471",
+   "id": "H0235",
+   "requested_at": "2026-11-14T14:33:00",
+   "supplier_id": "S027",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "824.786",
+   "id": "H0177",
+   "requested_at": "2026-11-14T14:47:00",
+   "supplier_id": "S020",
+   "user_id": "U006"
+  },
+  {
+   "amount_tnd": "33884.173",
+   "id": "H0160",
+   "requested_at": "2026-11-15T11:53:00",
+   "supplier_id": "S018",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "9840.059",
+   "id": "H0265",
+   "requested_at": "2026-11-16T11:39:00",
+   "supplier_id": "S031",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "7693.496",
+   "id": "H0098",
+   "requested_at": "2026-11-20T11:59:00",
+   "supplier_id": "S012",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "6884.830",
+   "id": "H0050",
+   "requested_at": "2026-11-20T15:38:00",
+   "supplier_id": "S006",
+   "user_id": "U005"
+  },
+  {
+   "amount_tnd": "1499.094",
+   "id": "H0149",
+   "requested_at": "2026-11-22T14:13:00",
+   "supplier_id": "S017",
+   "user_id": "U004"
+  },
+  {
+   "amount_tnd": "3907.692",
+   "id": "H0205",
+   "requested_at": "2026-11-22T15:13:00",
+   "supplier_id": "S023",
+   "user_id": "U003"
+  },
+  {
+   "amount_tnd": "933.039",
+   "id": "H0078",
+   "requested_at": "2026-11-23T15:11:00",
+   "supplier_id": "S010",
+   "user_id": "U007"
+  },
+  {
+   "amount_tnd": "435.795",
+   "id": "H0076",
+   "requested_at": "2026-11-24T14:57:00",
+   "supplier_id": "S009",
+   "user_id": "U008"
+  },
+  {
+   "amount_tnd": "1157.278",
+   "id": "H0258",
+   "requested_at": "2026-11-25T14:18:00",
+   "supplier_id": "S030",
+   "user_id": "U003"
   }
  ],
  "users": [

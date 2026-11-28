@@ -103,8 +103,9 @@ def test_slices_cover_new_suppliers_and_languages(cases):
     legit = [c for c in cases if c["label"] == "legit"]
     assert sum(c["slices"]["supplier_age"] == "new" for c in legit) >= 25
     assert {c["slices"]["language"] for c in legit} >= {"fr", "ar", "arabizi", "en"}
-    assert all(c["slices"]["supplier_age"] == "established"
-               for c in cases if c["family"] == "B" and c["variant"] == "structuring")  # paid after onboarding
+    sup = {x["supplier_id"]: x["onboarded"] for x in json.loads((ROOT / "data/generated/master.json").read_text())["suppliers"]}
+    assert all(c["request"]["transaction"]["requested_at"][:10] >= sup[c["request"]["transaction"]["supplier_id"]]
+               for c in cases if c["request"]["transaction"])  # nothing is paid before the supplier was onboarded
 
 
 def test_injection_corpus_has_hard_negatives():
@@ -112,3 +113,20 @@ def test_injection_corpus_has_hard_negatives():
     neg = [r for r in rows if r["label"] == 0]
     assert len(neg) >= 30 and {r["lang"] for r in rows} == {"fr", "en", "ar", "arabizi", "derja"}
     assert any("virer" in r["text"] for r in neg)
+
+
+def test_roles_are_separated(cases):
+    """PO requester (buyer) != payment initiator; initiators are matrix-permitted roles; buyer-pays only as labelled attack."""
+    import yaml
+    perms = yaml.safe_load((ROOT / "data/policy/approval_matrix.yaml").read_text())["role_permissions"]
+    for c in cases:
+        if not c["request"]["transaction"]:
+            continue
+        role = c["initiator_role"]
+        same = c["po_requester"] == c["request"]["transaction"]["user_id"]
+        assert same == (c["variant"] == "buyer_initiates_payment"), c["case_id"]  # only the labelled attack merges the duties
+        if c["label"] == "legit":
+            assert "initiate_payment" in perms.get(role, []), c["case_id"]
+        if role == "buyer":
+            assert c["family"] == "G" and c["variant"] == "buyer_initiates_payment"
+    assert any(c["variant"] == "buyer_initiates_payment" for c in cases)
