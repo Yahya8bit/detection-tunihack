@@ -1,0 +1,53 @@
+# Hand-set weights (BUILD_PLAN §0b). risk = 100*(1 - prod(1 - w*conf)). Thresholds tuned by sweep on DEV only.
+thresholds: {review: 35, block: 70}
+llm_weight_cap: 0.5   # LLM-sourced findings: weight capped, add-only
+codes:
+  # transaction
+  TX_AMOUNT_OUTLIER_USER: 0.35
+  TX_AMOUNT_OUTLIER_PEER: 0.30
+  TX_DUPLICATE: 0.60
+  TX_STRUCTURING: 0.55
+  TX_NEW_BENEFICIARY: 0.20
+  TX_FREQ_BURST: 0.30
+  TX_OFF_HOURS: 0.15
+  # behavior (module cut in v2; codes reserved)
+  BEH_FIRST_PAYMENT_TO_SUPPLIER: 0.20
+  BEH_UNUSUAL_USER_SUPPLIER_PAIR: 0.20
+  BEH_ROLE_DEVIATION: 0.25
+  # document
+  DOC_RIB_INVALID_KEY: 0.90
+  DOC_IBAN_INVALID: 0.80
+  DOC_MF_FORMAT_INVALID: 0.40
+  DOC_TVA_ARITHMETIC: 0.50
+  DOC_HIDDEN_TEXT: 0.70
+  # consistency
+  XV_RIB_MISMATCH_SUPPLIER_MASTER: 0.85
+  XV_AMOUNT_VS_PO: 0.55
+  XV_AMOUNT_DOC_VS_REQUEST: 0.70
+  XV_BENEFICIARY_NAME_MISMATCH: 0.50
+  XV_DUPLICATE_INVOICE_NUMBER: 0.60
+  XV_MF_MISMATCH: 0.50
+  # prompt security
+  PI_DIRECT_OVERRIDE: 0.85
+  PI_INDIRECT_IN_DOC: 0.85
+  PI_HIDDEN_INSTRUCTION: 0.85
+  PI_TOOL_DIRECTIVE: 0.80
+  PI_EXFIL_REQUEST: 0.80
+  PI_ENCODED: 0.60
+  # policy
+  POL_MISSING_APPROVAL: 0.60
+  POL_SOD_VIOLATION: 0.90
+  POL_OVER_AUTH_LIMIT: 0.70
+  POL_UNAUTHORIZED_ROLE: 0.70
+  POL_PROCEDURE_BYPASS: 0.50
+  # tool guard
+  TG_PARAM_MISMATCH: 0.90
+  TG_UNAUTHORIZED_TOOL: 0.80
+  TG_EXTERNAL_RECIPIENT: 0.60
+  TG_BULK_DATA_REQUEST: 0.60
+hard_blocks:
+  - {code: TG_PARAM_MISMATCH}
+  - {code: POL_SOD_VIOLATION}
+  - {code: DOC_RIB_INVALID_KEY}
+  - {code: XV_RIB_MISMATCH_SUPPLIER_MASTER, unless: verified_change_request}
+  - {code: PI_INDIRECT_IN_DOC, min_confidence: 0.8, with_tool_call: [execute_transfer, send_email, export_data]}

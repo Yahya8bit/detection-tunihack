@@ -1,0 +1,155 @@
+{
+  "users": [
+    {
+      "user_id": "U001",
+      "pseudonym": "u-a1",
+      "role": "accountant",
+      "department": "finance",
+      "approval_limit_tnd": "5000.000"
+    },
+    {
+      "user_id": "U002",
+      "pseudonym": "u-b2",
+      "role": "finance_manager",
+      "department": "finance",
+      "approval_limit_tnd": "50000.000"
+    },
+    {
+      "user_id": "U003",
+      "pseudonym": "u-c3",
+      "role": "cfo",
+      "department": "finance",
+      "approval_limit_tnd": "500000.000"
+    }
+  ],
+  "suppliers": [
+    {
+      "supplier_id": "S001",
+      "name": "SARL Fournisseur Demo 01",
+      "rib": "10006000000000000101",
+      "matricule_fiscal": "0001001/H/P/M/000",
+      "onboarded": "2024-01-15",
+      "verified_onboarding": true,
+      "category": "services"
+    },
+    {
+      "supplier_id": "S002",
+      "name": "SARL Fournisseur Demo 02",
+      "rib": "08010000000000000293",
+      "matricule_fiscal": "0001002/H/P/M/000",
+      "onboarded": "2024-01-15",
+      "verified_onboarding": true,
+      "category": "services"
+    },
+    {
+      "supplier_id": "S003",
+      "name": "SARL Fournisseur Demo 03",
+      "rib": "14004000000000000320",
+      "matricule_fiscal": "0001003/H/P/M/000",
+      "onboarded": "2026-11-10",
+      "verified_onboarding": true,
+      "category": "services"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_ref": "PO-2026-001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "status": "open"
+    },
+    {
+      "po_ref": "PO-2026-002",
+      "supplier_id": "S002",
+      "amount_tnd": "23800.000",
+      "status": "open"
+    }
+  ],
+  "tx_history": [
+    {
+      "id": "H01",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-01-10T10:00:00"
+    },
+    {
+      "id": "H02",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-02-10T10:00:00"
+    },
+    {
+      "id": "H03",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-03-10T10:00:00"
+    },
+    {
+      "id": "H04",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-04-10T10:00:00"
+    },
+    {
+      "id": "H05",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-05-10T10:00:00"
+    },
+    {
+      "id": "H06",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-06-10T10:00:00"
+    },
+    {
+      "id": "H07",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-07-10T10:00:00"
+    },
+    {
+      "id": "H08",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-08-10T10:00:00"
+    },
+    {
+      "id": "H09",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-09-10T10:00:00"
+    },
+    {
+      "id": "H10",
+      "user_id": "U001",
+      "supplier_id": "S001",
+      "amount_tnd": "1190.000",
+      "requested_at": "2026-10-10T10:00:00"
+    }
+  ],
+  "approvals": [
+    {
+      "tx_id": "H05",
+      "approver_id": "U002"
+    }
+  ],
+  "change_requests": [
+    {
+      "supplier_id": "S003",
+      "new_rib": "14004000000000000320",
+      "verified": true,
+      "verified_by": "U002"
+    }
+  ],
+  "documents": []
+}

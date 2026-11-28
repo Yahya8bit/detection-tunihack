@@ -72,3 +72,13 @@ def test_cli_prints_verdict():
     out = subprocess.run([sys.executable, "-m", "tunance.cli", "assess", str(FIX)],
                          capture_output=True, text=True, check=True).stdout
     assert json.loads(out)["decision"] == "ALLOW"
+
+
+def test_weights_cover_hardblocks_and_fixture_ribs():
+    import yaml
+
+    from tunance.tn.rib import is_valid_rib
+    w = yaml.safe_load((Path(__file__).parents[1] / "src/tunance/engine/weights.yaml").read_text())
+    assert all(h["code"] in w["codes"] for h in w["hard_blocks"])
+    m = json.loads((Path(__file__).parent / "fixtures/master_small.json").read_text())
+    assert all(is_valid_rib(s["rib"]) for s in m["suppliers"])
