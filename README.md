@@ -19,6 +19,8 @@ The demo agent (`victim_agent/`) is a real LangGraph ReAct agent with real tool 
     AGENT_MODEL=<tag> make smoke-local            # C2 (pure injection), unprotected then protected, 1 run each
     OPENROUTER_API_KEY=... OPENROUTER_MODEL=... make smoke      # S3 PDF scenario on OpenRouter
 
+The stage-3 LLM judge (`agents/injection_judge.py`, add-only, offline by default) uses the same selection (`AGENT_BASE_URL` > `OPENROUTER_BASE_URL` > OpenRouter), so a local Ollama model can enable it (run with `TUNANCE_OFFLINE=0`); no backend / `TUNANCE_OFFLINE=1` = skipped.
+
 Every run record carries `backend` (`openrouter`, `openrouter:free`, `local:<host:port>`, ...) and `base_url`.
 `make smoke-local` logs to `runs/local_smoke_*.jsonl`; `eval/agent_asr.py` excludes any non-`openrouter` backend from the ASR
 numbers (it only counts them under `other_backends`), and the pre-registered `make asr` refuses free/local backends.
