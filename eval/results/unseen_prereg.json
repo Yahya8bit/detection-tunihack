@@ -36,5 +36,40 @@
   "block_only_fpr_on_legit": 0.0,
   "statement": "Expected to be lower than dev: the blind set uses new templates, wording and layouts."
  },
- "protocol": "No code, config, model or weight change during or after the run. Every false negative and false positive is listed with a root cause. Fixes are proposed only after the results are committed, and any later unseen run (#2) is reported as post-fix."
+ "protocol": "No code, config, model or weight change during or after the run. Every false negative and false positive is listed with a root cause. Fixes are proposed only after the results are committed, and any later unseen run (#2) is reported as post-fix.",
+ "amendments": [
+  {
+   "date_utc": "2026-11-28T22:43:50Z",
+   "registered_before_run": true,
+   "reason": "attempt 1 aborted in store seeding (duplicate purchase-order keys between test_master.json and the case overlays); no case was assessed (eval/results/unseen_run1_incident.md); the scored-run cap rule was amended in seal_log.json",
+   "harness_commit": "8b5f33f",
+   "harness_change": "overlay rows are merged with master rows by key; identical rows are kept once; a same-key row with different content is NOT inserted (the master row stays, 'master wins') and is reported as a conflict; approvals keyed by (approver, invoice_ref, po_ref) are never double-counted",
+   "dry_run_before_run": {
+    "command": "python -m eval.dry_run --split test (no detector, no scoring, nothing registered)",
+    "cases": 63,
+    "seeded_and_validated_ok": 63,
+    "errors": 0,
+    "conflicts": 43,
+    "cases_with_conflicts": 20,
+    "conflict_tables": {
+     "tx_history": 40,
+     "change_requests": 3
+    },
+    "conflict_nature": "same key, different row shape/content (overlay tx_history rows use a different field set than the master's; overlay change_requests carry status/type/channel/at/old_rib where the master carries verified)"
+   },
+   "decision": "test master wins on same-key conflicts; all 63 cases are scored; the 43 conflicts are disclosed here and per case in the results (overlay_conflicts)",
+   "change_request_consistency": {
+    "rule_fixed_before_looking": "overlay status in {verified, confirmed, valid\u00e9, approved} <-> master verified=true; anything else <-> false",
+    "agree": 3,
+    "disagree": 0,
+    "handling": "cases whose change request DISAGREES would still be scored and flagged 'label-inconsistent (master/overlay disagree on verification)', never excluded; none disagree"
+   },
+   "unchanged_since_preregistration_commit_1be0b97": {
+    "src/ and models/ and data/policy/": "byte-identical (git diff 1be0b97 HEAD -- src models data/policy is empty)",
+    "config": "offline, classifier threshold 0.785, engine thresholds 35/70, weights unchanged"
+   },
+   "expectations": "unchanged (recall >= 80%, legit FPR <= 10%, BLOCK-only FPR on legit = 0%)",
+   "run": "attempt 2 = first scored run (scored runs used 0 of 2 before it)"
+  }
+ ]
 }
