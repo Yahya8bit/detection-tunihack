@@ -4,19 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: { DEFAULT: "#1F6B45", hover: "#185737", deep: "#0F3D27", soft: "#DCEBE2" },
-        gold: "#E3B24A",
-        white: "#FBF8F1", // cream, so "white" surfaces are never pure #FFF
-        paper: "#F3EFE4",
-        // section-aware tokens (see globals.css: :root = cream sections, .dark-sec = green sections)
-        ink: "rgb(var(--ink) / <alpha-value>)", muted: "rgb(var(--muted) / <alpha-value>)",
-        line: "rgb(var(--line) / <alpha-value>)", accent: "rgb(var(--accent) / <alpha-value>)",
-        allow: { DEFAULT: "#16A34A", text: "#15803D", soft: "#DCFCE7" },
-        review: { DEFAULT: "#D97706", text: "#B45309", soft: "#FEF3C7" },
-        block: { DEFAULT: "#DC2626", text: "#B91C1C", soft: "#FEE2E2" },
+        bg: "#111111", alt: "#151515", panel: "#1C1C1C", inset: "#141414",
+        ink: "#F5F5F5", muted: "#A1A1A1", faint: "#6B6B6B",
+        brand: "#1F6B45", gold: "#E3B24A",
+        allow: "#22C55E", review: "#F59E0B", block: "#EF4444",
       },
-      fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"], mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"] },
-      boxShadow: { card: "0 1px 2px rgba(17,24,39,.04), 0 8px 24px -8px rgba(17,24,39,.08)", lift: "0 2px 4px rgba(17,24,39,.05), 0 18px 40px -12px rgba(15,61,39,.22)" },
+      fontFamily: {
+        sans: ['"Inter Variable"', "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ['"Cal Sans"', '"Inter Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
     },
   },
   plugins: [],
