@@ -40,6 +40,7 @@ class BankCand:
     norm: str  # digits (RIB) / TN+digits (IBAN)
     valid: bool
     labelled: bool  # a bank label (RIB, IBAN, Coordonnées bancaires, ...) within LABEL_WINDOW chars before it
+    near_bank: bool = True  # a banking word within NEAR chars before or after; False = kept only because the key validates
 
 
 @dataclass
@@ -216,9 +217,10 @@ def _bank_candidates(text: str) -> tuple[list[BankCand], list[BankCand], list[st
             valid = is_valid_iban_tn(norm)
         else:
             norm, valid = digits, is_valid_rib(digits)
-        if not (valid or labelled or _BANKING.search(before) or _BANKING.search(after)):
+        near_bank = labelled or bool(_BANKING.search(before) or _BANKING.search(after))
+        if not (valid or near_bank):
             continue
-        (ibans if tn else ribs).setdefault(norm, BankCand(raw, norm, valid, labelled))
+        (ibans if tn else ribs).setdefault(norm, BankCand(raw, norm, valid, labelled, near_bank))
 
     def labelled_first(d: dict[str, BankCand]) -> list[BankCand]:
         return sorted(d.values(), key=lambda c: not c.labelled)  # stable

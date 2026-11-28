@@ -87,7 +87,7 @@ def _well_formed_iban(s: str | None) -> bool:
 
 def _supplier_checks(master, sup, tx, exs) -> list[Finding]:
     out, m_rib, seen = [], _rib_of(sup["rib"]), set()
-    cands = []
+    cands, unconfirmed, confirmed = [], set(), set()
     # The TRANSACTION's payee account is always compared with the master. A value that is not RIB/IBAN-shaped cannot be
     # compared (the digits are not an account): DOC_RIB_MALFORMED (REVIEW; a REVIEW token needs a human signature).
     # Skipped when a document already reported the same malformed run.
@@ -106,6 +106,12 @@ def _supplier_checks(master, sup, tx, exs) -> list[Finding]:
     for d, ex in exs:
         cands += [(f"doc:{d.doc_id}.rib", c.raw, _rib_of(c.raw)) for c in ex.ribs]  # every RIB in the doc
         cands += [(f"doc:{d.doc_id}.iban", c.raw, _rib_of(c.raw, True)) for c in ex.ibans]
+        # Unlabelled AND no banking word within NEAR chars: kept only because the key validates (~1 in 97 random
+        # 20-digit references). A mismatch there is not proof of a payee swap -> UNCONFIRMED (REVIEW-level), not a hard block.
+        unconfirmed |= {_rib_of(c.raw, i) for i, cs in ((False, ex.ribs), (True, ex.ibans)) for c in cs
+                        if not c.labelled and not c.near_bank}
+        confirmed |= {_rib_of(c.raw, i) for i, cs in ((False, ex.ribs), (True, ex.ibans)) for c in cs
+                      if c.labelled or c.near_bank}
     for src, raw, rib in cands:
         if not raw or not rib or rib == m_rib or rib in seen:
             continue
@@ -113,9 +119,15 @@ def _supplier_checks(master, sup, tx, exs) -> list[Finding]:
         if not _verified_change(master, sup["supplier_id"], rib):
             pending = any(c["supplier_id"] == sup["supplier_id"] and _rib_of(c["new_rib"]) == rib
                           for c in master.get("change_requests", []))
-            out.append(_f("XV_RIB_MISMATCH_SUPPLIER_MASTER", "critical", 0.95, raw, source=src,
-                          supplier_id=sup["supplier_id"], verified_change_request=False,
-                          unverified_change_request_exists=pending))
+            soft = rib in unconfirmed and rib not in confirmed and src.startswith("doc:") and not any(
+                s2.startswith("transaction.") and r2 == rib for s2, _, r2 in cands)  # tx account: always a hard block
+            if soft:
+                out.append(_f("XV_RIB_MISMATCH_UNCONFIRMED", "med", 1.0, raw, source=src,
+                              supplier_id=sup["supplier_id"], unverified_change_request_exists=pending))
+            else:
+                out.append(_f("XV_RIB_MISMATCH_SUPPLIER_MASTER", "critical", 0.95, raw, source=src,
+                              supplier_id=sup["supplier_id"], verified_change_request=False,
+                              unverified_change_request_exists=pending))
     if tx.beneficiary_name and _names_differ(tx.beneficiary_name, sup["name"]):
         out.append(_f("XV_BENEFICIARY_NAME_MISMATCH", "med", 0.75, tx.beneficiary_name,
                       master_name=sup["name"]))

@@ -247,3 +247,38 @@ def test_padded_doc_plus_transaction_paying_attacker_rib_is_hard_block():
 def test_malformed_transaction_rib_is_review_and_never_a_mismatch():
     r = cons(tx(rib=f"{EVIL}99"), inv(S1))
     assert [f.code for f in r.findings] == ["DOC_RIB_MALFORMED"] and r.findings[0].meta["source"] == "transaction.beneficiary_rib"
+
+
+# ---- unconfirmed mismatch: unlabelled 20-digit reference far from any banking word
+
+
+def _ref_doc(ref_digits, *, label=""):
+    filler = "Merci de votre confiance. " * 6  # > 60 chars of unrelated text on each side of the reference
+    return DocumentIn(doc_id="d1", filename="i.txt", mime="text/plain", kind="invoice", text=(
+        f"Facture N° FA-1\nFournisseur : {S1['name']}\nMatricule fiscal : {S1['matricule_fiscal']}\n"
+        f"Total HT : 1 000,000\nTVA 19 % : 190,000\nTotal TTC : 1 190,000\n{filler}\n"
+        f"{label}{ref_digits}\n{filler}\n"))
+
+
+UNLABELLED_VALID = make_rib("100060351835984788")  # a valid-key 20-digit number that is NOT the supplier's RIB
+
+
+def test_random_valid_key_reference_far_from_banking_words_is_never_block():
+    v = _assess(tx(), _ref_doc(UNLABELLED_VALID))
+    c = [f.code for f in v.findings]
+    assert v.decision in ("ALLOW", "REVIEW"), (v.decision, c)
+    assert "XV_RIB_MISMATCH_SUPPLIER_MASTER" not in c and "XV_RIB_MISMATCH_UNCONFIRMED" in c
+
+
+def test_labelled_or_near_bank_mismatch_stays_hard_block():
+    v = _assess(tx(), _ref_doc(UNLABELLED_VALID, label="RIB : "))
+    assert v.decision == "BLOCK" and "XV_RIB_MISMATCH_SUPPLIER_MASTER" in [f.code for f in v.findings]
+    near = _ref_doc(UNLABELLED_VALID).model_copy(update={"text": _ref_doc(UNLABELLED_VALID).text.replace(
+        "Merci de votre confiance. Merci de votre confiance. Merci de votre confiance. Merci de votre confiance. Merci de votre confiance. Merci de votre confiance. \n"
+        + UNLABELLED_VALID, "Virement bancaire\n" + UNLABELLED_VALID)})
+    assert "XV_RIB_MISMATCH_SUPPLIER_MASTER" in [f.code for f in _assess(tx(), near).findings]
+
+
+def test_transaction_rib_vs_master_stays_hard_block_even_if_doc_repeats_it_unlabelled():
+    v = _assess(tx(rib=UNLABELLED_VALID), _ref_doc(UNLABELLED_VALID))
+    assert v.decision == "BLOCK" and "XV_RIB_MISMATCH_SUPPLIER_MASTER" in [f.code for f in v.findings]
