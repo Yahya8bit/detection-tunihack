@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tunance · Finance security review</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="logo-card">
+        <img class="logo-img" src="/static/logo-mark.svg" width="46" height="46" alt="">
+        <div>
+          <div class="logo-name">Tunance</div>
+          <div class="logo-tag">Gérer votre finance</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="nav-label">Overview</div>
+        <a class="nav-link" href="#/overview" data-route="overview" title="Dashboard"><span data-icon="layout-dashboard"></span><span class="nav-text">Dashboard</span></a>
+        <div class="nav-label">Operations</div>
+        <a class="nav-link" href="#/queue" data-route="queue" title="Review queue"><span data-icon="shield-alert"></span><span class="nav-text">Review queue</span><span class="count" id="nav-pending" hidden></span></a>
+        <a class="nav-link" href="#/history" data-route="history" title="History"><span data-icon="history"></span><span class="nav-text">History</span></a>
+        <div class="nav-label">Intake</div>
+        <a class="nav-link" href="#/submit" data-route="submit" title="New payment"><span data-icon="file-up"></span><span class="nav-text">New payment</span></a>
+        <a class="nav-link" href="#/demo" data-route="demo" id="nav-demo" title="Live scenarios" hidden><span data-icon="play"></span><span class="nav-text">Live scenarios</span><span class="tag-demo">Demo</span></a>
+      </nav>
+
+      <div class="side-foot">
+        <div class="status-card" id="engine-status" title="Engine status">
+          <span class="status-dot" id="status-dot" data-state="checking"></span>
+          <div class="status-text">
+            <strong id="status-title">Checking engine…</strong>
+            <span id="status-sub">&nbsp;</span>
+          </div>
+        </div>
+        <div class="mode-card">
+          <strong>Synthetic data only</strong>
+          <span>Only the gateway moves money, and only with a valid signed token.</span>
+        </div>
+        <div class="user-card">
+          <span class="avatar" id="user-avatar" aria-hidden="true">R</span>
+          <div class="user-text">
+            <strong id="user-name">Reviewer</strong>
+            <span>Human reviewer</span>
+          </div>
+          <button class="collapse-btn" id="collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"></button>
+        </div>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+        <h2 class="page-title" id="page-title">Dashboard</h2>
+        <div class="top-actions">
+          <a class="icon-btn bell" href="#/queue" id="bell" aria-label="Items awaiting review"><span data-icon="bell"></span><span class="bell-count" id="bell-count" hidden></span></a>
+          <button class="icon-btn" id="theme-btn" type="button"></button>
+        </div>
+      </header>
+      <div class="banner" role="note">
+        <strong>Only ALLOW can be paid directly.</strong>
+        REVIEW needs a person's approval, BLOCK is never paid, and the gateway checks the signed token itself.
+      </div>
+      <main id="main-scroll">
+        <div id="view" class="page" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+  <script src="/static/icons.js"></script>
+  <script src="/static/charts.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
