@@ -45,6 +45,11 @@ async def lifespan(_app):
     # Demo mode tops the history up on every start (idempotent), so an older database gets the full data.
     if demo_enabled() or (os.environ.get("DASHBOARD_SEED") == "1" and db.count() == 0):
         service.seed_samples()
+        bad = [r for r in db.list_records(limit=200) if r["decision"] == "NO_VERDICT"]
+        if bad:
+            print(f"\n[dashboard] WARNING: {len(bad)} record(s) have NO_VERDICT, so the engine failed on them.\n"
+                  f"[dashboard] First error: {bad[0].get('error')}\n"
+                  "[dashboard] Fix: pip install -r dashboard/requirements.txt, then run: python -m dashboard.demo_reset\n")
     yield
 
 

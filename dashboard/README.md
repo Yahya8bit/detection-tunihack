@@ -99,7 +99,10 @@ payment credentials.
 - With `DASHBOARD_SEED=1` the demo records are spread over the last two weeks so the charts have something to show.
 
 
-## Demo mode (for the video)
+## Demo mode
+
+If the charts look sparse or show "No verdict", run `python -m dashboard.demo_reset` (after `pip install -r dashboard/requirements.txt`) and restart.
+ (for the video)
 
 ```powershell
 git checkout ilef; git pull
