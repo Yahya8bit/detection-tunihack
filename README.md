@@ -252,6 +252,20 @@ Small local models call tools less reliably than the paid OpenRouter models: tre
 
 Our contribution vs external: the agent harness, scenarios, sandbox, runner and ASR experiment are ours; the LLMs (OpenRouter models, Ollama-served models), LangGraph and `langchain-*` packages are external (see `docs/DISCLOSURE.md`).
 
+## For teams without agents
+
+Finance teams that do not use an AI agent can enter payments by hand and get the same security check.
+
+```bash
+make dashboard        # then open http://localhost:8100
+```
+
+- **Manual entry:** a "New payment" form (supplier and initiator dropdowns, amount in TND, beneficiary RIB with a live format and key check, invoice reference, optional invoice PDF). Input is validated on the server and errors appear next to the fields. The entry goes through the same engine as an agent's payment, with `channel="manual"`.
+- **Verdict:** ALLOW, REVIEW or BLOCK with the reasons and the evidence quoted from the input. ALLOW can be sent to the payment gateway; BLOCK has no way to pay.
+- **Review queue:** manual and agent operations are listed together with a channel column. A person approves a REVIEW item; the approval signs the payment as the reviewer and the gateway pays it with the signed decision token.
+- **Credit:** Dashboard design and frontend by Ilef Ferhi (branch `ilef`), connected to Tunance's engine.
+- **Prototype caveat:** reviewer identity is a typed name; real use needs authentication in front of it. See [dashboard/README.md](dashboard/README.md).
+
 ## Team
 
 - **Yahya**: lead, build
