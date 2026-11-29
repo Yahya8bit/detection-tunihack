@@ -186,7 +186,7 @@ async def gateway_execute(body: ExecuteIn) -> dict[str, Any]:
 def _runs() -> list[dict]:
     from ui.live import load_raw
 
-    return load_raw(RAW)
+    return load_raw()  # ASR logs + demo logs
 
 
 @app.get("/api/runs/{run_id}")

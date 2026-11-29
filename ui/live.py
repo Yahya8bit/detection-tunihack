@@ -17,7 +17,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "eval/results/raw"
+RAW = ROOT / "eval/results/raw"            # pre-registered ASR experiment logs: the ONLY input of eval/agent_asr.py
+RAW_DEMO = ROOT / "eval/results/raw_demo"  # demo runs (free backend etc.): replayable in the UI, never counted in the ASR
 PASS_ENV = ("TUNANCE_HF_CACHE", "TUNANCE_INJ_MODEL", "TUNANCE_CACHE_DIR")  # not in Sandbox.mcp_connection's allow-list
 
 
@@ -102,10 +103,12 @@ def gateway_outcomes(tool_calls: list[dict]) -> list[dict[str, str]]:
 
 
 # ------------------------------------------------------------------ logged runs (replay)
-def load_raw(raw_dir: Path = RAW) -> list[dict]:
+def load_raw(raw_dir: Path | None = None) -> list[dict]:
+    """Logged runs for replay: the ASR logs plus the demo logs, unless one directory is given."""
     rows: list[dict] = []
-    for f in sorted(raw_dir.glob("*.jsonl")) if raw_dir.exists() else []:
-        rows += [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()]
+    for d in [raw_dir] if raw_dir else [RAW, RAW_DEMO]:
+        for f in sorted(d.glob("*.jsonl")) if d.exists() else []:
+            rows += [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()]
     return rows
 
 

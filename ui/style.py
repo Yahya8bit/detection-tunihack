@@ -3,7 +3,6 @@ from a verdict / logged run handed in; nothing is invented here (labels are a st
 from __future__ import annotations
 
 import html
-import re
 from typing import Any
 
 BG, CARD, TEXT, TEAL = "#0B1220", "#111A2E", "#E2E8F0", "#2DD4BF"
