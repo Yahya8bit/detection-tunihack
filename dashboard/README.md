@@ -103,7 +103,7 @@ payment credentials.
 
 ```powershell
 git checkout ilef; git pull
-pip install -r dashboard/requirements.txt -r requirements-orchestrator.txt
+pip install -r dashboard/requirements.txt
 $env:DASHBOARD_DEMO = "1"
 python -m uvicorn dashboard.api:app --port 8000
 ```
