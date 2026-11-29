@@ -28,7 +28,7 @@ export default function Hub() {
           {LEFT.map(([t], k) => <g key={t}><rect x="40" y={ys[k] - nodeH / 2} width="210" height={nodeH} rx="14" fill="#1C1C1C" stroke="rgba(255,255,255,.08)" /><text x="145" y={ys[k] + 5} textAnchor="middle" fill="#F5F5F5" fontSize="16" fontWeight="500">{t}</text></g>)}
           {RIGHT.map(([t], k) => <g key={t}><rect x="750" y={ys[k] - nodeH / 2} width="210" height={nodeH} rx="14" fill="#1C1C1C" stroke="rgba(255,255,255,.08)" /><text x="855" y={ys[k] + 5} textAnchor="middle" fill="#F5F5F5" fontSize="15" fontWeight="500">{t.length > 22 ? t.replace(" · ", "·") : t}</text></g>)}
           <rect x="430" y="190" width="140" height="100" rx="22" fill="#1F6B45" />
-          <image href={`${base}/logo.png`} x="476" y="200" width="48" height="48" />
+          <image href={`${base}/logo-mark.svg`} x="462" y="204" width="76" height="41" />
           <text x="500" y="275" textAnchor="middle" fill="#F5F5F5" fontSize="17" fontWeight="600">Tunance</text>
         </svg>
       </div>

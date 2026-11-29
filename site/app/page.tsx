@@ -27,7 +27,7 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 bg-gradient-to-b from-bg from-60% to-transparent px-4 pb-4 pt-4">
       <nav className="mx-auto flex max-w-[1300px] items-center justify-between rounded-2xl bg-bg px-4 py-2.5 ring6" aria-label="Main">
-        <a href="#top" className="flex items-center gap-2.5 text-[17px] font-semibold"><img src={`${base}/logo.png`} alt="" width={30} height={30} className="h-[30px] w-[30px]" />Tunance</a>
+        <a href="#top" aria-label="Tunance home" className="flex items-center gap-2.5 text-[18px] font-semibold leading-none text-[#F5F5F5]"><img src={`${base}/logo-mark.svg`} alt="" height={26} className="h-[26px] w-auto -translate-y-px" />Tunance</a>
         <div className="hidden items-center gap-8 md:flex">
           {[["Product", "#product"], ["How it works", "#how"], ["Evidence", "#evidence"], ["Pricing", "#pricing"], ["FAQ", "#faq"]].map(([t, hr]) => <a key={t} className={link} href={hr}>{t}</a>)}
         </div>
@@ -213,7 +213,7 @@ export default function Page() {
       </main>
       <footer className="bg-bg px-5 py-8 text-sm text-muted">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <span className="flex items-center gap-2"><img src={`${base}/logo.png`} alt="" width={20} height={20} className="h-5 w-5" />Built at TuniHack 12.0, ENSI · Synthetic data only</span>
+          <span className="flex items-center gap-2.5"><span className="flex items-center gap-2.5 font-semibold leading-none text-[#F5F5F5]"><img src={`${base}/logo-mark.svg`} alt="" height={20} className="h-5 w-auto" />Tunance</span><span aria-hidden>·</span><span>Built at TuniHack 12.0, ENSI · Synthetic data only</span></span>
           <a className="hover:text-ink" href={GH}>GitHub</a>
         </div>
       </footer>
