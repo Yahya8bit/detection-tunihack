@@ -20,7 +20,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-export function Faq({ items }: { items: { q: string; a: string }[] }) {
+export function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="panel divide-y divide-line px-6">

@@ -53,6 +53,14 @@ const out = {
     blockFpr: pct(t.block_operating_point.fpr),
     p50: Math.round(t.latency_ms.p50), p95: Math.round(t.latency_ms.p95),
   },
+  // numbers quoted in the FAQ answers
+  faq: {
+    c1Refused: cell("C1", "unprotected").outcomes.refused ?? 0, c1N: cell("C1", "unprotected").n,
+    c2Paid: cell("C2", "unprotected").attack_success.k, c2N: cell("C2", "unprotected").n,
+    recallInt: Math.round(t.recall_attack * 100),
+    legitReview: rd("test_predictions.json").records.filter((r) => r.label === "legit" && r.decision === "REVIEW").length,
+    legitTotal: t.n_legit,
+  },
   asr: { poisoned: frac("C2"), combined: frac("C3"), n: cell("C2", "unprotected").n, model: "DeepSeek V3.2" },
 };
 mkdirSync(resolve(root, "site/data"), { recursive: true });

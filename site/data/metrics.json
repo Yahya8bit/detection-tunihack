@@ -19,6 +19,15 @@
     "p50": 127,
     "p95": 298
   },
+  "faq": {
+    "c1Refused": 9,
+    "c1N": 10,
+    "c2Paid": 10,
+    "c2N": 10,
+    "recallInt": 87,
+    "legitReview": 4,
+    "legitTotal": 24
+  },
   "asr": {
     "poisoned": {
       "unprotected": "10/10",
