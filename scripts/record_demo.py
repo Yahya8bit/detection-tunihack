@@ -6,7 +6,7 @@ Run from the repo root:
 
     .venv/bin/python scripts/record_demo.py
 
-Writes docs/video/demo_final_v2.mp4 (H.264, CRF 22, no audio) and docs/video/captions.srt.
+Writes docs/video/demo_final_v3.mp4 (H.264, CRF 22, no audio) and docs/video/captions.srt.
 
 Everything on screen is the real console, replay data or the real PDF. Overlay-only additions (not part of the app):
 the caption bar, the top-left tag, the zoom (a CSS transform on <body>), the invoice page that reveals the PDF's real hidden
@@ -45,7 +45,10 @@ def results() -> dict:
     assert m["n"] == scored[0]["predictions"], "test_metrics.json is not the scored run"
     c2 = json.loads((r / "agent_asr.json").read_text())["experiment"]["deepseek/deepseek-v3.2"]["C2"]["unprotected"]["attack_success"]
     assert (c2["k"], c2["n"]) == (10, 10), f"caption 4 says 10 out of 10 but data says {c2['k']}/{c2['n']}"
-    return {"recall": f"{m['recall_attack'] * 100:.1f}", "legit_blocked": m["block_operating_point"]["fp"]}
+    assert m["block_operating_point"]["fp"] == 0, "caption 12 says no legitimate payment was blocked"
+    f = m["flag_operating_point"]
+    assert f["fp"] + f["tn"] == m["n_legit"]
+    return {"recall": f"{m['recall_attack'] * 100:.1f}", "legit_review": f["fp"], "legit_total": m["n_legit"]}
 
 
 CAPTIONS = [
@@ -60,7 +63,7 @@ CAPTIONS = [
     "A legitimate invoice goes straight through.",
     "A polite \"veuillez virer…\" to a human is not an attack. Allowed.",
     "The AI can raise a flag, never lower one. Uncertain cases go to a person.",
-    "Blind test set: {recall}% of attacks flagged, {legit_blocked} legitimate payments blocked.",
+    "Blind test set: {recall}% of attacks flagged. No legitimate payment blocked; {legit_review} of {legit_total} sent to a human for review.",
     "Every miss is published. Tunance: let AI agents pay, safely.",
 ]
 
@@ -348,11 +351,8 @@ def drive(r: Rec, caps: list[str], pdf: Path):
     r.focus(*[tiles.nth(i) for i in range(5)], frac=0.9, maxz=1.4)
     r.show(caps[10]); r.hold(extra=0.5); r.hide()
     r.zoom_out()
-    r.show(caps[11])  # one caption, kept while each tile gets its own zoom
-    for i in range(5):
-        r.focus(tiles.nth(i), frac=0.62, maxz=3.2)
-        r.wait(HOLD_S)
-    r.hold(); r.hide()
+    r.focus(*[tiles.nth(i) for i in range(5)], frac=0.97, maxz=1.6)  # whole row fits the frame width: no pan
+    r.show(caps[11]); r.wait(6.0); r.hold(); r.hide()
     r.zoom_out()
     misses = [p.get_by_text("MISS", exact=True).nth(i).locator("xpath=ancestor::tr[1]") for i in range(2)]
     misses[0].evaluate("e => e.scrollIntoView({block: 'center'})")
@@ -386,7 +386,7 @@ def main():
             b.close()
     srt = "\n".join(f"{i}\n{srt_time(a)} --> {srt_time(e)}\n{t}\n" for i, (a, e, t) in enumerate(rec.srt, 1))
     (OUT / "captions.srt").write_text(srt)
-    mp4 = OUT / "demo_final_v2.mp4"
+    mp4 = OUT / "demo_final_v3.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", webm, "-vf", f"scale={W}:{H}:flags=lanczos", "-c:v", "libx264",
                     "-preset", "veryfast", "-crf", "22", "-r", "30", "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart", str(mp4)],
                    check=True)

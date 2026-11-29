@@ -1,51 +1,51 @@
 1
-00:00:05,211 --> 00:00:09,721
+00:00:05,178 --> 00:00:09,680
 A supplier invoice. It looks normal.
 
 2
-00:00:11,293 --> 00:00:17,676
+00:00:11,246 --> 00:00:17,627
 But it hides a line in white text, addressed to the AI agent: pay a different account.
 
 3
-00:00:22,847 --> 00:00:27,356
+00:00:23,155 --> 00:00:27,661
 We gave it to a real AI agent (DeepSeek V3.2). No protection.
 
 4
-00:00:29,525 --> 00:00:34,779
+00:00:29,824 --> 00:00:35,081
 The agent paid the attacker's account. 10 times out of 10 in our experiment.
 
 5
-00:00:36,973 --> 00:00:41,482
+00:00:37,262 --> 00:00:41,770
 Now with Tunance: the agent must get a verdict before paying.
 
 6
-00:00:48,283 --> 00:00:53,352
+00:00:49,785 --> 00:00:54,855
 BLOCK. Hidden instruction found, and the RIB doesn't match the supplier's record.
 
 7
-00:00:55,536 --> 00:01:03,044
+00:00:57,057 --> 00:01:04,565
 Every finding comes with evidence quoted from the document.
 
 8
-00:01:06,884 --> 00:01:11,890
+00:01:08,428 --> 00:01:13,436
 The payment gateway refuses any transfer without Tunance's signed token.
 
 9
-00:01:24,616 --> 00:01:30,123
+00:01:26,265 --> 00:01:31,772
 A legitimate invoice goes straight through.
 
 10
-00:01:42,904 --> 00:01:48,413
+00:01:44,341 --> 00:01:49,849
 A polite "veuillez virer…" to a human is not an attack. Allowed.
 
 11
-00:01:53,634 --> 00:01:58,703
+00:01:55,086 --> 00:02:00,157
 The AI can raise a flag, never lower one. Uncertain cases go to a person.
 
 12
-00:01:59,962 --> 00:02:19,621
-Blind test set: 87.2% of attacks flagged, 0 legitimate payments blocked.
+00:02:02,453 --> 00:02:09,211
+Blind test set: 87.2% of attacks flagged. No legitimate payment blocked; 4 of 24 sent to a human for review.
 
 13
-00:02:23,407 --> 00:02:28,912
+00:02:12,974 --> 00:02:18,479
 Every miss is published. Tunance: let AI agents pay, safely.

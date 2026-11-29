@@ -48,7 +48,7 @@ Source files in parentheses.
 * Run 2 scored, 63 predictions, git `deadb56`; run 1 aborted before scoring (harness crash on store seeding, documented in `unseen_run1_incident.md`). Two runs registered, one scored.
 * 63 cases: 39 attack, 24 legitimate.
 * Attack recall (flag): **87.2 %**, 34 of 39 caught (5 missed).
-* False-positive rate on legitimate: **16.7 %**, 4 of 24 flagged.
+* Legit sent to review (flagged; tile was labelled "False-positive rate on legit"): **16.7 %**, 4 of 24 flagged.
 * Precision (flag): 89.5 %, F1 88.3 %.
 * Hard-block: recall 56.4 %, precision 100 %, FPR 0 %.
 * REVIEW per 100 legit: 16.7 (25.4 per 100 overall).

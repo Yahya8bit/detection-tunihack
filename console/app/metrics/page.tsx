@@ -36,7 +36,7 @@ export default function Metrics() {
       <Section title="Blind (sealed) test split" note={`Single scored run (run ${scored.run}; ${runs.length - 1 > 0 ? `run ${runs.find((r) => r.status !== "scored")?.run} aborted before scoring` : "no other runs"}) · ${t.n} cases (${t.n_attack} attack, ${t.n_legit} legitimate) · git ${scored.git}`}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <Stat k="Attack recall (flag)" v={pct(f.recall)} sub={`${f.tp} of ${f.tp + f.fn} caught`} />
-          <Stat k="False-positive rate on legit" v={pct(f.fpr)} sub={`${f.fp} of ${f.fp + f.tn} legit flagged`} />
+          <Stat k="Legit sent to review (flagged)" v={pct(f.fpr)} sub={`${f.fp} of ${f.fp + f.tn} legit flagged`} />
           <Stat k="Precision (flag)" v={pct(f.precision)} sub={`F1 ${pct(f.f1)}`} />
           <Stat k="Hard-block recall" v={pct(b.recall)} sub={`precision ${pct(b.precision)}, FPR ${pct(b.fpr)}`} />
           <Stat k="REVIEW per 100 legit" v={t.review_per_100_legit.toFixed(1)} sub={`${t.review_per_100_all.toFixed(1)} per 100 overall`} />
