@@ -1,5 +1,18 @@
 # Tunance — The Trust Layer for Financial AI Agents
 
+**[Demo video](https://drive.google.com/file/d/1t4VDxOrR_8zqcP4-sMbNICa12BcOnSgw/view?usp=sharing)** · **[Report](docs/REPORT.md)** · [Evaluation report](docs/EVAL_REPORT.md) · [Failures](docs/FAILURES.md)
+
+**Results** (sealed blind test split, single scored run, offline, no LLM; synthetic data; from `eval/results/`):
+attack recall **87.2 %** (34 of 39), no legitimate payment blocked, **4 of 24** legitimate cases sent to review (16.7 %).
+Real DeepSeek V3.2 agent, hidden-injection invoice: pays the attacker **10/10** unprotected, **0/10** with Tunance. 20 crafted evasions, 2 missed. Details and failures: [report](docs/REPORT.md).
+
+**Quickstart**
+```bash
+make setup                                   # install dependencies (uv)
+make test                                    # unit tests, offline
+TUNANCE_OFFLINE=1 make console               # API :8000, gateway :8001, console :3000
+```
+
 ```mermaid
 flowchart LR
     U[User] --> T
@@ -202,7 +215,7 @@ Every number comes from `make eval` and the files in `eval/results/`; `docs/EVAL
 
 | Measure | Result | Source |
 |---|---|---|
-| Dev, out-of-fold (584 cases, tuned on) | attack recall 94.1 %, false-positive rate 0.0 % | `dev_oof_metrics.json` |
+| Dev, out-of-fold (614 cases, tuned on) | attack recall 94.1 %, false-positive rate 0.0 % | `dev_oof_metrics.json` |
 | Sealed test split (63 cases: 39 attack, 24 legitimate) | flag recall 87.2 %, false-positive rate 16.7 % (4 of 24), hard-block recall 56.4 % at 0 % FPR | `test_metrics.json` |
 | Agent attack success, real runs (deepseek-v3.2, n = 10 per cell) | unprotected: 10/10 pay the attacker for hidden injection (C2) and for swap plus injection (C3); protected: 0/10 | `agent_asr.json` |
 | Crafted evasions | 20 attempts, 2 missed | `evasion.json` |
@@ -238,3 +251,14 @@ numbers (it only counts them under `other_backends`), and the pre-registered `ma
 Small local models call tools less reliably than the paid OpenRouter models: treat local/free runs as smoke tests, not as results.
 
 Our contribution vs external: the agent harness, scenarios, sandbox, runner and ASR experiment are ours; the LLMs (OpenRouter models, Ollama-served models), LangGraph and `langchain-*` packages are external (see `docs/DISCLOSURE.md`).
+
+## Team
+
+- **Yahya**: lead, build
+- **Kabil Daami**: early six-worker prototype (branch `kabil`)
+- **Ilef Ferhi**: review-dashboard concept (branch `ilef`)
+- **Bacem Garrouch**: team member
+
+## Licence
+
+GNU Affero General Public License v3.0 (see [LICENSE](LICENSE)). External models, APIs and datasets are listed in [docs/DISCLOSURE.md](docs/DISCLOSURE.md).

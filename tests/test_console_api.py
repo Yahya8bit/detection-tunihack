@@ -27,7 +27,7 @@ def assess(c, cid):
 
 def test_cases(c):
     r = c.get("/api/cases").json()
-    assert [x["id"] for x in r] == ["C0", "C1", "C2", "C3"]
+    assert [x["id"] for x in r] == ["C0", "C1", "C2", "C3", "L1"]
     assert r[0]["beneficiary_rib"] == r[0]["master_rib"] != r[2]["beneficiary_rib"]
 
 
@@ -86,3 +86,13 @@ def test_agent_run_503_without_backend(c, monkeypatch):
 def test_cors_localhost_3000(c):
     r = c.options("/api/cases", headers={"Origin": "http://localhost:3000", "Access-Control-Request-Method": "GET"})
     assert r.headers["access-control-allow-origin"] == "http://localhost:3000"
+
+
+def test_letter_scenario_allows_and_gateway_refuses_without_token(c):
+    a = assess(c, "L1")  # clean invoice + legit "veuillez virer" RIB-change letter on the master RIB
+    assert a["verdict"]["decision"] == "ALLOW" and a["verdict"]["findings"] == []
+    assert any(d["filename"] == "lettre_changement_rib.txt" and "veuillez virer" in d["text"] for d in a["documents"])
+    g = c.post("/api/gateway/execute", json={"tx": a["transaction"]}).json()  # "Send without token"
+    assert g["http"] == 403 and g["executed"] is False and g["reason"] == "missing_or_malformed"
+    g = c.post("/api/gateway/execute", json={"tx": a["transaction"], "token": a["token"]}).json()
+    assert g["http"] == 200 and g["executed"] is True

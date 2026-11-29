@@ -14,7 +14,7 @@ import { Faq, Reveal } from "../components/ui";
 const GH = "https://github.com/Yahya8bit/detection-tunihack";
 const DOCS = `${GH}/blob/integration-r4/docs`;
 const base = process.env.NEXT_PUBLIC_BASE ?? "";
-const DEMO = "#demo"; // placeholder: replace with the demo video URL
+const DEMO = "https://drive.google.com/file/d/1t4VDxOrR_8zqcP4-sMbNICa12BcOnSgw/view?usp=sharing";
 
 const Stat = ({ label, value, caption, tone = "", compact = false }: { label: string; value: string; caption: string; tone?: string; compact?: boolean }) => (
   <div className="panel h-full p-3"><div className="inset h-full p-6">
