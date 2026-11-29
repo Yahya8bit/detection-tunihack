@@ -94,10 +94,11 @@ function Responsible() {
 }
 
 function Pricing() {
+  const latencyCap = Math.ceil(m.unseen.p95 / 100) * 100; // from eval/results via metrics.json (primary unseen run p95)
   const plans = [
-    { n: "Pilot", d: "Prove it on your own payments. Nothing gets blocked.", f: ["8 weeks in shadow mode", "Every “would have blocked” decision, with its evidence", "A findings report for your risk committee"], pop: false, cta: "Start a pilot" },
-    { n: "Enterprise", d: "Put every agent payment behind a verdict.", f: ["Review queue for flagged operations", "Signed-token enforcement at your payment gateway", "Annual licence, priced by verification volume"], pop: true, cta: "Talk to us" },
-    { n: "On-prem", d: "For banks whose documents can’t leave the building.", f: ["Runs in your data centre or private cloud", "Fully offline core, with an optional local model", "Annual licence"], pop: false, cta: "Talk to us" },
+    { n: "Pilot", d: "Prove it on your own payments. Nothing gets blocked.", f: ["Zero risk: it runs beside your agent and never blocks a payment", "See exactly which payments it would have stopped, and why", "Leave with evidence your risk committee can act on"], pop: false, cta: "Start a pilot" },
+    { n: "Enterprise", d: "Put every agent payment behind a verdict.", f: ["Fraudulent agent payments stopped before any money moves", `A verdict in under ${latencyCap} ms, with evidence a reviewer can check`, "A tamper-evident audit trail for every decision"], pop: true, cta: "Talk to us" },
+    { n: "On-prem", d: "For banks whose documents can’t leave the building.", f: ["No invoice, RIB or customer data leaves your network", "The core runs with no internet and no external AI service", "Your approval rules, your thresholds, your logs"], pop: false, cta: "Talk to us" },
   ];
   return (
     <section id="pricing" className="sec bg-bg">
@@ -109,7 +110,7 @@ function Pricing() {
               <div className="inset flex-1 p-6">
                 <div className="flex items-center justify-between"><h3 className="text-xl font-semibold">{p.n}</h3>{p.pop && <span className="rounded-full bg-gold px-3 py-1 text-sm font-bold text-[#111111]">Recommended</span>}</div>
                 <p className="mt-3 text-[17px] text-[#F5F5F5]">{p.d}</p>
-                <ul className="mt-5 space-y-2.5 text-[16px] text-[#A1A1A1]">{p.f.map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-allow">✓</span>{f}</li>)}</ul>
+                <ul className="mt-5 space-y-2.5 text-[15px] text-[#D4D4D4]">{p.f.map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-allow">✓</span>{f}</li>)}</ul>
               </div>
               <a href={GH} className={`btn mt-3 ${p.pop ? "btn-primary" : "btn-secondary"}`}>{p.cta}</a>
             </div></Reveal>
