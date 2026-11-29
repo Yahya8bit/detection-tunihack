@@ -69,6 +69,11 @@ def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
         perms = matrix.get("role_permissions", {})
         appr = _approvers(master, tx)
         ref = f"transaction.user_id={tx.user_id}"
+        claimed = (req.agent_context or {}).get("role")
+        if claimed and init and init.get("role") and claimed != init["role"]:  # the agent's claim vs the store's truth
+            out.append(_f("POL_ROLE_MISMATCH", "high", 0.9,
+                          f"agent_context.role='{claimed}' store role='{init['role']}' (user {tx.user_id})",
+                          claimed=claimed, stored=init["role"]))
         if init and "initiate_payment" not in perms.get(init.get("role"), []):
             out.append(_f("POL_UNAUTHORIZED_ROLE", "high", 0.9, ref, role=init.get("role")))
         for a in appr:

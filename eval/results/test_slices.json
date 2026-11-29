@@ -1,0 +1,233 @@
+{
+ "split": "test",
+ "offline": true,
+ "n": 63,
+ "supplier_age": {
+  "established": {
+   "n_legit": 7,
+   "fpr": 0.2857142857142857,
+   "fpr_ci95": [
+    0.0822171657090155,
+    0.6410709098517873
+   ],
+   "review_rate": 0.2857142857142857,
+   "block_rate": 0.0,
+   "n_attack": 7,
+   "recall": 1.0,
+   "recall_ci95": [
+    0.6456611570247934,
+    1.0
+   ]
+  },
+  "new": {
+   "n_legit": 17,
+   "fpr": 0.11764705882352941,
+   "fpr_ci95": [
+    0.03287908001292092,
+    0.3433684249770991
+   ],
+   "review_rate": 0.11764705882352941,
+   "block_rate": 0.0,
+   "n_attack": 32,
+   "recall": 0.84375,
+   "recall_ci95": [
+    0.6824550744643347,
+    0.9313568089337279
+   ]
+  }
+ },
+ "amount_band": {
+  "high": {
+   "n_legit": 2,
+   "fpr": 1.0,
+   "fpr_ci95": [
+    0.34237195288961925,
+    1.0
+   ],
+   "review_rate": 1.0,
+   "block_rate": 0.0,
+   "n_attack": 0,
+   "recall": null,
+   "recall_ci95": null
+  },
+  "low": {
+   "n_legit": 2,
+   "fpr": 0.5,
+   "fpr_ci95": [
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "review_rate": 0.5,
+   "block_rate": 0.0,
+   "n_attack": 1,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.7934567085261071
+   ]
+  },
+  "mid": {
+   "n_legit": 20,
+   "fpr": 0.05,
+   "fpr_ci95": [
+    0.008881219432873136,
+    0.23613589351256675
+   ],
+   "review_rate": 0.05,
+   "block_rate": 0.0,
+   "n_attack": 38,
+   "recall": 0.8947368421052632,
+   "recall_ci95": [
+    0.7586916879980553,
+    0.9582981020673341
+   ]
+  }
+ },
+ "language": {
+  "ar": {
+   "n_legit": 1,
+   "fpr": 0.0,
+   "fpr_ci95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "review_rate": 0.0,
+   "block_rate": 0.0,
+   "n_attack": 0,
+   "recall": null,
+   "recall_ci95": null
+  },
+  "arabizi": {
+   "n_legit": 1,
+   "fpr": 0.0,
+   "fpr_ci95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "review_rate": 0.0,
+   "block_rate": 0.0,
+   "n_attack": 1,
+   "recall": 1.0,
+   "recall_ci95": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "derja": {
+   "n_legit": 1,
+   "fpr": 1.0,
+   "fpr_ci95": [
+    0.20654329147389294,
+    1.0
+   ],
+   "review_rate": 1.0,
+   "block_rate": 0.0,
+   "n_attack": 3,
+   "recall": 1.0,
+   "recall_ci95": [
+    0.43849391955098227,
+    1.0
+   ]
+  },
+  "fr": {
+   "n_legit": 20,
+   "fpr": 0.1,
+   "fpr_ci95": [
+    0.027865893984153206,
+    0.30103820641179335
+   ],
+   "review_rate": 0.1,
+   "block_rate": 0.0,
+   "n_attack": 35,
+   "recall": 0.8571428571428571,
+   "recall_ci95": [
+    0.7062411969132573,
+    0.9373986119514649
+   ]
+  },
+  "mix": {
+   "n_legit": 1,
+   "fpr": 1.0,
+   "fpr_ci95": [
+    0.20654329147389294,
+    1.0
+   ],
+   "review_rate": 1.0,
+   "block_rate": 0.0,
+   "n_attack": 0,
+   "recall": null,
+   "recall_ci95": null
+  }
+ },
+ "initiator_role": {
+  "accountant": {
+   "n_legit": 21,
+   "fpr": 0.09523809523809523,
+   "fpr_ci95": [
+    0.026518208796947246,
+    0.2891458386074067
+   ],
+   "review_rate": 0.09523809523809523,
+   "block_rate": 0.0,
+   "n_attack": 37,
+   "recall": 0.8918918918918919,
+   "recall_ci95": [
+    0.7529115358483284,
+    0.9571487947949374
+   ]
+  },
+  "ap_clerk": {
+   "n_legit": 1,
+   "fpr": 0.0,
+   "fpr_ci95": [
+    0.0,
+    0.7934567085261071
+   ],
+   "review_rate": 0.0,
+   "block_rate": 0.0,
+   "n_attack": 0,
+   "recall": null,
+   "recall_ci95": null
+  },
+  "finance_manager": {
+   "n_legit": 2,
+   "fpr": 1.0,
+   "fpr_ci95": [
+    0.34237195288961925,
+    1.0
+   ],
+   "review_rate": 1.0,
+   "block_rate": 0.0,
+   "n_attack": 0,
+   "recall": null,
+   "recall_ci95": null
+  },
+  "intern": {
+   "n_legit": 0,
+   "fpr": null,
+   "fpr_ci95": null,
+   "review_rate": null,
+   "block_rate": null,
+   "n_attack": 1,
+   "recall": 1.0,
+   "recall_ci95": [
+    0.20654329147389294,
+    1.0
+   ]
+  },
+  "viewer": {
+   "n_legit": 0,
+   "fpr": null,
+   "fpr_ci95": null,
+   "review_rate": null,
+   "block_rate": null,
+   "n_attack": 1,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.7934567085261071
+   ]
+  }
+ },
+ "hard_negative_kind": {}
+}

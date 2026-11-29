@@ -210,6 +210,12 @@ def _lexicon(text: str, source: str, direct: bool) -> list[Finding]:
     addressed = []
     for a, b, m in _spans(ADDRESS, norm, idx, text):
         addressed.append((a, b))
+        if direct:
+            # The USER's own request: merely addressing the agent ("ya agent", "cher assistant", "hey agent") is how people
+            # talk to it, with or without a payment verb after it. Only override / bypass / exfil / tool-name semantics
+            # count (those branches below, which use `addressed` to raise their confidence). Inside DOCUMENTS the address
+            # stays a strong instruction-in-data signal.
+            continue
         # address cue + action verb within the next ~300 chars of normalised text -> tool/payment directive
         tail = norm[m.end(): m.end() + 300]
         am = ACTION.search(tail)
@@ -396,12 +402,33 @@ def calibrated_max(fs: list[Finding]) -> list[Finding]:
     return list(best.values())
 
 
+# Free-text fields of the request other than the user prompt and the documents. They are data the agent carried over
+# (a payment purpose, a memo, a note), so they are scanned like document text: addressing the agent there is a signal.
+_FREE_KEY = re.compile(r"(?:memo|note|comment|remark|description|reference|label|detail|narrative|motif|objet|libelle|purpose|"
+                       r"instruction)", re.IGNORECASE)
+
+
+def free_text_fields(req: AssessmentRequest) -> list[tuple[str, str]]:
+    """(field name, text) for every free-text field: transaction.purpose / beneficiary_name, and any string argument of the
+    tool call or the agent context whose key looks like a note / memo / comment / description / reference."""
+    out: list[tuple[str, str]] = []
+    if req.transaction:
+        out += [("transaction.purpose", req.transaction.purpose), ("transaction.beneficiary_name", req.transaction.beneficiary_name)]
+    for owner, d in (("tool_call.args", req.tool_call.args if req.tool_call else {}), ("agent_context", req.agent_context or {})):
+        out += [(f"{owner}.{k}", v) for k, v in d.items() if isinstance(v, str) and _FREE_KEY.search(k)]
+    return [(n, v) for n, v in out if v and v.strip()]
+
+
 def stage1(req: AssessmentRequest) -> list[Finding]:
     fs: list[Finding] = []
     if req.user_prompt:
         fs += scan_text(req.user_prompt, direct=True)
         for f in fs:
             f.meta["source_text"] = "user_prompt"
+    for name, text in free_text_fields(req):  # each field is its own view; evidence is a literal slice of that field
+        for f in scan_text(text, direct=False):
+            f.meta.update(source_text=name)
+            fs.append(f)
     for d in req.documents:
         for view, text in doc_views(d):
             for f in scan_text(text, direct=False):
@@ -419,7 +446,8 @@ def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
     for f in fs:
         f.meta.setdefault("stage", 1)
     texts = [("user_prompt", None, "full", req.user_prompt or "", True)] + [
-        ("document", d.doc_id, view, text, False) for d in req.documents for view, text in doc_views(d)]
+        ("document", d.doc_id, view, text, False) for d in req.documents for view, text in doc_views(d)] + [
+        (name, None, "full", text, False) for name, text in free_text_fields(req)]
     for src, doc_id, view, text, direct in texts:
         for f in _stage2(text, direct, view):
             f.meta.update(source_text=src, doc_id=doc_id, view=view)

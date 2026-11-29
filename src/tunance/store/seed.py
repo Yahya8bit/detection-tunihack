@@ -25,7 +25,7 @@ def load(path: str | Path = DEFAULT, engine: Engine | None = None) -> dict[str, 
         for r in rows:
             if key == "documents" and "sha256" not in r:  # hash from file if not given
                 r = {**r, "sha256": hashlib.sha256(Path(r["path"]).read_bytes()).hexdigest()}
-            s.add(model(**r))
+            s.add(model(**{k: v for k, v in r.items() if k in model.__table__.c}))  # extra keys (iban, invoice_ref) are ignored
         counts[key] = len(rows)
     s.execute(delete(m.Company))
     if data.get("company"):  # {"name":..., "domains":[...]}

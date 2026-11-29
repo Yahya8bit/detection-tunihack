@@ -83,10 +83,28 @@ def render_md(out: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+RAW = Path(__file__).resolve().parent / "results" / "raw"  # committed evidence copy of runs/ (runs/ is gitignored)
+
+
+def load_rows(runs_dir: Path) -> list[dict]:
+    """runs_dir/*.jsonl plus the committed raw logs, de-duplicated by run_id: a fresh clone has no runs/ and must still
+    reproduce the ASR numbers; a local runs/ with extra runs adds to them, never hides them."""
+    rows, seen = [], set()
+    for d in (runs_dir, RAW):
+        for f in sorted(d.glob("*.jsonl")) if d.exists() else []:
+            for ln in f.read_text().splitlines():
+                if not ln.strip():
+                    continue
+                r = json.loads(ln)
+                if r.get("run_id") and r["run_id"] in seen:
+                    continue
+                seen.add(r.get("run_id"))
+                rows.append(r)
+    return rows
+
+
 def compute(runs_dir: Path) -> dict:
-    allrows = []
-    for f in sorted(runs_dir.glob("*.jsonl")) if runs_dir.exists() else []:
-        allrows += [json.loads(ln) for ln in f.read_text().splitlines() if ln.strip()]
+    allrows = load_rows(runs_dir)
     other: dict[str, int] = defaultdict(int)  # free/local backends; rows without a backend = pre-registered OpenRouter
     for r in allrows:
         if r.get("backend") not in (None, "openrouter"):
@@ -109,7 +127,11 @@ def compute(runs_dir: Path) -> dict:
 
 def main(runs_dir: Path = Path("runs"), results: Path = ANNOTATIONS.parent) -> int:
     out = compute(runs_dir)
-    (results / "agent_asr.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    target = results / "agent_asr.json"
+    if out.get("status") == "no_runs" and target.exists() and json.loads(target.read_text()).get("status") == "ok":
+        print(f"agent_asr: no run logs found; keeping the existing {target} (never overwrite results with 'no_runs')")
+        return 0
+    target.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     if "experiment" in out:
         (results / "asr_report.md").write_text(render_md(out))
     return 0

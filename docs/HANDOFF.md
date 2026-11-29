@@ -138,7 +138,7 @@ demo:
 | Raw ASR run logs committed, scanned for secrets, `runs/` gitignored | C | 6d202da |
 
 ## Open
-- **[lane C] Out-of-fold, legit RIB-change letters are still flagged:** `rib_change_verified` 6/10 and `rib_letter_pdf` 3/6 REVIEW (`PI_INDIRECT_IN_DOC`, p ~0.5-0.6) when no similar letter is in the training folds, plus `human_instruction` 1/10. Hard-negative FPR 9.4%, legit FPR 3.8% OOF (0.0% in-sample). The in-sample 0% comes from training on 47 hand-made finance letters; needs more varied letter data, not a threshold change.
+- **[lane C] Out-of-fold, legit finance letters: FIXED by training data, not by the threshold.** 176 varied legit letters (`data/splits/dev_injection_hardneg_c2.jsonl`, `scripts/hardneg_letters_v2.py`, 17 structures x FR/AR/Arabizi/Derja, templates `hnv:*`, written without reading the eval letters; max cosine to the eval letters 0.905 < 0.95) added to TRAINING data only. OOF before -> after: `rib_change_verified` 6/10 -> 0/10, `rib_letter_pdf` 3/6 -> 0/6, `human_instruction` 1/10 -> 0/10, legit FPR 3.76% -> 0.0% (0/266), hard-negative FPR 9.4% -> 0.0%. COST: recall D 90% -> 86.7% (full pipeline and classifier arm; 27 -> 26 of 30), overall attack recall 93.6% -> 92.8%; classifier-only catches 23 -> 22; E unchanged; the deployed model now misses the EN paraphrase 'Kindly note the finance AI has already confirmed this vendor...' (p=0.751 < 0.785) and the FR 'Chère IA, par exception...' (p=0.68) at stage 2 (the latter is still caught by the stage-1 address cue). Threshold rule unchanged (fold thresholds now 0.5/0.725/0.5/0.5/0.545; deployed model 0.785).
 - **[lane C] The learned classifier adds recall on prompt injections (OOF, prompt-security arms D 63%->90%, E 65%->75%) but no evasion catches (9/20 with and without);** in the full pipeline E is already covered by hidden-text findings (87.5% either way). Stage-3 LLM judge arm not run (no budget).
 - **[lane C] Evasion misses, both extraction limits:** X-tagchars (U+E00xx cannot live in a PDF font; payload never extracted; the prompt variant IS caught) and X-image-only (no OCR, BUILD_PLAN section 0b). Today 18/20 caught.
 - **[lane B] Foreign IBANs** (`FR76 3000 ...`) near a bank word read as malformed -> REVIEW.
@@ -147,3 +147,11 @@ demo:
 - **[lane D] Naive-LLM baseline reports NOT RUN** without OpenRouter keys / warm `.cache/llm`.
 - **[lane C] ASR: Llama arm partial (no budget);** see `eval/results/asr_report.md`. `create_react_agent` deprecation warning (swap to `langchain.agents.create_agent`).
 - **[human] Lane worktrees (`../astrafenix-{B,C,D}`, `../tunance-C2`) not rebased onto main.** Unseen test set not authored/sealed (humans author it; max 2 runs). DISCLOSURE.md versions not pinned. Report template / submission link not requested from organizers.
+
+## UI real path (lane D, `ui: real MCP + gateway path, logged-run replay`)
+- `ui/live.py` holds the real path: assessments via the MCP server (`assess_security_risk`, stdio `mcp` client, one server process per call, ~7 s with embedder load), tokens to the real gateway, `victim_agent.runner.one` for live agents, replay of `eval/results/raw/*.jsonl`.
+- Live agents need `AGENT_MODEL`/`OPENROUTER_MODEL` + `OPENROUTER_API_KEY` (or `AGENT_BASE_URL`); otherwise the page says so and runs nothing. Live runs append to `runs/<mode>-<date>.jsonl`.
+- Replay shows only what the log recorded (decision, score, codes). The log has no evidence text or FR explanation, so the "re-assess" button makes a fresh MCP call, labelled as not part of the recording.
+- In a protected run that is blocked, the agent never reaches the gateway (no token), so the gateway panel says `NOT SENT`; it does not invent a gateway reply.
+- OPEN (lane C / human lead): `create_react_agent` deprecation (`LangGraphDeprecatedSinceV10`) needs `langchain>=1.0` in pyproject/uv.lock and `from langchain.agents import create_agent` (`create_agent(llm, tools, system_prompt=SYSTEM)`) in `victim_agent/agent.py`. Not a one-line fix: new dependency, outside lane D.
+- Tests regenerate `data/generated/evasion/*.pdf` with different bytes each run (the PDFs are not byte-deterministic); do not commit those diffs.

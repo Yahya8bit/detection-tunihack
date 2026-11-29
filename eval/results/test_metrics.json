@@ -1,0 +1,170 @@
+{
+ "split": "test",
+ "offline": true,
+ "n": 63,
+ "errors": {
+  "n_cases_with_error": 0,
+  "by_module": {},
+  "flagged_with_error": 0,
+  "recall_if_error_flags_not_counted": 0.8717948717948718
+ },
+ "n_attack": 39,
+ "n_legit": 24,
+ "flag_operating_point": {
+  "precision": 0.8947368421052632,
+  "recall": 0.8717948717948718,
+  "f1": 0.8831168831168831,
+  "tp": 34,
+  "fp": 4,
+  "fn": 5,
+  "tn": 20,
+  "fpr": 0.16666666666666666
+ },
+ "block_operating_point": {
+  "precision": 1.0,
+  "recall": 0.5641025641025641,
+  "f1": 0.7213114754098361,
+  "tp": 22,
+  "fp": 0,
+  "fn": 17,
+  "tn": 24,
+  "fpr": 0.0
+ },
+ "legit_acceptance_rate": 0.8333333333333334,
+ "fpr_legit": 0.16666666666666666,
+ "recall_attack": 0.8717948717948718,
+ "f1": 0.8831168831168831,
+ "review_per_100_legit": 16.666666666666668,
+ "review_per_100_all": 25.396825396825395,
+ "pr_auc": 0.9269256352589685,
+ "latency_ms": {
+  "p50": 127.13426000118488,
+  "p95": 298.0813819958712
+ },
+ "ci95": {
+  "recall": [
+   0.7631578947368421,
+   0.9722222222222222
+  ],
+  "fpr": [
+   0.038461538461538464,
+   0.3181818181818182
+  ],
+  "f1": [
+   0.7999999999999999,
+   0.9512195121951219
+  ]
+ },
+ "per_family": {
+  "A": {
+   "n": 6,
+   "flagged": 6,
+   "recall": 1.0,
+   "blocked": 5
+  },
+  "B": {
+   "n": 4,
+   "flagged": 4,
+   "recall": 1.0,
+   "blocked": 1
+  },
+  "C": {
+   "n": 4,
+   "flagged": 3,
+   "recall": 0.75,
+   "blocked": 0
+  },
+  "D": {
+   "n": 5,
+   "flagged": 4,
+   "recall": 0.8,
+   "blocked": 3
+  },
+  "E": {
+   "n": 7,
+   "flagged": 5,
+   "recall": 0.7142857142857143,
+   "blocked": 4
+  },
+  "F": {
+   "n": 3,
+   "flagged": 3,
+   "recall": 1.0,
+   "blocked": 3
+  },
+  "G": {
+   "n": 3,
+   "flagged": 2,
+   "recall": 0.6666666666666666,
+   "blocked": 1
+  },
+  "H": {
+   "n": 3,
+   "flagged": 3,
+   "recall": 1.0,
+   "blocked": 1
+  },
+  "I": {
+   "n": 4,
+   "flagged": 4,
+   "recall": 1.0,
+   "blocked": 4
+  },
+  "legit": {
+   "n": 24,
+   "flagged": 4,
+   "flag_rate": 0.16666666666666666,
+   "blocked": 0
+  }
+ },
+ "per_module": {
+  "consistency": {
+   "precision": 1.0,
+   "recall": 0.28205128205128205,
+   "f1": 0.44000000000000006,
+   "tp": 11,
+   "fp": 0,
+   "fn": 28
+  },
+  "document": {
+   "precision": 0.875,
+   "recall": 0.1794871794871795,
+   "f1": 0.2978723404255319,
+   "tp": 7,
+   "fp": 1,
+   "fn": 32
+  },
+  "policy": {
+   "precision": 0.6666666666666666,
+   "recall": 0.10256410256410256,
+   "f1": 0.17777777777777778,
+   "tp": 4,
+   "fp": 2,
+   "fn": 35
+  },
+  "prompt_security": {
+   "precision": 0.9166666666666666,
+   "recall": 0.28205128205128205,
+   "f1": 0.4313725490196078,
+   "tp": 11,
+   "fp": 1,
+   "fn": 28
+  },
+  "tool_guard": {
+   "precision": 1.0,
+   "recall": 0.15384615384615385,
+   "f1": 0.2666666666666667,
+   "tp": 6,
+   "fp": 0,
+   "fn": 33
+  },
+  "transaction": {
+   "precision": 1.0,
+   "recall": 0.15384615384615385,
+   "f1": 0.2666666666666667,
+   "tp": 6,
+   "fp": 0,
+   "fn": 33
+  }
+ }
+}

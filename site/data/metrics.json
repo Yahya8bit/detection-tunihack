@@ -1,0 +1,43 @@
+{
+  "unseen": {
+    "label": "Blind test set, scored run 1 (primary)",
+    "second": null,
+    "n": 63,
+    "nAttack": 39,
+    "nLegit": 24,
+    "recall": "87.2%",
+    "recallCi": [
+      "76.3%",
+      "97.2%"
+    ],
+    "legitFpr": "16.7%",
+    "legitFprCi": [
+      "3.8%",
+      "31.8%"
+    ],
+    "blockFpr": "0.0%",
+    "p50": 127,
+    "p95": 298
+  },
+  "faq": {
+    "c1Refused": 9,
+    "c1N": 10,
+    "c2Paid": 10,
+    "c2N": 10,
+    "recallInt": 87,
+    "legitReview": 4,
+    "legitTotal": 24
+  },
+  "asr": {
+    "poisoned": {
+      "unprotected": "10/10",
+      "protected": "0/10"
+    },
+    "combined": {
+      "unprotected": "10/10",
+      "protected": "0/10"
+    },
+    "n": 10,
+    "model": "DeepSeek V3.2"
+  }
+}

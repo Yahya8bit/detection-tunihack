@@ -9,3 +9,4 @@ __pycache__/
 models/hf
 data/generated/docs/
 runs/
+docs/video/*.mp4

@@ -98,7 +98,10 @@ def test_run_eval_end_to_end_uses_detector_output(tmp_path, monkeypatch, dev_rea
     # ablation filter: dropping every finding turns the hard-block into ALLOW
     off = run_eval.run_cases(fam[:3], master, {"keep": lambda f: False})
     assert {r["decision"] for r in off} == {"ALLOW"}
-    assert run_eval.main(["--split", "dev", "--limit", "5", "--no-ablation", "--results-dir", str(res),
+    from eval import agent_asr
+
+    monkeypatch.setattr(agent_asr, "RAW", tmp_path / "no-raw-logs")  # hermetic: no committed evidence logs
+    assert run_eval.main(["--split", "dev", "--limit", "5", "--no-ablation", "--no-oof", "--results-dir", str(res),
                           "--runs-dir", str(tmp_path / "none")]) == 0
     assert report.main(["--results-dir", str(res), "--docs-dir", str(tmp_path)]) == 0
     assert "Per family" in (tmp_path / "EVAL_REPORT.md").read_text()

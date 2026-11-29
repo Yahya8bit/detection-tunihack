@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { @apply bg-bg text-slate-300 antialiased font-sans; }
+.card { @apply rounded-2xl border border-line bg-card; }
+.eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-teal; }
+.chip { @apply inline-block max-w-full truncate rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-xs text-slate-300; }
+.btn { @apply inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition disabled:opacity-50; }
+.btn-teal { @apply bg-teal text-bg hover:bg-teal-dim; }
+.btn-ghost { @apply border border-line text-slate-200 hover:border-teal/60; }
+:focus-visible { outline: 2px solid #2DD4BF; outline-offset: 3px; border-radius: 6px; }
+/* ?video=1 (see components/VideoMode.tsx): +15% type, no Next dev badge/overlay */
+html[data-video="1"] { font-size: 115%; }
+html[data-video="1"] .dev-only { display: none; }
+html[data-video="1"] nextjs-portal { display: none !important; }
+.paper mark { background: rgba(239,68,68,.16); text-decoration: underline wavy #EF4444; text-underline-offset: 3px; color: inherit; border-radius: 3px; }

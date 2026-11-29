@@ -1,0 +1,10 @@
+{
+ "split": "test",
+ "offline": true,
+ "n": 63,
+ "status": "not_run",
+ "reason": "offline/no cached LLM answers; run with OPENROUTER_API_KEY+OPENROUTER_MODEL",
+ "model": "",
+ "answered": 0,
+ "total": 63
+}

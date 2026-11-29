@@ -52,6 +52,41 @@ def _base(master: dict) -> sqlite3.Connection:
     return _BASE[id(master)]
 
 
+# Natural key per table. Overlay rows are merged with master rows by this key (a case overlay may repeat master rows).
+ROW_KEY = {"users": ("user_id",), "suppliers": ("supplier_id",), "purchase_orders": ("po_ref",), "tx_history": ("id",),
+           "documents": ("doc_id",), "approvals": ("approver_id", "invoice_ref", "po_ref"),  # role follows from the approver
+           "change_requests": ("supplier_id", "new_rib")}
+
+
+def merge_rows(table: str, base: list[dict], extra: list[dict]) -> tuple[list[dict], list[dict], list[dict]]:
+    """(merged, added, conflicts). Same key + identical row -> kept once; same key + different content -> the first row
+    stays, the later one is NOT inserted and is reported as a conflict (table + key only, never row contents).
+    Approvals are keyed by (approver, invoice_ref, po_ref): a repeat is never counted twice."""
+    cols = ROW_KEY[table]
+    seen: dict[tuple, dict] = {}
+    merged, added, conflicts = [], [], []
+    for is_extra, r in [(False, r) for r in base] + [(True, r) for r in extra]:
+        k = tuple(r.get(c) for c in cols)
+        if k in seen:
+            if table != "approvals" and json.dumps(seen[k], sort_keys=True) != json.dumps(r, sort_keys=True):
+                conflicts.append({"table": table, "key": "/".join(str(x) for x in k)})
+            continue
+        seen[k] = r
+        merged.append(r)
+        if is_extra:
+            added.append(r)
+    return merged, added, conflicts
+
+
+def merge_all(master: dict | None, overlay: dict) -> tuple[dict, dict, list[dict]]:
+    """(merged tables, overlay rows that are new, conflicts) over every table in ROW_KEY."""
+    merged, added, conflicts = {}, {}, []
+    for table in ROW_KEY:
+        merged[table], added[table], c = merge_rows(table, list((master or {}).get(table, [])), list(overlay.get(table, [])))
+        conflicts += c
+    return merged, added, conflicts
+
+
 def _fill(eng, master: dict | None, overlay: dict) -> Session:
     s = Session(eng, expire_on_commit=False)
     for key, model in _TABLES.items():
@@ -69,7 +104,30 @@ def make_store(master: dict, overlay: dict):
     dst = sqlite3.connect(":memory:", check_same_thread=False)
     _base(master).backup(dst)
     eng = create_engine("sqlite://", creator=lambda: dst, poolclass=StaticPool)
-    return eng, _fill(eng, None, overlay)
+    _, added, conflicts = merge_all(master, overlay)  # only overlay rows that are not already master rows
+    s = _fill(eng, None, {**overlay, **added})
+    s.info["overlay_conflicts"] = conflicts
+    return eng, s
+
+
+TEST_MASTER_KEYS = ("suppliers", "purchase_orders", "approvals", "tx_history", "change_requests", "company", "documents")
+
+
+def load_master(split: str, splits_dir: Path, master_path: Path) -> dict:
+    """Master data for a split. Test split + data/splits/test_master.json present: its suppliers, POs, approvals, history,
+    change requests and company REPLACE the main master's (nothing of the dev suppliers leaks in); users stay the main
+    master's unless the test master defines the same user_id. Any other split: the main master unchanged."""
+    master = json.loads(Path(master_path).read_text())
+    tm = Path(splits_dir) / "test_master.json"
+    if split != "test" or not tm.exists():
+        return master
+    test = json.loads(tm.read_text())
+    out = {**master}
+    for k in TEST_MASTER_KEYS:
+        out[k] = test.get(k, {} if k == "company" else [])
+    mine = {u["user_id"] for u in test.get("users", [])}
+    out["users"] = [u for u in master.get("users", []) if u["user_id"] not in mine] + list(test.get("users", []))
+    return out
 
 
 def build_request(case: dict) -> AssessmentRequest:
@@ -82,7 +140,9 @@ def build_request(case: dict) -> AssessmentRequest:
 
 
 def _merged(master: dict, overlay: dict) -> dict:
-    out = {k: list(master.get(k, [])) + list(overlay.get(k, [])) for k in {*master, *overlay} if k != "company"}
+    merged, _, _ = merge_all(master, overlay)
+    out = {k: list(master.get(k, [])) + list(overlay.get(k, [])) for k in {*master, *overlay} if k != "company" and k not in ROW_KEY}
+    out.update(merged)
     if "company" in master:  # a dict, not a table
         out["company"] = master["company"]
     return out
@@ -115,6 +175,7 @@ def run_cases(cases: list[dict], master: dict, arm: dict | None = None) -> list[
         except Exception as e:  # noqa: BLE001  a crash must never look like ALLOW: fail toward review
             dec, score, fs, err, mod_err = "REVIEW", 35.0, [], f"{type(e).__name__}: {e}", {}
         lat = (time.perf_counter() - t) * 1000
+        conflicts = sess.info.get("overlay_conflicts", [])
         sess.close()
         eng.dispose()
         recs.append({
@@ -125,6 +186,7 @@ def run_cases(cases: list[dict], master: dict, arm: dict | None = None) -> list[
             "findings": [{"code": f.code, "module": f.module, "severity": f.severity, "confidence": f.confidence,
                           "evidence": f.evidence, "stage": f.meta.get("stage"), "p": f.meta.get("p")} for f in fs[:8]],
             "expected_codes": c["expected_codes"], "error": err, "module_errors": mod_err,
+            "overlay_conflicts": conflicts,
         })
     return recs
 
@@ -145,14 +207,22 @@ def main(argv: list[str] | None = None) -> int:
     cases_file = splits / f"{a.split}_cases.jsonl"
     if (splits / "splits.lock").exists():  # rule 4: any eval refuses a tampered sealed split
         seal.verify(splits)
+    run_no = None
     if a.split == "test":
         run_no = seal.register_unseen_run(res, seal.verify(splits), "run_eval --split test")
-        print(f"unseen run #{run_no} of {seal.MAX_UNSEEN_RUNS}")
-    cases = load_cases(cases_file)[: a.limit or None]
-    master = json.loads(Path(a.master).read_text())
-    recs = run_cases(cases, master)
+        print(f"unseen attempt #{run_no} (cap: {seal.MAX_UNSEEN_RUNS} scored runs)")
+    try:
+        cases = load_cases(cases_file)[: a.limit or None]
+        master = load_master(a.split, splits, Path(a.master))
+        recs = run_cases(cases, master)
+    except BaseException as e:
+        if run_no is not None:
+            seal.finish_unseen_run(res, run_no, "aborted", predictions=0, error=f"{type(e).__name__}: {str(e)[:200]}")
+        raise
     out = {"split": a.split, "offline": offline(), "n": len(recs)}
     (res / f"{a.split}_predictions.json").write_text(json.dumps({**out, "records": recs}, indent=1))
+    if run_no is not None:
+        seal.finish_unseen_run(res, run_no, "scored", predictions=len(recs))
     (res / f"{a.split}_metrics.json").write_text(json.dumps(
         {**out, **metrics.compute(recs, with_sweep=a.split == "dev")}, indent=1))
     (res / f"{a.split}_slices.json").write_text(json.dumps({**out, **slices.compute(recs)}, indent=1))
@@ -167,10 +237,7 @@ def main(argv: list[str] | None = None) -> int:
         from eval import oof
 
         oof.main(res, Path(a.master))
-    runs = Path(a.runs_dir)
-    if not any(runs.glob("*.jsonl")):  # fresh clone: runs/ is gitignored, the committed raw logs are the evidence
-        runs = ROOT / "eval/results/raw"
-    agent_asr.main(runs, res)  # agent_asr.json (+ asr_report.md when the pre-registered experiment is present)
+    agent_asr.main(Path(a.runs_dir), res)  # agent_asr.json (+ asr_report.md when the pre-registered experiment is present)
     fm = json.loads((res / f"{a.split}_metrics.json").read_text())
     print(json.dumps({k: fm[k] for k in ("n", "fpr_legit", "recall_attack", "f1", "review_per_100_legit")}))
     return 0
