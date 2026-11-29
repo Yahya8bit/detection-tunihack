@@ -113,3 +113,13 @@ python -m uvicorn dashboard.api:app --port 8000
 The dashboard calls the engine from `kabil` (six live workers). The trusted identity/telemetry context is DEMO ONLY (derived from the three synthetic users); a production gateway must supply an authenticated context in `dashboard/service.py::host_context`. Without an LLM key the engine still returns decisions; only the narrative report is unavailable.
 
 The sidebar can be collapsed to an icon rail (handy when recording) and shows live engine status.
+
+
+## What is ours and what is external
+
+Our own: everything in `dashboard/` (API, SQLite store, review workflow, front end, tests, Dockerfile) and the three small synthetic demo cases in `dashboard/demo_cases/`.
+The engine (`tunance/`, `data/`, `scripts/`) comes from the `kabil` branch.
+
+External, all open source: FastAPI, Uvicorn, python-multipart, pydantic (MIT/BSD), plus the engine's dependencies (scikit-learn, PyMuPDF, mcp, LangGraph and others, see `dashboard/requirements.txt`), and Lucide icons (ISC licence) embedded in `static/icons.js`.
+The front end loads no CDN, no web font and no analytics; it works offline. No external model or dataset is used by the dashboard itself; the engine's optional LLM report is described in the root README.
+All data is synthetic.

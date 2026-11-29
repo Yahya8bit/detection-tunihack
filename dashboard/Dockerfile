@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir -r dashboard/requirements.txt
 
 COPY tunance/ tunance/
 COPY data/ data/
+COPY scripts/ scripts/
 COPY dashboard/ dashboard/
 
 RUN useradd --system --uid 10001 tunance \

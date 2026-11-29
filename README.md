@@ -462,3 +462,8 @@ Before production use, conduct independent security testing, privacy review, reg
 ---
 
 **Tunance's core principle:** the workers detect, the policy engine decides, the LLM interprets, and the report preserves the evidence.
+
+
+## Review dashboard
+
+A web dashboard (API plus front end) lets finance teams review flagged operations, with or without an AI agent. See [`dashboard/README.md`](dashboard/README.md); quick start: `pip install -r dashboard/requirements.txt`, then `DASHBOARD_DEMO=1 python -m uvicorn dashboard.api:app --port 8000`.
