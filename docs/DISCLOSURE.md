@@ -10,3 +10,9 @@
 | Next.js 15, React 19, Tailwind CSS 3, Framer Motion 11, lucide-react 0.468 (npm, see `site/package-lock.json`) | see lockfile | MIT / ISC | marketing site build (`make site`) | external |
 
 Own contribution: contracts, detectors, decision engine, token/gateway, data generator, eval harness, trained classifiers.
+| Next.js, React, React DOM (`console/`) | 15.1.6 / 19.0.0 | MIT | demo console UI (screens Assess, Replay, Metrics); no data leaves the machine | external |
+| Tailwind CSS, PostCSS, Autoprefixer (`console/`) | 3.4.15 / 8.4.49 / 10.4.20 | MIT | console styling | external |
+| Framer Motion (`console/`) | 11.18.2 | MIT | console animations | external |
+| Inter via `@fontsource-variable/inter` (`console/`) | 5.1.1 | OFL-1.1 | console font, served locally (no CDN, works offline) | external |
+| Playwright core (`console/scripts/shots.mjs`, dev only) | 1.49.1 | Apache-2.0 | takes the console screenshots in docs/screenshots | external |
+| Demo console API routes `/api/*` and the three console screens | this repo | project | thin layer over the existing assess service, gateway and recorded runs; decides nothing itself | own |
