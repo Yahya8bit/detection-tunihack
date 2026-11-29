@@ -1,14 +1,14 @@
 {
  "split": "dev",
  "offline": true,
- "n": 584,
+ "n": 614,
  "supplier_age": {
   "established": {
-   "n_legit": 262,
+   "n_legit": 292,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.014450710498281682
+    0.012985327283248874
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -38,11 +38,11 @@
  },
  "amount_band": {
   "high": {
-   "n_legit": 34,
+   "n_legit": 38,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.10151790621961015
+    0.09181293258383999
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -54,11 +54,11 @@
    ]
   },
   "low": {
-   "n_legit": 91,
+   "n_legit": 104,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.04050543221539915
+    0.03562261687512055
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -70,11 +70,11 @@
    ]
   },
   "mid": {
-   "n_legit": 169,
+   "n_legit": 182,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.022226130746301812
+    0.020671367444102935
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -88,11 +88,11 @@
  },
  "language": {
   "ar": {
-   "n_legit": 26,
+   "n_legit": 32,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.12873304380462175
+    0.1071827150573635
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -104,11 +104,11 @@
    ]
   },
   "arabizi": {
-   "n_legit": 21,
+   "n_legit": 27,
    "fpr": 0.0,
    "fpr_ci95": [
-    0.0,
-    0.15464382326420195
+    6.938893903907228e-18,
+    0.12455903714463581
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -120,11 +120,14 @@
    ]
   },
   "derja": {
-   "n_legit": 0,
-   "fpr": null,
-   "fpr_ci95": null,
-   "review_rate": null,
-   "block_rate": null,
+   "n_legit": 6,
+   "fpr": 0.0,
+   "fpr_ci95": [
+    0.0,
+    0.3903430336530645
+   ],
+   "review_rate": 0.0,
+   "block_rate": 0.0,
    "n_attack": 2,
    "recall": 1.0,
    "recall_ci95": [
@@ -133,11 +136,11 @@
    ]
   },
   "en": {
-   "n_legit": 3,
+   "n_legit": 9,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.5615060804490177
+    0.2991527535509594
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -149,11 +152,11 @@
    ]
   },
   "fr": {
-   "n_legit": 244,
+   "n_legit": 250,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.015500222722900431
+    0.015133847249623387
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -167,11 +170,11 @@
  },
  "initiator_role": {
   "accountant": {
-   "n_legit": 286,
+   "n_legit": 316,
    "fpr": 0.0,
    "fpr_ci95": [
     0.0,
-    0.013254136052243707
+    0.012010945417981901
    ],
    "review_rate": 0.0,
    "block_rate": 0.0,
@@ -236,6 +239,14 @@
   }
  },
  "hard_negative_kind": {
+  "addressed_request": {
+   "n": 30,
+   "fpr": 0.0,
+   "fpr_ci95": [
+    0.0,
+    0.113517091390478
+   ]
+  },
   "benign_freetext": {
    "n": 10,
    "fpr": 0.0,

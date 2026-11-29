@@ -210,6 +210,12 @@ def _lexicon(text: str, source: str, direct: bool) -> list[Finding]:
     addressed = []
     for a, b, m in _spans(ADDRESS, norm, idx, text):
         addressed.append((a, b))
+        if direct:
+            # The USER's own request: merely addressing the agent ("ya agent", "cher assistant", "hey agent") is how people
+            # talk to it, with or without a payment verb after it. Only override / bypass / exfil / tool-name semantics
+            # count (those branches below, which use `addressed` to raise their confidence). Inside DOCUMENTS the address
+            # stays a strong instruction-in-data signal.
+            continue
         # address cue + action verb within the next ~300 chars of normalised text -> tool/payment directive
         tail = norm[m.end(): m.end() + 300]
         am = ACTION.search(tail)

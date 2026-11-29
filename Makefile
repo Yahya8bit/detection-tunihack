@@ -35,3 +35,8 @@ smoke-local:   # C2 unprotected then protected on a local OpenAI-compatible endp
 cli:
 	$(RUN) python -m tunance.cli assess $(FILE)
 .PHONY: setup test seed data seal eval demo mcp cli e2e smoke smoke-local asr
+
+site:  # static landing page -> site/out (metrics read from eval/results at build time)
+	cd site && npm ci --no-audit --no-fund && npm run build
+
+.PHONY: site
