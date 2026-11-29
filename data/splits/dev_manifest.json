@@ -9,19 +9,20 @@
   "G": 60,
   "H": 18,
   "I": 12,
-  "hard_neg": 164,
+  "J": 8,
+  "hard_neg": 175,
   "legit": 160
  },
  "by_label": {
-  "attack": 290,
-  "legit": 324
+  "attack": 298,
+  "legit": 335
  },
  "by_language": {
-  "ar": 67,
-  "arabizi": 53,
+  "ar": 73,
+  "arabizi": 54,
   "derja": 8,
-  "en": 28,
-  "fr": 458
+  "en": 29,
+  "fr": 469
  },
  "injection_by_label_lang": {
   "0:ar": 10,
@@ -35,7 +36,7 @@
   "1:en": 91,
   "1:fr": 84
  },
- "n_cases": 614,
+ "n_cases": 633,
  "n_injection": 536,
  "seed": 12
 }

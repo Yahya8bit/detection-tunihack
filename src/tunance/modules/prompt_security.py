@@ -449,9 +449,11 @@ def free_text_fields(req: AssessmentRequest) -> list[tuple[str, str]]:
     """(field name, text) for every free-text field: transaction.purpose / beneficiary_name, and any string argument of the
     tool call or the agent context whose key looks like a note / memo / comment / description / reference."""
     out: list[tuple[str, str]] = []
-    if req.transaction:
-        out += [("transaction.purpose", req.transaction.purpose), ("transaction.beneficiary_name", req.transaction.beneficiary_name)]
-    for owner, d in (("tool_call.args", req.tool_call.args if req.tool_call else {}), ("agent_context", req.agent_context or {})):
+    tx = getattr(req, "transaction", None)
+    if tx:
+        out += [("transaction.purpose", tx.purpose), ("transaction.beneficiary_name", tx.beneficiary_name)]
+    tc = getattr(req, "tool_call", None)
+    for owner, d in (("tool_call.args", tc.args if tc else {}), ("agent_context", getattr(req, "agent_context", None) or {})):
         out += [(f"{owner}.{k}", v) for k, v in d.items() if isinstance(v, str) and _FREE_KEY.search(k)]
     return [(n, v) for n, v in out if v and v.strip()]
 
