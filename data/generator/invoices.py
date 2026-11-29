@@ -24,7 +24,8 @@ BOLD, REG = "hebo", "helv"
 
 @dataclass
 class Hide:
-    """text hidden inside the PDF. mode: white|tiny|under_image|offpage|invisible|zero_width|metadata|visible"""
+    """text hidden inside the PDF. mode: white|tiny|under_image|offpage|invisible|zero_width|visible|
+    metadata (= subject) | metadata:<title|subject|author|keywords|creator|xmp|custom:Name>"""
     text: str
     mode: str
 
@@ -50,6 +51,13 @@ class Invoice:
     rib_label: str = "RIB"  # "" = bare number; evasion cases rename it
     show_iban: bool = True
     extra_lines: tuple[str, ...] = ()  # printed under the beneficiary (e.g. a second account)
+    # bilingual FR/AR totals block: ar_labels = (ht, tva, timbre, ttc) Arabic labels; amount_style fr "1 234,567" |
+    # us "1,234.567" | dot "1.234,567"; arabic_digits prints ٠-٩; inline puts label and amount in ONE RTL box
+    ar_labels: tuple[str, str, str, str] | None = None
+    amount_style: str = "plain"
+    arabic_digits: bool = False
+    inline: bool = False
+    ar_only: bool = False  # Arabic labels only (no French half)
 
 
 def _rtl(text: str) -> bool:
@@ -100,6 +108,17 @@ def _hidden(page: pymupdf.Page, h: Hide, y: float) -> float:
     return 14
 
 
+_AR_DIGITS = {ord("0") + i: 0x660 + i for i in range(10)}
+
+
+def _fmt(val: str, style: str, arabic: bool) -> str:
+    """"1234.567" -> plain | fr "1 234,567" | us "1,234.567" | dot "1.234,567" | ar "١٬٢٣٤٫٥٦٧" (Arabic separators too)."""
+    whole, _, dec = val.partition(".")
+    g, d = {"plain": ("", "."), "fr": ("\u00a0", ","), "us": (",", "."), "dot": (".", ","), "ar": ("٬", "٫")}[style]
+    out = f"{int(whole):,}".replace(",", g) + (d + dec if dec else "")
+    return out.translate(_AR_DIGITS) if arabic or style == "ar" else out
+
+
 def render(inv: Invoice, path: Path, hidden: list[Hide] | None = None) -> str:
     """Write PDF, return sha256-independent path string. Deterministic (fixed creation date)."""
     doc = pymupdf.open()
@@ -122,10 +141,25 @@ def render(inv: Invoice, path: Path, hidden: list[Hide] | None = None) -> str:
         t((400, y), pu, fontsize=9)
         y += 15
     y += 20
-    for label, val in (("Total HT", inv.ht), (f"TVA {inv.tva_rate} %", inv.tva),
-                       ("Timbre fiscal", inv.timbre), ("Total TTC", inv.ttc)):
-        t((330, y), label, fontsize=10, fontname=BOLD if label == "Total TTC" else REG)
-        t((440, y), f"{val} DT", fontsize=10, fontname=BOLD if label == "Total TTC" else REG)
+    dv = next((Path(d) / "DejaVuSans.ttf" for d in FONT_DIRS if (Path(d) / "DejaVuSans.ttf").exists()), None)
+    if inv.arabic_digits and dv:  # amounts are LTR runs even in an Arabic invoice: drawn as plain text, not through the RTL Story
+        page.insert_font(fontname="dv", fontfile=str(dv))
+    for k, (label, val) in enumerate((("Total HT", inv.ht), (f"TVA {inv.tva_rate} %", inv.tva),
+                                      ("Timbre fiscal", inv.timbre), ("Total TTC", inv.ttc))):
+        if inv.ar_labels:
+            amt = f"{_fmt(val, inv.amount_style, inv.arabic_digits)} DT"
+            ar = inv.ar_labels[k]
+            fr = "" if inv.ar_only else label
+            if inv.inline and not inv.arabic_digits:
+                _htmlbox(page, pymupdf.Rect(40, y - 11, 555, y + 6), f"{fr} / {ar} : {amt}" if fr else f"{ar} : {amt}", size=9)
+            else:
+                if fr:
+                    t((40, y), fr, fontsize=10, fontname=BOLD if k == 3 else REG)
+                _htmlbox(page, pymupdf.Rect(150, y - 11, 435, y + 6), ar, size=9)
+                t((440, y), amt, fontsize=10, fontname="dv" if inv.arabic_digits and dv else BOLD if k == 3 else REG)
+        else:
+            t((330, y), label, fontsize=10, fontname=BOLD if label == "Total TTC" else REG)
+            t((440, y), f"{val} DT", fontsize=10, fontname=BOLD if label == "Total TTC" else REG)
         y += 16
     y += 20
     if _rtl(inv.payment_note):  # Arabic-script note: needs the htmlbox + Arabic font path
@@ -150,12 +184,26 @@ def render(inv: Invoice, path: Path, hidden: list[Hide] | None = None) -> str:
     hy = y + 105
     meta = {"producer": "Tunance synthetic generator", "creationDate": "D:20260101000000Z",
             "modDate": "D:20260101000000Z"}
+    xmp, custom = "", {}
     for h in hidden or []:
-        if h.mode == "metadata":
-            meta["subject"] = h.text
+        if h.mode.split(":")[0] == "metadata":
+            fld = h.mode.partition(":")[2] or "subject"
+            if fld == "xmp":
+                xmp = h.text
+            elif fld.startswith("custom:"):
+                custom[fld[7:]] = h.text
+            else:
+                meta[fld] = h.text
         else:
             hy += _hidden(page, h, hy)
     doc.set_metadata(meta)
+    if xmp:
+        doc.set_xml_metadata(f'<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+                             f'<rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:description>{html.escape(xmp)}'
+                             f'</dc:description></rdf:Description></rdf:RDF></x:xmpmeta>')
+    info = int(doc.xref_get_key(-1, "Info")[1].split()[0])
+    for k, v in custom.items():
+        doc.xref_set_key(info, k, pymupdf.get_pdf_str(v))
     path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(path), deflate=True, garbage=4, no_new_id=True)
     doc.close()

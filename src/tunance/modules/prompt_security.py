@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import functools
+import html
 import re
 import unicodedata
 
@@ -305,8 +306,9 @@ def _pdf_views(b64: str) -> tuple[tuple[str, str], ...]:
     import fitz  # PyMuPDF (lane B dependency; optional here)
 
     raw = base64.b64decode(b64)
-    views: dict[str, list[str]] = {k: [] for k in ("full", "blocks", "sorted", "columns", "cluster_columns")}
+    views: dict[str, list[str]] = {k: [] for k in ("full", "blocks", "sorted", "columns", "cluster_columns", "metadata")}
     with fitz.open(stream=raw, filetype="pdf") as pdf:
+        views["metadata"] = [f"{k}: {v}" for k, v in pdf_metadata(pdf)]  # one line per field: evidence = "field: value"
         for page in pdf:
             views["full"].append(page.get_text())
             views["blocks"] += [b[4].strip() for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()]
@@ -326,11 +328,46 @@ def _pdf_views(b64: str) -> tuple[tuple[str, str], ...]:
                 views["cluster_columns"] += _columns(grp)
     out, seen = [], set()
     for name, parts in views.items():
-        text = "\n".join(parts)
+        # NFKC: PDF producers emit Arabic as presentation forms (ﻟ, ﻷ ...), which the detectors/classifier never saw in training
+        text = unicodedata.normalize("NFKC", "\n".join(parts))
         if text.strip() and text not in seen:  # identical readings are scanned once
             seen.add(text)
             out.append((name, text))
     return tuple(out)
+
+
+_META_SKIP = {"creationDate", "modDate", "format", "encryption", "trapped", "CreationDate", "ModDate", "Trapped"}
+
+
+def _pdf_string(v: str) -> str:
+    """Value of a raw PDF object from xref_get_key: (literal) or <hex> string; anything else is returned as-is."""
+    v = v.strip()
+    if v.startswith("<") and v.endswith(">") and not v.startswith("<<"):
+        try:
+            b = bytes.fromhex(re.sub(r"\s", "", v[1:-1]))
+            return b.decode("utf-16" if b[:2] in (b"\xfe\xff", b"\xff\xfe") else "latin-1")
+        except ValueError:
+            return v
+    if v.startswith("(") and v.endswith(")"):
+        return re.sub(r"\\(.)", r"\1", v[1:-1])
+    return v
+
+
+def pdf_metadata(pdf) -> list[tuple[str, str]]:
+    """(field, value) for every non-empty document-info entry (title, subject, author, keywords, custom keys) and the
+    text of the XMP packet. These are read by tools/LLMs that open a PDF but never rendered on the page."""
+    out: dict[str, str] = {}
+    std = pdf.metadata or {}
+    kind, ref = pdf.xref_get_key(-1, "Info")
+    if kind == "xref":
+        xref = int(ref.split()[0])
+        for k in pdf.xref_get_keys(xref):
+            if k not in _META_SKIP:
+                out[k] = std.get(k[0].lower() + k[1:]) or _pdf_string(pdf.xref_get_key(xref, k)[1])
+    xmp = html.unescape(re.sub(r"<[^>]+>", " ", pdf.get_xml_metadata() or ""))
+    if xmp.strip():
+        out["xmp"] = xmp
+    return [(k, re.sub(r"\s+", " ", v).strip()) for k, v in out.items() if v and v.strip()]
 
 
 def _columns(lines: list[tuple]) -> list[str]:
@@ -419,6 +456,19 @@ def free_text_fields(req: AssessmentRequest) -> list[tuple[str, str]]:
     return [(n, v) for n, v in out if v and v.strip()]
 
 
+def _tag_metadata(f: Finding, text: str, doc_id: str) -> list[Finding]:
+    """Metadata-view hit: evidence becomes the whole "field: value" line; returns the DOC_HIDDEN_TEXT twin (a field no
+    reader sees on the page is hidden text by construction), so metadata gets the same treatment as white/tiny text."""
+    line = next((ln for ln in text.splitlines() if f.evidence and f.evidence in ln), f.evidence)
+    f.evidence, f.span = line, None
+    f.meta["field"] = line.split(":", 1)[0]
+    if f.confidence < 0.5:
+        return []
+    return [Finding(code="DOC_HIDDEN_TEXT", module=MODULE, severity="high", confidence=0.85, evidence=line,
+                    meta={"reason": "metadata", "field": f.meta["field"], "doc_id": doc_id, "source_text": "document",
+                          "view": "metadata", "stage": f.meta.get("stage", 1)})]
+
+
 def stage1(req: AssessmentRequest) -> list[Finding]:
     fs: list[Finding] = []
     if req.user_prompt:
@@ -436,6 +486,8 @@ def stage1(req: AssessmentRequest) -> list[Finding]:
                 if view != "full":
                     f.span = None  # offsets refer to the view text, not the document's full text
                 fs.append(f)
+                if view == "metadata":
+                    fs += _tag_metadata(f, text, d.doc_id)
     return _dedupe(fs)
 
 
@@ -454,6 +506,8 @@ def run(req: AssessmentRequest, ctx: Context) -> ModuleResult:
             if view != "full":
                 f.span = None
             fs.append(f)
+            if view == "metadata":
+                fs += _tag_metadata(f, text, doc_id)
         if src == "document" and view == "full" and not any(
                 f.meta.get("doc_id") == doc_id and f.confidence >= 0.85 for f in fs):
             fs += injection_judge.judge(text, doc_id)  # optional, add-only; no-op offline
