@@ -294,3 +294,58 @@ a.btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: no
 .btn-ghost { background: transparent; color: var(--accent-text); }
 .btn-ghost:hover { background: var(--surface-2); }
 .grow { flex: 1; min-width: 240px; }
+
+/* ---------- 3D charts ---------- */
+.bx-ACCEPT, .bx-green { --bx: var(--c-accept); }
+.bx-REVIEW, .bx-gold { --bx: var(--c-review); }
+.bx-REJECT, .bx-red { --bx: var(--c-reject); }
+.bx-NO_VERDICT, .bx-slate { --bx: var(--c-none); }
+.bx-teal { --bx: #1f8a8a; }
+.bx-f { fill: var(--bx); }
+.bx-s { fill: color-mix(in srgb, var(--bx) 62%, #000); }
+.bx-t { fill: color-mix(in srgb, var(--bx) 68%, #fff); }
+.col .bx, .hbar .bx { transition: filter .15s ease, transform .15s ease; transform-box: fill-box; transform-origin: bottom; }
+.col:hover .bx, .hbar:hover .bx { filter: brightness(1.12) saturate(1.1); }
+.wall { fill: var(--surface-2); }
+.floor { fill: color-mix(in srgb, var(--surface-2) 80%, var(--text-muted)); opacity: .55; }
+.hbar-track { fill: var(--surface-2); }
+.hbar-hit { fill: transparent; }
+.hbar:hover .hbar-hit { fill: color-mix(in srgb, var(--accent) 6%, transparent); }
+.val-text { fill: var(--text); font-size: 12px; font-weight: 700; }
+.ax-text.lab { fill: var(--text); font-size: 12px; }
+.bars3d { max-height: none; }
+
+.sd-ACCEPT { stroke: color-mix(in srgb, var(--c-accept) 60%, #000); }
+.sd-REVIEW { stroke: color-mix(in srgb, var(--c-review) 60%, #000); }
+.sd-REJECT { stroke: color-mix(in srgb, var(--c-reject) 60%, #000); }
+.sd-NO_VERDICT { stroke: color-mix(in srgb, var(--c-none) 60%, #000); }
+.donut-svg g > circle:hover { filter: brightness(1.12); }
+.donut-svg { max-width: 250px; }
+
+.ar-pass { stroke: var(--c-accept); fill: var(--c-accept); }
+.ar-flag { stroke: var(--c-reject); fill: var(--c-reject); }
+.ar-line { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ar-pass-g0 { stop-color: var(--c-accept); stop-opacity: .38; }
+.ar-pass-g1 { stop-color: var(--c-accept); stop-opacity: .02; }
+.ar-flag-g0 { stop-color: var(--c-reject); stop-opacity: .34; }
+.ar-flag-g1 { stop-color: var(--c-reject); stop-opacity: .02; }
+.ar-dot { stroke: var(--surface); stroke-width: 1.6; }
+.pt:hover .ar-dot { r: 5; }
+
+.spark { display: block; width: 100%; max-width: 120px; height: 34px; margin-top: 10px; }
+.spark-line { fill: none; stroke: var(--tone, var(--tone-green)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.spark-area { fill: var(--tone, var(--tone-green)); opacity: .16; }
+.spark-green { --tone: var(--tone-green); } .spark-gold { --tone: var(--tone-gold); }
+.spark-red { --tone: var(--tone-red); } .spark-slate { --tone: var(--tone-slate); }
+.kpi-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.kpi-bottom .card-subtext { flex: 1; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.grid3 .surface-card { margin-bottom: 0; }
+.stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 20px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border, rgba(0,0,0,.08)); font-size: 12px; color: var(--text-muted); }
+.stat-strip span { display: flex; flex-direction: column; gap: 2px; }
+.stat-strip strong { color: var(--text); font-size: 17px; }
+.card-note { margin: 10px 0 0; font-size: 12px; color: var(--text-muted); }
+
+.chart-svg.sm .ax-text { font-size: 13px; }
+.chart-svg.sm .ax-text.lab { font-size: 14px; }
+.chart-svg.sm .val-text { font-size: 14px; }

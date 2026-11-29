@@ -196,13 +196,13 @@ async function refreshPending() {
 
 /* ---------- overview ---------- */
 
-function kpi({ tone, iconName, label, value, sub }) {
+function kpi({ tone, iconName, label, value, sub, spark }) {
   return el("div", { class: "surface-card kpi", "data-tone": tone },
     el("div", { class: "kpi-top" },
       el("span", { class: "kpi-label" }, label),
       el("span", { class: "kpi-chip" }, icon(iconName, 22))),
     el("div", { class: "kpi-value" }, value),
-    el("div", { class: "card-subtext" }, sub));
+    el("div", { class: "kpi-bottom" }, el("div", { class: "card-subtext" }, sub), spark ? sparkline(spark, tone) : null));
 }
 
 function barRow(label, valueText, pct, cls) {
@@ -239,11 +239,11 @@ async function renderOverview(token) {
       el("div", { class: "card-head" },
         el("div", null, el("h2", null, "Value inspected per day"), el("p", { class: "card-subtext" }, "Last 14 days · TND, by engine decision")),
         chartLegend()),
-      stackedColumns(trend)),
+      columns3D(trend)),
     el("div", { class: "surface-card" },
       el("h2", null, "Decision mix"),
       el("p", { class: "card-subtext" }, "Share of value inspected"),
-      donutChart(
+      donut3D(
         DECISION_KEYS.map((k) => ({ key: k, label: DECISION_NAMES[k], value: money[k], tip: `${fmtTnd(money[k])} · ${dec[k]}` })),
         compactTnd(totalValue), "TND inspected"),
       el("div", { class: "legend-list" }, DECISION_KEYS.map((k) =>
@@ -253,36 +253,85 @@ async function renderOverview(token) {
 
   const tiles = el("div", { class: "kpi-grid" },
     kpi({ tone: "gold", iconName: "wallet", label: "Value under review", value: fmtTnd(byReview.pending),
-      sub: `${plural(stats.by_review_status.pending, "operation")} waiting for a human` }),
+      sub: `${plural(stats.by_review_status.pending, "operation")} waiting for a human`, spark: trend.map((d) => d.REVIEW) }),
     kpi({ tone: "red", iconName: "shield-alert", label: "Value flagged REJECT", value: fmtTnd(money.REJECT),
-      sub: `${plural(dec.REJECT, "operation")} broke a mandatory policy` }),
+      sub: `${plural(dec.REJECT, "operation")} broke a mandatory policy`, spark: trend.map((d) => d.REJECT) }),
     kpi({ tone: "green", iconName: "banknote", label: "Value accepted", value: fmtTnd(money.ACCEPT),
-      sub: `${plural(dec.ACCEPT, "operation")} passed all checks` }),
+      sub: `${plural(dec.ACCEPT, "operation")} passed all checks`, spark: trend.map((d) => d.ACCEPT) }),
     kpi({ tone: "slate", iconName: "coins", label: "Stopped by reviewers", value: fmtTnd(byReview.rejected),
-      sub: `${stats.by_review_status.rejected} rejected · ${stats.by_review_status.approved} approved by humans` }));
+      sub: `${stats.by_review_status.rejected} rejected · ${stats.by_review_status.approved} approved by humans`, spark: trend.map((d) => d.count) }));
 
-  /* findings by category, counted across every stored inspection */
+  /* aggregates computed from the stored inspections */
   const counts = {};
+  const byOp = {};
   for (const rec of all) {
     for (const w of (rec.diagnostic && rec.diagnostic.workers) || []) {
       for (const f of w.findings || []) counts[f.category] = (counts[f.category] || 0) + 1;
     }
+    const op = rec.request.requested_operation || {};
+    const slot = byOp[op.type] || (byOp[op.type] = { n: 0, millimes: 0, flagged: 0 });
+    slot.n += 1;
+    slot.millimes += op.amount_millimes || 0;
+    if (rec.decision !== "ACCEPT") slot.flagged += 1;
   }
-  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  const topMax = top.length ? top[0][1] : 1;
-  const categories = el("div", { class: "surface-card" },
-    el("h2", null, "Findings by category"),
-    el("p", { class: "card-subtext" }, "What the workers flagged most often"),
-    top.length
-      ? top.map(([name, n]) => barRow(prettyCategory(name), String(n), (n / topMax) * 100))
-      : el("p", { class: "muted" }, "No findings yet."));
+  const total = stats.total;
+  const flagged = dec.REVIEW + dec.REJECT + dec.NO_VERDICT;
+  const flagRate = total ? Math.round((flagged / total) * 100) : 0;
+  const reviewed = stats.by_review_status.approved + stats.by_review_status.rejected;
+  const avg = total ? Math.round(totalValue / total) : 0;
 
-  const maxSource = Math.max(1, stats.by_source.agent, stats.by_source.manual_upload);
+  const strip = el("div", { class: "stat-strip" },
+    el("span", null, el("strong", null, String(total)), "operations inspected"),
+    el("span", null, el("strong", null, `${flagRate}%`), "flagged"),
+    el("span", null, el("strong", null, fmtTnd(avg)), "average per operation"),
+    el("span", null, el("strong", null, String(reviewed)), "decided by a human"));
+
+  const countTrend = trend.map((d) => ({ date: d.date, ACCEPT: 0, REVIEW: 0, REJECT: 0, NO_VERDICT: 0, count: 0 }));
+  const dayIndex = Object.fromEntries(countTrend.map((d, i) => [d.date, i]));
+  for (const rec of all) {
+    const i = dayIndex[String(rec.created_at).slice(0, 10)];
+    if (i !== undefined) { countTrend[i][rec.decision] += 1; countTrend[i].count += 1; }
+  }
+  hero.firstElementChild.append(strip);
+
+  const activity = el("div", { class: "surface-card" },
+    el("div", { class: "card-head" }, el("div", null, el("h2", null, "Operations per day"), el("p", { class: "card-subtext" }, "Passed versus flagged, last 14 days")),
+      el("div", { class: "legend" },
+        el("span", { class: "legend-item" }, el("span", { class: "swatch sw-ACCEPT" }), "Passed"),
+        el("span", { class: "legend-item" }, el("span", { class: "swatch sw-REJECT" }), "Flagged"))),
+    areaChart(countTrend));
+
+  const opLabel = (t) => prettyCategory(String(t || "unknown"));
+  const opItems = Object.entries(byOp).sort((a, b) => b[1].millimes - a[1].millimes || b[1].n - a[1].n).slice(0, 6)
+    .map(([t, v]) => ({ label: opLabel(t), value: v.millimes || v.n, text: v.millimes ? compactTnd(v.millimes) : `${v.n} op`,
+      tip: `${v.n} operation${v.n === 1 ? "" : "s"} · ${fmtTnd(v.millimes)} · ${v.flagged} flagged`, tone: v.flagged ? "bx-gold" : "bx-green" }));
+  const byType = el("div", { class: "surface-card" },
+    el("h2", null, "Value by operation type"), el("p", { class: "card-subtext" }, "TND inspected · gold = includes flagged operations"),
+    bars3D(opItems));
+
+  const pipeline = el("div", { class: "surface-card" },
+    el("h2", null, "Review pipeline"), el("p", { class: "card-subtext" }, "From inspection to a human decision"),
+    bars3D([
+      { label: "Inspected", value: total, text: String(total), tone: "bx-teal" },
+      { label: "Passed (ACCEPT)", value: dec.ACCEPT, text: String(dec.ACCEPT), tone: "bx-green" },
+      { label: "Flagged", value: flagged, text: String(flagged), tone: "bx-gold" },
+      { label: "Waiting for a human", value: stats.by_review_status.pending, text: String(stats.by_review_status.pending), tone: "bx-gold" },
+      { label: "Approved by human", value: stats.by_review_status.approved, text: String(stats.by_review_status.approved), tone: "bx-green" },
+      { label: "Rejected by human", value: stats.by_review_status.rejected, text: String(stats.by_review_status.rejected), tone: "bx-red" },
+    ]));
+
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  const categories = el("div", { class: "surface-card" },
+    el("h2", null, "Findings by category"), el("p", { class: "card-subtext" }, "What the six workers flagged most often"),
+    bars3D(top.map(([name, n]) => ({ label: prettyCategory(name), value: n, text: String(n), tone: "bx-red" })), { wide: true }));
+
   const sourceBars = el("div", { class: "surface-card" },
-    el("h2", null, "Where requests come from"),
-    el("p", { class: "card-subtext" }, "Both paths produce the same report and land in one review queue"),
-    barRow("AI agent", String(stats.by_source.agent), (stats.by_source.agent / maxSource) * 100),
-    barRow("Manual upload", String(stats.by_source.manual_upload), (stats.by_source.manual_upload / maxSource) * 100));
+    el("h2", null, "Where requests come from"), el("p", { class: "card-subtext" }, "Both paths produce the same report and land in one review queue"),
+    bars3D([
+      { label: "AI agent", value: stats.by_source.agent, text: String(stats.by_source.agent), tone: "bx-teal" },
+      { label: "Manual upload", value: stats.by_source.manual_upload, text: String(stats.by_source.manual_upload), tone: "bx-slate" },
+    ], { wide: true }),
+    el("p", { class: "card-note" }, "Same engine and same review queue for both paths."));
 
   const latest = pending.length
     ? el("div", { class: "surface-card table-card" }, el("div", { class: "table-wrap" }, requestTable(pending)))
@@ -291,6 +340,7 @@ async function renderOverview(token) {
   show(
     hero,
     tiles,
+    el("div", { class: "grid3" }, activity, byType, pipeline),
     el("div", { class: "grid2" }, categories, sourceBars),
     el("h2", { class: "mt-3" }, "Latest operations awaiting review"),
     latest,
