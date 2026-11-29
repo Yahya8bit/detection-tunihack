@@ -95,9 +95,9 @@ function Responsible() {
 
 function Pricing() {
   const plans = [
-    { n: "Pilot", d: "See what Tunance would have blocked, with zero operational risk.", f: ["Shadow mode, 8 weeks", "“Would have blocked” log and evidence report", "Integration services included"], pop: false },
-    { n: "Enterprise", d: "Review and enforcement across your agent-initiated payments.", f: ["Annual licence", "Usage-based verification volume", "Review queue and signed-token enforcement", "Integration services"], pop: true },
-    { n: "On-prem", d: "For institutions where documents must never leave the bank.", f: ["Container on your private cloud", "Local-model path", "Annual licence", "Integration services"], pop: false },
+    { n: "Pilot", d: "Prove it on your own payments. Nothing gets blocked.", f: ["8 weeks in shadow mode", "Every “would have blocked” decision, with its evidence", "A findings report for your risk committee"], pop: false, cta: "Start a pilot" },
+    { n: "Enterprise", d: "Put every agent payment behind a verdict.", f: ["Review queue for flagged operations", "Signed-token enforcement at your payment gateway", "Annual licence, priced by verification volume"], pop: true, cta: "Talk to us" },
+    { n: "On-prem", d: "For banks whose documents can’t leave the building.", f: ["Runs in your data centre or private cloud", "Fully offline core, with an optional local model", "Annual licence"], pop: false, cta: "Talk to us" },
   ];
   return (
     <section id="pricing" className="sec bg-bg">
@@ -107,14 +107,15 @@ function Pricing() {
           {plans.map((p, i) => (
             <Reveal key={p.n} delay={i * 0.07} className="h-full"><div className="panel flex h-full flex-col p-3">
               <div className="inset flex-1 p-6">
-                <div className="flex items-center justify-between"><h3 className="text-xl font-semibold">{p.n}</h3>{p.pop && <span className="rounded-full bg-gold px-3 py-1 text-sm font-bold text-[#111111]">Most popular</span>}</div>
-                <p className="mt-3 text-[16px] text-muted">{p.d}</p>
-                <ul className="mt-5 space-y-2.5 text-[16px]">{p.f.map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-allow">✓</span>{f}</li>)}</ul>
+                <div className="flex items-center justify-between"><h3 className="text-xl font-semibold">{p.n}</h3>{p.pop && <span className="rounded-full bg-gold px-3 py-1 text-sm font-bold text-[#111111]">Recommended</span>}</div>
+                <p className="mt-3 text-[17px] text-[#F5F5F5]">{p.d}</p>
+                <ul className="mt-5 space-y-2.5 text-[16px] text-[#A1A1A1]">{p.f.map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-allow">✓</span>{f}</li>)}</ul>
               </div>
-              <a href={GH} className={`btn mt-3 ${p.pop ? "btn-primary" : "btn-secondary"}`}>Contact us</a>
+              <a href={GH} className={`btn mt-3 ${p.pop ? "btn-primary" : "btn-secondary"}`}>{p.cta}</a>
             </div></Reveal>
           ))}
         </div>
+        <p className="mt-8 text-center text-[16px] text-[#A1A1A1]">All plans include integration support.</p>
       </div>
     </section>
   );
