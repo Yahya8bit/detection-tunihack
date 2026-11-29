@@ -36,7 +36,7 @@ console:  # API :8000 + real gateway :8001 + Next dev server :3000 (shared store
 	@mkdir -p .cache; [ -d console/node_modules ] || (cd console && npm install --no-audit --no-fund)
 	@trap 'kill 0' EXIT INT TERM; \
 	export TUNANCE_DB=sqlite:///$(CURDIR)/.cache/console.db TUNANCE_TOKEN_SECRET=$${TUNANCE_TOKEN_SECRET:-console-dev-secret} \
-	  TUNANCE_REVIEWER_KEY=$${TUNANCE_REVIEWER_KEY:-console-dev-reviewer} PYTHONPATH=$(CURDIR) \
+	  TUNANCE_REVIEWER_KEY=$${TUNANCE_REVIEWER_KEY:-console-dev-reviewer} PYTHONPATH=$(CURDIR)/src:$(CURDIR) \
 	  TUNANCE_HF_CACHE=$${TUNANCE_HF_CACHE:-$(CURDIR)/models/hf/hub} CONSOLE_GATEWAY_URL=http://127.0.0.1:8001; \
 	$(RUN) python -m uvicorn gateway.payments_gateway:app --port 8001 & \
 	$(RUN) python -m uvicorn tunance.server.api:app --port 8000 & \

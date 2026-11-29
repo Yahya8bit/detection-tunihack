@@ -11,4 +11,8 @@ body { @apply bg-bg text-slate-300 antialiased font-sans; }
 .btn-teal { @apply bg-teal text-bg hover:bg-teal-dim; }
 .btn-ghost { @apply border border-line text-slate-200 hover:border-teal/60; }
 :focus-visible { outline: 2px solid #2DD4BF; outline-offset: 3px; border-radius: 6px; }
+/* ?video=1 (see components/VideoMode.tsx): +15% type, no Next dev badge/overlay */
+html[data-video="1"] { font-size: 115%; }
+html[data-video="1"] .dev-only { display: none; }
+html[data-video="1"] nextjs-portal { display: none !important; }
 .paper mark { background: rgba(239,68,68,.16); text-decoration: underline wavy #EF4444; text-underline-offset: 3px; color: inherit; border-radius: 3px; }

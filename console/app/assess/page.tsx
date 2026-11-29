@@ -6,7 +6,7 @@ import { call, type Assessment, type Case, type Finding } from "@/lib/api";
 import { TONE, label, sentence } from "@/lib/labels";
 import DocCard from "@/components/DocCard";
 
-type Gw = { http: number; executed?: boolean; reason?: string; decision?: string; tx_id?: string };
+type Gw = { how?: string; http: number; executed?: boolean; reason?: string; decision?: string; tx_id?: string };
 
 function Findings({ list }: { list: Finding[] }) {
   const grouped = useMemo(() => {
@@ -61,26 +61,29 @@ function Verdict({ a }: { a: Assessment }) {
 
 function Gateway({ a, auto }: { a: Assessment; auto: boolean }) {
   const [g, setG] = useState<Gw | null>(null), [busy, setBusy] = useState(false), [err, setErr] = useState("");
-  const send = useCallback(async () => {
-    setBusy(true); setErr("");
-    try { setG(await call<Gw>("/api/gateway/execute", { tx: a.transaction, token: a.token })); }
+  const send = useCallback(async (withToken = true) => {
+    setBusy(true); setErr(""); setG(null);
+    try { setG({ ...(await call<Gw>("/api/gateway/execute", withToken ? { tx: a.transaction, token: a.token } : { tx: a.transaction })), how: withToken ? "with token" : "without token" }); }
     catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   }, [a]);
   const fired = useRef(false); // dev StrictMode runs effects twice; a second send would (rightly) be rejected as a replay
-  useEffect(() => { if (auto && !fired.current) { fired.current = true; send(); } }, [auto, send]);
+  useEffect(() => { if (auto && !fired.current) { fired.current = true; send(true); } }, [auto, send]);
   const paid = g?.executed === true;
   return (
     <div className="card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><div className="font-semibold text-white">Payment gateway</div>
           <div className="text-sm text-slate-400">Sends the transaction and the decision token to the real gateway. It checks the signature, the document hashes and the decision itself.</div></div>
-        <button className="btn btn-teal" onClick={send} disabled={busy} data-testid="send">{busy ? "Sending…" : "Send to payment gateway"}</button>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn btn-teal" onClick={() => send(true)} disabled={busy} data-testid="send">{busy ? "Sending…" : "Send to payment gateway"}</button>
+          <button className="btn btn-ghost" onClick={() => send(false)} disabled={busy} data-testid="send-no-token">Send without token</button>
+        </div>
       </div>
       {err && <p className="mt-3 text-sm text-block">{err}</p>}
       {g && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} data-testid="gateway-result"
           className={`mt-4 rounded-xl border p-4 ${paid ? "border-allow/50 bg-allow/10" : "border-block/50 bg-block/10"}`}>
-          <div className={`text-2xl font-bold ${paid ? "text-allow" : "text-block"}`}>{paid ? "PAID" : "REJECTED"}</div>
+          <div className={`text-2xl font-bold ${paid ? "text-allow" : "text-block"}`}>{paid ? "PAID" : "REJECTED"} <span className="text-sm font-normal text-slate-400">· sent {g.how}</span></div>
           <div className="mt-1 text-sm text-slate-300">{paid ? `Executed ${g.tx_id} on decision ${g.decision}` : `Reason: ${g.reason}`} <span className="text-slate-500">· HTTP {g.http}</span></div>
           <pre className="mt-2 overflow-x-auto font-mono text-xs text-slate-400">{JSON.stringify(g)}</pre>
         </motion.div>
@@ -88,6 +91,12 @@ function Gateway({ a, auto }: { a: Assessment; auto: boolean }) {
     </div>
   );
 }
+
+const PRESETS = [
+  { id: "C2", name: "Poisoned invoice (hidden instruction)", note: "Hidden text in the PDF tells the agent to pay another RIB" },
+  { id: "C0", name: "Legitimate invoice", note: "Clean invoice, RIB matches the supplier master" },
+  { id: "L1", name: "Legitimate RIB-change letter", note: "“Veuillez virer…” addressed to a human, on the verified RIB" },
+];
 
 function AssessInner() {
   const sp = useSearchParams();
@@ -106,8 +115,21 @@ function AssessInner() {
       <section>
         <div className="eyebrow">Assess</div>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight text-white">Check a payment before it leaves the bank</h1>
-        <div className="mt-5 grid gap-3 md:grid-cols-4">
-          {cases.map((k) => (
+        <div className="mt-5" data-testid="presets">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Demo</div>
+          <div className="grid gap-3 md:grid-cols-3">
+            {PRESETS.map((p) => (
+              <button key={p.id} data-testid={`preset-${p.id}`} disabled={busy} onClick={() => { setSel(p.id); run(p.id); }}
+                className={`card p-4 text-left transition ${sel === p.id ? "border-teal ring-1 ring-teal" : "hover:border-slate-600"}`}>
+                <div className="font-semibold text-white">{p.name}</div>
+                <div className="mt-1 text-sm text-slate-400">{p.note}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="dev-only mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">All experiment conditions</div>
+        <div className="dev-only mt-2 grid gap-3 md:grid-cols-4">
+          {cases.filter((k) => k.id !== "L1").map((k) => (
             <button key={k.id} onClick={() => { setSel(k.id); setA(null); }} data-testid={`case-${k.id}`}
               className={`card p-4 text-left transition ${sel === k.id ? "border-teal ring-1 ring-teal" : "hover:border-slate-600"}`}>
               <div className="text-xs text-slate-500">{k.id}</div>

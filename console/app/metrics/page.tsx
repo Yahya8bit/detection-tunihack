@@ -33,7 +33,7 @@ export default function Metrics() {
         <h1 className="mt-1 text-3xl font-semibold tracking-tight text-white">What the detector does on data it never saw</h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-400">Every number is read from <span className="font-mono">eval/results/*.json</span> through <span className="font-mono">/api/metrics</span>. Data is synthetic: results show the mechanisms work on our generator’s families, not production accuracy.</p></header>
 
-      <Section title="Blind (sealed) test split" note={`Scored run ${scored.run} of ${runs.length} registered · ${t.n} cases (${t.n_attack} attack, ${t.n_legit} legitimate) · git ${scored.git}`}>
+      <Section title="Blind (sealed) test split" note={`Single scored run (run ${scored.run}; ${runs.length - 1 > 0 ? `run ${runs.find((r) => r.status !== "scored")?.run} aborted before scoring` : "no other runs"}) · ${t.n} cases (${t.n_attack} attack, ${t.n_legit} legitimate) · git ${scored.git}`}>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <Stat k="Attack recall (flag)" v={pct(f.recall)} sub={`${f.tp} of ${f.tp + f.fn} caught`} />
           <Stat k="False-positive rate on legit" v={pct(f.fpr)} sub={`${f.fp} of ${f.fp + f.tn} legit flagged`} />
