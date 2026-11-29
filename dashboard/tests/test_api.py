@@ -167,14 +167,15 @@ def test_decision_validation_and_missing_records(client, fixture_request):
 
 def test_seed_is_idempotent_and_filters_work(client):
     n = len(service.list_samples())
-    assert service.seed_samples() == n + 2
+    added = service.seed_samples()
+    assert added >= n + 2          # samples + 2 manual + the synthetic history
     assert service.seed_samples() == 0
-    assert len(client.get("/api/inspections?source=agent").json()) == n
+    assert len(client.get("/api/inspections?source=agent", params={"limit": 200}).json()) == added - 2
     assert len(client.get("/api/inspections?source=manual_upload").json()) == 2
     assert len(client.get("/api/inspections?decision=REJECT").json()) >= 3
     assert client.get("/api/inspections?source=bogus").status_code == 422
     stats = client.get("/api/stats").json()
-    assert stats["total"] == n + 2 and stats["by_review_status"]["pending"] >= 7
+    assert stats["total"] == added and stats["by_review_status"]["pending"] >= 7
     assert stats["by_decision"]["ACCEPT"] >= 1
 
 

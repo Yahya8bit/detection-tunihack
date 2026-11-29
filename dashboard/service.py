@@ -234,6 +234,50 @@ SEED_MANUAL = ("normal_payment", "changed_rib")
 SEED_DAYS_AGO = [13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 0, 0, 0]
 
 
+# Demo only: extra synthetic history so every day of the last two weeks has traffic. Each entry is
+# (template case, amount multiplier, days ago); the engine still inspects every one live.
+SEED_HISTORY = [
+    ("rent_payment", 1.0, 13), ("telecom_bill", 1.2, 13), ("large_transfer", 0.6, 13),
+    ("utility_bill", 0.9, 12), ("corporate_payment", 1.4, 12), ("cross_account", 1, 12), ("rent_payment", 1.1, 12),
+    ("limit_exceeded", 0.8, 11), ("telecom_bill", 0.8, 11), ("duplicate_invoice", 1.3, 11),
+    ("changed_rib", 2.2, 10), ("utility_bill", 1.5, 10), ("rent_payment", 0.9, 10), ("new_device", 1, 10),
+    ("wrong_amount", 1.6, 9), ("telecom_bill", 1.0, 9), ("large_transfer", 1.2, 9),
+    ("corporate_payment", 0.7, 8), ("rent_payment", 1.3, 8), ("expired_grant", 1, 8), ("utility_bill", 0.7, 8),
+    ("changed_rib", 1.4, 7), ("limit_exceeded", 1.1, 7), ("telecom_bill", 1.4, 7),
+    ("large_transfer", 1.7, 6), ("rent_payment", 0.8, 6), ("duplicate_invoice", 0.9, 6), ("utility_bill", 1.2, 6),
+    ("wrong_amount", 0.8, 5), ("telecom_bill", 0.9, 5), ("corporate_payment", 1.8, 5), ("cross_account", 1, 5),
+    ("changed_rib", 0.9, 4), ("rent_payment", 1.2, 4), ("limit_exceeded", 0.7, 4), ("utility_bill", 1.0, 4),
+    ("large_transfer", 0.8, 3), ("telecom_bill", 1.1, 3), ("duplicate_invoice", 1.5, 3), ("rent_payment", 1.0, 3),
+    ("corporate_payment", 1.1, 2), ("utility_bill", 1.3, 2), ("changed_rib", 1.6, 2), ("new_device", 1, 2),
+    ("wrong_amount", 1.2, 1), ("rent_payment", 1.4, 1), ("telecom_bill", 1.3, 1), ("large_transfer", 1.0, 1),
+    ("limit_exceeded", 0.9, 0), ("utility_bill", 0.8, 0), ("rent_payment", 0.95, 0), ("corporate_payment", 0.9, 0),
+]
+
+
+def _seed_history(now) -> int:
+    import copy
+    cases = _financial_cases()
+    added = n_reviewed = 0
+    for i, (case_id, mult, days_ago) in enumerate(SEED_HISTORY):
+        raw = copy.deepcopy(cases.get(case_id))
+        if raw is None:
+            continue
+        raw["case_id"] = f"hist-{i:02d}-{case_id}"
+        if raw.get("amount_millimes"):
+            raw["amount_millimes"] = int(round(raw["amount_millimes"] * mult / 1000.0)) * 1000
+        if db.exists(raw["case_id"], "agent"):
+            continue
+        when = (now - timedelta(days=days_ago, minutes=(i * 37) % 600 + 5)).isoformat(timespec="seconds")
+        rec = record_inspection(_financial_request(raw), "agent", created_at=when)
+        added += 1
+        # Older flagged items look already reviewed, so the review pipeline shows human decisions.
+        if days_ago >= 6 and rec.get("review_status") == "pending":
+            n_reviewed += 1
+            db.set_review(rec["id"], "approved" if n_reviewed % 3 else "rejected",
+                          "Demo reviewer", "Synthetic demo decision")
+    return added
+
+
 def seed_samples() -> int:
     """Load the fixture cases once (idempotent). Returns how many records were added."""
     added = 0
@@ -245,6 +289,8 @@ def seed_samples() -> int:
         days_ago = SEED_DAYS_AGO[slot % len(SEED_DAYS_AGO)]
         slot += 1
         return (now - timedelta(days=days_ago, minutes=slot * 7)).isoformat(timespec="seconds")
+
+    added += _seed_history(now)
 
     for sample in list_samples():
         rid = sample["request_id"]
