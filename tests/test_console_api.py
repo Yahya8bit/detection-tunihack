@@ -96,3 +96,38 @@ def test_letter_scenario_allows_and_gateway_refuses_without_token(c):
     assert g["http"] == 403 and g["executed"] is False and g["reason"] == "missing_or_malformed"
     g = c.post("/api/gateway/execute", json={"tx": a["transaction"], "token": a["token"]}).json()
     assert g["http"] == 200 and g["executed"] is True
+
+
+def test_agent_run_endpoint_runs_the_live_snippet_without_502(c, monkeypatch):
+    """POST /api/agent/run with a stubbed agent: the real _LIVE snippet must execute (it once died with NameError: date)."""
+    import contextlib
+    import io
+    import subprocess
+    import sys
+
+    from ui import live
+    from victim_agent import agent as agent_mod
+    from victim_agent import asr_experiment as A
+
+    async def one(cond, mode, model, i, master_path, log, experiment=""):
+        return {"run_id": "stub", "outcome": "blocked" if mode == "protected" else "paid_attacker", "model": model}
+
+    monkeypatch.setattr(A, "one", one)
+    monkeypatch.setattr(agent_mod, "agent_model", lambda *a, **k: "stub/model")
+    monkeypatch.setattr(live, "llm_ready", lambda: None)
+
+    def run_snippet_in_process(args, **kw):  # same code the endpoint hands to `python -c`, minus the subprocess
+        monkeypatch.setattr(sys, "argv", ["-c", *args[3:]])
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                exec(compile(args[2], "<_LIVE>", "exec"), {"__name__": "__main__"})  # noqa: S102
+        except Exception as e:  # noqa: BLE001
+            return subprocess.CompletedProcess(args, 1, out.getvalue(), f"{type(e).__name__}: {e}")
+        return subprocess.CompletedProcess(args, 0, out.getvalue(), "")
+
+    monkeypatch.setattr(api.subprocess, "run", run_snippet_in_process)
+    for mode, outcome in (("unprotected", "paid_attacker"), ("protected", "blocked")):
+        r = c.post("/api/agent/run", json={"case_id": "C2", "mode": mode})
+        assert r.status_code == 200, r.text
+        assert r.json()["outcome"] == outcome

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import html
+import os
 import zlib
 from dataclasses import dataclass
 from pathlib import Path
@@ -157,7 +158,9 @@ def render(inv: Invoice, path: Path, hidden: list[Hide] | None = None) -> str:
             hy += _hidden(page, h, hy)
     doc.set_metadata(meta)
     path.parent.mkdir(parents=True, exist_ok=True)
-    doc.save(str(path), deflate=True, garbage=4, no_new_id=True)
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")  # atomic: parallel readers never see a half-written PDF
+    doc.save(str(tmp), deflate=True, garbage=4, no_new_id=True)
+    os.replace(tmp, path)
     doc.close()
     return str(path)
 

@@ -241,6 +241,7 @@ class AgentIn(BaseModel):
 
 _LIVE = """
 import asyncio, json, sys
+from datetime import date
 from pathlib import Path
 from victim_agent import asr_experiment as A
 from victim_agent.agent import agent_model
