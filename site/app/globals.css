@@ -5,12 +5,12 @@
 :root {
   color-scheme: dark;
   --bg: 17 17 17; --alt: 21 21 21; --panel: 28 28 28; --inset: 20 20 20; --ink: 245 245 245; --muted: 161 161 161; --line: 38 38 38;
-  --redt: 252 165 165; --blockt: 239 68 68; --allowt: 34 197 94; --ring: rgba(255,255,255,.06);
+  --redt: 252 165 165; --blockt: 239 68 68; --allowt: 34 197 94; --ring: rgba(255,255,255,.08); --node-shadow: none;
 }
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: 245 245 243; --alt: 238 238 235; --panel: 255 255 255; --inset: 240 240 237; --ink: 17 17 17; --muted: 92 92 92; --line: 230 230 226;
-  --redt: 185 28 28; --blockt: 220 38 38; --allowt: 21 128 61; --ring: rgba(17,17,17,.09);
+  --redt: 185 28 28; --blockt: 220 38 38; --allowt: 21 128 61; --ring: rgba(0,0,0,.08); --node-shadow: drop-shadow(0 6px 16px rgba(0,0,0,.10));
 }
 [data-theme="light"] .only-dark, :root:not([data-theme="light"]) .only-light { display: none; }
 html { background: rgb(var(--bg)); scroll-behavior: smooth; scroll-padding-top: 6rem; }

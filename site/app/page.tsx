@@ -7,6 +7,7 @@ import Bento from "../components/Bento";
 import Hub from "../components/Hub";
 import Problem from "../components/Problem";
 import { ChatMock, CodeBox } from "../components/Guardrail";
+import LogoMark from "../components/LogoMark";
 import ThemeToggle from "../components/ThemeToggle";
 import { Faq, Reveal } from "../components/ui";
 
@@ -28,7 +29,7 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 bg-gradient-to-b from-bg from-60% to-transparent px-4 pb-4 pt-4">
       <nav className="mx-auto flex max-w-[1300px] items-center justify-between rounded-2xl bg-bg px-4 py-2.5 ring6" aria-label="Main">
-        <a href="#top" aria-label="Tunance home" className="flex items-center gap-2.5 text-[18px] font-semibold leading-none text-ink"><img src={`${base}/logo-mark.svg`} alt="" height={26} className="only-dark h-[26px] w-auto -translate-y-px" /><img src={`${base}/logo-mark-light.svg`} alt="" height={26} className="only-light h-[26px] w-auto -translate-y-px" />Tunance</a>
+        <a href="#top" aria-label="Tunance home" className="flex items-center gap-2.5 text-[18px] font-semibold leading-none text-ink"><LogoMark aria-hidden="true" className="h-[26px] w-auto -translate-y-px text-ink" />Tunance</a>
         <div className="hidden items-center gap-8 md:flex">
           {[["Product", "#product"], ["How it works", "#how"], ["Evidence", "#evidence"], ["Pricing", "#pricing"], ["FAQ", "#faq"]].map(([t, hr]) => <a key={t} className={link} href={hr}>{t}</a>)}
         </div>
@@ -230,7 +231,7 @@ export default function Page() {
       </main>
       <footer className="bg-bg px-5 py-8 text-sm text-muted">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <span className="flex items-center gap-2.5"><span className="flex items-center gap-2.5 font-semibold leading-none text-ink"><img src={`${base}/logo-mark.svg`} alt="" height={20} className="only-dark h-5 w-auto" /><img src={`${base}/logo-mark-light.svg`} alt="" height={20} className="only-light h-5 w-auto" />Tunance</span><span aria-hidden>·</span><span>Built at TuniHack 12.0, ENSI · Synthetic data only</span></span>
+          <span className="flex items-center gap-2.5"><span className="flex items-center gap-2.5 font-semibold leading-none text-ink"><LogoMark aria-hidden="true" className="h-5 w-auto text-ink" />Tunance</span><span aria-hidden>·</span><span>Built at TuniHack 12.0, ENSI · Synthetic data only</span></span>
           <a className="hover:text-ink" href={GH}>GitHub</a>
         </div>
       </footer>

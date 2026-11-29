@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Bot, Check, Copy, User } from "lucide-react";
+import LogoMark from "./LogoMark";
 import h from "../data/hero_run.json";
 import { findings } from "./shared";
 
@@ -82,7 +83,7 @@ export function ChatMock() {
           <div className="flex items-start gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-panel ring6"><Bot size={16} /></span>
             <div className="min-w-0 space-y-2"><p className="rounded-2xl bg-panel px-4 py-2.5 ring6">Checking with Tunance first.</p>
               <p className="inline-block rounded-lg bg-inset px-3 py-1.5 font-mono text-sm text-muted ring6">▸ assess_security_risk(…)</p></div></div>
-          <div className="flex items-start gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand ring6"><Check size={16} /></span>
+          <div className="flex items-start gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-panel ring6"><LogoMark aria-hidden="true" className="h-3.5 w-auto text-ink" /></span>
             <div className="min-w-0 rounded-2xl bg-panel px-4 py-3 ring6">
               <p className="flex items-center gap-2 font-semibold"><i className="h-2 w-2 rounded-full bg-block" /><span className="text-redt">{h.decision}</span><span className="text-muted">· risk {h.risk.toFixed(2)}</span></p>
               <ul className="mt-2 space-y-1.5 text-muted">{findings.slice(0, 2).map((f) => <li key={f}>• {f}</li>)}</ul>
