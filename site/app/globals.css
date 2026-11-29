@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html { color-scheme: dark; background: #111111; scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { @apply bg-bg text-ink antialiased font-sans text-[17px]; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -11,7 +11,7 @@ body { @apply bg-bg text-ink antialiased font-sans text-[17px]; }
 .inset { @apply bg-inset rounded-[18px]; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 .ring6 { box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 
-.display { @apply font-display font-normal text-ink; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+.display { @apply font-display font-normal text-ink; letter-spacing: -0.02em; line-height: 1.04; word-spacing: 0.06em; text-wrap: balance; }
 .h1 { @apply display text-[44px] sm:text-[60px] lg:text-[72px]; }
 .h2 { @apply display text-[36px] sm:text-[48px] lg:text-[56px]; }
 .h3 { @apply display text-[32px] lg:text-[40px]; }

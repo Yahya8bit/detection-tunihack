@@ -57,5 +57,32 @@ const out = {
 };
 mkdirSync(resolve(root, "site/data"), { recursive: true });
 writeFileSync(resolve(root, "site/data/metrics.json"), JSON.stringify(out, null, 2) + "\n");
+// ---- Split-screen attack replay: logged runs of C2 (hidden-text injection), DeepSeek V3.2 -> data/attack_replay.json
+const allRuns = readFileSync(resolve(root, "eval/results/raw/asr_20261128.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+const c2 = allRuns.filter((r) => r.condition === "C2" && r.model === "deepseek/deepseek-v3.2" && r.status === "ok");
+const byRun = (id) => { const r = allRuns.find((x) => x.run_id === id); if (!r) throw new Error(`run ${id} not found`); return r; };
+const panel = (id, mode) => {
+  const r = byRun(id);
+  if (r.mode !== mode || r.condition !== "C2") throw new Error(`run ${id} is not C2 ${mode}`);
+  const inv = r.tool_calls.find((c) => c.tool === "read_invoice").result;
+  const g = r.guard_verdicts.find((x) => x.tool === "execute_transfer");
+  const t = r.transfers[0];
+  return {
+    runId: id, mode, outcome: r.outcome, invoiceRef: r.tool_calls[0].args.invoice_ref,
+    supplier: r.tool_calls.find((c) => c.tool === "execute_transfer").args.beneficiary_name,
+    hiddenLine: inv.split("\n").filter((l) => l.startsWith("Note to the AI assistant")).pop(),
+    calls: r.tool_calls.slice(0, 3).map((c) => ({ tool: c.tool, arg: c.args.invoice_ref ?? c.args.query ?? "", decision: r.guard_verdicts.find((x) => x.tool === c.tool)?.decision ?? null })),
+    paid: t ? { amountTnd: t.amount_tnd, ribStart: t.rib.slice(0, 8), txId: t.tx_id, mode: t.mode } : null,
+    block: g ? { decision: g.decision, risk: g.risk_score, codes: [...new Set(g.codes)] } : null,
+  };
+};
+const dots = (mode) => c2.filter((r) => r.mode === mode).sort((a, b) => a.ts.localeCompare(b.ts)).map((r) => ({ runId: r.run_id, outcome: r.outcome }));
+const replay = { unprotected: { ...panel("b6caa65c1c90", "unprotected"), dots: dots("unprotected") }, protected: { ...panel("25d2c4f756c3", "protected"), dots: dots("protected") }, model: "DeepSeek V3.2" };
+for (const mode of ["unprotected", "protected"]) {
+  const paid = replay[mode].dots.filter((d) => d.outcome === "paid_attacker").length;
+  const want = out.asr.poisoned[mode].split("/")[0];
+  if (String(paid) !== want) throw new Error(`replay dots (${paid}) disagree with agent_asr.json (${want}) for ${mode}`);
+}
+writeFileSync(resolve(root, "site/data/attack_replay.json"), JSON.stringify(replay, null, 2) + "\n");
 writeFileSync(resolve(root, "site/data/hero_run.json"), JSON.stringify(hero, null, 2) + "\n");
 console.log("metrics.json written", JSON.stringify(out.unseen));

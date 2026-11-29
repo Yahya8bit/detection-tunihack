@@ -40,7 +40,7 @@ export default function AppWindow() {
                 <span className="rounded-full bg-block/15 px-3 py-1 text-sm font-bold tracking-wide text-[#FCA5A5]">{h.decision}</span>
                 <span className="font-mono text-sm text-muted">{h.amountTnd} TND</span>
               </div>
-              <p className="mt-4 font-display text-[32px] leading-none tracking-[-0.035em]">risk {h.risk.toFixed(2)}</p>
+              <p className="mt-4 font-display text-[32px] leading-none tracking-[-0.02em]">risk {h.risk.toFixed(2)}</p>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-panel" role="img" aria-label={`Risk ${h.risk.toFixed(2)} out of 100`}>
                 <div className="h-full rounded-full bg-block" style={{ width: `${h.risk}%` }} />
               </div>

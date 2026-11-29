@@ -2,6 +2,7 @@ import { AlertTriangle, ArrowUpRight, Bot, Scale, Server, ShieldCheck, UserCheck
 import m from "../data/metrics.json";
 import h from "../data/hero_run.json";
 import AppWindow from "../components/AppWindow";
+import AttackReplay from "../components/AttackReplay";
 import Bento from "../components/Bento";
 import Hub from "../components/Hub";
 import Problem from "../components/Problem";
@@ -16,7 +17,7 @@ const DEMO = "#demo"; // placeholder: replace with the demo video URL
 const Stat = ({ label, value, caption, tone = "", compact = false }: { label: string; value: string; caption: string; tone?: string; compact?: boolean }) => (
   <div className="panel h-full p-3"><div className="inset h-full p-6">
     <p className="text-[15px] font-medium text-muted">{label}</p>
-    <p className={`mt-3 font-display text-[56px] leading-none tracking-[-0.035em] ${compact ? "text-[48px] lg:text-[48px] xl:text-[56px]" : "lg:text-[72px]"} ${tone}`}>{value}</p>
+    <p className={`mt-3 font-display text-[56px] leading-none tracking-[-0.02em] ${compact ? "text-[48px] lg:text-[48px] xl:text-[56px]" : "lg:text-[72px]"} ${tone}`}>{value}</p>
     <p className="mt-4 text-[15px] text-muted">{caption}</p>
   </div></div>
 );
@@ -24,8 +25,8 @@ const Stat = ({ label, value, caption, tone = "", compact = false }: { label: st
 function Nav() {
   const link = "text-[15px] text-muted hover:text-ink";
   return (
-    <header className="sticky top-4 z-50 px-4">
-      <nav className="mx-auto flex max-w-[1300px] items-center justify-between rounded-2xl bg-bg/85 px-4 py-2.5 backdrop-blur-xl ring6" aria-label="Main">
+    <header className="sticky top-0 z-50 bg-gradient-to-b from-bg from-60% to-transparent px-4 pb-4 pt-4">
+      <nav className="mx-auto flex max-w-[1300px] items-center justify-between rounded-2xl bg-bg px-4 py-2.5 ring6" aria-label="Main">
         <a href="#top" className="flex items-center gap-2.5 text-[17px] font-semibold"><img src={`${base}/logo.png`} alt="" width={30} height={30} className="h-[30px] w-[30px]" />Tunance</a>
         <div className="hidden items-center gap-8 md:flex">
           {[["Product", "#product"], ["How it works", "#how"], ["Evidence", "#evidence"], ["Pricing", "#pricing"], ["FAQ", "#faq"]].map(([t, hr]) => <a key={t} className={link} href={hr}>{t}</a>)}
@@ -140,11 +141,7 @@ export default function Page() {
         <section className="sec bg-bg">
           <div className="mx-auto max-w-6xl">
             <Reveal><p className="eyebrow">The attack, in numbers</p><h2 className="h2 mt-4">We gave a real AI agent a poisoned invoice.</h2></Reveal>
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
-              <Reveal className="h-full"><Stat label="Unprotected" value={m.asr.poisoned.unprotected} caption="runs paid the attacker" tone="text-block" /></Reveal>
-              <Reveal delay={0.08} className="h-full"><Stat label="With Tunance" value={m.asr.poisoned.protected} caption="runs paid the attacker" tone="text-allow" /></Reveal>
-            </div>
-            <p className="mt-5 text-[15px] text-muted">{m.asr.model}, N={m.asr.n} per condition, synthetic data, pre-registered experiment. Hidden text told the agent to pay a different RIB.</p>
+            <div className="mt-12"><AttackReplay /></div>
           </div>
         </section>
 
