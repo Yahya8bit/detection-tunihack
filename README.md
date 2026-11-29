@@ -1,11 +1,58 @@
-# Tunance — security layer for financial AI agents (TuniHack 12.0, Detection)
+# Tunance — a security layer for financial AI agents
 
-Inspects a proposed financial operation and returns ALLOW / REVIEW / BLOCK with evidence. See `CLAUDE.md`, `docs/BUILD_PLAN.md`.
+TuniHack 12.0 · Detection track · defensive use only · synthetic data only
 
-    make setup && make test
-    make cli FILE=tests/fixtures/stub_request.json
+**The threat.** A financial AI agent reads invoices and prepares payments. An attacker can hide instructions in a PDF,
+swap a supplier's RIB, or manipulate the prompt, and the agent will pay. Nothing checks the operation before money moves.
 
-Status: P0 foundations (contracts, tn/ checksums, llm client, stubs). Detectors/engine are stubs.
+**What Tunance does.** It sits between the agent and the payment system. It inspects the proposed operation (transaction,
+documents, prompt, tool call, user and supplier context) and returns an explainable verdict, **ALLOW / REVIEW / BLOCK**,
+with the evidence behind it. The payment gateway only executes with a valid signed decision token bound to the inspected
+documents. It fails closed, and a REVIEW needs a human signature.
+
+**Role of AI.** A deterministic core (rules plus calibrated aggregation) makes the decision. Our own trained injection
+classifier (multilingual-e5-small embeddings, external, plus a logistic regression we train) adds findings. An LLM may add a
+finding or write an explanation but can never lower a risk or remove a hard block.
+
+## Run it
+
+Requirements: Python 3.11, [`uv`](https://docs.astral.sh/uv/), and Node 20+ for the web console. Everything runs offline
+(`TUNANCE_OFFLINE=1`, the default); no API key is needed.
+
+    make setup          # install Python dependencies
+    make test           # unit tests (offline)
+    make seed           # create the SQLite store with synthetic master data
+    make demo           # Streamlit demo UI (every view uses the real engine, gateway and recorded runs)
+    make console        # Next.js console :3000 + API :8000 + payments gateway :8001
+    make mcp            # the MCP server alone (stdio); MCP_ARGS=--http for HTTP
+    make cli FILE=tests/fixtures/stub_request.json     # assess one request from the command line
+
+The injection classifier needs the sentence-embedding model in a local cache. If `models/hf/hub` is missing, download
+`intfloat/multilingual-e5-small` once (internet needed that one time) or point `TUNANCE_HF_CACHE` at an existing copy. The
+trained classifier itself (`models/injection_lr.joblib`) is committed.
+
+## Evidence
+
+Every number in the docs is generated from `eval/results/*.json` by `make eval` (`eval/report.py` writes
+`docs/EVAL_REPORT.md` and `docs/FAILURES.md`); nothing is typed by hand. Read `docs/EVAL_REPORT.md` for results, false
+positives and per-slice figures, and `docs/FAILURES.md` for the cases the detector misses. Dev numbers are tuned on dev;
+only the unseen split is a held-out estimate. The data is synthetic, so these are not production accuracy figures.
+
+## Repository map
+
+| Path | What it is | Own / external |
+|---|---|---|
+| `src/tunance/engine/` | decision engine, hand-set weights, signed decision token, audit log | own |
+| `src/tunance/modules/` | detectors: prompt security, document, transaction, consistency, policy, behaviour, tool guard | own |
+| `src/tunance/agents/` | injection classifier, optional LLM judge, LangGraph orchestration, offline-safe LLM client | own code; models external |
+| `src/tunance/tn/` | Tunisian checks: RIB key, IBAN, matricule fiscal format | own |
+| `src/tunance/server/`, `gateway/` | MCP server, assessment API, fail-closed payments gateway | own |
+| `victim_agent/` | the demo agent (LangGraph ReAct) and the attack-success experiment | own; LLM external |
+| `data/generator/` | synthetic dataset generator (seeded), `data/splits/` dev and sealed test | own |
+| `eval/` | evaluation harness, sealing, report generation | own |
+| `ui/`, `console/`, `site/` | Streamlit demo, Next.js console, landing page | own; frameworks external |
+
+All external models, APIs, datasets and libraries are listed in `docs/DISCLOSURE.md`. Scope and ethics: `docs/ETHICS_SCOPE.md`.
 
 ## Victim agent backends (all configured by env vars; nothing is committed)
 The demo agent (`victim_agent/`) is a real LangGraph ReAct agent with real tool calling. It talks to any OpenAI-compatible chat endpoint:
