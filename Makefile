@@ -41,9 +41,15 @@ console:  # API :8000 + real gateway :8001 + Next dev server :3000 (shared store
 	$(RUN) python -m uvicorn gateway.payments_gateway:app --port 8001 & \
 	$(RUN) python -m uvicorn tunance.server.api:app --port 8000 & \
 	(cd console && npm run dev) & wait
+dashboard:  # review dashboard + manual payment entry on :8100 (own store in .cache/dashboard.db, in-process gateway)
+	@mkdir -p .cache; \
+	export TUNANCE_DB=sqlite:///$(CURDIR)/.cache/dashboard.db TUNANCE_TOKEN_SECRET=$${TUNANCE_TOKEN_SECRET:-console-dev-secret} \
+	  TUNANCE_REVIEWER_KEY=$${TUNANCE_REVIEWER_KEY:-console-dev-reviewer} PYTHONPATH=$(CURDIR)/src:$(CURDIR) \
+	  DASHBOARD_DATA_DIR=$(CURDIR)/.cache/dashboard TUNANCE_HF_CACHE=$${TUNANCE_HF_CACHE:-$(CURDIR)/models/hf/hub}; \
+	$(RUN) python -m uvicorn dashboard.api:app --port 8100
 cli:
 	$(RUN) python -m tunance.cli assess $(FILE)
-.PHONY: setup test seed data seal eval demo mcp console cli e2e smoke smoke-local asr
+.PHONY: setup test seed data seal eval demo mcp console dashboard cli e2e smoke smoke-local asr
 
 site:  # static landing page -> site/out (metrics read from eval/results at build time)
 	cd site && npm ci --no-audit --no-fund && npm run build
