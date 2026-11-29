@@ -2,14 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-html { color-scheme: dark; background: #111111; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+:root {
+  color-scheme: dark;
+  --bg: 17 17 17; --alt: 21 21 21; --panel: 28 28 28; --inset: 20 20 20; --ink: 245 245 245; --muted: 161 161 161; --line: 38 38 38;
+  --redt: 252 165 165; --blockt: 239 68 68; --allowt: 34 197 94; --ring: rgba(255,255,255,.06);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: 245 245 243; --alt: 238 238 235; --panel: 255 255 255; --inset: 240 240 237; --ink: 17 17 17; --muted: 92 92 92; --line: 230 230 226;
+  --redt: 185 28 28; --blockt: 220 38 38; --allowt: 21 128 61; --ring: rgba(17,17,17,.09);
+}
+[data-theme="light"] .only-dark, :root:not([data-theme="light"]) .only-light { display: none; }
+html { background: rgb(var(--bg)); scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { @apply bg-bg text-ink antialiased font-sans text-[17px]; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* surfaces: outer 28px, inset 18px, 1px ring, no shadows */
-.panel { @apply bg-panel rounded-[28px]; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
-.inset { @apply bg-inset rounded-[18px]; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
-.ring6 { box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.panel { @apply bg-panel rounded-[28px]; box-shadow: inset 0 0 0 1px var(--ring); }
+.inset { @apply bg-inset rounded-[18px]; box-shadow: inset 0 0 0 1px var(--ring); }
+.ring6 { box-shadow: inset 0 0 0 1px var(--ring); }
 
 .display { @apply font-display font-normal text-ink; letter-spacing: -0.02em; line-height: 1.04; word-spacing: 0.06em; text-wrap: balance; }
 .h1 { @apply display text-[44px] sm:text-[60px] lg:text-[72px]; }
@@ -20,9 +31,9 @@ body { @apply bg-bg text-ink antialiased font-sans text-[17px]; }
 .sec { @apply px-5 py-[72px] md:py-[120px]; }
 
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-3 text-[15px] font-medium transition-colors; }
-.btn-primary { @apply bg-ink text-[#111111] hover:bg-white; }
-.btn-secondary { @apply bg-panel text-ink hover:bg-[#242424]; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-:focus-visible { outline: 2px solid #F5F5F5; outline-offset: 3px; border-radius: 8px; }
+.btn-primary { @apply bg-ink text-bg hover:bg-ink/90; }
+.btn-secondary { @apply bg-panel text-ink hover:bg-inset; box-shadow: inset 0 0 0 1px var(--ring); }
+:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 3px; border-radius: 8px; }
 
 @keyframes flow { to { stroke-dashoffset: -24; } }
 .flow { stroke-dasharray: 4 8; animation: flow 1.4s linear infinite; }

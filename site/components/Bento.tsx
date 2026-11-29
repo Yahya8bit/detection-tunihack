@@ -23,12 +23,12 @@ export default function Bento() {
   return (
     <div className="grid gap-5 md:grid-cols-12">
       <Card className="md:col-span-7" title="Document checks" body="RIB and IBAN keys, matricule fiscal format, supplier record match, hidden text in the PDF.">
-        <div className="w-full max-w-[300px] rounded-xl bg-[#F5F5F5] p-4 text-[#111111]">
+        <div className="w-full max-w-[300px] rounded-xl bg-[#F5F5F5] ring-1 ring-black/10 p-4 text-[#111111]">
           <p className="text-sm font-semibold">{h.supplier}</p>
           <i className="mt-2 block h-1.5 w-3/4 rounded bg-[#d4d4d4]" /><i className="mt-2 block h-1.5 w-1/2 rounded bg-[#d4d4d4]" />
           <p className="mt-3 text-sm text-[#555]">RIB on invoice</p>
           <p className="font-mono text-[14px] text-[#B91C1C] line-through decoration-2">{short(h.proposedRib)}</p>
-          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3 py-1 text-sm font-medium text-[#FCA5A5]"><StatusDot />≠ supplier record</span>
+          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-3 py-1 text-sm font-medium text-redt"><StatusDot />≠ supplier record</span>
         </div>
       </Card>
       <Card className="md:col-span-5" title="Prompt-injection classifier" body="Catches instructions aimed at the agent in French, Arabic, Derja and Arabizi.">
@@ -43,7 +43,7 @@ export default function Bento() {
           {["Initiator", "Approver"].map((r, k) => (
             <span key={r} className="flex items-center gap-3">
               <span className="text-center"><span className="grid h-14 w-14 place-items-center rounded-full bg-panel text-ink ring6"><User size={24} /></span><span className="mt-2 block text-sm text-muted">{r}</span></span>
-              {k === 0 && <span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-ink"><Lock size={17} /></span>}
+              {k === 0 && <span className="grid h-9 w-9 place-items-center rounded-full bg-brand text-[#F5F5F5]"><Lock size={17} /></span>}
             </span>
           ))}
         </div>
@@ -52,11 +52,11 @@ export default function Bento() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <span className="rounded-full bg-panel px-4 py-2 text-[15px] font-medium ring6">signed token</span>
           <ArrowRight size={18} className="text-muted" aria-hidden />
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand text-ink"><Landmark size={24} /></span>
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand text-[#F5F5F5]"><Landmark size={24} /></span>
           <ArrowRight size={18} className="text-muted" aria-hidden />
           <div className="flex flex-col gap-2">
-            <span className="flex items-center gap-2 rounded-full bg-allow/15 px-3 py-1 text-sm font-semibold text-allow"><StatusDot c="bg-allow" />paid</span>
-            <span className="flex items-center gap-2 rounded-full bg-block/15 px-3 py-1 text-sm font-semibold text-[#FCA5A5]"><StatusDot />refused</span>
+            <span className="flex items-center gap-2 rounded-full bg-allow/15 px-3 py-1 text-sm font-semibold text-allowt"><StatusDot c="bg-allow" />paid</span>
+            <span className="flex items-center gap-2 rounded-full bg-block/15 px-3 py-1 text-sm font-semibold text-redt"><StatusDot />refused</span>
           </div>
         </div>
       </Card>

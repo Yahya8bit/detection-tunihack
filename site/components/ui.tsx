@@ -23,7 +23,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="panel divide-y divide-white/[0.06] px-6">
+    <div className="panel divide-y divide-line px-6">
       {items.map((it, i) => (
         <div key={it.q}>
           <h3>

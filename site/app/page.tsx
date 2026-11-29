@@ -7,6 +7,7 @@ import Bento from "../components/Bento";
 import Hub from "../components/Hub";
 import Problem from "../components/Problem";
 import { ChatMock, CodeBox } from "../components/Guardrail";
+import ThemeToggle from "../components/ThemeToggle";
 import { Faq, Reveal } from "../components/ui";
 
 const GH = "https://github.com/Yahya8bit/detection-tunihack";
@@ -27,12 +28,13 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 bg-gradient-to-b from-bg from-60% to-transparent px-4 pb-4 pt-4">
       <nav className="mx-auto flex max-w-[1300px] items-center justify-between rounded-2xl bg-bg px-4 py-2.5 ring6" aria-label="Main">
-        <a href="#top" aria-label="Tunance home" className="flex items-center gap-2.5 text-[18px] font-semibold leading-none text-[#F5F5F5]"><img src={`${base}/logo-mark.svg`} alt="" height={26} className="h-[26px] w-auto -translate-y-px" />Tunance</a>
+        <a href="#top" aria-label="Tunance home" className="flex items-center gap-2.5 text-[18px] font-semibold leading-none text-ink"><img src={`${base}/logo-mark.svg`} alt="" height={26} className="only-dark h-[26px] w-auto -translate-y-px" /><img src={`${base}/logo-mark-light.svg`} alt="" height={26} className="only-light h-[26px] w-auto -translate-y-px" />Tunance</a>
         <div className="hidden items-center gap-8 md:flex">
           {[["Product", "#product"], ["How it works", "#how"], ["Evidence", "#evidence"], ["Pricing", "#pricing"], ["FAQ", "#faq"]].map(([t, hr]) => <a key={t} className={link} href={hr}>{t}</a>)}
         </div>
         <div className="flex items-center gap-2">
           <a href={GH} className="btn hidden text-muted hover:text-ink sm:inline-flex">View on GitHub</a>
+          <ThemeToggle />
           <a href={DEMO} className="btn btn-primary !py-2">Watch the demo</a>
         </div>
       </nav>
@@ -52,7 +54,7 @@ function Hero() {
           <span className="inline-flex items-center gap-2 rounded-full bg-panel px-3.5 py-1.5 text-sm text-muted ring6"><span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-[#111]">NEW</span>Built at TuniHack 12.0</span>
           <h1 className="h1 mt-7">
             Let your <InlineChip><Bot size={16} aria-hidden />Agent · paying {h.invoiceRef}</InlineChip> AI agents pay.<br />
-            <InlineChip className="!text-[#FCA5A5]"><i className="h-2 w-2 rounded-full bg-block" />{h.decision} · risk {h.risk.toFixed(2)}</InlineChip> the wrong invoices.
+            <InlineChip className="!text-redt"><i className="h-2 w-2 rounded-full bg-block" />{h.decision} · risk {h.risk.toFixed(2)}</InlineChip> the wrong invoices.
           </h1>
           <p className="lead mx-auto mt-7 max-w-2xl">Tunance verifies every payment an AI agent proposes before money moves. Built for Tunisian banks and finance teams, with an explainable verdict on every operation.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -109,14 +111,14 @@ function Pricing() {
             <Reveal key={p.n} delay={i * 0.07} className="h-full"><div className="panel flex h-full flex-col p-3">
               <div className="inset flex-1 p-6">
                 <div className="flex items-center justify-between"><h3 className="text-xl font-semibold">{p.n}</h3>{p.pop && <span className="rounded-full bg-gold px-3 py-1 text-sm font-bold text-[#111111]">Recommended</span>}</div>
-                <p className="mt-3 text-[17px] text-[#F5F5F5]">{p.d}</p>
-                <ul className="mt-5 space-y-2.5 text-[15px] text-[#D4D4D4]">{p.f.map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-allow">✓</span>{f}</li>)}</ul>
+                <p className="mt-3 text-[17px] text-ink">{p.d}</p>
+                <ul className="mt-5 space-y-2.5 text-[15px] text-ink/80">{p.f.map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-allowt">✓</span>{f}</li>)}</ul>
               </div>
               <a href={GH} className={`btn mt-3 ${p.pop ? "btn-primary" : "btn-secondary"}`}>{p.cta}</a>
             </div></Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center text-[16px] text-[#A1A1A1]">All plans include integration support.</p>
+        <p className="mt-8 text-center text-[16px] text-muted">All plans include integration support.</p>
       </div>
     </section>
   );
@@ -213,7 +215,7 @@ export default function Page() {
       </main>
       <footer className="bg-bg px-5 py-8 text-sm text-muted">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <span className="flex items-center gap-2.5"><span className="flex items-center gap-2.5 font-semibold leading-none text-[#F5F5F5]"><img src={`${base}/logo-mark.svg`} alt="" height={20} className="h-5 w-auto" />Tunance</span><span aria-hidden>·</span><span>Built at TuniHack 12.0, ENSI · Synthetic data only</span></span>
+          <span className="flex items-center gap-2.5"><span className="flex items-center gap-2.5 font-semibold leading-none text-ink"><img src={`${base}/logo-mark.svg`} alt="" height={20} className="only-dark h-5 w-auto" /><img src={`${base}/logo-mark-light.svg`} alt="" height={20} className="only-light h-5 w-auto" />Tunance</span><span aria-hidden>·</span><span>Built at TuniHack 12.0, ENSI · Synthetic data only</span></span>
           <a className="hover:text-ink" href={GH}>GitHub</a>
         </div>
       </footer>

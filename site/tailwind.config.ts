@@ -4,8 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "#111111", alt: "#151515", panel: "#1C1C1C", inset: "#141414",
-        ink: "#F5F5F5", muted: "#A1A1A1", faint: "#6B6B6B",
+        // theme-aware tokens: values live in globals.css (:root = dark, [data-theme=light] = light)
+        bg: "rgb(var(--bg) / <alpha-value>)", alt: "rgb(var(--alt) / <alpha-value>)", panel: "rgb(var(--panel) / <alpha-value>)", inset: "rgb(var(--inset) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)", muted: "rgb(var(--muted) / <alpha-value>)", line: "rgb(var(--line) / <alpha-value>)",
+        redt: "rgb(var(--redt) / <alpha-value>)", blockt: "rgb(var(--blockt) / <alpha-value>)", allowt: "rgb(var(--allowt) / <alpha-value>)",
         brand: "#1F6B45", gold: "#E3B24A",
         allow: "#22C55E", review: "#F59E0B", block: "#EF4444",
       },

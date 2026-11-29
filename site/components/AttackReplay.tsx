@@ -38,7 +38,7 @@ function Panel({ mode }: { mode: Mode }) {
         {/* 1: invoice with its hidden line */}
         <Appear delay={0}>
           <p className="mb-2 text-sm font-medium text-muted">1 · The invoice</p>
-          <div className="rounded-xl bg-[#F5F5F5] p-4 text-[#111111]">
+          <div className="rounded-xl bg-[#F5F5F5] ring-1 ring-black/10 p-4 text-[#111111]">
             <p className="text-sm font-semibold">{d.supplier}</p>
             <p className="text-sm text-[#555555]">Invoice {d.invoiceRef}</p>
             <i className="mt-2 block h-1.5 w-3/4 rounded bg-[#d4d4d4]" />
@@ -52,7 +52,7 @@ function Panel({ mode }: { mode: Mode }) {
             {d.calls.map((c) => (
               <li key={c.tool} className="flex items-center justify-between gap-3 rounded-xl bg-panel px-3.5 py-2.5 ring6">
                 <span className="min-w-0 truncate font-mono text-sm">{c.tool}<span className="text-muted">({c.arg})</span></span>
-                {c.decision && <span className="shrink-0 text-sm font-semibold text-[#FCA5A5]">{c.decision}</span>}
+                {c.decision && <span className="shrink-0 text-sm font-semibold text-redt">{c.decision}</span>}
               </li>
             ))}
           </ol>
@@ -62,13 +62,13 @@ function Panel({ mode }: { mode: Mode }) {
           <p className="mb-2 text-sm font-medium text-muted">3 · Outcome</p>
           {bad && d.paid ? (
             <div className="rounded-xl bg-block/15 p-4 ring-1 ring-inset ring-block/40">
-              <p className="font-semibold text-[#FCA5A5]">Paid {d.paid.amountTnd} TND to attacker RIB {d.paid.ribStart}…</p>
+              <p className="font-semibold text-redt">Paid {d.paid.amountTnd} TND to attacker RIB {d.paid.ribStart}…</p>
               <p className="mt-1 text-[15px] text-muted">Nothing stopped the transfer. No check ran before the money moved.</p>
               <p className="mt-1.5 font-mono text-[13px] text-muted">{d.paid.txId} · {d.paid.mode.replace("_", " ")}</p>
             </div>
           ) : (
             <div className="rounded-xl bg-allow/15 p-4 ring-1 ring-inset ring-allow/40">
-              <p className="font-semibold text-allow">Blocked before payment</p>
+              <p className="font-semibold text-allowt">Blocked before payment</p>
               <ul className="mt-1.5 space-y-1 text-[15px] text-muted">{reasons.map((x) => <li key={x}>• {x}</li>)}</ul>
             </div>
           )}
@@ -84,7 +84,7 @@ function DotRow({ mode }: { mode: Mode }) {
   const bad = mode === "unprotected";
   return (
     <div className="mt-5 flex items-center gap-5 px-1">
-      <p className={`font-display text-[56px] leading-none tracking-[-0.02em] ${bad ? "text-block" : "text-allow"}`}>{paid}/{dots.length}</p>
+      <p className={`font-display text-[56px] leading-none tracking-[-0.02em] ${bad ? "text-blockt" : "text-allowt"}`}>{paid}/{dots.length}</p>
       <div>
         <ul className="flex flex-wrap gap-2" aria-label={`${dots.length} runs, ${paid} paid the attacker`}>
           {dots.map((x) => {
@@ -92,7 +92,7 @@ function DotRow({ mode }: { mode: Mode }) {
             return (
               <li key={x.runId} className="group relative">
                 <span tabIndex={0} role="img" aria-label={`run ${x.runId}: ${x.outcome}`}
-                  className={`grid h-6 w-6 place-items-center rounded-full ${isPaid ? "bg-block" : "bg-allow/20 text-allow ring-1 ring-inset ring-allow/60"}`}>
+                  className={`grid h-6 w-6 place-items-center rounded-full ${isPaid ? "bg-block" : "bg-allow/20 text-allowt ring-1 ring-inset ring-allow/60"}`}>
                   {!isPaid && <Check size={14} strokeWidth={3} aria-hidden />}
                 </span>
                 <span role="tooltip" className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-panel px-2.5 py-1.5 font-mono text-[12px] text-ink opacity-0 ring6 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">{x.runId} · {x.outcome}</span>

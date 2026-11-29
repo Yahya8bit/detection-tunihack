@@ -12,7 +12,7 @@ const ROWS = [
 const MS = 4000;
 
 function Visual({ i }: { i: number }) {
-  const paper = "w-full max-w-[330px] rounded-xl bg-[#F5F5F5] p-5 text-[#111111]";
+  const paper = "w-full max-w-[330px] rounded-xl bg-[#F5F5F5] ring-1 ring-black/10 p-5 text-[#111111]";
   const bar = (w: string) => <i className={`mt-2 block h-1.5 rounded bg-[#d4d4d4] ${w}`} />;
   if (i === 0) return (
     <div className={paper}>
@@ -25,7 +25,7 @@ function Visual({ i }: { i: number }) {
   );
   if (i === 1) {
     const row = (r: string, mark: boolean) => (
-      <p className="font-mono text-[17px] tracking-wider">{[...r].map((c, k) => <span key={k} className={mark && c !== h.masterRib[k] ? "rounded bg-block/25 font-bold text-[#FCA5A5]" : ""}>{c}</span>)}</p>
+      <p className="font-mono text-[17px] tracking-wider">{[...r].map((c, k) => <span key={k} className={mark && c !== h.masterRib[k] ? "rounded bg-block/25 font-bold text-redt" : ""}>{c}</span>)}</p>
     );
     return (
       <div className="w-full max-w-[360px] space-y-4">
@@ -40,7 +40,7 @@ function Visual({ i }: { i: number }) {
       <p className="text-sm font-semibold">Transfer · {h.amountTnd} TND</p>{bar("w-3/4")}{bar("w-1/2")}
       <div className="relative mt-5 grid place-items-center rounded-lg border-2 border-dashed border-[#bbb] py-5 text-lg font-bold tracking-[0.25em] text-[#999]">
         APPROVED
-        <Ban size={64} strokeWidth={2} className="absolute text-block" aria-hidden />
+        <Ban size={64} strokeWidth={2} className="absolute text-blockt" aria-hidden />
       </div>
       <p className="mt-2 text-sm font-medium text-[#B91C1C]">approval skipped</p>
     </div>
@@ -65,7 +65,7 @@ export default function Problem() {
             <button key={r} role="tab" aria-selected={i === k} onClick={() => setI(k)}
               className={`relative block w-full overflow-hidden rounded-[18px] px-5 py-5 text-left text-[18px] font-medium transition-colors ${i === k ? "bg-panel text-ink ring6" : "text-muted hover:text-ink"}`}>
               {r}
-              {i === k && <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-white/10"><span key={`${i}-${reduce}`} className={`block h-full bg-ink ${paused ? "" : "fill"}`} style={paused || reduce ? { width: "100%" } : undefined} /></span>}
+              {i === k && <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 bg-ink/10"><span key={`${i}-${reduce}`} className={`block h-full bg-ink ${paused ? "" : "fill"}`} style={paused || reduce ? { width: "100%" } : undefined} /></span>}
             </button>
           ))}
         </div>
