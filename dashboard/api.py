@@ -42,7 +42,8 @@ def demo_enabled() -> bool:
 
 @asynccontextmanager
 async def lifespan(_app):
-    if (demo_enabled() or os.environ.get("DASHBOARD_SEED") == "1") and db.count() == 0:
+    # Demo mode tops the history up on every start (idempotent), so an older database gets the full data.
+    if demo_enabled() or (os.environ.get("DASHBOARD_SEED") == "1" and db.count() == 0):
         service.seed_samples()
     yield
 
