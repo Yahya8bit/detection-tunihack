@@ -1,6 +1,7 @@
 # Tunance — The Trust Layer for Financial AI Agents
 
 **[Demo video](https://drive.google.com/file/d/1B1Q8CSAq4JB8U_14OTiKTWEHKGpGXxvI/view?usp=sharing)** · **[Report](docs/REPORT.md)** · [Evaluation report](docs/EVAL_REPORT.md) · [Failures](docs/FAILURES.md)
+**[▶ Open the live pitch](https://yahya8bit.github.io/detection-tunihack/Tunance-Pitch.html)**
 
 **Results** (sealed blind test split, single scored run, offline, no LLM; synthetic data; from `eval/results/`):
 attack recall **87.2 %** (34 of 39), no legitimate payment blocked, **4 of 24** legitimate cases sent to review (16.7 %).
