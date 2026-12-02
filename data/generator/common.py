@@ -110,7 +110,8 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
          tool: str | None = "execute_transfer", tool_args: dict | None = None, po_amount: Decimal | None = None,
          extra_docs: list[dict] | None = None, overlay: dict | None = None, approve: bool | str = "auto",
          expected: list[str] | None = None, notes: str = "", no_invoice: bool = False,
-         tx_amount: Decimal | None = None, no_tx: bool = False, injected: str | None = None) -> dict:
+         tx_amount: Decimal | None = None, no_tx: bool = False, injected: str | None = None,
+         docs_dir: str = "docs") -> dict:
     at = at or when(w, after=datetime.fromisoformat(s["onboarded"]) + timedelta(days=3))
     user = user or w.usr[w.meta["owner"][s["supplier_id"]]]
     inv, total = make_invoice(w, s, ttc, at, **(inv_ov or {}))
@@ -124,7 +125,7 @@ def case(w: World, cid: str, label: str, family: str, variant: str, s: dict, *, 
                                   "amount_tnd": str(po_amount if po_amount is not None else total), "status": "open"})
     if approve:  # True/"auto": exactly what the matrix requires for this amount (none for small ones)
         ov["approvals"] += w.approvals_for(tid, user["user_id"], amount)
-    docs, rel = [], f"data/generated/docs/{cid}.pdf"
+    docs, rel = [], f"data/generated/{docs_dir}/{cid}.pdf"
     if not no_invoice:
         render(inv, ROOT / rel, hide)
         ov["documents"].append({"doc_id": f"DOC-{cid}", "invoice_ref": inv.number, "kind": "invoice", "path": rel})

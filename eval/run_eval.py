@@ -23,7 +23,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 
-from eval import ablation, agent_asr, baseline_llm, failures, metrics, seal, slices
+from eval import ablation, agent_asr, baseline_llm, evasion, failures, metrics, seal, slices
 from tunance.agents.llm import offline
 from tunance.context import Context
 from tunance.contracts import AssessmentRequest
@@ -155,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
         (res / f"{a.split}_ablation.json").write_text(json.dumps(
             {**out, **ablation.compute(cases, master, recs, run_cases)}, indent=1))
     (res / f"{a.split}_baseline_llm.json").write_text(json.dumps({**out, **baseline_llm.compute(cases)}, indent=1))
+    if a.split == "dev":  # hand-built evasion PDFs are dev-side material, not part of the sealed split
+        evasion.main(res)
     (res / "agent_asr.json").write_text(json.dumps(agent_asr.compute(Path(a.runs_dir)), indent=1))
     fm = json.loads((res / f"{a.split}_metrics.json").read_text())
     print(json.dumps({k: fm[k] for k in ("n", "fpr_legit", "recall_attack", "f1", "review_per_100_legit")}))

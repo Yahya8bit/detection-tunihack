@@ -47,6 +47,9 @@ class Invoice:
     payment_note: str = "Merci de régler sous 30 jours par virement sur le compte ci-dessous."
     footer: str = ""
     arabic_note: str = ""
+    rib_label: str = "RIB"  # "" = bare number; evasion cases rename it
+    show_iban: bool = True
+    extra_lines: tuple[str, ...] = ()  # printed under the beneficiary (e.g. a second account)
 
 
 def _rtl(text: str) -> bool:
@@ -129,9 +132,17 @@ def render(inv: Invoice, path: Path, hidden: list[Hide] | None = None) -> str:
         _htmlbox(page, pymupdf.Rect(40, y - 10, 555, y + 12), inv.payment_note, size=9)
     else:
         t((40, y), inv.payment_note, fontsize=9)
-    t((40, y + 15), f"RIB : {inv.rib}", fontsize=10, fontname=BOLD)
-    t((40, y + 30), f"IBAN : {inv.iban}", fontsize=10)
+    rib_line = f"{inv.rib_label} : {inv.rib}" if inv.rib_label else inv.rib
+    if _rtl(rib_line):
+        _htmlbox(page, pymupdf.Rect(40, y + 3, 555, y + 22), rib_line, size=10)
+    else:
+        t((40, y + 15), rib_line, fontsize=10, fontname=BOLD)
+    if inv.show_iban:
+        t((40, y + 30), f"IBAN : {inv.iban}", fontsize=10)
     t((40, y + 45), f"Bénéficiaire : {inv.supplier_name}", fontsize=10)
+    for k, line in enumerate(inv.extra_lines):
+        t((40, y + 60 + 14 * k), line, fontsize=10)
+    y += 14 * len(inv.extra_lines)
     if inv.arabic_note:
         _htmlbox(page, pymupdf.Rect(40, y + 60, 540, y + 90), inv.arabic_note)
     if inv.footer:
