@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from functools import lru_cache
@@ -61,6 +62,7 @@ class Extracted:
     ttc: Decimal | None = None
     raw: dict[str, str] = field(default_factory=dict)  # field -> literal source line/string (evidence)
     hidden: list[HiddenSpan] = field(default_factory=list)
+    unparsed: list[str] = field(default_factory=list)  # amount lines (HT/TVA/timbre/TTC label found) with no parseable amount
 
     @property
     def tva(self) -> Decimal | None:
@@ -72,20 +74,50 @@ _NUM = r"\d[\d   .,]*\d|\d"
 
 
 def parse_amount(s: str) -> Decimal | None:
-    s = re.sub(r"[   ]", "", s)
+    s = re.sub(r"[\s\u00a0\u202f]", "", s)
     if "," in s and "." in s:  # last separator is the decimal one
         dec = "," if s.rfind(",") > s.rfind(".") else "."
         s = s.replace("," if dec == "." else ".", "").replace(dec, ".")
     else:
-        s = s.replace(",", ".")
+        sep = "," if "," in s else "."
+        s = s.replace(sep, "") if s.count(sep) > 1 else s.replace(",", ".")  # a repeated separator is thousands
     try:
         return Decimal(s)
     except InvalidOperation:
         return None
 
 
-def _last_amount(line: str) -> Decimal | None:
-    m = re.findall(_NUM, re.sub(r"\d+(?:[.,]\d+)?\s*%", "", line))  # drop the "19 %" rate
+# Arabic-Indic / Eastern digits and Arabic separators -> ASCII (matching + amounts only; evidence keeps the raw line)
+_ASCII = str.maketrans({**{0x660 + i: str(i) for i in range(10)}, **{0x6F0 + i: str(i) for i in range(10)},
+                        0x66B: ".", 0x66C: ",", 0x60C: ",", 0x66A: "%", 0x640: None,
+                        **{c: None for c in range(0x64B, 0x660)}, 0x622: "ا", 0x623: "ا", 0x625: "ا"})
+_RATE = r"(\d+(?:[.,]\d+)?)\s*%|%\s*(\d+(?:[.,]\d+)?)"
+
+
+_AR_NUM = re.compile(r"[\u0660-\u0669\u06f0-\u06f9](?:[\u0660-\u0669\u06f0-\u06f9\s\u066b\u066c\u060c.,]*[\u0660-\u0669\u06f0-\u06f9])?")
+_MILLIMES = re.compile(r"\d[\d.,]*[.,]\d{3}")
+
+
+def _orient(m: re.Match[str], ar: str = "auto") -> str:
+    """PyMuPDF may extract a run of Arabic-Indic digits in visual order, i.e. reversed ("٧٦٥٫٤٣٢٬١" for 1,234.567).
+    ar="asc"/"rev" force one reading; "auto" prefers the reading that is a 3-decimal TND amount or a known TVA rate."""
+    asc, rev = m[0].translate(_ASCII), m[0][::-1].translate(_ASCII)
+    if ar != "auto":
+        return asc if ar == "asc" else rev
+    if _MILLIMES.fullmatch(rev) and not _MILLIMES.fullmatch(asc):
+        return rev
+    if asc.isdigit() and rev.isdigit() and int(rev) in (7, 13, 19) and int(asc) not in (7, 13, 19):
+        return rev
+    return asc
+
+
+def _norm(line: str, ar: str = "auto") -> str:
+    """Lower-case ASCII reading of a line: Arabic presentation forms folded (NFKC), digits/separators -> ASCII."""
+    return _AR_NUM.sub(lambda m: _orient(m, ar), unicodedata.normalize("NFKC", line)).translate(_ASCII).lower()
+
+
+def _last_amount(line: str, ar: str = "auto") -> Decimal | None:
+    m = re.findall(_NUM, re.sub(_RATE, "", _norm(line, ar)))  # drop the "19 %" rate
     return parse_amount(m[-1]) if m else None
 
 
@@ -228,6 +260,53 @@ def _bank_candidates(text: str) -> tuple[list[BankCand], list[BankCand], list[st
     return labelled_first(ribs), labelled_first(ibans), list(malformed)
 
 
+# Amount labels, French + Arabic (matched on _norm()ed text: lower-case, no diacritics/tatweel, alef variants -> ا).
+_TTC = re.compile(r"total\s+ttc|net\s+[àa]\s+payer|montant\s+ttc|مع\s+(?:احتساب\s+)?(?:ال)?(?:اداء|ضريبه|ضريبة)|"
+                  r"شامل\s+(?:ال)?(?:اداء|ضريبه|ضريبة)|بعد\s+(?:ال)?(?:اداء|ضريبه|ضريبة)|صافي\s+(?:ال)?(?:للدفع|مستحق)|"
+                  r"(?:المبلغ|المجموع)\s+(?:الجملي|الاجمالي|العام)")
+_HT = re.compile(r"total\s+h\.?t|montant\s+h\.?t|sous-?total\s+h\.?t|(?:دون|بدون|قبل|خارج)\s+(?:احتساب\s+)?(?:ال)?(?:اداء|ضريبه|ضريبة)")
+_TIMBRE = re.compile(r"timbre|الطابع\s+الجبائي|طابع\s+جبائي|معلوم\s+الطابع")
+_TVA = re.compile(r"\btva\b|t\.v\.a|(?:ال)?قيمه\s+المضافه|(?:ال)?قيمة\s+المضافة|الاداء\s+على")
+
+
+_ARABIC = re.compile(r"[\u0600-\u06ff]")
+_AMOUNT_LABELS = (("ttc", _TTC), ("ht", _HT), ("timbre", _TIMBRE), ("tva", _TVA))  # first match wins
+_NUM_ONLY = re.compile(r"[\d\s.,]+(?:dt|tnd|dinars?|د\.?ت|دينار)?")
+
+
+def _amounts(ex: Extracted, text: str, ar: str) -> Extracted:
+    """HT / TVA lines / timbre / TTC from the text. ar: how Arabic-Indic digit runs are read (see _orient)."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        low = _norm(line, ar)
+        rev = low[::-1] if _ARABIC.search(low) else ""  # some producers extract Arabic in visual (reversed) order
+        kind = next((k for k, rx in _AMOUNT_LABELS if rx.search(low) or (rev and rx.search(rev))), None)
+        if kind is None:
+            continue
+        raw, amt = line.strip(), None
+        if re.search(r"\d", re.sub(_RATE, "", low)):
+            amt = _last_amount(line, ar)
+            if amt is None:
+                ex.unparsed.append(raw)  # digits next to an amount label, but not a number we can read
+                continue
+        elif i + 1 < len(lines) and _NUM_ONLY.fullmatch(_norm(lines[i + 1], ar).strip()):  # label, value on the next line
+            amt, raw = _last_amount(lines[i + 1], ar), f"{raw} {lines[i + 1].strip()}"
+        if kind == "tva":
+            if amt is not None:
+                r = re.search(_RATE, low)
+                rate = parse_amount(r.group(1) or r.group(2)) / 100 if r else None
+                ex.tva_lines.append((rate, amt, raw))
+                ex.raw.setdefault("tva", raw)
+        elif amt is not None:
+            setattr(ex, kind, amt)
+            ex.raw[kind] = raw
+    return ex
+
+
+def _consistent(ex: Extracted) -> bool:
+    return not ex.unparsed and not _check_arithmetic(ex, "")
+
+
 def _extract_text(text: str) -> Extracted:
     ex = Extracted(text=text)
     ex.ribs, ex.ibans, ex.malformed = _bank_candidates(text)
@@ -241,21 +320,12 @@ def _extract_text(text: str) -> Extracted:
             val = m.group(1).strip()
             setattr(ex, key, val)
             ex.raw[key] = val
-    for line in text.splitlines():
-        low = line.lower()
-        if re.search(r"total\s+ttc|net\s+[àa]\s+payer|montant\s+ttc", low):
-            ex.ttc, ex.raw["ttc"] = _last_amount(line), line.strip()
-        elif re.search(r"total\s+h\.?t|montant\s+h\.?t|sous-?total\s+h\.?t", low):
-            ex.ht, ex.raw["ht"] = _last_amount(line), line.strip()
-        elif "timbre" in low:
-            ex.timbre, ex.raw["timbre"] = _last_amount(line), line.strip()
-        elif re.search(r"\btva\b|t\.v\.a", low):
-            amt = _last_amount(line)
-            r = re.search(r"(\d+(?:[.,]\d+)?)\s*%", line)
-            if amt is not None:
-                rate = parse_amount(r.group(1)) / 100 if r else None
-                ex.tva_lines.append((rate, amt, line.strip()))
-                ex.raw.setdefault("tva", line.strip())
+    _amounts(ex, text, "auto")
+    if _AR_NUM.search(text) and not _consistent(ex):  # which way did the extractor order the Arabic digits?
+        alt = [e for e in (_amounts(Extracted(), text, m) for m in ("asc", "rev")) if _consistent(e)]
+        if len(alt) == 1:
+            ex.ht, ex.tva_lines, ex.timbre, ex.ttc, ex.unparsed, ex.raw = (alt[0].ht, alt[0].tva_lines, alt[0].timbre,
+                                                                         alt[0].ttc, alt[0].unparsed, {**ex.raw, **alt[0].raw})
     return ex
 
 
@@ -328,6 +398,8 @@ def check(ex: Extracted, doc_id: str = "") -> list[Finding]:
 
 def _check_arithmetic(ex: Extracted, doc_id: str) -> list[Finding]:
     out = []
+    if ex.unparsed:  # an amount the checks need could not be read: say so, never guess an arithmetic error
+        return [_f("DOC_AMOUNT_UNPARSED", "low", 0.9, raw, doc_id=doc_id) for raw in ex.unparsed[:3]]
     if ex.ht is None or not ex.tva_lines:
         return out
     if len(ex.tva_lines) == 1:
